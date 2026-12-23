@@ -44,11 +44,13 @@ rejection, independent oracles, generator parity, and schema invariants).
 Keeping expressibility, solving success, and backend portability distinct prevents
 conflating language expressiveness with solver-theory limits:
 
-| Backend | Checked & Passed | Resource-Limited | Unsupported (Feature) | Blocked (Bug) | Inconclusive / Not Run |
+| Backend | Checked & Passed | Resource-Limited | Unsupported (Feature) | Blocked (Bug) | Not Run / Inconclusive |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Z3** | **561** | 127 | 2 | **0** | 2 |
-| **Choco** | **529** | 83 | 79 (temporal, `real`, `double`, large int) | **0** | 1 |
-| **Alloy** | **276** | 275 | 129 (optimization, `real`, `double`, strings) | 3 (`Alloy#361`) | 9 |
+| **Z3** | **562** | 127 | **0** | **0** | 3\* |
+| **Choco** | **529** | 83 | 77 (temporal, `real`, `double`, large/unbounded int) | **0** | 3\* |
+| **Alloy** | **276** | 275 | 129 (optimization, `real`, `double`, strings, large int) | 3 (`Alloy#361`) | 9 |
+
+\*Includes `sudoku-symbolic` (`not-run`) plus two Alloy-only decision companions (`maxsat-gcd-alloy`, `maxsat-lcm-alloy`) whose full optimization counterparts (`maxsat-gcd-14-8`, `maxsat-gcd-300`, `maxsat-lcm-4-6`) are checked on both Z3 and Choco. Z3 supports **100%** of the Clafer features used across all 692 encodings (`0` feature gaps).
 
 ### High-Resource `0.6.2` Follow-Up (Removing Artificial Harness Caps)
 
@@ -225,7 +227,7 @@ without solving):
 
 | Dimension | Choco (CP) | Z3 (SMT) | Alloy (Kodkod / SAT) |
 | --- | --- | --- | --- |
-| **Sweet spots** | Set-cardinality & combinatorial design (Social Golfer up to 100 players `10-10-3` in `1.68s`, `9-9-3` free in `7.90s`), Greater-Than Sudoku (`0.97s` where Z3Py Int timed out), full 15×15 British crossword string synthesis (`166s`), LZSS ring & copy-range enumeration, small/medium MaxSMT | Broadest coverage (**561/692** checked): unbounded ints, `real`, `double`, strings, temporal `--tl`, bit-circuits (CRC-64, 64-bit `simple-hash`, 64-bit popcount), 10×10 job-shop (`1.85s`), pentominoes (`2.64s`), all four Knuth order-10 transversal exact-cover proofs (`182s–356s`), free order-7 MOLS (`243s`), Pareto opt | Relational models without wide arithmetic (`MOLS(3)` refs `1.01s`, 64-bit bitwise equivalence miters, temporal DFAs/Rubik/KMP/CRC-16, 20×20 GoL still lifes) |
+| **Sweet spots** | Set-cardinality & combinatorial design (Social Golfer up to 100 players `10-10-3` in `1.68s`, `9-9-3` free in `7.90s`), Greater-Than Sudoku (`0.97s` where Z3Py Int timed out), full 15×15 British crossword string synthesis (`166s`), LZSS ring & copy-range enumeration, small/medium MaxSMT | Broadest coverage (**562/692** checked, `0` unsupported features): unbounded ints, `real`, `double`, strings, temporal `--tl`, bit-circuits (CRC-64, 64-bit `simple-hash`, 64-bit popcount), 10×10 job-shop (`1.85s`), pentominoes (`2.64s`), all four Knuth order-10 transversal exact-cover proofs (`182s–356s`), free order-7 MOLS (`243s`), Pareto opt | Relational models without wide arithmetic (`MOLS(3)` refs `1.01s`, 64-bit bitwise equivalence miters, temporal DFAs/Rubik/KMP/CRC-16, 20×20 GoL still lifes) |
 | **Profiled bottlenecks & failure modes** | 1. `AstCompiler.concatRefs()` blowup on `hosted -> VM *` set-sums (`>60s` vs `0.71s` flat).<br>2. 32-bit signed intermediate overflow (`65536 * var` in `popsicles/smtlib-bv16`).<br>3. No temporal, `real`, or `double` support. | 1. **Mixed LIA + Boolean cliff** (`crypto/simple-hash`: 1 single 64-bit `inp * c1` equation timed out `>30s`; 100% pure-Boolean bit-circuit enumerated all 16 preimages in `2.45s`).<br>2. **Set-intersection `#(S1 ** S2) <= 1`** on large symbolic sets (`golf-5-4-5` `>60s` vs `1.03s` inverse).<br>3. **Quantifier grounding in JVM** (`jobshop-10x10-idiomatic` `9.10s` encode / `0.89s` solve).<br>4. **Default 10s optimization timeout** (`SolverSession.optimizationTimeout()`).<br>5. **Symbolic `if-then-else` over `double` `fp.div`** triggers heavy bit-blasting (`>20s` vs `0.62s` concrete). | 1. **Integer bitwidth wraparound & Kodkod arity-2 universe limit** (`524,292` atoms on `--maxint=131072` in `animals`).<br>2. **Kodkod CNF polarity `StackOverflowError`** on deep arithmetic (`menu`, `workshop`, `consecutive-1050`, `coin-sums`, `lzss`; upstream `Alloy#361`).<br>3. **Shared-abstract atom-permutation symmetry** (`Zebra` `OneHot5`, `abstract final Crc16Lane`).<br>4. No `<< minimize/maximize >>`, `real`, `double`, or `string`. |
 
 > **Note on `ExpressionEncoder.distinct()` profiling**: Code inspection of
