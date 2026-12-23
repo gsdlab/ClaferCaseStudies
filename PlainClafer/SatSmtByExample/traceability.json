@@ -7051,11 +7051,11 @@
         "section.3.10"
       ],
       "baseline": "Clafer Java 0.6.1",
-      "status": "fix-proposed",
+      "status": "fixed-upstream",
       "issue": "https://github.com/gsdlab/chocosolver/issues/167",
       "pull_request": "https://github.com/gsdlab/chocosolver/pull/169",
       "consequence": "Choco assertion validation ignores --json, so counterexample output cannot be decoded as JSON. Minesweeper classifications use standalone satisfiability probes and remain unaffected.",
-      "validation": "Reproduced on the release; the separate fix passes regressions for empty and nonempty counterexamples, metadata, JavaScript input and text output, plus full Java verification and packaged CLI checks. The proposed fix also passes CI on Linux, Windows and macOS, including native-input and temporal-equivalence checks."
+      "validation": "Reproduced on the release; the separate fix passes regressions for empty and nonempty counterexamples, metadata, JavaScript input and text output, plus full Java verification and packaged CLI checks. The fix also passes CI on Linux, Windows and macOS, including native-input and temporal-equivalence checks. PR 169 is merged into release-0-6-2 (commit 55e2a5f1) and issue #167 is closed as completed."
     },
     {
       "id": "json-type-annotations",
@@ -7063,11 +7063,11 @@
         "section.3.10"
       ],
       "baseline": "Clafer Java 0.6.1",
-      "status": "fix-proposed",
+      "status": "fixed-upstream",
       "issue": "https://github.com/gsdlab/chocosolver/issues/168",
       "pull_request": "https://github.com/gsdlab/chocosolver/pull/170",
       "consequence": "Combining --json and --addtypes appends text type annotations to instance IDs on Choco, Z3 and Alloy, while reference targets retain undecorated IDs. The collection does not request --addtypes.",
-      "validation": "Reproduced on all three released backends; the separate fix passes parsed-JSON checks for normal and saved instances, temporal traces and reference resolution, plus full Java verification and packaged CLI checks. The proposed fix also passes CI on Linux, Windows and macOS, including native-input and temporal-equivalence checks."
+      "validation": "Reproduced on all three released backends; the separate fix passes parsed-JSON checks for normal and saved instances, temporal traces and reference resolution, plus full Java verification and packaged CLI checks. The fix also passes CI on Linux, Windows and macOS, including native-input and temporal-equivalence checks. PR 170 is merged into release-0-6-2 (commit 5812537f) and issue #168 is closed as completed."
     },
     {
       "id": "alloy-group-cardinality-wraparound",
@@ -7077,7 +7077,7 @@
       "baseline": "Clafer Java 0.6.1",
       "status": "fixed-upstream",
       "consequence": "Numeric group counts can wrap at the Alloy bitwidth: a 10..10 group emits 42 selected children. Zero upper bounds and inherited groups are also affected.",
-      "validation": "The release produces invalid counts. The separate fix passes exact, zero, inherited, temporal and interactive-scope regressions, ordinary-arithmetic controls, full Java verification and packaged backend checks. The reduced model and original 800-choice base enumerate only the legal ten-child instance. The proposed fix passes CI on Linux, macOS and Windows, including native-input and temporal-equivalence checks. PR 172 is merged into release-0-6-2; recorded 0.6.1 outcomes remain baseline observations.",
+      "validation": "The release produces invalid counts. The separate fix passes exact, zero, inherited, temporal and interactive-scope regressions, ordinary-arithmetic controls, full Java verification and packaged backend checks. The reduced model and original 800-choice base enumerate only the legal ten-child instance. The fix passes CI on Linux, macOS and Windows, including native-input and temporal-equivalence checks. PR 172 is merged into release-0-6-2 (commit 627ce7be) and issue #171 is closed as completed; recorded 0.6.1 outcomes remain baseline observations.",
       "issue": "https://github.com/gsdlab/chocosolver/issues/171",
       "pull_request": "https://github.com/gsdlab/chocosolver/pull/172"
     },
@@ -7086,10 +7086,10 @@
       "discovered_in": [
         "section.18.8"
       ],
-      "baseline": "Clafer Java 0.6.1 and current release-0-6-2",
-      "status": "fix-proposed",
+      "baseline": "Clafer Java 0.6.1 and pre-PR-176 release-0-6-2",
+      "status": "fixed-upstream",
       "consequence": "A remainder expression under an absent optional context can still require a nonzero divisor and remove valid instances. Integer division already guards the absent context.",
-      "validation": "Minimal released-backend comparisons and regressions on the current release branch confirm the discrepancy. The separate fix passes absent-reference, absent-parent, inheritance and signed-remainder regressions, full Java verification, frozen-reference checks and packaged backend checks. The packaged minimal reproductions and division controls pass. Current-head Java 21 CI passes on Linux, macOS and Windows; temporal semantics and strategy checks also pass.",
+      "validation": "Minimal released-backend comparisons and regressions on the release branch confirm the discrepancy. The separate fix passes absent-reference, absent-parent, inheritance and signed-remainder regressions, full Java verification, frozen-reference checks and packaged backend checks. The packaged minimal reproductions and division controls pass. Java 21 CI passes on Linux, macOS and Windows; temporal semantics and strategy checks also pass. PR 176 is merged into release-0-6-2 (commit d474a09e) and issue #175 is closed as completed.",
       "issue": "https://github.com/gsdlab/chocosolver/issues/175",
       "pull_request": "https://github.com/gsdlab/chocosolver/pull/176"
     },
@@ -7097,9 +7097,10 @@
       "id": "choco-duplicate-constraints-converse-lte",
       "baseline": "0.6.2-dev+627ce7be",
       "backend": "choco",
-      "status": "pr-open",
+      "status": "fixed-upstream",
       "pr": "https://github.com/gsdlab/chocosolver/pull/180",
-      "summary": "DuplicateConstraints.removeDuplicates added converse (b < a) instead of pair (a < b) when reducing b != a together with a <= b, inverting inequalities on models combining all disj inequality with explicit <= symmetry breaking (discovered on queens-fundamental-12)."
+      "summary": "DuplicateConstraints.removeDuplicates added converse (b < a) instead of pair (a < b) when reducing b != a together with a <= b, inverting inequalities on models combining all disj inequality with explicit <= symmetry breaking (discovered on queens-fundamental-12).",
+      "validation": "PR 180 is merged into release-0-6-2 (commit 66f49db0); queens-fundamental-12 passes Choco with all 12 fundamental solutions."
     }
   ]
 }
