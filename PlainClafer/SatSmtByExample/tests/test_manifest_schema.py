@@ -20,7 +20,7 @@ class ManifestSchemaTest(unittest.TestCase):
             else:
                 self.assertNotIn('checked_baseline', row, f"non-checked {row['id']} should not set checked_baseline")
             for be, reason in (row.get('blocked') or {}).items():
-                for merged_pr in ('pull/161', 'pull/172', 'pull/176'):
+                for merged_pr in ('pull/161', 'pull/172', 'pull/176', 'pull/177', 'pull/178', 'pull/180', 'pull/181'):
                     self.assertNotIn(merged_pr, reason, f"{row['id']}/{be} cites already-merged {merged_pr}")
             if 'patched_checks' in row:
                 self.assertIsInstance(row['patched_checks'], dict)

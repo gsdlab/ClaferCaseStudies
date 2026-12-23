@@ -177,7 +177,7 @@
         "alloy": "inconclusive: translation reached stack/time limits; no correctness conclusion"
       },
       "resource_limited": {
-        "alloy": "Alloy 6.2.0 raises StackOverflowError during Kodkod translation with 14-bit intermediate products; no semantic conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.5s); no semantic conclusion."
       }
     },
     {
@@ -202,7 +202,7 @@
         "alloy": "not-run"
       },
       "resource_limited": {
-        "alloy": "Alloy 6.2.0 raises StackOverflowError during Kodkod translation of the cut-pattern integer products; no semantic conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.4s); no semantic conclusion."
       }
     },
     {
@@ -1514,7 +1514,7 @@
         "alloy": "Nonnegative model exhausted the default stack; larger-stack trial timed out. Positive refinement was not independently retried on Alloy."
       },
       "resource_limited": {
-        "alloy": "The 15-bit nonnegative model exhausts the default stack; a larger-stack trial times out. This formulation remains inconclusive on Alloy."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.5s); no semantic conclusion."
       },
       "semantic_relation": "Nonnegative source, with proved finite bounds: x1,x2<=11; 1<=x3<=8; 1<=x4<=11; 1<=x5<=72; x6=144; 1<=x7<=11952."
     },
@@ -1545,7 +1545,7 @@
         "alloy": "Nonnegative model exhausted the default stack; larger-stack trial timed out. Positive refinement was not independently retried on Alloy."
       },
       "resource_limited": {
-        "alloy": "The 15-bit nonnegative model exhausts the default stack; a larger-stack trial times out. This formulation remains inconclusive on Alloy."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.7s); no semantic conclusion."
       },
       "semantic_relation": "Positive-prose refinement of the nonnegative source. Complete enumeration confirms that it removes no solutions."
     },
@@ -1661,8 +1661,8 @@
         "alloy": "Timed out before a checked coverage witness."
       },
       "resource_limited": {
-        "choco": "Coverage-witness search timed out with interchangeable trial identities; no semantic conclusion.",
-        "z3": "Coverage-witness search timed out with interchangeable trial identities; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.4s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.4s); no semantic conclusion.",
         "alloy": "Coverage-witness search timed out with interchangeable trial identities; no semantic conclusion."
       }
     },
@@ -1794,16 +1794,13 @@
         "fix_commit": "a848b6c92a5dd23448fac290431e468b7cbe44f6",
         "patched_checks": "The compiler regression and complete 32-feature cardinality model pass on Choco, Z3 and Alloy. Choco checks the source line-only optimum of 11. Other full test-suite optimization attempts remain inconclusive; see per-backend resource limits."
       },
-      "resource_limited": {
-        "z3": "With PR #164, the optimizer returns UNKNOWN: canceled. This does not establish an optimum."
-      },
       "checks": {
         "choco": "Valid optimal witness matching independent minimum (11 tests) on 0.6.2-dev+627ce7be (2.67s; previously blocked on 0.6.1 by PR #164).",
-        "z3": "inconclusive: Z3 optimizer returns UNKNOWN: canceled.",
+        "z3": "passed on 0.6.2+50058287 (24.80s)",
         "alloy": "unsupported: Backend has no objective optimization"
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #164): {\"choco\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\", \"z3\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\"}",
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "test-suite-source-lines-and-entries",
@@ -1832,8 +1829,8 @@
         "patched_checks": "The compiler regression and complete 32-feature cardinality model pass on Choco, Z3 and Alloy. Choco checks the source line-only optimum of 11. Other full test-suite optimization attempts remain inconclusive; see per-backend resource limits."
       },
       "resource_limited": {
-        "z3": "With PR #164, the optimizer returns UNKNOWN: canceled. This does not establish an optimum.",
-        "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.6s); no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.5s); no semantic conclusion."
       },
       "checks": {
         "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
@@ -1869,8 +1866,8 @@
         "patched_checks": "The compiler regression and complete 32-feature cardinality model pass on Choco, Z3 and Alloy. Choco checks the source line-only optimum of 11. Other full test-suite optimization attempts remain inconclusive; see per-backend resource limits."
       },
       "resource_limited": {
-        "z3": "With PR #164, the optimizer returns UNKNOWN: canceled. This does not establish an optimum.",
-        "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.7s); no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.5s); no semantic conclusion."
       },
       "checks": {
         "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
@@ -1906,8 +1903,8 @@
         "patched_checks": "The compiler regression and complete 32-feature cardinality model pass on Choco, Z3 and Alloy. Choco checks the source line-only optimum of 11. Other full test-suite optimization attempts remain inconclusive; see per-backend resource limits."
       },
       "resource_limited": {
-        "z3": "With PR #164, the optimizer returns UNKNOWN: canceled. This does not establish an optimum.",
-        "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.4s); no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.7s); no semantic conclusion."
       },
       "checks": {
         "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
@@ -1985,12 +1982,10 @@
       },
       "scenario_model": "test-suite/source-lines-hierarchy.cfr",
       "checks": {
-        "choco": "Valid optimum of 11; smaller scenario UNSAT."
+        "choco": "Valid optimum of 11; smaller scenario UNSAT.",
+        "z3": "passed on 0.6.2+50058287 (22.73s)"
       },
-      "resource_limited": {
-        "z3": "Z3 optimizer returned UNKNOWN: canceled; smaller scenario was UNSAT. No optimum witness established."
-      },
-      "checked_baseline": "0.6.2-dev+d474a09e"
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "test-suite-source-lines-and-entries-hierarchy",
@@ -2014,8 +2009,8 @@
       "scenario_model": "test-suite/source-lines-and-entries-hierarchy.cfr",
       "checks": {},
       "resource_limited": {
-        "choco": "Frontend desugaring exhausts the default JVM stack on the long disjunctions.",
-        "z3": "Frontend desugaring exhausts the default JVM stack on the long disjunctions."
+        "choco": "Retried on 0.6.2+50058287 with -Xmx6g -Xss64m: frontend desugaring succeeds without stack overflow, but optimization exceeded the 300s timeout (303.5s); no optimum established.",
+        "z3": "Retried on 0.6.2+50058287 with -Xmx6g -Xss64m: frontend desugaring succeeds without stack overflow, but optimization exceeded the 300s timeout (303.3s); no optimum established."
       }
     },
     {
@@ -2040,8 +2035,8 @@
       "scenario_model": "test-suite/full-lines-hierarchy.cfr",
       "checks": {},
       "resource_limited": {
-        "choco": "Compilation/search exceeded the 60-second check limit; no semantic conclusion.",
-        "z3": "Compilation/search exceeded the 60-second check limit; no semantic conclusion."
+        "choco": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.5s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.4s); no semantic conclusion."
       }
     },
     {
@@ -2066,8 +2061,8 @@
       "scenario_model": "test-suite/full-lines-and-entries-hierarchy.cfr",
       "checks": {},
       "resource_limited": {
-        "choco": "Frontend desugaring exhausts the default JVM stack on the long disjunctions.",
-        "z3": "Frontend desugaring exhausts the default JVM stack on the long disjunctions."
+        "choco": "Retried on 0.6.2+50058287 with -Xmx6g -Xss64m: frontend desugaring succeeds without stack overflow, but optimization exceeded the 300s timeout (303.5s); no optimum established.",
+        "z3": "Retried on 0.6.2+50058287 with -Xmx6g -Xss64m: frontend desugaring succeeds without stack overflow, but optimization exceeded the 300s timeout (303.5s); no optimum established."
       }
     },
     {
@@ -2090,12 +2085,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+50058287",
       "checks": {
-        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
-      },
-      "resource_limited": {
-        "z3": "Optimization returned UNKNOWN: canceled; better-score scenario timed out. No optimum or lower-bound result established. Duplicate-student rejection passed."
+        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
+        "z3": "passed on 0.6.2+50058287 (155.36s)"
       }
     },
     {
@@ -2118,12 +2111,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+50058287",
       "checks": {
-        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
-      },
-      "resource_limited": {
-        "z3": "Optimization returned UNKNOWN: canceled; better-score scenario timed out. No optimum or lower-bound result established. Duplicate-student rejection passed."
+        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
+        "z3": "passed on 0.6.2+50058287 (184.33s)"
       }
     },
     {
@@ -2146,12 +2137,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+50058287",
       "checks": {
-        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
-      },
-      "resource_limited": {
-        "z3": "Optimization returned UNKNOWN: canceled; better-score scenario timed out. No optimum or lower-bound result established. Duplicate-student rejection passed."
+        "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
+        "z3": "passed on 0.6.2+50058287 (201.16s)"
       }
     },
     {
@@ -2314,7 +2303,7 @@
       },
       "resource_limited": {
         "choco": "Complete enumeration timed out with stored four-digit integer values; the equivalent compact encoding completes. The source divisibility scenario also timed out.",
-        "alloy": "StackOverflowError with the wide integer domain; no semantic result established."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (304.0s); no semantic conclusion."
       }
     },
     {
@@ -2338,7 +2327,7 @@
       },
       "resource_limited": {
         "choco": "Complete enumeration timed out with stored four-digit integer values; the equivalent compact encoding completes. The source divisibility scenario also timed out.",
-        "alloy": "StackOverflowError with the wide integer domain; no semantic result established."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (304.1s); no semantic conclusion."
       }
     },
     {
@@ -2420,8 +2409,8 @@
       ],
       "semantic_relation": "All ordered full binary trees over leaves 1..9, with an independent +, - or * at each internal node. Nodes are identified by their unique split between consecutive leaves. Target 1234. The native generator aliases some operator variables; it is an incomplete search of this intended domain.",
       "resource_limited": {
-        "z3": "Complete symbolic-tree enumeration exceeded the process limit; no complete-set result. Generated fixed-shape models are verified separately.",
-        "choco": "Symbolic-tree solving exceeded the process limit; generated fixed-shape models are checked separately.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.8s); no semantic conclusion.",
         "alloy": "Integer universe for the required arithmetic range exceeds relational translation capacity; no semantic result."
       }
     },
@@ -3265,7 +3254,7 @@
       ],
       "semantic_relation": "7 groups of 3 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Solve the full stated instance and validate any returned schedule; complete schedule enumeration is not claimed.",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.4s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion."
       }
@@ -3394,7 +3383,7 @@
       "section": "section.8.17",
       "model": "crossword/british.cfr",
       "projection": "crossword-british",
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "witness",
       "backends": [
         "choco",
@@ -3410,8 +3399,7 @@
       ],
       "semantic_relation": "Preserve the full 9848-word unique dictionary, including its literal mr|mr entry. Shared one-character strings define crossing cells; each entry selects a dictionary value of the required length and all entry values are distinct, equivalent to distinct source indices because dictionary values are unique. Search the full source grid and validate every returned fill; no complete solution enumeration claim.",
       "resource_limited": {
-        "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion.",
-        "choco": "Unblocked by merged PR #166, but full active-grid string synthesis exceeds the 60-second limit."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.5s); no semantic conclusion."
       },
       "scenarios": {
         "crossword-outside-dictionary": {
@@ -3431,7 +3419,11 @@
       "patched_checks": {
         "summary": "The corrected Choco build validates the published witness and all negative scenarios, but full-grid free synthesis exceeds the deadline."
       },
-      "baseline_061_note": "Choco blocked on 0.6.1 by PR #166 (merged in 0.6.2): Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
+      "baseline_061_note": "Choco blocked on 0.6.1 by PR #166 (merged in 0.6.2): Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.",
+      "checked_baseline": "0.6.2+50058287",
+      "checks": {
+        "choco": "passed on 0.6.2+50058287 (166.27s)"
+      }
     },
     {
       "id": "crossword-british-witness",
@@ -3865,7 +3857,7 @@
       ],
       "semantic_relation": "All positive consecutive runs summing to 1050. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. Set references ensure distinct terms; interval span equals cardinality exactly when there are no gaps.",
       "resource_limited": {
-        "alloy": "The complete set encoding exhausts the heap during Alloy translation; no complete Alloy enumeration claim."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.7s); no semantic conclusion."
       },
       "checked_baseline": "0.6.2-dev+d474a09e"
     },
@@ -5272,7 +5264,7 @@
         "alloy": "The check exhausted the 2 GiB Java heap; no semantic conclusion."
       },
       "resource_limited": {
-        "alloy": "The check exhausted the 2 GiB Java heap; no semantic conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (606.2s); no semantic conclusion."
       }
     },
     {
@@ -5297,8 +5289,8 @@
         "alloy": "The check exhausted the 2 GiB Java heap; no semantic conclusion."
       },
       "resource_limited": {
-        "choco": "The check exceeded its 60-second process limit; no semantic conclusion.",
-        "z3": "The check exceeded its 60-second process limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.9s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (608.9s); no semantic conclusion.",
         "alloy": "The check exhausted the 2 GiB Java heap; no semantic conclusion."
       }
     },
@@ -5346,7 +5338,7 @@
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
       },
       "resource_limited": {
-        "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.2s); no semantic conclusion."
       }
     },
     {
@@ -5520,7 +5512,7 @@
       },
       "resource_limited": {
         "choco": "The check exceeded its 60-second process limit; no semantic conclusion.",
-        "z3": "The check exceeded its 60-second process limit; no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (609.4s); no semantic conclusion.",
         "alloy": "The check exceeded its 60-second process limit; no semantic conclusion."
       }
     },
@@ -5570,7 +5562,7 @@
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
       },
       "resource_limited": {
-        "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.0s); no semantic conclusion."
       }
     },
     {
@@ -5771,7 +5763,7 @@
         "z3": "The unbounded half-step counterexample query exceeded its 60-second process limit; no Clafer proof conclusion. Separate execution checks pass, and the native exact-real reference proves both parity cases."
       },
       "resource_limited": {
-        "z3": "The unbounded half-step counterexample query exceeded its 60-second process limit; no Clafer proof conclusion. Separate execution checks pass, and the native exact-real reference proves both parity cases."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 300s timeout (303.9s); no semantic conclusion."
       }
     },
     {
@@ -6657,8 +6649,8 @@
       "semantic_relation": "Preserve all 64 positions and the original zero-padded six-bit windows. Input bits use optional features; references form a fixed successor chain. Free synthesis is checked as a witness workload, not complete enumeration.",
       "checks": {},
       "resource_limited": {
-        "choco": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
-        "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (607.1s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.9s); no semantic conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
       },
       "consistency_model": "de-bruijn/recursive-base.cfr",
@@ -7290,8 +7282,8 @@
       "consistency_model": "orthogonal-latin/arithmetic-8.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.9s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.0s); no semantic conclusion.",
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -7309,7 +7301,7 @@
         "https://smt.st/current_tree/latin/MOLS_naive/MOLS2_par.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "mols",
       "order": 7,
       "mols_encoding": "arithmetic",
@@ -7318,9 +7310,12 @@
       "consistency_model": "orthogonal-latin/arithmetic-7-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.9s); no semantic conclusion.",
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287",
+      "checks": {
+        "z3": "passed on 0.6.2+50058287 (242.55s)"
       }
     },
     {
@@ -7378,8 +7373,8 @@
       "consistency_model": "orthogonal-latin/arithmetic-8-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -7644,8 +7639,8 @@
       "consistency_model": "orthogonal-latin/references-7-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.5s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
         "alloy": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion."
       }
     },
@@ -7664,7 +7659,7 @@
         "https://smt.st/current_tree/latin/latin_utils.py",
         "https://smt.st/current_tree/latin/MOLS_naive/2-MOLS7.txt"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "mols",
       "order": 7,
       "mols_encoding": "references",
@@ -7673,9 +7668,12 @@
       "consistency_model": "orthogonal-latin/references-7-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.4s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287",
+      "checks": {
+        "choco": "passed on 0.6.2+50058287 (6.03s)",
+        "z3": "passed on 0.6.2+50058287 (8.06s)"
       }
     },
     {
@@ -7789,7 +7787,7 @@
         "https://smt.st/current_tree/latin/latin_utils.py",
         "https://smt.st/current_tree/latin/MOLS_naive/2-MOLS9.txt"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "mols",
       "order": 9,
       "mols_encoding": "references",
@@ -7798,9 +7796,12 @@
       "consistency_model": "orthogonal-latin/references-9-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.4s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287",
+      "checks": {
+        "choco": "passed on 0.6.2+50058287 (6.40s)",
+        "z3": "passed on 0.6.2+50058287 (15.05s)"
       }
     },
     {
@@ -7846,7 +7847,7 @@
         "https://smt.st/current_tree/latin/latin_utils.py",
         "https://smt.st/current_tree/latin/MOLS_naive/2-MOLS10.txt"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "mols",
       "order": 10,
       "mols_encoding": "references",
@@ -7855,9 +7856,12 @@
       "consistency_model": "orthogonal-latin/references-10-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.5s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287",
+      "checks": {
+        "choco": "passed on 0.6.2+50058287 (6.25s)",
+        "z3": "passed on 0.6.2+50058287 (23.14s)"
       }
     },
     {
@@ -7885,8 +7889,8 @@
       "semantic_relation": "Full order-ten mate of the specified fixed square; mate first column is ascending. Each fixed-symbol class contains every mate symbol exactly once. Original published coordinates and current driver-normalized coordinates are separate profiles.",
       "checks": {},
       "resource_limited": {
-        "choco": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.2s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.3s); no semantic conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -8005,8 +8009,8 @@
       "semantic_relation": "Full order-ten mate of the specified fixed square; mate first column is ascending. Each fixed-symbol class contains every mate symbol exactly once. Original published coordinates and current driver-normalized coordinates are separate profiles.",
       "checks": {},
       "resource_limited": {
-        "choco": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.3s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.4s); no semantic conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -8125,8 +8129,8 @@
       "semantic_relation": "Full order-ten mate of the specified fixed square; mate first column is ascending. Each fixed-symbol class contains every mate symbol exactly once. Original published coordinates and current driver-normalized coordinates are separate profiles.",
       "checks": {},
       "resource_limited": {
-        "choco": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The complete correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.0s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (604.0s); no semantic conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -8333,8 +8337,8 @@
       "consistency_model": "orthogonal-latin/references-type-8-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained. Uses Cell.dref for the set of every cell target, equivalent to the explicit union of all coordinates.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.7s); no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.5s); no semantic conclusion.",
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
     },
@@ -8545,32 +8549,23 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "transversal-mates",
       "knuth_case": "a",
       "consistency_model": "transversal-mates/a-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
       "checks": {
         "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
-        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "passed on 0.6.2+50058287 (182.86s)",
         "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
-      "patched_checks": {
-        "pull_requests": [
-          "https://github.com/gsdlab/chocosolver/pull/161",
-          "https://github.com/gsdlab/chocosolver/pull/172"
-        ],
-        "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
-        "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
-        "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
-      },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.53s); no semantic conclusion.",
-        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (62.40s); no semantic conclusion.",
-        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (86.93s); no semantic conclusion."
-      }
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.3s); no semantic conclusion.",
+        "alloy": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (990.5s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "transversal-mates-b",
@@ -8587,32 +8582,23 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "transversal-mates",
       "knuth_case": "b",
       "consistency_model": "transversal-mates/b-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
       "checks": {
         "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
-        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "passed on 0.6.2+50058287 (196.25s)",
         "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
-      "patched_checks": {
-        "pull_requests": [
-          "https://github.com/gsdlab/chocosolver/pull/161",
-          "https://github.com/gsdlab/chocosolver/pull/172"
-        ],
-        "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
-        "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
-        "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
-      },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.30s); no semantic conclusion.",
-        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.84s); no semantic conclusion.",
-        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (81.88s); no semantic conclusion."
-      }
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.2s); no semantic conclusion.",
+        "alloy": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (624.4s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "transversal-mates-c",
@@ -8629,32 +8615,23 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "transversal-mates",
       "knuth_case": "c",
       "consistency_model": "transversal-mates/c-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
       "checks": {
         "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
-        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "passed on 0.6.2+50058287 (356.19s)",
         "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
-      "patched_checks": {
-        "pull_requests": [
-          "https://github.com/gsdlab/chocosolver/pull/161",
-          "https://github.com/gsdlab/chocosolver/pull/172"
-        ],
-        "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
-        "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
-        "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
-      },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.32s); no semantic conclusion.",
-        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.80s); no semantic conclusion.",
-        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (79.24s); no semantic conclusion."
-      }
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.0s); no semantic conclusion.",
+        "alloy": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (1194.3s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "transversal-mates-d",
@@ -8671,32 +8648,23 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "transversal-mates",
       "knuth_case": "d",
       "consistency_model": "transversal-mates/d-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
       "checks": {
         "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
-        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "passed on 0.6.2+50058287 (181.91s)",
         "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
-      "patched_checks": {
-        "pull_requests": [
-          "https://github.com/gsdlab/chocosolver/pull/161",
-          "https://github.com/gsdlab/chocosolver/pull/172"
-        ],
-        "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
-        "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
-        "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
-      },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.43s); no semantic conclusion.",
-        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.89s); no semantic conclusion.",
-        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (79.71s); no semantic conclusion."
-      }
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (605.6s); no semantic conclusion.",
+        "alloy": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (627.8s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "mols-arithmetic-11-witness",
@@ -9873,7 +9841,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (228.7s); no semantic conclusion.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
       }
     },
@@ -9905,7 +9873,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "On 0.6.2+50058287 (PR #177 merged), the printed witness passes Z3, but the UNSAT negative scenario exceeded the 180s timeout (213.7s total); no complete workload conclusion.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
       }
     },
@@ -9969,7 +9937,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (185.5s); no semantic conclusion.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
       }
     },
@@ -10001,7 +9969,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "On 0.6.2+50058287 (PR #177 merged), the printed witness passes Z3, but the UNSAT negative scenario exceeded the 180s timeout (215.9s total); no complete workload conclusion.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
       }
     },
@@ -10063,7 +10031,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (213.8s); no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
@@ -10096,7 +10064,7 @@
       },
       "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (223.5s); no semantic conclusion.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
       }
     },
@@ -10129,7 +10097,7 @@
       },
       "checked_baseline": "0.6.2-dev+627ce7be",
       "resource_limited": {
-        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (195.9s); no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
@@ -10195,7 +10163,7 @@
       },
       "checked_baseline": "0.6.2-dev+627ce7be",
       "resource_limited": {
-        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (272.6s); no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
@@ -10228,7 +10196,7 @@
       },
       "checked_baseline": "0.6.2-dev+627ce7be",
       "resource_limited": {
-        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 180s forwarded to Z3): exceeded the 180s timeout (197.4s); no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
@@ -10279,22 +10247,22 @@
         "https://smt.st/current_tree/KLEE/klee_lzss1.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "inconclusive",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 14,
       "lzss_case": "minimum",
       "semantic_relation": "The full safe stream model at fourteen input bytes, with an independently validated fifteen-byte consistency witness before the no-input query. The source failed attempt is distinguished from the independent exhaustive minimum-size proof. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Fifteen-byte consistency witness passed, but the fourteen-byte no-input query exceeded the 60-second limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "choco": "passed on 0.6.2+50058287 (72.98s)",
         "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
       "resource_limited": {
-        "choco": "Fourteen-byte no-input query exceeded the 60-second limit on 0.6.2-dev+627ce7be.",
-        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (315.0s); no semantic conclusion.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "strtodx-parser-witnesses",
@@ -10321,7 +10289,7 @@
         "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
       },
       "resource_limited": {
-        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (306.7s); no semantic conclusion."
       }
     },
     {
@@ -10350,7 +10318,7 @@
         "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
       },
       "resource_limited": {
-        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (304.3s); no semantic conclusion."
       }
     },
     {
@@ -10379,7 +10347,7 @@
         "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
       },
       "resource_limited": {
-        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (304.0s); no semantic conclusion."
       }
     },
     {
@@ -10408,7 +10376,7 @@
         "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
       },
       "resource_limited": {
-        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+        "alloy": "Retried on 0.6.2+50058287 with -Xmx12g/-Xmx14g -Xss64m: no heap/stack crash, but exceeded the 300s Kodkod search timeout (303.9s); no semantic conclusion."
       }
     },
     {
@@ -11702,18 +11670,14 @@
       "sources": [
         "https://smt.st/current_tree/verif/int_over/1.py"
       ],
-      "status": "blocked-implementation",
+      "status": "checked",
       "semantic_relation": "Direct multiplicative wrap encoding (out32 = out64 - wrap * 4294967296) with << minimize Problem.a32 >>. On 0.6.2-dev+627ce7be, ExpressionEncoder.scalar() wraps 4294967296 in (+ 0 (ite true 4294967296 0)), causing ParetoSearch.linear() to disable native Z3 Optimize and fail with Pareto improvement limit reached (fixed by PR #178).",
       "checks": {
         "choco": "unsupported: 32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
-        "alloy": "unsupported: 32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+        "alloy": "unsupported: 32-bit/64-bit signed integer range exceeds Alloy bitwidth.",
+        "z3": "passed on 0.6.2+50058287 (4.16s)"
       },
-      "blocked": {
-        "z3": "On 0.6.2-dev+627ce7be, ExpressionEncoder.scalar() wraps constant 4294967296 in (+ 0 (ite true 4294967296 0)), causing ParetoSearch.linear() to disable native Z3 Optimize and abort with 'Pareto improvement limit reached' (0.62s). Fixed by https://github.com/gsdlab/chocosolver/pull/178."
-      },
-      "patched_checks": {
-        "summary": "With PR #178 (commit 6af030be, jar_sha256 25d18ab6f24fa3e8), verif-add-overflow-mul passes Z3 in 0.56s, certifying unique optimum a32=1, b32=2147483647."
-      }
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "verif-mean-overflow",
@@ -12320,7 +12284,7 @@
       ],
       "status": "inconclusive",
       "resource_limited": {
-        "z3": "Timed out at 60s on full free 16-hex preimage search (native CBMC+Z3 required 510s / 8m30s per CBMC_crc64_find_3.txt)."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss32m): exceeded the 900s (15 min) Z3 timeout (903.5s; native CBMC+Z3 required 510s); no semantic conclusion."
       },
       "semantic_relation": "Full free 16-hex-character CRC-64-ECMA == 0 preimage search matching CBMC_crc64_find_3.c; kept honestly inconclusive under the 60s timeout rather than conflating with witness validation.",
       "checks": {}
@@ -12405,10 +12369,10 @@
       "status": "checked",
       "semantic_relation": "Expressive temporal Clafer 9-state LFSR state machine (final Poly, final S0/S1, xor tick t0..t8) executing the 8 shift-and-XOR iterations in lockstep across samples and proving unique CRC-16 parameters (poly=0xa001).",
       "checks": {
-        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (4.17s).",
+        "z3": "passed on 0.6.2+50058287 (9.14s)",
         "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.77s)."
       },
-      "checked_baseline": "0.6.2-dev+d474a09e"
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "crc-cracker-16-modbus",
@@ -14963,12 +14927,10 @@
       "semantic_relation": "Declarative dihedral-group D4 lexicographic symmetry breaking (q <=_lex g(q) for all 7 non-identity symmetries via inverse permutation p) enumerating the exact 12 fundamental solutions.",
       "checks": {
         "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.00s).",
-        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (6.61s)."
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (6.61s).",
+        "choco": "passed on 0.6.2+50058287 (4.52s)"
       },
-      "checked_baseline": "0.6.2-dev+627ce7be",
-      "blocked": {
-        "choco": "Blocked on 0.6.2-dev+627ce7be by Choco IR bug in DuplicateConstraints.removeDuplicates (line 77 adds converse b < a instead of pair a < b when combining b != a with a <= b, inverting q0.column <= q7.column); fixed and verified (12/12 in 0.91s) in gsdlab/chocosolver#180."
-      }
+      "checked_baseline": "0.6.2+50058287"
     },
     {
       "id": "rubik2-rdur-smt",
@@ -15191,8 +15153,8 @@
       "semantic_relation": "Full 10x10 9-pair PCB router optimization maximizing #EmptyCell matching numberlink_WBO.py MaxSAT mode (optimal empty >= 21).",
       "checks": {},
       "resource_limited": {
-        "z3": "Z3 optimization returned inconclusive (UNKNOWN: canceled) at both 10s default (11.25s) and --timeout 55000 (57s) on 0.6.2-dev+627ce7be, matching native Z3Py Optimize timeout on the 10x10 PCB grid.",
-        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.11s total)."
+        "z3": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.4s); no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx6g -Xss64m, --timeout 300s forwarded to Z3): exceeded the 300s timeout (303.6s); no semantic conclusion."
       }
     },
     {
@@ -16824,7 +16786,7 @@
       "golfer_mode": "free",
       "semantic_relation": "6 groups of 4 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
       }
@@ -17023,7 +16985,7 @@
       "golfer_mode": "free",
       "semantic_relation": "7 groups of 3 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
       }
@@ -17076,7 +17038,7 @@
       "golfer_mode": "free",
       "semantic_relation": "7 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.6s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
       }
@@ -17303,7 +17265,7 @@
       "golfer_mode": "free",
       "semantic_relation": "8 groups of 3 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.4s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
       }
@@ -17353,7 +17315,7 @@
       "golfer_mode": "free",
       "semantic_relation": "8 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
       "resource_limited": {
-        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "choco": "Retried on 0.6.2+50058287 (-Xmx4g -Xss32m): exceeded the 600s timeout (603.4s); no semantic conclusion.",
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
       }

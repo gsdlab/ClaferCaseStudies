@@ -1371,9 +1371,40 @@ def validate_pour_path(path):
             'Not a maximal physical pour')
 
 
+JVM_HEAP = '4g'
+JVM_STACK = '16m'
+Z3_MAX_SLOTS = None
+
+
 def run_cli(jar, backend, model, timeout, log, options):
-    command = ['java', '-Xmx2g', '-jar', str(jar), '--backend', backend,
-               '--file', str(model), *options]
+    opts = list(options)
+    if backend == 'z3':
+        target_ms = max(1000, int(timeout * 1000))
+        replaced = False
+        for i, opt in enumerate(opts):
+            if opt == '--timeout' and i + 1 < len(opts):
+                try:
+                    opts[i + 1] = str(max(int(opts[i + 1]), target_ms))
+                except ValueError:
+                    opts[i + 1] = str(target_ms)
+                replaced = True
+                break
+            if opt.startswith('--timeout='):
+                try:
+                    opts[i] = f"--timeout={max(int(opt.split('=', 1)[1]), target_ms)}"
+                except ValueError:
+                    opts[i] = f"--timeout={target_ms}"
+                replaced = True
+                break
+        if not replaced:
+            opts.extend(['--timeout', str(target_ms)])
+        if Z3_MAX_SLOTS is not None and '--z3-max-slots' not in opts:
+            opts.extend(['--z3-max-slots', str(Z3_MAX_SLOTS)])
+    jvm_args = [f'-Xmx{JVM_HEAP}']
+    if JVM_STACK:
+        jvm_args.append(f'-Xss{JVM_STACK}')
+    command = ['java', *jvm_args, '-jar', str(jar), '--backend', backend,
+               '--file', str(model), *opts]
     log.parent.mkdir(parents=True, exist_ok=True)
     try:
         process = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
@@ -1615,6 +1646,10 @@ def main():
                         help='Path to clafersg JAR (or set CLAFERSG_JAR)')
     parser.add_argument('--backends', default='choco,z3')
     parser.add_argument('--timeout', type=float, default=60)
+    parser.add_argument('--heap', default='4g', help='JVM max heap size passed to -Xmx (default: 4g)')
+    parser.add_argument('--stack', default='16m', help='JVM thread stack size passed to -Xss (default: 16m)')
+    parser.add_argument('--z3-max-slots', type=int, default=None,
+                        help='Optional --z3-max-slots limit forwarded to clafersg for Z3 runs')
     parser.add_argument('--filter', default='.*', help='Regular expression matching check IDs')
     parser.add_argument('--retry-blocked', action='store_true',
                         help='Retry known implementation blockers, for example with a patched --jar')
@@ -1626,6 +1661,10 @@ def main():
     require(args.jar is not None and args.jar.is_file(),
             "Specify --jar /path/to/clafersg.jar or set CLAFERSG_JAR")
     require(args.timeout > 0, "Timeout must be positive")
+    global JVM_HEAP, JVM_STACK, Z3_MAX_SLOTS
+    JVM_HEAP = args.heap
+    JVM_STACK = args.stack or None
+    Z3_MAX_SLOTS = args.z3_max_slots
     backends = args.backends.split(',')
     require(all(b in ('choco', 'z3', 'alloy') for b in backends), "Unknown backend")
     manifest = check_catalog()
@@ -1799,7 +1838,8 @@ def main():
                              capture_output=True, text=True, check=True, timeout=15).stdout.strip()
     jar_sha256 = hashlib.sha256(args.jar.read_bytes()).hexdigest()[:16]
     report = {'tool': version, 'jar': str(args.jar), 'jar_sha256': jar_sha256,
-              'timeout_seconds': args.timeout, 'filter': args.filter,
+              'timeout_seconds': args.timeout, 'jvm_heap': JVM_HEAP, 'jvm_stack': JVM_STACK,
+              'filter': args.filter,
               'timing_note': 'Diagnostic wall-clock durations for bottleneck triage, not controlled benchmarks.',
               'run_complete': False, 'checks': []}
     log_root = args.report.parent / (args.report.stem + '-logs')

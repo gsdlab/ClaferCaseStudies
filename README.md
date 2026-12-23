@@ -30,7 +30,7 @@ clafersg --file=<model>.cfr --moo --prettify
 
 The other models have instances as well, but no published results to compare with. With their scope files (see below), the single-door and two-door power window and the door locks models have instances (`-n 1`) in about 1.5 s, 3 s and 5 s with 0.6.0 (2 s, 2 min and 5 s with 0.5.5); [2], Table 11, reports the first 10 instances in about 6 s, 20 s and 30 to 480 s, depending on the design decision, with Clafer 0.4.3.
 
-For the [SAT/SMT by Example](PlainClafer/SatSmtByExample/README.md) collection (verified with Java Clafer `0.6.2-dev` across Choco, Z3, and Alloy; 627/692 encodings checked with independent oracles), run individual models with `clafersg` or execute the full validation suite with `python3 PlainClafer/SatSmtByExample/verify.py --jar /path/to/clafersg.jar` and `python3 -m unittest discover -s PlainClafer/SatSmtByExample -p 'test*.py'`.
+For the [SAT/SMT by Example](PlainClafer/SatSmtByExample/README.md) collection (verified with Java Clafer `0.6.2` across Choco, Z3, and Alloy; 638/692 encodings checked with independent oracles and 0 blocked), run individual models with `clafersg` or execute the full validation suite with `python3 PlainClafer/SatSmtByExample/verify.py --jar /path/to/clafersg.jar` and `python3 -m unittest discover -s PlainClafer/SatSmtByExample -p 'test*.py'`.
 
 ## Scope Files
 

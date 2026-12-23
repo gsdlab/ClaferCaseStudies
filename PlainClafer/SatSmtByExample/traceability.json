@@ -6414,13 +6414,14 @@
       "title": "Transversal exact covers for Knuth square (a)",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "pilot-in-progress",
+      "status": "pilot-checked",
       "encodings": [
         "transversal-mates-a"
       ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
       "review_notes": "Candidate set agrees with the original enumerator. Rechecked on 0.6.2-dev+627ce7be (which merges PR #161 union expansion and PR #172 Alloy group-cardinality fixes): compilation now succeeds cleanly across Choco, Z3, and Alloy, and all three backends hit the 60s solver search limit (inconclusive).",
-      "entry_kind": "embedded-problem"
+      "entry_kind": "embedded-problem",
+      "notes": "Complete order-10 transversal exact-cover enumeration passed on Z3 (0.6.2+50058287, 182.86s)."
     },
     {
       "id": "problem.12.3.b",
@@ -6428,13 +6429,14 @@
       "title": "Transversal exact covers for Knuth square (b)",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "pilot-in-progress",
+      "status": "pilot-checked",
       "encodings": [
         "transversal-mates-b"
       ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
       "review_notes": "Candidate set agrees with the original enumerator. Rechecked on 0.6.2-dev+627ce7be (which merges PR #161 union expansion and PR #172 Alloy group-cardinality fixes): compilation now succeeds cleanly across Choco, Z3, and Alloy, and all three backends hit the 60s solver search limit (inconclusive).",
-      "entry_kind": "embedded-problem"
+      "entry_kind": "embedded-problem",
+      "notes": "Complete order-10 transversal UNSAT non-existence proof passed on Z3 (0.6.2+50058287, 196.25s)."
     },
     {
       "id": "problem.12.3.c",
@@ -6442,13 +6444,14 @@
       "title": "Transversal exact covers for Knuth square (c)",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "pilot-in-progress",
+      "status": "pilot-checked",
       "encodings": [
         "transversal-mates-c"
       ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
       "review_notes": "Candidate set agrees with the original enumerator. Rechecked on 0.6.2-dev+627ce7be (which merges PR #161 union expansion and PR #172 Alloy group-cardinality fixes): compilation now succeeds cleanly across Choco, Z3, and Alloy, and all three backends hit the 60s solver search limit (inconclusive).",
-      "entry_kind": "embedded-problem"
+      "entry_kind": "embedded-problem",
+      "notes": "Complete order-10 transversal exact-cover 6-mate enumeration passed on Z3 (0.6.2+50058287, 356.19s)."
     },
     {
       "id": "problem.12.3.d",
@@ -6456,13 +6459,14 @@
       "title": "Transversal exact covers for Knuth square (d)",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "pilot-in-progress",
+      "status": "pilot-checked",
       "encodings": [
         "transversal-mates-d"
       ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
       "review_notes": "Candidate set agrees with the original enumerator. Rechecked on 0.6.2-dev+627ce7be (which merges PR #161 union expansion and PR #172 Alloy group-cardinality fixes): compilation now succeeds cleanly across Choco, Z3, and Alloy, and all three backends hit the 60s solver search limit (inconclusive).",
-      "entry_kind": "embedded-problem"
+      "entry_kind": "embedded-problem",
+      "notes": "Complete order-10 transversal UNSAT non-existence proof passed on Z3 (0.6.2+50058287, 181.91s)."
     },
     {
       "id": "problem.12.3.e",
