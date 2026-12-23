@@ -1,5 +1,5 @@
 //# OPTIONS --minint=0 --maxint=128
-// SSBE 15.2.5 (synth/pgm/load/load_const.py): Discrepancy proof: book's p. 432 8-step alphabetic sequence for CONST=0x0 is NOT universal (overfitted to 30 random chains; returns 0x40 on EAX=0).
+// SSBE 15.2.5 (synth/pgm/load/load_const.py): Discrepancy proof: book's p. 432 8-step alphabetic sequence for CONST=0x0 is NOT universal (overfitted to 30 random chains; returns 0x40404040 on EAX=0).
 // Target CONST = 0x00000000, 8 steps, universal over ALL 2^32 initial EAX values.
 // Exact 32-bit known-bit abstract semantics for AND, XOR, SUB:
 // - Step 0: every bit is unknown (no k_j).

@@ -171,7 +171,7 @@ def generated() -> dict[str, str]:
                 ("SUB", 0x556F7547),
                 ("AND", 0x42424242),
             ],
-            comment="Discrepancy proof: book's p. 432 8-step alphabetic sequence for CONST=0x0 is NOT universal (overfitted to 30 random chains; returns 0x40 on EAX=0).",
+            comment="Discrepancy proof: book's p. 432 8-step alphabetic sequence for CONST=0x0 is NOT universal (overfitted to 30 random chains; returns 0x40404040 on EAX=0).",
         ),
     }
 

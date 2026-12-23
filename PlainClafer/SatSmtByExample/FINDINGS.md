@@ -98,7 +98,7 @@ or invariants:
      `s0..sN` copies by hand.
 6. **Multi-theory Z3 support (`real`, `double`, unbounded `integer`, `string`, Pareto `<< minimize >>`)**
    handled exact rational floor/ceiling proofs (`§4.14`), 8-point algebraic FFT == DFT
-   (`§17.1.4`), 64-bit unsigned division-by-multiplication (`§16.5`), and native IEEE 754
+   (`§17.1.4`), 64-bit unsigned division-by-multiplication (`§16.4.1`), and native IEEE 754
    binary64 `strtodx` verification (`§18.7`, bit-for-bit against compiled C in `0.60s`).
 
 ---
@@ -228,41 +228,72 @@ without solving):
 Preserving both source-faithful and corrected profiles surfaced **14 concrete bugs or
 subtleties** in the book's prose and upstream source scripts:
 
-1. **§3.2 / §3.4 / §3.10.2 / `modinv.smt` (§3.5)**: `modinv.smt` masks bit 15, yielding
-   `0x2AAB` (`3 * 0x2AAB = 0x8001 != 1 mod 2^16`) instead of the true inverse `0xAAAB`.
-2. **§4.1–§4.13 (`Proofs`)**: Five distinct subtleties—`XOR_SAT` prose sign typo,
-   `Dietz_EN.tex` Aha! signed `>>s` vs unsigned `LShR`, `xor_swap_Z3_check.py` weak XOR
-   invariant, `nozerobytes.smt` omitted soundness converse, and `simplify.py` failing over
-   exact reals (`6 < x < 7`).
-3. **§4.14 (`Floor/Ceiling`)**: Published source uses modular Q8.8 arithmetic and
-   inconsistent guards rather than mathematical real floor/ceiling.
+1. **§3.7 (`modinv.smt`)**: Using an even test constant (`0x1236 = 2 * 3 * 777`) loses
+   bit 15; `modinv.smt` then masks bit 15 (`(m & 0x8000) == 0`), yielding `0x2AAB`
+   (`3 * 0x2AAB = 0x8001 != 1 mod 2^16`) instead of the true modular inverse `0xAAAB`.
+2. **§4.1–§4.12 (`Proofs`)**: Four distinct bugs/subtleties—`XOR_SAT` prose sign typo
+   `(x & y)*2 - (x + y)` in `proofs/XOR_SAT/main_EN.tex` (§4.2), `Dietz_EN.tex` signed
+   `int` `userfun` producing Aha! arithmetic `>>s` while the Z3 proof silently switches to
+   unsigned `bvlshr` (§4.3), `xor_swap_Z3_check.py` checking only the weak invariant
+   `init_X ^ init_Y != X ^ Y` that even a no-op passes (§4.4), and `nozerobytes.smt`
+   omitting the soundness converse `!HasZeroByte => out == 0` (§4.12). *(Note: §4.6
+   `simplify.py` explicitly declares `Int` and is correct over integers; our real-domain
+   companion merely illustrates why the prose rewrite `x < 6 || x > 7` → `x != 6 && x != 7`
+   requires integer `x`, failing for `6 < x < 7`.)*
+3. **§4.14 (`Floor/Ceiling`)**: `floor_ceiling_3.py` and `floor_ceiling_4.py` guard
+   16-bit Z3 `BitVec`s with signed `< 0x8000` (`bvslt` against `-32768`), which is
+   vacuously `UNSAT`—causing `floor_ceiling_3.py` to falsely "prove" the invalid
+   inequality `d. floor(x) <= n iff x <= n` (counterexample `x = 0.5, n = 0`)—alongside
+   modular Q8.8 / signed-division quirks in `floor_ceiling_1.py`–`2.py`.
 4. **§6.1 (`KLEE` div-3 regex)**: `1.c.part`'s `^(1(01*0)*1)*$` rejects even multiples of
-   3 (refuting `main.tex`'s prose claim); full `(0|(1(01*0)*1))*` accepts 85 positive
-   9-bit even multiples.
-5. **§7.2 (`gray_MaxSAT.py`)**: Minimax `<< minimize maxChanges >>` exposes a discrepancy
-   in the published MaxSAT balancing script.
-6. **§8.1 (`Sudoku` variants)**: `sudoku_array.smt` has a `#x84=9` typo yielding ≥2
-   non-Inkala solutions; `sudoku_GT.py` duplicates `(4,0)<(5,0)` and is underconstrained.
-7. **§8.18 (`missing_operators` / `missing_MK85.py`)**: Unintended shared operator
-   variable in the generator plus `global n` overflow and 8-bit wraparound on target 52.
+   3 (refuting `main.tex`'s prose claim that even numbers cannot be divided by 3); full
+   `(0|(1(01*0)*1))*` accepts all 85 positive 9-bit even multiples.
+5. **§7.2 (`gray_MaxSAT.py`)**: Putting `EQ(ch, XOR)` inside a soft clause without
+   binding `ch` in hard clauses makes 0 penalty trivially achievable for any Gray code,
+   and total transitions across columns are invariant ($2^n$) for every cyclic Gray code;
+   minimax (`<< minimize maxChanges >>`) is required to balance per-bit transitions.
+6. **§8.1 (`Sudoku` variants)**: `sudoku_array.smt` (§8.1.2) has a `#x84=9` typo
+   (comment specifies col 5 `#x85`), yielding 4 non-Inkala solutions (Boolector and
+   Bitwuzla even print different grids in `main_EN.tex`); `sudoku_GT.py` (§8.1.3)
+   duplicates `(4,0)<(5,0)` and reverses Box (2,3)'s `^` arrow (`cells[3][6]>cells[4][6]`
+   instead of `<`), leaving it underconstrained with 69 solutions (fixing that single
+   sign yields a unique solution and shows the printed grid violates `puzzle.png`).
+7. **§8.18 (`missing_operators` / `missing_MK85.py`)**: `missing_Z3.py` reuses operator
+   variables in 820 of 1,430 Catalan trees (causing the false prose claim that target
+   `5432` has no solutions, when 4 exist); `missing_MK85.py` never resets `global n` or
+   its solver across trees, and its `BIT_WIDTH=8` arithmetic permits 8-bit wraparound
+   (shown on synthetic contrast target `52`, where `-204 ≡ 52 mod 256`; the script's
+   default `CONST=13` does not wrap on tree #1).
 8. **§13.3 (`CRC_cracker.py`)**: Lines 123 & 136–140 fail to tie `initOnes`/`xorOut`/
    `reflectOut` across samples, producing 8 spurious p. 363 CRC-16 solutions (tied model
    yields the unique `0xA001`).
 9. **§15.2.5 (`synth/pgm/load/main.tex` p. 432)**: The printed 8-step alphabetic
-   `CONST=0x0` and 7-step `0x12345678` sequences overfit `load_const.py`'s 30 random
-   chains and fail on ~94% of $2^{32}$ inputs (`alnum8` returns non-zero on `EAX=0`);
-   Clafer's universal known-bit model proves `alnum8` UNSAT over all $2^{32}$ inputs.
-10. **§15.3 (`DFA/1.py`)**: Leading-zero string `"01"` false acceptance in the div-3
-    reference script.
-11. **§16.5 (`div_by_mult*.s.smt`)**: 64-bit shift-by-64 truncation bug in the exported
-    SMT scripts.
-12. **§18.6 (`LZSS`)**: Formatted witness in the text differs from raw decompressed bytes.
+   (`a..z, A..Z`) `CONST=0x0` and 7-step `0x12345678` sequences overfit `load_const.py`'s
+   30 random chains and fail on 93.75% (`15/16`) of $2^{32}$ inputs (the 8-step `0x0`
+   sequence returns `0x40404040` on `EAX=0`); no alphabetic `{AND, XOR, SUB}` sequence of
+   any length can be universal because bit 6 is 1 in every ASCII letter, and Clafer's
+   universal known-bit model proves the printed 8-step sequence UNSAT over all $2^{32}$
+   inputs.
+10. **§15.3.1 (`DFA/1.py`)**: The `001`-substring DFA script trains only on `bin(i)[2:]`
+    for `i in range(256)` (omitting all leading-zero strings of length ≥ 2, including
+    `"001"`), so its constraints permit a 4-state DFA that falsely accepts `"01"` (even
+    though the specific diagram `1.png` Z3 selected happens to reject `"01"`).
+11. **§16.4.1 / §16.6.2 (`div_by_mult*.s.smt`)**: 64-bit shift-by-64 (`#x40`) truncation
+    bug in the exported SMT scripts (`div_by_mult10_unsigned.s.smt` and
+    `div_by_mult1234_unsigned.s.smt`), evaluating identically to `0` and making their
+    `forall` assertions trivially `UNSAT`.
+12. **§18.6 (`LZSS`)**: The formatted C-string witness in `LZSS_EN.tex` differs in its
+    final byte from KLEE's raw compressed witness (`\xf5` vs. `\xf4`), decompressing to
+    24 bytes instead of 23 and overflowing `plain[23]`.
 13. **§19.2 (`crypto/1.c` megahash, p. 519)**: 4-round GF(2) rank is only 87/128, so the
     hardcoded target digest has **no preimage (`UNSAT`)**, while every reachable digest
     has $2^{41}$ collisions.
 14. **§21.2 (`1D_CA.py`) & §22.5.1 (`dependency.py`)**: `1D_CA.py` reverses rule bits
     (`rules = rules[::-1]`, running Wolfram 118 for `RULE=110` and 120 for `RULE=30`);
-    `dependency.py`'s `999` sentinel spuriously satisfies `libA >= 6`.
+    `dependency.py`'s `999` ("not installed") sentinel spuriously satisfies every `>=`
+    constraint including `libA >= 6` (masked in the default run only because
+    `programA == 1` pins `libA == 2`, but triggered whenever `programA` is optional or
+    omitted).
 
 ---
 

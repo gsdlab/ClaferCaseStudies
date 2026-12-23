@@ -79,20 +79,20 @@ def check_native_simple_hash(native_root: Path) -> None:
 
 
 def check_native_ascii_book_discrepancy() -> None:
-    # Verify book's p. 432 8-step alphabetic sequence fails on EAX=0 (returns 0x40, not 0x0!)
-    alnum8 = [
+    # Verify book's p. 432 8-step alphabetic sequence fails on EAX=0 (returns 0x40404040, not 0x0!)
+    alpha8 = [
         ("XOR", 0x43685575), ("SUB", 0x6C747A6F), ("XOR", 0x59525541), ("AND", 0x65755454),
         ("XOR", 0x57416643), ("AND", 0x76767757), ("SUB", 0x556F7547), ("AND", 0x42424242),
     ]
-    v0 = eval_ascii_prog(alnum8, 0)
-    assert v0 != 0, f"Expected non-zero output on EAX=0 for overfitted alnum8, got {hex(v0)}"
+    v0 = eval_ascii_prog(alpha8, 0)
+    assert v0 == 0x40404040, f"Expected 0x40404040 on EAX=0 for overfitted alpha8, got {hex(v0)}"
     # Verify book's 4-step 0x0badf00d and 5-step 0xf3c37766 sequences
     p_bad = [("AND", 0x48273048), ("AND", 0x31504325), ("XOR", 0x61212251), ("SUB", 0x55733244)]
     p_f3c = [("AND", 0x21283024), ("AND", 0x58504050), ("SUB", 0x31377B56), ("SUB", 0x3F2F3B5E), ("XOR", 0x7C5A3E2A)]
     for x in (0, 1, 0xFFFFFFFF, 0x12345678):
         assert eval_ascii_prog(p_bad, x) == 0x0BADF00D
         assert eval_ascii_prog(p_f3c, x) == 0xF3C37766
-    print("Native ASCII-load concrete checks & p. 432 alnum8 overfitting discrepancy verified")
+    print("Native ASCII-load concrete checks & p. 432 alpha8 overfitting discrepancy verified")
 
 
 def check_native_rockey_and_surd() -> None:
