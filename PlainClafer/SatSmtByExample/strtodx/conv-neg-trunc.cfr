@@ -1,0 +1,3 @@
+//# OPTIONS --import=conversion.cfr
+// Synthesize a negative fractional input (-3.9) whose double-to-int return truncates toward zero (-3).
+[ eval.negative && eval.resultVal * 10 = -39 && eval.intReturn = -3 ]

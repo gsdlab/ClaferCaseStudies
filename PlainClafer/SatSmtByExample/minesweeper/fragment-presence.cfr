@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=8
+// Hidden cells remain free; there is no supplied total mine count.
+abstract Row
+  c0 ?
+  c1 ?
+  c2 ?
+r0 : Row
+r1 : Row
+r2 : Row
+[ no r1.c1 ]
+[ #(r0.c0 ++ r0.c1 ++ r0.c2 ++ r1.c0 ++ r1.c2 ++ r2.c0 ++ r2.c1 ++ r2.c2) = 3 ]
+[ no r1.c2 ]
+[ #(r0.c1 ++ r0.c2 ++ r1.c1 ++ r2.c1 ++ r2.c2) = 0 ]
+[ no r2.c1 ]
+[ #(r1.c0 ++ r1.c1 ++ r1.c2 ++ r2.c0 ++ r2.c2) = 1 ]
+[ no r2.c2 ]
+[ #(r1.c1 ++ r1.c2 ++ r2.c1) = 0 ]

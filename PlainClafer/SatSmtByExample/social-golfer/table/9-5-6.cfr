@@ -1,0 +1,260 @@
+//# OPTIONS --minint=0 --maxint=45
+// SSBE 11: 9 groups of 5 players for 6 weeks.
+abstract Golfer
+  rank -> integer
+p1 : Golfer
+  [ rank = 1 ]
+p2 : Golfer
+  [ rank = 2 ]
+p3 : Golfer
+  [ rank = 3 ]
+p4 : Golfer
+  [ rank = 4 ]
+p5 : Golfer
+  [ rank = 5 ]
+p6 : Golfer
+  [ rank = 6 ]
+p7 : Golfer
+  [ rank = 7 ]
+p8 : Golfer
+  [ rank = 8 ]
+p9 : Golfer
+  [ rank = 9 ]
+p10 : Golfer
+  [ rank = 10 ]
+p11 : Golfer
+  [ rank = 11 ]
+p12 : Golfer
+  [ rank = 12 ]
+p13 : Golfer
+  [ rank = 13 ]
+p14 : Golfer
+  [ rank = 14 ]
+p15 : Golfer
+  [ rank = 15 ]
+p16 : Golfer
+  [ rank = 16 ]
+p17 : Golfer
+  [ rank = 17 ]
+p18 : Golfer
+  [ rank = 18 ]
+p19 : Golfer
+  [ rank = 19 ]
+p20 : Golfer
+  [ rank = 20 ]
+p21 : Golfer
+  [ rank = 21 ]
+p22 : Golfer
+  [ rank = 22 ]
+p23 : Golfer
+  [ rank = 23 ]
+p24 : Golfer
+  [ rank = 24 ]
+p25 : Golfer
+  [ rank = 25 ]
+p26 : Golfer
+  [ rank = 26 ]
+p27 : Golfer
+  [ rank = 27 ]
+p28 : Golfer
+  [ rank = 28 ]
+p29 : Golfer
+  [ rank = 29 ]
+p30 : Golfer
+  [ rank = 30 ]
+p31 : Golfer
+  [ rank = 31 ]
+p32 : Golfer
+  [ rank = 32 ]
+p33 : Golfer
+  [ rank = 33 ]
+p34 : Golfer
+  [ rank = 34 ]
+p35 : Golfer
+  [ rank = 35 ]
+p36 : Golfer
+  [ rank = 36 ]
+p37 : Golfer
+  [ rank = 37 ]
+p38 : Golfer
+  [ rank = 38 ]
+p39 : Golfer
+  [ rank = 39 ]
+p40 : Golfer
+  [ rank = 40 ]
+p41 : Golfer
+  [ rank = 41 ]
+p42 : Golfer
+  [ rank = 42 ]
+p43 : Golfer
+  [ rank = 43 ]
+p44 : Golfer
+  [ rank = 44 ]
+p45 : Golfer
+  [ rank = 45 ]
+
+abstract Group
+  s1 -> Golfer
+  s2 -> Golfer
+  s3 -> Golfer
+  s4 -> Golfer
+  s5 -> Golfer
+  members -> Golfer 5
+  [ members.dref = s1.dref ++ s2.dref ++ s3.dref ++ s4.dref ++ s5.dref ]
+  [ s1.rank < s2.rank ]
+  [ s2.rank < s3.rank ]
+  [ s3.rank < s4.rank ]
+  [ s4.rank < s5.rank ]
+
+abstract Week
+  index -> integer
+  g1 : Group
+  g2 : Group
+  g3 : Group
+  g4 : Group
+  g5 : Group
+  g6 : Group
+  g7 : Group
+  g8 : Group
+  g9 : Group
+  [ no (g1.members.dref ** g2.members.dref) ]
+  [ no (g1.members.dref ** g3.members.dref) ]
+  [ no (g1.members.dref ** g4.members.dref) ]
+  [ no (g1.members.dref ** g5.members.dref) ]
+  [ no (g1.members.dref ** g6.members.dref) ]
+  [ no (g1.members.dref ** g7.members.dref) ]
+  [ no (g1.members.dref ** g8.members.dref) ]
+  [ no (g1.members.dref ** g9.members.dref) ]
+  [ no (g2.members.dref ** g3.members.dref) ]
+  [ no (g2.members.dref ** g4.members.dref) ]
+  [ no (g2.members.dref ** g5.members.dref) ]
+  [ no (g2.members.dref ** g6.members.dref) ]
+  [ no (g2.members.dref ** g7.members.dref) ]
+  [ no (g2.members.dref ** g8.members.dref) ]
+  [ no (g2.members.dref ** g9.members.dref) ]
+  [ no (g3.members.dref ** g4.members.dref) ]
+  [ no (g3.members.dref ** g5.members.dref) ]
+  [ no (g3.members.dref ** g6.members.dref) ]
+  [ no (g3.members.dref ** g7.members.dref) ]
+  [ no (g3.members.dref ** g8.members.dref) ]
+  [ no (g3.members.dref ** g9.members.dref) ]
+  [ no (g4.members.dref ** g5.members.dref) ]
+  [ no (g4.members.dref ** g6.members.dref) ]
+  [ no (g4.members.dref ** g7.members.dref) ]
+  [ no (g4.members.dref ** g8.members.dref) ]
+  [ no (g4.members.dref ** g9.members.dref) ]
+  [ no (g5.members.dref ** g6.members.dref) ]
+  [ no (g5.members.dref ** g7.members.dref) ]
+  [ no (g5.members.dref ** g8.members.dref) ]
+  [ no (g5.members.dref ** g9.members.dref) ]
+  [ no (g6.members.dref ** g7.members.dref) ]
+  [ no (g6.members.dref ** g8.members.dref) ]
+  [ no (g6.members.dref ** g9.members.dref) ]
+  [ no (g7.members.dref ** g8.members.dref) ]
+  [ no (g7.members.dref ** g9.members.dref) ]
+  [ no (g8.members.dref ** g9.members.dref) ]
+  [ g1.s1.rank < g2.s1.rank ]
+  [ g2.s1.rank < g3.s1.rank ]
+  [ g3.s1.rank < g4.s1.rank ]
+  [ g4.s1.rank < g5.s1.rank ]
+  [ g5.s1.rank < g6.s1.rank ]
+  [ g6.s1.rank < g7.s1.rank ]
+  [ g7.s1.rank < g8.s1.rank ]
+  [ g8.s1.rank < g9.s1.rank ]
+w1 : Week
+  [ index = 0 ]
+w2 : Week
+  [ index = 1 ]
+w3 : Week
+  [ index = 2 ]
+w4 : Week
+  [ index = 3 ]
+w5 : Week
+  [ index = 4 ]
+w6 : Week
+  [ index = 5 ]
+
+// Groups in different weeks share at most one golfer.
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g3.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g4.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g5.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g6.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g7.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g8.members.dref ** b.g9.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g3.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g4.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g5.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g6.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g7.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g8.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g9.members.dref ** b.g9.members.dref) <= 1 ]
+// Native week ordering: second player of the group containing player 1.
+[ all a; b : Week | a.index < b.index => a.g1.s2.rank < b.g1.s2.rank ]

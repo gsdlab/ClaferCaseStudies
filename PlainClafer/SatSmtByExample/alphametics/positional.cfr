@@ -1,0 +1,4 @@
+//# OPTIONS --import=digits.cfr
+// SSBE 8.10: the source equation, without extra leading-digit constraints.
+// Alloy needs --bitwidth 18 for intermediate positional values.
+[ (1000 * s) + (100 * e) + (10 * n) + d + (1000 * m) + (100 * o) + (10 * r) + e = (10000 * m) + (1000 * o) + (100 * n) + (10 * e) + y ]

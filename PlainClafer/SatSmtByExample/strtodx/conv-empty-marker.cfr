@@ -1,0 +1,4 @@
+//# OPTIONS --import=conversion.cfr
+// Synthesize an input starting with an exponent marker (e.g. 'e5') -> empty mantissa,
+// returns 0 with endPtr reset to string start (endPos = 0).
+[ eval.digits = 0 && eval.b0.isExpMark && eval.b1.isDigit && eval.resultVal = 0 && eval.endPos = 0 ]

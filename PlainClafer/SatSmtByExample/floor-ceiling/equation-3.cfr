@@ -1,0 +1,2 @@
+//# OPTIONS --import=equation-3-base.cfr
+[ lowerArgument.ceilingValue.dref = current.floorValue.dref ]

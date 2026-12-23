@@ -1,0 +1,9 @@
+//# OPTIONS --import=word.cfr
+// Original 16-bit wrapping addition, performed byte by byte.
+x : Word
+y : Word
+total : Word
+carry ?
+[ carry <=> (x.fraction.dref + y.fraction.dref >= 256) ]
+[ total.fraction.dref = (x.fraction.dref + y.fraction.dref) % 256 ]
+[ total.whole.dref = (x.whole.dref + y.whole.dref + #carry) % 256 ]

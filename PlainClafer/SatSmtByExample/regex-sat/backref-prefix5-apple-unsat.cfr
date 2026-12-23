@@ -1,0 +1,2 @@
+//# OPTIONS --import=backref-prefix5-base.cfr
+[ Word5.c0 = 1 && Word5.c1 = 16 && Word5.c2 = 16 && Word5.c3 = 12 && Word5.c4 = 5 ]

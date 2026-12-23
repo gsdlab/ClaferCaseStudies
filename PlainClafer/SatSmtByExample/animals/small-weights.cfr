@@ -1,0 +1,3 @@
+//# OPTIONS --import=modular.cfr
+// A bounded refinement of the source problem, not an equivalent encoding.
+[ dog <= 30 && cat <= 30 && rabbit <= 30 ]

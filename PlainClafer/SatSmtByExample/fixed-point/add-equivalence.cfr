@@ -1,0 +1,5 @@
+//# OPTIONS --import=add-base.cfr
+// An instance would disprove the characterization over the full 16-bit domain.
+[ !(((total.whole.dref != (x.whole.dref + y.whole.dref) % 256) &&
+     (total.ceilingWhole.dref != (x.ceilingWhole.dref + y.ceilingWhole.dref) % 256))
+    <=> (x.fraction.dref + y.fraction.dref = 256)) ]

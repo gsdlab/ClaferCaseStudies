@@ -1,0 +1,3 @@
+//# OPTIONS --import=source-preferences.cfr
+// Preserve both the source dummy and its bit-reversed preference lookup.
+[ s15 ]

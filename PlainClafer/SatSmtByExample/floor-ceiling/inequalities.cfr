@@ -1,0 +1,4 @@
+//# OPTIONS --import=rounded.cfr
+// SSBE 4.14, exercise 3: x is real and n is an integer.
+x : Rounded
+n -> integer

@@ -1,0 +1,47 @@
+// Ch17 §17.1.3 4-point complex radix-2 Cooley-Tukey FFT vs direct DFT (consistency)
+Problem
+    xr0 -> real
+    xi0 -> real
+    xr1 -> real
+    xi1 -> real
+    xr2 -> real
+    xi2 -> real
+    xr3 -> real
+    xi3 -> real
+    [ xr0 = 1.0 ]
+    [ xi0 = 0.0 ]
+    [ xr1 = 2.0 ]
+    [ xi1 = 0.0 ]
+    [ xr2 = 3.0 ]
+    [ xi2 = 0.0 ]
+    [ xr3 = 4.0 ]
+    [ xi3 = 0.0 ]
+    er0 -> real = xr0 + xr2
+    ei0 -> real = xi0 + xi2
+    er1 -> real = xr0 - xr2
+    ei1 -> real = xi0 - xi2
+    or0 -> real = xr1 + xr3
+    oi0 -> real = xi1 + xi3
+    or1 -> real = xr1 - xr3
+    oi1 -> real = xi1 - xi3
+    // k=0: E0 + O0, k=2: E0 - O0
+    fr0 -> real = er0 + or0
+    fi0 -> real = ei0 + oi0
+    fr2 -> real = er0 - or0
+    fi2 -> real = ei0 - oi0
+    // k=1: E1 + (-i)*O1 = (er1 + oi1) + i*(ei1 - or1); k=3: E1 - (-i)*O1
+    wr1 -> real = oi1
+    wi1 -> real = (-or1)
+    fr1 -> real = er1 + wr1
+    fi1 -> real = ei1 + wi1
+    fr3 -> real = er1 - wr1
+    fi3 -> real = ei1 - wi1
+    // Direct 4-point DFT: X_k = sum_j x_j * (-i)^(j*k)
+    dr0 -> real = xr0 + xr1 + xr2 + xr3
+    di0 -> real = xi0 + xi1 + xi2 + xi3
+    dr1 -> real = xr0 + xi1 - xr2 - xi3
+    di1 -> real = xi0 - xr1 - xi2 + xr3
+    dr2 -> real = xr0 - xr1 + xr2 - xr3
+    di2 -> real = xi0 - xi1 + xi2 - xi3
+    dr3 -> real = xr0 - xi1 - xr2 + xi3
+    di3 -> real = xi0 + xr1 - xi2 - xr3

@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize a valid expression that returns 5 despite trailing junk (dead check at calc.c:66).
+[ calc.outcome.returned.trailingJunk && calc.outcome.returned.value = 5 && t1.kind.tildeOp ]

@@ -1,0 +1,18 @@
+//# OPTIONS --keep-unused
+// Reusable 1-bit combinational adder components for Clafer --import composition.
+abstract HalfAdder
+  a ?
+  b ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> (a xor b) ]
+  [ carryOut <=> (a && b) ]
+
+abstract FullAdder
+  a ?
+  b ?
+  carryIn ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> ((a xor b) xor carryIn) ]
+  [ carryOut <=> ((a && b) || (carryIn && (a xor b))) ]

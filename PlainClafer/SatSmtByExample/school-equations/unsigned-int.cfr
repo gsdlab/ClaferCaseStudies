@@ -1,0 +1,8 @@
+//# OPTIONS --minint=0 --maxint=4294967295
+// Full unsigned words, represented by exact integers with explicit wraparound.
+circle -> integer
+square -> integer
+triangle -> integer
+[ (circle + circle - 10) % 4294967296 = 0 ]
+[ (circle * square + square - 12) % 4294967296 = 0 ]
+[ (circle * square - triangle * circle - circle) % 4294967296 = 0 ]

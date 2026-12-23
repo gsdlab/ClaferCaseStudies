@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=80
+abstract Weight
+  mass -> integer
+    [ this > 0 ]
+left -> Weight 0..4
+right -> Weight 0..4
+[ no (left.dref ** right.dref) ]
+objectOnLeft ?
+objectMass -> integer
+  [ this > 0 && this <= sum Weight.mass ]
+leftTotal -> integer = (sum left.dref.mass) + (if objectOnLeft then objectMass else 0)
+rightTotal -> integer = (sum right.dref.mass) + (if objectOnLeft then 0 else objectMass)
+[ leftTotal > 0 && rightTotal > 0 && leftTotal = rightTotal ]

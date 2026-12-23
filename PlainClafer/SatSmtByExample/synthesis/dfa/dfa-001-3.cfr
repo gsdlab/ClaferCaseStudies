@@ -1,0 +1,195 @@
+abstract State
+  on0 -> State
+  on1 -> State
+s0 : State
+s1 : State
+s2 : State
+at_e -> State
+[ at_e = s0 ]
+at_0 -> State
+[ at_0 = at_e.on0 ]
+at_1 -> State
+[ at_1 = at_e.on1 ]
+at_00 -> State
+[ at_00 = at_0.on0 ]
+at_01 -> State
+[ at_01 = at_0.on1 ]
+at_10 -> State
+[ at_10 = at_1.on0 ]
+at_11 -> State
+[ at_11 = at_1.on1 ]
+at_000 -> State
+[ at_000 = at_00.on0 ]
+at_001 -> State
+[ at_001 = at_00.on1 ]
+at_010 -> State
+[ at_010 = at_01.on0 ]
+at_011 -> State
+[ at_011 = at_01.on1 ]
+at_100 -> State
+[ at_100 = at_10.on0 ]
+at_101 -> State
+[ at_101 = at_10.on1 ]
+at_110 -> State
+[ at_110 = at_11.on0 ]
+at_111 -> State
+[ at_111 = at_11.on1 ]
+at_0000 -> State
+[ at_0000 = at_000.on0 ]
+at_0001 -> State
+[ at_0001 = at_000.on1 ]
+at_0010 -> State
+[ at_0010 = at_001.on0 ]
+at_0011 -> State
+[ at_0011 = at_001.on1 ]
+at_0100 -> State
+[ at_0100 = at_010.on0 ]
+at_0101 -> State
+[ at_0101 = at_010.on1 ]
+at_0110 -> State
+[ at_0110 = at_011.on0 ]
+at_0111 -> State
+[ at_0111 = at_011.on1 ]
+at_1000 -> State
+[ at_1000 = at_100.on0 ]
+at_1001 -> State
+[ at_1001 = at_100.on1 ]
+at_1010 -> State
+[ at_1010 = at_101.on0 ]
+at_1011 -> State
+[ at_1011 = at_101.on1 ]
+at_1100 -> State
+[ at_1100 = at_110.on0 ]
+at_1101 -> State
+[ at_1101 = at_110.on1 ]
+at_1110 -> State
+[ at_1110 = at_111.on0 ]
+at_1111 -> State
+[ at_1111 = at_111.on1 ]
+at_00000 -> State
+[ at_00000 = at_0000.on0 ]
+at_00001 -> State
+[ at_00001 = at_0000.on1 ]
+at_00010 -> State
+[ at_00010 = at_0001.on0 ]
+at_00011 -> State
+[ at_00011 = at_0001.on1 ]
+at_00100 -> State
+[ at_00100 = at_0010.on0 ]
+at_00101 -> State
+[ at_00101 = at_0010.on1 ]
+at_00110 -> State
+[ at_00110 = at_0011.on0 ]
+at_00111 -> State
+[ at_00111 = at_0011.on1 ]
+at_01000 -> State
+[ at_01000 = at_0100.on0 ]
+at_01001 -> State
+[ at_01001 = at_0100.on1 ]
+at_01010 -> State
+[ at_01010 = at_0101.on0 ]
+at_01011 -> State
+[ at_01011 = at_0101.on1 ]
+at_01100 -> State
+[ at_01100 = at_0110.on0 ]
+at_01101 -> State
+[ at_01101 = at_0110.on1 ]
+at_01110 -> State
+[ at_01110 = at_0111.on0 ]
+at_01111 -> State
+[ at_01111 = at_0111.on1 ]
+at_10000 -> State
+[ at_10000 = at_1000.on0 ]
+at_10001 -> State
+[ at_10001 = at_1000.on1 ]
+at_10010 -> State
+[ at_10010 = at_1001.on0 ]
+at_10011 -> State
+[ at_10011 = at_1001.on1 ]
+at_10100 -> State
+[ at_10100 = at_1010.on0 ]
+at_10101 -> State
+[ at_10101 = at_1010.on1 ]
+at_10110 -> State
+[ at_10110 = at_1011.on0 ]
+at_10111 -> State
+[ at_10111 = at_1011.on1 ]
+at_11000 -> State
+[ at_11000 = at_1100.on0 ]
+at_11001 -> State
+[ at_11001 = at_1100.on1 ]
+at_11010 -> State
+[ at_11010 = at_1101.on0 ]
+at_11011 -> State
+[ at_11011 = at_1101.on1 ]
+at_11100 -> State
+[ at_11100 = at_1110.on0 ]
+at_11101 -> State
+[ at_11101 = at_1110.on1 ]
+at_11110 -> State
+[ at_11110 = at_1111.on0 ]
+at_11111 -> State
+[ at_11111 = at_1111.on1 ]
+[ at_e != s2 ]
+[ at_0 != s2 ]
+[ at_1 != s2 ]
+[ at_00 != s2 ]
+[ at_01 != s2 ]
+[ at_10 != s2 ]
+[ at_11 != s2 ]
+[ at_000 != s2 ]
+[ at_001 = s2 ]
+[ at_010 != s2 ]
+[ at_011 != s2 ]
+[ at_100 != s2 ]
+[ at_101 != s2 ]
+[ at_110 != s2 ]
+[ at_111 != s2 ]
+[ at_0000 != s2 ]
+[ at_0001 = s2 ]
+[ at_0010 = s2 ]
+[ at_0011 = s2 ]
+[ at_0100 != s2 ]
+[ at_0101 != s2 ]
+[ at_0110 != s2 ]
+[ at_0111 != s2 ]
+[ at_1000 != s2 ]
+[ at_1001 = s2 ]
+[ at_1010 != s2 ]
+[ at_1011 != s2 ]
+[ at_1100 != s2 ]
+[ at_1101 != s2 ]
+[ at_1110 != s2 ]
+[ at_1111 != s2 ]
+[ at_00000 != s2 ]
+[ at_00001 = s2 ]
+[ at_00010 = s2 ]
+[ at_00011 = s2 ]
+[ at_00100 = s2 ]
+[ at_00101 = s2 ]
+[ at_00110 = s2 ]
+[ at_00111 = s2 ]
+[ at_01000 != s2 ]
+[ at_01001 = s2 ]
+[ at_01010 != s2 ]
+[ at_01011 != s2 ]
+[ at_01100 != s2 ]
+[ at_01101 != s2 ]
+[ at_01110 != s2 ]
+[ at_01111 != s2 ]
+[ at_10000 != s2 ]
+[ at_10001 = s2 ]
+[ at_10010 = s2 ]
+[ at_10011 = s2 ]
+[ at_10100 != s2 ]
+[ at_10101 != s2 ]
+[ at_10110 != s2 ]
+[ at_10111 != s2 ]
+[ at_11000 != s2 ]
+[ at_11001 = s2 ]
+[ at_11010 != s2 ]
+[ at_11011 != s2 ]
+[ at_11100 != s2 ]
+[ at_11101 != s2 ]
+[ at_11110 != s2 ]
+[ at_11111 != s2 ]

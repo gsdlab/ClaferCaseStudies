@@ -1,0 +1,131 @@
+//# OPTIONS --minint=0 --maxint=49
+// SSBE 12.2.1: each ordered symbol pair occurs at exactly one coordinate.
+abstract Cell -> integer
+  [ 0 <= this && this < 7 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  c3 : Cell
+  c4 : Cell
+  c5 : Cell
+  c6 : Cell
+  [ #(c0.dref ++ c1.dref ++ c2.dref ++ c3.dref ++ c4.dref ++ c5.dref ++ c6.dref) = 7 ]
+abstract Square
+  r0 : Row
+  r1 : Row
+  r2 : Row
+  r3 : Row
+  r4 : Row
+  r5 : Row
+  r6 : Row
+  [ #(r0.c0.dref ++ r1.c0.dref ++ r2.c0.dref ++ r3.c0.dref ++ r4.c0.dref ++ r5.c0.dref ++ r6.c0.dref) = 7 ]
+  [ #(r0.c1.dref ++ r1.c1.dref ++ r2.c1.dref ++ r3.c1.dref ++ r4.c1.dref ++ r5.c1.dref ++ r6.c1.dref) = 7 ]
+  [ #(r0.c2.dref ++ r1.c2.dref ++ r2.c2.dref ++ r3.c2.dref ++ r4.c2.dref ++ r5.c2.dref ++ r6.c2.dref) = 7 ]
+  [ #(r0.c3.dref ++ r1.c3.dref ++ r2.c3.dref ++ r3.c3.dref ++ r4.c3.dref ++ r5.c3.dref ++ r6.c3.dref) = 7 ]
+  [ #(r0.c4.dref ++ r1.c4.dref ++ r2.c4.dref ++ r3.c4.dref ++ r4.c4.dref ++ r5.c4.dref ++ r6.c4.dref) = 7 ]
+  [ #(r0.c5.dref ++ r1.c5.dref ++ r2.c5.dref ++ r3.c5.dref ++ r4.c5.dref ++ r5.c5.dref ++ r6.c5.dref) = 7 ]
+  [ #(r0.c6.dref ++ r1.c6.dref ++ r2.c6.dref ++ r3.c6.dref ++ r4.c6.dref ++ r5.c6.dref ++ r6.c6.dref) = 7 ]
+first : Square
+mate : Square
+abstract PairCode -> integer
+  [ 0 <= this && this < 49 ]
+code0_0 : PairCode
+  [ this = 7 * first.r0.c0.dref + mate.r0.c0.dref ]
+code0_1 : PairCode
+  [ this = 7 * first.r0.c1.dref + mate.r0.c1.dref ]
+code0_2 : PairCode
+  [ this = 7 * first.r0.c2.dref + mate.r0.c2.dref ]
+code0_3 : PairCode
+  [ this = 7 * first.r0.c3.dref + mate.r0.c3.dref ]
+code0_4 : PairCode
+  [ this = 7 * first.r0.c4.dref + mate.r0.c4.dref ]
+code0_5 : PairCode
+  [ this = 7 * first.r0.c5.dref + mate.r0.c5.dref ]
+code0_6 : PairCode
+  [ this = 7 * first.r0.c6.dref + mate.r0.c6.dref ]
+code1_0 : PairCode
+  [ this = 7 * first.r1.c0.dref + mate.r1.c0.dref ]
+code1_1 : PairCode
+  [ this = 7 * first.r1.c1.dref + mate.r1.c1.dref ]
+code1_2 : PairCode
+  [ this = 7 * first.r1.c2.dref + mate.r1.c2.dref ]
+code1_3 : PairCode
+  [ this = 7 * first.r1.c3.dref + mate.r1.c3.dref ]
+code1_4 : PairCode
+  [ this = 7 * first.r1.c4.dref + mate.r1.c4.dref ]
+code1_5 : PairCode
+  [ this = 7 * first.r1.c5.dref + mate.r1.c5.dref ]
+code1_6 : PairCode
+  [ this = 7 * first.r1.c6.dref + mate.r1.c6.dref ]
+code2_0 : PairCode
+  [ this = 7 * first.r2.c0.dref + mate.r2.c0.dref ]
+code2_1 : PairCode
+  [ this = 7 * first.r2.c1.dref + mate.r2.c1.dref ]
+code2_2 : PairCode
+  [ this = 7 * first.r2.c2.dref + mate.r2.c2.dref ]
+code2_3 : PairCode
+  [ this = 7 * first.r2.c3.dref + mate.r2.c3.dref ]
+code2_4 : PairCode
+  [ this = 7 * first.r2.c4.dref + mate.r2.c4.dref ]
+code2_5 : PairCode
+  [ this = 7 * first.r2.c5.dref + mate.r2.c5.dref ]
+code2_6 : PairCode
+  [ this = 7 * first.r2.c6.dref + mate.r2.c6.dref ]
+code3_0 : PairCode
+  [ this = 7 * first.r3.c0.dref + mate.r3.c0.dref ]
+code3_1 : PairCode
+  [ this = 7 * first.r3.c1.dref + mate.r3.c1.dref ]
+code3_2 : PairCode
+  [ this = 7 * first.r3.c2.dref + mate.r3.c2.dref ]
+code3_3 : PairCode
+  [ this = 7 * first.r3.c3.dref + mate.r3.c3.dref ]
+code3_4 : PairCode
+  [ this = 7 * first.r3.c4.dref + mate.r3.c4.dref ]
+code3_5 : PairCode
+  [ this = 7 * first.r3.c5.dref + mate.r3.c5.dref ]
+code3_6 : PairCode
+  [ this = 7 * first.r3.c6.dref + mate.r3.c6.dref ]
+code4_0 : PairCode
+  [ this = 7 * first.r4.c0.dref + mate.r4.c0.dref ]
+code4_1 : PairCode
+  [ this = 7 * first.r4.c1.dref + mate.r4.c1.dref ]
+code4_2 : PairCode
+  [ this = 7 * first.r4.c2.dref + mate.r4.c2.dref ]
+code4_3 : PairCode
+  [ this = 7 * first.r4.c3.dref + mate.r4.c3.dref ]
+code4_4 : PairCode
+  [ this = 7 * first.r4.c4.dref + mate.r4.c4.dref ]
+code4_5 : PairCode
+  [ this = 7 * first.r4.c5.dref + mate.r4.c5.dref ]
+code4_6 : PairCode
+  [ this = 7 * first.r4.c6.dref + mate.r4.c6.dref ]
+code5_0 : PairCode
+  [ this = 7 * first.r5.c0.dref + mate.r5.c0.dref ]
+code5_1 : PairCode
+  [ this = 7 * first.r5.c1.dref + mate.r5.c1.dref ]
+code5_2 : PairCode
+  [ this = 7 * first.r5.c2.dref + mate.r5.c2.dref ]
+code5_3 : PairCode
+  [ this = 7 * first.r5.c3.dref + mate.r5.c3.dref ]
+code5_4 : PairCode
+  [ this = 7 * first.r5.c4.dref + mate.r5.c4.dref ]
+code5_5 : PairCode
+  [ this = 7 * first.r5.c5.dref + mate.r5.c5.dref ]
+code5_6 : PairCode
+  [ this = 7 * first.r5.c6.dref + mate.r5.c6.dref ]
+code6_0 : PairCode
+  [ this = 7 * first.r6.c0.dref + mate.r6.c0.dref ]
+code6_1 : PairCode
+  [ this = 7 * first.r6.c1.dref + mate.r6.c1.dref ]
+code6_2 : PairCode
+  [ this = 7 * first.r6.c2.dref + mate.r6.c2.dref ]
+code6_3 : PairCode
+  [ this = 7 * first.r6.c3.dref + mate.r6.c3.dref ]
+code6_4 : PairCode
+  [ this = 7 * first.r6.c4.dref + mate.r6.c4.dref ]
+code6_5 : PairCode
+  [ this = 7 * first.r6.c5.dref + mate.r6.c5.dref ]
+code6_6 : PairCode
+  [ this = 7 * first.r6.c6.dref + mate.r6.c6.dref ]
+[ #PairCode.dref = 49 ]

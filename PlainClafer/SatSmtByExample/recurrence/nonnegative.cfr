@@ -1,0 +1,19 @@
+//# OPTIONS --minint=0 --maxint=12000
+// SSBE 8.14: the source permits zero; bounds follow from x6 = 144.
+x1 -> integer
+  [ this >= 0 && this <= 11 ]
+x2 -> integer
+  [ this >= 0 && this <= 11 ]
+x3 -> integer
+  [ this >= 1 && this <= 8 ]
+x4 -> integer
+  [ this >= 1 && this <= 11 ]
+x5 -> integer
+  [ this >= 1 && this <= 72 ]
+x6 -> integer = 144
+x7 -> integer
+  [ this >= 1 && this <= 11952 ]
+[ x4 = x3 * (x2 + x1) ]
+[ x5 = x4 * (x3 + x2) ]
+[ x6 = x5 * (x4 + x3) ]
+[ x7 = x6 * (x5 + x4) ]

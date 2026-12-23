@@ -1,0 +1,2 @@
+//# OPTIONS --import=fm-xor-base.cfr
+[ no System.programA.v1 && no System.programA.v2 && System.programB.v8 ]

@@ -1,0 +1,8 @@
+//# OPTIONS --minint=-10 --maxint=20
+// SSBE 4.6 (simplify.py): Hex-Rays expression consistency witness (x=5, y=0).
+check
+  x -> integer
+  y -> integer
+  [ x = 5 && y = 0 ]
+  [ (x != 7 || y != 0) && (x < 6 || x > 7) ]
+  [ x != 6 && x != 7 ]

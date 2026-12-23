@@ -1,0 +1,38 @@
+//# OPTIONS --minint=-10 --maxint=127
+// A regular sublanguage of the original four-byte input: digit operator digit NUL.
+// Arithmetic is integer arithmetic, despite the source's floating-point comment.
+expression
+  left -> integer
+    [ this >= 0 && this <= 9 ]
+  right -> integer
+    [ this >= 0 && this <= 9 ]
+  xor operator
+    add
+    subtract
+    multiply
+    divide
+    remainder
+  input
+    first -> integer
+    middle -> integer
+    last -> integer
+    terminator -> integer = 0
+    [ first = left + 48 && last = right + 48 ]
+    [ operator.add => middle = 43 ]
+    [ operator.subtract => middle = 45 ]
+    [ operator.multiply => middle = 42 ]
+    [ operator.divide => middle = 47 ]
+    [ operator.remainder => middle = 37 ]
+  xor outcome
+    zeroDivisor
+      [ operator.divide || operator.remainder ]
+      [ right = 0 ]
+    value -> integer
+      [ !(right = 0 && (operator.divide || operator.remainder)) ]
+      [ operator.add => this = left + right ]
+      [ operator.subtract => this = left - right ]
+      [ operator.multiply => this = left * right ]
+      // Logical implication does not make partial arithmetic defined. The
+      // substitute denominator is unused as a result when right is zero.
+      [ operator.divide => this = left / (if right = 0 then 1 else right) ]
+      [ operator.remainder => this = left % (if right = 0 then 1 else right) ]

@@ -1,0 +1,100 @@
+//# OPTIONS --minint=0 --maxint=20
+s0
+  c0 ?
+  c1 ?
+  c2 ?
+  c3 ?
+  c4 ?
+  c5 ?
+  c6 ?
+  c7 ?
+  c8 ?
+  c9 ?
+  c10 ?
+  c11 ?
+  c12 ?
+  c13 ?
+  c14 ?
+[ some (s0.c0 ++ s0.c1 ++ s0.c2 ++ s0.c3 ++ s0.c4 ++ s0.c5 ++ s0.c6 ++ s0.c7 ++ s0.c8 ++ s0.c9 ++ s0.c10 ++ s0.c11 ++ s0.c12 ++ s0.c13 ++ s0.c14) ]
+[ !(s0.c0 && s0.c1 && s0.c2 && s0.c3 && s0.c4 && s0.c5 && s0.c6 && s0.c7 && s0.c8 && s0.c9 && s0.c10 && s0.c11 && s0.c12 && s0.c13 && s0.c14) ]
+s1
+  c0 ?
+  c1 ?
+  c2 ?
+  c3 ?
+  c4 ?
+  c5 ?
+  c6 ?
+  c7 ?
+  c8 ?
+  c9 ?
+  c10 ?
+  c11 ?
+  c12 ?
+  c13 ?
+  c14 ?
+[ some (s1.c0 ++ s1.c1 ++ s1.c2 ++ s1.c3 ++ s1.c4 ++ s1.c5 ++ s1.c6 ++ s1.c7 ++ s1.c8 ++ s1.c9 ++ s1.c10 ++ s1.c11 ++ s1.c12 ++ s1.c13 ++ s1.c14) ]
+[ !(s1.c0 && s1.c1 && s1.c2 && s1.c3 && s1.c4 && s1.c5 && s1.c6 && s1.c7 && s1.c8 && s1.c9 && s1.c10 && s1.c11 && s1.c12 && s1.c13 && s1.c14) ]
+s2
+  c0 ?
+  c1 ?
+  c2 ?
+  c3 ?
+  c4 ?
+  c5 ?
+  c6 ?
+  c7 ?
+  c8 ?
+  c9 ?
+  c10 ?
+  c11 ?
+  c12 ?
+  c13 ?
+  c14 ?
+[ some (s2.c0 ++ s2.c1 ++ s2.c2 ++ s2.c3 ++ s2.c4 ++ s2.c5 ++ s2.c6 ++ s2.c7 ++ s2.c8 ++ s2.c9 ++ s2.c10 ++ s2.c11 ++ s2.c12 ++ s2.c13 ++ s2.c14) ]
+[ !(s2.c0 && s2.c1 && s2.c2 && s2.c3 && s2.c4 && s2.c5 && s2.c6 && s2.c7 && s2.c8 && s2.c9 && s2.c10 && s2.c11 && s2.c12 && s2.c13 && s2.c14) ]
+[ s1.c0 <=> ((no s0.c14 && no s0.c0 && s0.c1) || (no s0.c14 && s0.c0 && s0.c1) || (s0.c14 && no s0.c0 && no s0.c1) || (s0.c14 && s0.c0 && no s0.c1)) ]
+[ s1.c1 <=> ((no s0.c0 && no s0.c1 && s0.c2) || (no s0.c0 && s0.c1 && s0.c2) || (s0.c0 && no s0.c1 && no s0.c2) || (s0.c0 && s0.c1 && no s0.c2)) ]
+[ s1.c2 <=> ((no s0.c1 && no s0.c2 && s0.c3) || (no s0.c1 && s0.c2 && s0.c3) || (s0.c1 && no s0.c2 && no s0.c3) || (s0.c1 && s0.c2 && no s0.c3)) ]
+[ s1.c3 <=> ((no s0.c2 && no s0.c3 && s0.c4) || (no s0.c2 && s0.c3 && s0.c4) || (s0.c2 && no s0.c3 && no s0.c4) || (s0.c2 && s0.c3 && no s0.c4)) ]
+[ s1.c4 <=> ((no s0.c3 && no s0.c4 && s0.c5) || (no s0.c3 && s0.c4 && s0.c5) || (s0.c3 && no s0.c4 && no s0.c5) || (s0.c3 && s0.c4 && no s0.c5)) ]
+[ s1.c5 <=> ((no s0.c4 && no s0.c5 && s0.c6) || (no s0.c4 && s0.c5 && s0.c6) || (s0.c4 && no s0.c5 && no s0.c6) || (s0.c4 && s0.c5 && no s0.c6)) ]
+[ s1.c6 <=> ((no s0.c5 && no s0.c6 && s0.c7) || (no s0.c5 && s0.c6 && s0.c7) || (s0.c5 && no s0.c6 && no s0.c7) || (s0.c5 && s0.c6 && no s0.c7)) ]
+[ s1.c7 <=> ((no s0.c6 && no s0.c7 && s0.c8) || (no s0.c6 && s0.c7 && s0.c8) || (s0.c6 && no s0.c7 && no s0.c8) || (s0.c6 && s0.c7 && no s0.c8)) ]
+[ s1.c8 <=> ((no s0.c7 && no s0.c8 && s0.c9) || (no s0.c7 && s0.c8 && s0.c9) || (s0.c7 && no s0.c8 && no s0.c9) || (s0.c7 && s0.c8 && no s0.c9)) ]
+[ s1.c9 <=> ((no s0.c8 && no s0.c9 && s0.c10) || (no s0.c8 && s0.c9 && s0.c10) || (s0.c8 && no s0.c9 && no s0.c10) || (s0.c8 && s0.c9 && no s0.c10)) ]
+[ s1.c10 <=> ((no s0.c9 && no s0.c10 && s0.c11) || (no s0.c9 && s0.c10 && s0.c11) || (s0.c9 && no s0.c10 && no s0.c11) || (s0.c9 && s0.c10 && no s0.c11)) ]
+[ s1.c11 <=> ((no s0.c10 && no s0.c11 && s0.c12) || (no s0.c10 && s0.c11 && s0.c12) || (s0.c10 && no s0.c11 && no s0.c12) || (s0.c10 && s0.c11 && no s0.c12)) ]
+[ s1.c12 <=> ((no s0.c11 && no s0.c12 && s0.c13) || (no s0.c11 && s0.c12 && s0.c13) || (s0.c11 && no s0.c12 && no s0.c13) || (s0.c11 && s0.c12 && no s0.c13)) ]
+[ s1.c13 <=> ((no s0.c12 && no s0.c13 && s0.c14) || (no s0.c12 && s0.c13 && s0.c14) || (s0.c12 && no s0.c13 && no s0.c14) || (s0.c12 && s0.c13 && no s0.c14)) ]
+[ s1.c14 <=> ((no s0.c13 && no s0.c14 && s0.c0) || (no s0.c13 && s0.c14 && s0.c0) || (s0.c13 && no s0.c14 && no s0.c0) || (s0.c13 && s0.c14 && no s0.c0)) ]
+[ s2.c0 <=> ((no s1.c14 && no s1.c0 && s1.c1) || (no s1.c14 && s1.c0 && s1.c1) || (s1.c14 && no s1.c0 && no s1.c1) || (s1.c14 && s1.c0 && no s1.c1)) ]
+[ s2.c1 <=> ((no s1.c0 && no s1.c1 && s1.c2) || (no s1.c0 && s1.c1 && s1.c2) || (s1.c0 && no s1.c1 && no s1.c2) || (s1.c0 && s1.c1 && no s1.c2)) ]
+[ s2.c2 <=> ((no s1.c1 && no s1.c2 && s1.c3) || (no s1.c1 && s1.c2 && s1.c3) || (s1.c1 && no s1.c2 && no s1.c3) || (s1.c1 && s1.c2 && no s1.c3)) ]
+[ s2.c3 <=> ((no s1.c2 && no s1.c3 && s1.c4) || (no s1.c2 && s1.c3 && s1.c4) || (s1.c2 && no s1.c3 && no s1.c4) || (s1.c2 && s1.c3 && no s1.c4)) ]
+[ s2.c4 <=> ((no s1.c3 && no s1.c4 && s1.c5) || (no s1.c3 && s1.c4 && s1.c5) || (s1.c3 && no s1.c4 && no s1.c5) || (s1.c3 && s1.c4 && no s1.c5)) ]
+[ s2.c5 <=> ((no s1.c4 && no s1.c5 && s1.c6) || (no s1.c4 && s1.c5 && s1.c6) || (s1.c4 && no s1.c5 && no s1.c6) || (s1.c4 && s1.c5 && no s1.c6)) ]
+[ s2.c6 <=> ((no s1.c5 && no s1.c6 && s1.c7) || (no s1.c5 && s1.c6 && s1.c7) || (s1.c5 && no s1.c6 && no s1.c7) || (s1.c5 && s1.c6 && no s1.c7)) ]
+[ s2.c7 <=> ((no s1.c6 && no s1.c7 && s1.c8) || (no s1.c6 && s1.c7 && s1.c8) || (s1.c6 && no s1.c7 && no s1.c8) || (s1.c6 && s1.c7 && no s1.c8)) ]
+[ s2.c8 <=> ((no s1.c7 && no s1.c8 && s1.c9) || (no s1.c7 && s1.c8 && s1.c9) || (s1.c7 && no s1.c8 && no s1.c9) || (s1.c7 && s1.c8 && no s1.c9)) ]
+[ s2.c9 <=> ((no s1.c8 && no s1.c9 && s1.c10) || (no s1.c8 && s1.c9 && s1.c10) || (s1.c8 && no s1.c9 && no s1.c10) || (s1.c8 && s1.c9 && no s1.c10)) ]
+[ s2.c10 <=> ((no s1.c9 && no s1.c10 && s1.c11) || (no s1.c9 && s1.c10 && s1.c11) || (s1.c9 && no s1.c10 && no s1.c11) || (s1.c9 && s1.c10 && no s1.c11)) ]
+[ s2.c11 <=> ((no s1.c10 && no s1.c11 && s1.c12) || (no s1.c10 && s1.c11 && s1.c12) || (s1.c10 && no s1.c11 && no s1.c12) || (s1.c10 && s1.c11 && no s1.c12)) ]
+[ s2.c12 <=> ((no s1.c11 && no s1.c12 && s1.c13) || (no s1.c11 && s1.c12 && s1.c13) || (s1.c11 && no s1.c12 && no s1.c13) || (s1.c11 && s1.c12 && no s1.c13)) ]
+[ s2.c13 <=> ((no s1.c12 && no s1.c13 && s1.c14) || (no s1.c12 && s1.c13 && s1.c14) || (s1.c12 && no s1.c13 && no s1.c14) || (s1.c12 && s1.c13 && no s1.c14)) ]
+[ s2.c14 <=> ((no s1.c13 && no s1.c14 && s1.c0) || (no s1.c13 && s1.c14 && s1.c0) || (s1.c13 && no s1.c14 && no s1.c0) || (s1.c13 && s1.c14 && no s1.c0)) ]
+[ s0.c0 <=> ((no s2.c14 && no s2.c0 && s2.c1) || (no s2.c14 && s2.c0 && s2.c1) || (s2.c14 && no s2.c0 && no s2.c1) || (s2.c14 && s2.c0 && no s2.c1)) ]
+[ s0.c1 <=> ((no s2.c0 && no s2.c1 && s2.c2) || (no s2.c0 && s2.c1 && s2.c2) || (s2.c0 && no s2.c1 && no s2.c2) || (s2.c0 && s2.c1 && no s2.c2)) ]
+[ s0.c2 <=> ((no s2.c1 && no s2.c2 && s2.c3) || (no s2.c1 && s2.c2 && s2.c3) || (s2.c1 && no s2.c2 && no s2.c3) || (s2.c1 && s2.c2 && no s2.c3)) ]
+[ s0.c3 <=> ((no s2.c2 && no s2.c3 && s2.c4) || (no s2.c2 && s2.c3 && s2.c4) || (s2.c2 && no s2.c3 && no s2.c4) || (s2.c2 && s2.c3 && no s2.c4)) ]
+[ s0.c4 <=> ((no s2.c3 && no s2.c4 && s2.c5) || (no s2.c3 && s2.c4 && s2.c5) || (s2.c3 && no s2.c4 && no s2.c5) || (s2.c3 && s2.c4 && no s2.c5)) ]
+[ s0.c5 <=> ((no s2.c4 && no s2.c5 && s2.c6) || (no s2.c4 && s2.c5 && s2.c6) || (s2.c4 && no s2.c5 && no s2.c6) || (s2.c4 && s2.c5 && no s2.c6)) ]
+[ s0.c6 <=> ((no s2.c5 && no s2.c6 && s2.c7) || (no s2.c5 && s2.c6 && s2.c7) || (s2.c5 && no s2.c6 && no s2.c7) || (s2.c5 && s2.c6 && no s2.c7)) ]
+[ s0.c7 <=> ((no s2.c6 && no s2.c7 && s2.c8) || (no s2.c6 && s2.c7 && s2.c8) || (s2.c6 && no s2.c7 && no s2.c8) || (s2.c6 && s2.c7 && no s2.c8)) ]
+[ s0.c8 <=> ((no s2.c7 && no s2.c8 && s2.c9) || (no s2.c7 && s2.c8 && s2.c9) || (s2.c7 && no s2.c8 && no s2.c9) || (s2.c7 && s2.c8 && no s2.c9)) ]
+[ s0.c9 <=> ((no s2.c8 && no s2.c9 && s2.c10) || (no s2.c8 && s2.c9 && s2.c10) || (s2.c8 && no s2.c9 && no s2.c10) || (s2.c8 && s2.c9 && no s2.c10)) ]
+[ s0.c10 <=> ((no s2.c9 && no s2.c10 && s2.c11) || (no s2.c9 && s2.c10 && s2.c11) || (s2.c9 && no s2.c10 && no s2.c11) || (s2.c9 && s2.c10 && no s2.c11)) ]
+[ s0.c11 <=> ((no s2.c10 && no s2.c11 && s2.c12) || (no s2.c10 && s2.c11 && s2.c12) || (s2.c10 && no s2.c11 && no s2.c12) || (s2.c10 && s2.c11 && no s2.c12)) ]
+[ s0.c12 <=> ((no s2.c11 && no s2.c12 && s2.c13) || (no s2.c11 && s2.c12 && s2.c13) || (s2.c11 && no s2.c12 && no s2.c13) || (s2.c11 && s2.c12 && no s2.c13)) ]
+[ s0.c13 <=> ((no s2.c12 && no s2.c13 && s2.c14) || (no s2.c12 && s2.c13 && s2.c14) || (s2.c12 && no s2.c13 && no s2.c14) || (s2.c12 && s2.c13 && no s2.c14)) ]
+[ s0.c14 <=> ((no s2.c13 && no s2.c14 && s2.c0) || (no s2.c13 && s2.c14 && s2.c0) || (s2.c13 && no s2.c14 && no s2.c0) || (s2.c13 && s2.c14 && no s2.c0)) ]

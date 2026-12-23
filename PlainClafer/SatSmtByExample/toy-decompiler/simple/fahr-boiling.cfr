@@ -1,0 +1,10 @@
+//# OPTIONS --minint=-1024 --maxint=1023
+// Ch16 §16.3 fahr_to_celsius.s (boiling): rax = ((arg1 - 32) * 5) / 9, rdx = ((arg1 - 32) * 5) % 9
+Problem
+    arg1 -> integer
+    [ arg1 >= 0 && arg1 <= 220 ]
+    t1 -> integer = arg1 - 32
+    t2 -> integer = t1 * 5
+    rax -> integer = t2 / 9
+    rdx -> integer = t2 % 9
+    [ arg1 = 212 ]

@@ -1,0 +1,66 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 11 idiomatic Clafer: 5 groups of 4 players for 5 weeks using `groups : Group 5`
+// and a single quantified cross-week constraint instead of 25 numbered group-pair clauses.
+abstract Golfer
+  rank -> integer
+p1 : Golfer
+  [ rank = 1 ]
+p2 : Golfer
+  [ rank = 2 ]
+p3 : Golfer
+  [ rank = 3 ]
+p4 : Golfer
+  [ rank = 4 ]
+p5 : Golfer
+  [ rank = 5 ]
+p6 : Golfer
+  [ rank = 6 ]
+p7 : Golfer
+  [ rank = 7 ]
+p8 : Golfer
+  [ rank = 8 ]
+p9 : Golfer
+  [ rank = 9 ]
+p10 : Golfer
+  [ rank = 10 ]
+p11 : Golfer
+  [ rank = 11 ]
+p12 : Golfer
+  [ rank = 12 ]
+p13 : Golfer
+  [ rank = 13 ]
+p14 : Golfer
+  [ rank = 14 ]
+p15 : Golfer
+  [ rank = 15 ]
+p16 : Golfer
+  [ rank = 16 ]
+p17 : Golfer
+  [ rank = 17 ]
+p18 : Golfer
+  [ rank = 18 ]
+p19 : Golfer
+  [ rank = 19 ]
+p20 : Golfer
+  [ rank = 20 ]
+
+abstract Group
+  members -> Golfer 4
+
+abstract Week
+  index -> integer
+  groups : Group 5
+  [ all disj x; y : groups | no (x.members.dref ** y.members.dref) ]
+
+w1 : Week
+  [ index = 0 ]
+w2 : Week
+  [ index = 1 ]
+w3 : Week
+  [ index = 2 ]
+w4 : Week
+  [ index = 3 ]
+w5 : Week
+  [ index = 4 ]
+
+[ all disj a; b : Week | all x : a.groups | all y : b.groups | #(x.members.dref ** y.members.dref) <= 1 ]

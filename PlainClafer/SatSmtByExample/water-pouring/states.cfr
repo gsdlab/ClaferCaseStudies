@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 8.21: maximal pours between 8-, 5-, and 3-pint jugs.
+abstract State
+    a -> integer
+        [ this >= 0 && this <= 8 ]
+    b -> integer
+        [ this >= 0 && this <= 5 ]
+    c -> integer
+        [ this >= 0 && this <= 3 ]
+    successor -> State ?
+    [ a + b + c = 8 ]
+    [ some successor => (
+        (a > 0 && b < 5 && successor.b = (if a + b < 5 then a + b else 5) && successor.a = a + b - successor.b && successor.c = c) ||
+        (a > 0 && c < 3 && successor.c = (if a + c < 3 then a + c else 3) && successor.a = a + c - successor.c && successor.b = b) ||
+        (b > 0 && successor.a = a + b && successor.b = 0 && successor.c = c) ||
+        (b > 0 && c < 3 && successor.c = (if b + c < 3 then b + c else 3) && successor.b = b + c - successor.c && successor.a = a) ||
+        (c > 0 && successor.a = a + c && successor.c = 0 && successor.b = b) ||
+        (c > 0 && b < 5 && successor.b = (if b + c < 5 then b + c else 5) && successor.c = b + c - successor.b && successor.a = a)
+    ) ]
+[ all disj x; y : State | x.a != y.a || x.b != y.b || x.c != y.c ]

@@ -1,0 +1,82 @@
+//# OPTIONS --import=design.cfr
+// Name each required target, avoiding a separate assignment of target identities.
+trial1 : Trial
+  [ objectMass = 1 ]
+trial2 : Trial
+  [ objectMass = 2 ]
+trial3 : Trial
+  [ objectMass = 3 ]
+trial4 : Trial
+  [ objectMass = 4 ]
+trial5 : Trial
+  [ objectMass = 5 ]
+trial6 : Trial
+  [ objectMass = 6 ]
+trial7 : Trial
+  [ objectMass = 7 ]
+trial8 : Trial
+  [ objectMass = 8 ]
+trial9 : Trial
+  [ objectMass = 9 ]
+trial10 : Trial
+  [ objectMass = 10 ]
+trial11 : Trial
+  [ objectMass = 11 ]
+trial12 : Trial
+  [ objectMass = 12 ]
+trial13 : Trial
+  [ objectMass = 13 ]
+trial14 : Trial
+  [ objectMass = 14 ]
+trial15 : Trial
+  [ objectMass = 15 ]
+trial16 : Trial
+  [ objectMass = 16 ]
+trial17 : Trial
+  [ objectMass = 17 ]
+trial18 : Trial
+  [ objectMass = 18 ]
+trial19 : Trial
+  [ objectMass = 19 ]
+trial20 : Trial
+  [ objectMass = 20 ]
+trial21 : Trial
+  [ objectMass = 21 ]
+trial22 : Trial
+  [ objectMass = 22 ]
+trial23 : Trial
+  [ objectMass = 23 ]
+trial24 : Trial
+  [ objectMass = 24 ]
+trial25 : Trial
+  [ objectMass = 25 ]
+trial26 : Trial
+  [ objectMass = 26 ]
+trial27 : Trial
+  [ objectMass = 27 ]
+trial28 : Trial
+  [ objectMass = 28 ]
+trial29 : Trial
+  [ objectMass = 29 ]
+trial30 : Trial
+  [ objectMass = 30 ]
+trial31 : Trial
+  [ objectMass = 31 ]
+trial32 : Trial
+  [ objectMass = 32 ]
+trial33 : Trial
+  [ objectMass = 33 ]
+trial34 : Trial
+  [ objectMass = 34 ]
+trial35 : Trial
+  [ objectMass = 35 ]
+trial36 : Trial
+  [ objectMass = 36 ]
+trial37 : Trial
+  [ objectMass = 37 ]
+trial38 : Trial
+  [ objectMass = 38 ]
+trial39 : Trial
+  [ objectMass = 39 ]
+trial40 : Trial
+  [ objectMass = 40 ]

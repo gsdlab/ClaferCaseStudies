@@ -1,0 +1,42 @@
+// SSBE 22.7.2 idiomatic Clafer: 4x4 domino exact cover via `one (...)` per cell (36 solutions).
+opt Tiling
+  p0
+  p1
+  p2
+  p3
+  p4
+  p5
+  p6
+  p7
+  p8
+  p9
+  p10
+  p11
+  p12
+  p13
+  p14
+  p15
+  p16
+  p17
+  p18
+  p19
+  p20
+  p21
+  p22
+  p23
+  [ one (p0 ++ p12) ]
+  [ one (p1 ++ p12 ++ p13) ]
+  [ one (p2 ++ p13 ++ p14) ]
+  [ one (p3 ++ p14) ]
+  [ one (p0 ++ p4 ++ p15) ]
+  [ one (p1 ++ p5 ++ p15 ++ p16) ]
+  [ one (p2 ++ p6 ++ p16 ++ p17) ]
+  [ one (p3 ++ p7 ++ p17) ]
+  [ one (p4 ++ p8 ++ p18) ]
+  [ one (p5 ++ p9 ++ p18 ++ p19) ]
+  [ one (p6 ++ p10 ++ p19 ++ p20) ]
+  [ one (p7 ++ p11 ++ p20) ]
+  [ one (p8 ++ p21) ]
+  [ one (p9 ++ p21 ++ p22) ]
+  [ one (p10 ++ p22 ++ p23) ]
+  [ one (p11 ++ p23) ]

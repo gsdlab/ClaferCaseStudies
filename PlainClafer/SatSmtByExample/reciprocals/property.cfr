@@ -1,0 +1,3 @@
+//# OPTIONS --import=positive.cfr
+// Positive x,y make both divisions defined.
+assert [ (1 / x) + (1 / y) = 4 ]

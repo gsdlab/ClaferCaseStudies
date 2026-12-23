@@ -1,0 +1,1046 @@
+//# OPTIONS --minint=0 --maxint=34
+r0
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r1
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r2
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r3
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r4
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r5
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r6
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r7
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r8
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r9
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r10
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r11
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r12
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r13
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r14
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r15
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r16
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r17
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r18
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r19
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r20
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r21
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r22
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r23
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r24
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r25
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r26
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r27
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r28
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r29
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r30
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+r31
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  ch4 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3 ++ ch4) ]
+[ (r0.b0 && no r1.b0) || (no r0.b0 && r1.b0) || (r0.b1 && no r1.b1) || (no r0.b1 && r1.b1) || (r0.b2 && no r1.b2) || (no r0.b2 && r1.b2) || (r0.b3 && no r1.b3) || (no r0.b3 && r1.b3) || (r0.b4 && no r1.b4) || (no r0.b4 && r1.b4) ]
+[ (r0.b0 && no r2.b0) || (no r0.b0 && r2.b0) || (r0.b1 && no r2.b1) || (no r0.b1 && r2.b1) || (r0.b2 && no r2.b2) || (no r0.b2 && r2.b2) || (r0.b3 && no r2.b3) || (no r0.b3 && r2.b3) || (r0.b4 && no r2.b4) || (no r0.b4 && r2.b4) ]
+[ (r0.b0 && no r3.b0) || (no r0.b0 && r3.b0) || (r0.b1 && no r3.b1) || (no r0.b1 && r3.b1) || (r0.b2 && no r3.b2) || (no r0.b2 && r3.b2) || (r0.b3 && no r3.b3) || (no r0.b3 && r3.b3) || (r0.b4 && no r3.b4) || (no r0.b4 && r3.b4) ]
+[ (r0.b0 && no r4.b0) || (no r0.b0 && r4.b0) || (r0.b1 && no r4.b1) || (no r0.b1 && r4.b1) || (r0.b2 && no r4.b2) || (no r0.b2 && r4.b2) || (r0.b3 && no r4.b3) || (no r0.b3 && r4.b3) || (r0.b4 && no r4.b4) || (no r0.b4 && r4.b4) ]
+[ (r0.b0 && no r5.b0) || (no r0.b0 && r5.b0) || (r0.b1 && no r5.b1) || (no r0.b1 && r5.b1) || (r0.b2 && no r5.b2) || (no r0.b2 && r5.b2) || (r0.b3 && no r5.b3) || (no r0.b3 && r5.b3) || (r0.b4 && no r5.b4) || (no r0.b4 && r5.b4) ]
+[ (r0.b0 && no r6.b0) || (no r0.b0 && r6.b0) || (r0.b1 && no r6.b1) || (no r0.b1 && r6.b1) || (r0.b2 && no r6.b2) || (no r0.b2 && r6.b2) || (r0.b3 && no r6.b3) || (no r0.b3 && r6.b3) || (r0.b4 && no r6.b4) || (no r0.b4 && r6.b4) ]
+[ (r0.b0 && no r7.b0) || (no r0.b0 && r7.b0) || (r0.b1 && no r7.b1) || (no r0.b1 && r7.b1) || (r0.b2 && no r7.b2) || (no r0.b2 && r7.b2) || (r0.b3 && no r7.b3) || (no r0.b3 && r7.b3) || (r0.b4 && no r7.b4) || (no r0.b4 && r7.b4) ]
+[ (r0.b0 && no r8.b0) || (no r0.b0 && r8.b0) || (r0.b1 && no r8.b1) || (no r0.b1 && r8.b1) || (r0.b2 && no r8.b2) || (no r0.b2 && r8.b2) || (r0.b3 && no r8.b3) || (no r0.b3 && r8.b3) || (r0.b4 && no r8.b4) || (no r0.b4 && r8.b4) ]
+[ (r0.b0 && no r9.b0) || (no r0.b0 && r9.b0) || (r0.b1 && no r9.b1) || (no r0.b1 && r9.b1) || (r0.b2 && no r9.b2) || (no r0.b2 && r9.b2) || (r0.b3 && no r9.b3) || (no r0.b3 && r9.b3) || (r0.b4 && no r9.b4) || (no r0.b4 && r9.b4) ]
+[ (r0.b0 && no r10.b0) || (no r0.b0 && r10.b0) || (r0.b1 && no r10.b1) || (no r0.b1 && r10.b1) || (r0.b2 && no r10.b2) || (no r0.b2 && r10.b2) || (r0.b3 && no r10.b3) || (no r0.b3 && r10.b3) || (r0.b4 && no r10.b4) || (no r0.b4 && r10.b4) ]
+[ (r0.b0 && no r11.b0) || (no r0.b0 && r11.b0) || (r0.b1 && no r11.b1) || (no r0.b1 && r11.b1) || (r0.b2 && no r11.b2) || (no r0.b2 && r11.b2) || (r0.b3 && no r11.b3) || (no r0.b3 && r11.b3) || (r0.b4 && no r11.b4) || (no r0.b4 && r11.b4) ]
+[ (r0.b0 && no r12.b0) || (no r0.b0 && r12.b0) || (r0.b1 && no r12.b1) || (no r0.b1 && r12.b1) || (r0.b2 && no r12.b2) || (no r0.b2 && r12.b2) || (r0.b3 && no r12.b3) || (no r0.b3 && r12.b3) || (r0.b4 && no r12.b4) || (no r0.b4 && r12.b4) ]
+[ (r0.b0 && no r13.b0) || (no r0.b0 && r13.b0) || (r0.b1 && no r13.b1) || (no r0.b1 && r13.b1) || (r0.b2 && no r13.b2) || (no r0.b2 && r13.b2) || (r0.b3 && no r13.b3) || (no r0.b3 && r13.b3) || (r0.b4 && no r13.b4) || (no r0.b4 && r13.b4) ]
+[ (r0.b0 && no r14.b0) || (no r0.b0 && r14.b0) || (r0.b1 && no r14.b1) || (no r0.b1 && r14.b1) || (r0.b2 && no r14.b2) || (no r0.b2 && r14.b2) || (r0.b3 && no r14.b3) || (no r0.b3 && r14.b3) || (r0.b4 && no r14.b4) || (no r0.b4 && r14.b4) ]
+[ (r0.b0 && no r15.b0) || (no r0.b0 && r15.b0) || (r0.b1 && no r15.b1) || (no r0.b1 && r15.b1) || (r0.b2 && no r15.b2) || (no r0.b2 && r15.b2) || (r0.b3 && no r15.b3) || (no r0.b3 && r15.b3) || (r0.b4 && no r15.b4) || (no r0.b4 && r15.b4) ]
+[ (r0.b0 && no r16.b0) || (no r0.b0 && r16.b0) || (r0.b1 && no r16.b1) || (no r0.b1 && r16.b1) || (r0.b2 && no r16.b2) || (no r0.b2 && r16.b2) || (r0.b3 && no r16.b3) || (no r0.b3 && r16.b3) || (r0.b4 && no r16.b4) || (no r0.b4 && r16.b4) ]
+[ (r0.b0 && no r17.b0) || (no r0.b0 && r17.b0) || (r0.b1 && no r17.b1) || (no r0.b1 && r17.b1) || (r0.b2 && no r17.b2) || (no r0.b2 && r17.b2) || (r0.b3 && no r17.b3) || (no r0.b3 && r17.b3) || (r0.b4 && no r17.b4) || (no r0.b4 && r17.b4) ]
+[ (r0.b0 && no r18.b0) || (no r0.b0 && r18.b0) || (r0.b1 && no r18.b1) || (no r0.b1 && r18.b1) || (r0.b2 && no r18.b2) || (no r0.b2 && r18.b2) || (r0.b3 && no r18.b3) || (no r0.b3 && r18.b3) || (r0.b4 && no r18.b4) || (no r0.b4 && r18.b4) ]
+[ (r0.b0 && no r19.b0) || (no r0.b0 && r19.b0) || (r0.b1 && no r19.b1) || (no r0.b1 && r19.b1) || (r0.b2 && no r19.b2) || (no r0.b2 && r19.b2) || (r0.b3 && no r19.b3) || (no r0.b3 && r19.b3) || (r0.b4 && no r19.b4) || (no r0.b4 && r19.b4) ]
+[ (r0.b0 && no r20.b0) || (no r0.b0 && r20.b0) || (r0.b1 && no r20.b1) || (no r0.b1 && r20.b1) || (r0.b2 && no r20.b2) || (no r0.b2 && r20.b2) || (r0.b3 && no r20.b3) || (no r0.b3 && r20.b3) || (r0.b4 && no r20.b4) || (no r0.b4 && r20.b4) ]
+[ (r0.b0 && no r21.b0) || (no r0.b0 && r21.b0) || (r0.b1 && no r21.b1) || (no r0.b1 && r21.b1) || (r0.b2 && no r21.b2) || (no r0.b2 && r21.b2) || (r0.b3 && no r21.b3) || (no r0.b3 && r21.b3) || (r0.b4 && no r21.b4) || (no r0.b4 && r21.b4) ]
+[ (r0.b0 && no r22.b0) || (no r0.b0 && r22.b0) || (r0.b1 && no r22.b1) || (no r0.b1 && r22.b1) || (r0.b2 && no r22.b2) || (no r0.b2 && r22.b2) || (r0.b3 && no r22.b3) || (no r0.b3 && r22.b3) || (r0.b4 && no r22.b4) || (no r0.b4 && r22.b4) ]
+[ (r0.b0 && no r23.b0) || (no r0.b0 && r23.b0) || (r0.b1 && no r23.b1) || (no r0.b1 && r23.b1) || (r0.b2 && no r23.b2) || (no r0.b2 && r23.b2) || (r0.b3 && no r23.b3) || (no r0.b3 && r23.b3) || (r0.b4 && no r23.b4) || (no r0.b4 && r23.b4) ]
+[ (r0.b0 && no r24.b0) || (no r0.b0 && r24.b0) || (r0.b1 && no r24.b1) || (no r0.b1 && r24.b1) || (r0.b2 && no r24.b2) || (no r0.b2 && r24.b2) || (r0.b3 && no r24.b3) || (no r0.b3 && r24.b3) || (r0.b4 && no r24.b4) || (no r0.b4 && r24.b4) ]
+[ (r0.b0 && no r25.b0) || (no r0.b0 && r25.b0) || (r0.b1 && no r25.b1) || (no r0.b1 && r25.b1) || (r0.b2 && no r25.b2) || (no r0.b2 && r25.b2) || (r0.b3 && no r25.b3) || (no r0.b3 && r25.b3) || (r0.b4 && no r25.b4) || (no r0.b4 && r25.b4) ]
+[ (r0.b0 && no r26.b0) || (no r0.b0 && r26.b0) || (r0.b1 && no r26.b1) || (no r0.b1 && r26.b1) || (r0.b2 && no r26.b2) || (no r0.b2 && r26.b2) || (r0.b3 && no r26.b3) || (no r0.b3 && r26.b3) || (r0.b4 && no r26.b4) || (no r0.b4 && r26.b4) ]
+[ (r0.b0 && no r27.b0) || (no r0.b0 && r27.b0) || (r0.b1 && no r27.b1) || (no r0.b1 && r27.b1) || (r0.b2 && no r27.b2) || (no r0.b2 && r27.b2) || (r0.b3 && no r27.b3) || (no r0.b3 && r27.b3) || (r0.b4 && no r27.b4) || (no r0.b4 && r27.b4) ]
+[ (r0.b0 && no r28.b0) || (no r0.b0 && r28.b0) || (r0.b1 && no r28.b1) || (no r0.b1 && r28.b1) || (r0.b2 && no r28.b2) || (no r0.b2 && r28.b2) || (r0.b3 && no r28.b3) || (no r0.b3 && r28.b3) || (r0.b4 && no r28.b4) || (no r0.b4 && r28.b4) ]
+[ (r0.b0 && no r29.b0) || (no r0.b0 && r29.b0) || (r0.b1 && no r29.b1) || (no r0.b1 && r29.b1) || (r0.b2 && no r29.b2) || (no r0.b2 && r29.b2) || (r0.b3 && no r29.b3) || (no r0.b3 && r29.b3) || (r0.b4 && no r29.b4) || (no r0.b4 && r29.b4) ]
+[ (r0.b0 && no r30.b0) || (no r0.b0 && r30.b0) || (r0.b1 && no r30.b1) || (no r0.b1 && r30.b1) || (r0.b2 && no r30.b2) || (no r0.b2 && r30.b2) || (r0.b3 && no r30.b3) || (no r0.b3 && r30.b3) || (r0.b4 && no r30.b4) || (no r0.b4 && r30.b4) ]
+[ (r0.b0 && no r31.b0) || (no r0.b0 && r31.b0) || (r0.b1 && no r31.b1) || (no r0.b1 && r31.b1) || (r0.b2 && no r31.b2) || (no r0.b2 && r31.b2) || (r0.b3 && no r31.b3) || (no r0.b3 && r31.b3) || (r0.b4 && no r31.b4) || (no r0.b4 && r31.b4) ]
+[ (r1.b0 && no r2.b0) || (no r1.b0 && r2.b0) || (r1.b1 && no r2.b1) || (no r1.b1 && r2.b1) || (r1.b2 && no r2.b2) || (no r1.b2 && r2.b2) || (r1.b3 && no r2.b3) || (no r1.b3 && r2.b3) || (r1.b4 && no r2.b4) || (no r1.b4 && r2.b4) ]
+[ (r1.b0 && no r3.b0) || (no r1.b0 && r3.b0) || (r1.b1 && no r3.b1) || (no r1.b1 && r3.b1) || (r1.b2 && no r3.b2) || (no r1.b2 && r3.b2) || (r1.b3 && no r3.b3) || (no r1.b3 && r3.b3) || (r1.b4 && no r3.b4) || (no r1.b4 && r3.b4) ]
+[ (r1.b0 && no r4.b0) || (no r1.b0 && r4.b0) || (r1.b1 && no r4.b1) || (no r1.b1 && r4.b1) || (r1.b2 && no r4.b2) || (no r1.b2 && r4.b2) || (r1.b3 && no r4.b3) || (no r1.b3 && r4.b3) || (r1.b4 && no r4.b4) || (no r1.b4 && r4.b4) ]
+[ (r1.b0 && no r5.b0) || (no r1.b0 && r5.b0) || (r1.b1 && no r5.b1) || (no r1.b1 && r5.b1) || (r1.b2 && no r5.b2) || (no r1.b2 && r5.b2) || (r1.b3 && no r5.b3) || (no r1.b3 && r5.b3) || (r1.b4 && no r5.b4) || (no r1.b4 && r5.b4) ]
+[ (r1.b0 && no r6.b0) || (no r1.b0 && r6.b0) || (r1.b1 && no r6.b1) || (no r1.b1 && r6.b1) || (r1.b2 && no r6.b2) || (no r1.b2 && r6.b2) || (r1.b3 && no r6.b3) || (no r1.b3 && r6.b3) || (r1.b4 && no r6.b4) || (no r1.b4 && r6.b4) ]
+[ (r1.b0 && no r7.b0) || (no r1.b0 && r7.b0) || (r1.b1 && no r7.b1) || (no r1.b1 && r7.b1) || (r1.b2 && no r7.b2) || (no r1.b2 && r7.b2) || (r1.b3 && no r7.b3) || (no r1.b3 && r7.b3) || (r1.b4 && no r7.b4) || (no r1.b4 && r7.b4) ]
+[ (r1.b0 && no r8.b0) || (no r1.b0 && r8.b0) || (r1.b1 && no r8.b1) || (no r1.b1 && r8.b1) || (r1.b2 && no r8.b2) || (no r1.b2 && r8.b2) || (r1.b3 && no r8.b3) || (no r1.b3 && r8.b3) || (r1.b4 && no r8.b4) || (no r1.b4 && r8.b4) ]
+[ (r1.b0 && no r9.b0) || (no r1.b0 && r9.b0) || (r1.b1 && no r9.b1) || (no r1.b1 && r9.b1) || (r1.b2 && no r9.b2) || (no r1.b2 && r9.b2) || (r1.b3 && no r9.b3) || (no r1.b3 && r9.b3) || (r1.b4 && no r9.b4) || (no r1.b4 && r9.b4) ]
+[ (r1.b0 && no r10.b0) || (no r1.b0 && r10.b0) || (r1.b1 && no r10.b1) || (no r1.b1 && r10.b1) || (r1.b2 && no r10.b2) || (no r1.b2 && r10.b2) || (r1.b3 && no r10.b3) || (no r1.b3 && r10.b3) || (r1.b4 && no r10.b4) || (no r1.b4 && r10.b4) ]
+[ (r1.b0 && no r11.b0) || (no r1.b0 && r11.b0) || (r1.b1 && no r11.b1) || (no r1.b1 && r11.b1) || (r1.b2 && no r11.b2) || (no r1.b2 && r11.b2) || (r1.b3 && no r11.b3) || (no r1.b3 && r11.b3) || (r1.b4 && no r11.b4) || (no r1.b4 && r11.b4) ]
+[ (r1.b0 && no r12.b0) || (no r1.b0 && r12.b0) || (r1.b1 && no r12.b1) || (no r1.b1 && r12.b1) || (r1.b2 && no r12.b2) || (no r1.b2 && r12.b2) || (r1.b3 && no r12.b3) || (no r1.b3 && r12.b3) || (r1.b4 && no r12.b4) || (no r1.b4 && r12.b4) ]
+[ (r1.b0 && no r13.b0) || (no r1.b0 && r13.b0) || (r1.b1 && no r13.b1) || (no r1.b1 && r13.b1) || (r1.b2 && no r13.b2) || (no r1.b2 && r13.b2) || (r1.b3 && no r13.b3) || (no r1.b3 && r13.b3) || (r1.b4 && no r13.b4) || (no r1.b4 && r13.b4) ]
+[ (r1.b0 && no r14.b0) || (no r1.b0 && r14.b0) || (r1.b1 && no r14.b1) || (no r1.b1 && r14.b1) || (r1.b2 && no r14.b2) || (no r1.b2 && r14.b2) || (r1.b3 && no r14.b3) || (no r1.b3 && r14.b3) || (r1.b4 && no r14.b4) || (no r1.b4 && r14.b4) ]
+[ (r1.b0 && no r15.b0) || (no r1.b0 && r15.b0) || (r1.b1 && no r15.b1) || (no r1.b1 && r15.b1) || (r1.b2 && no r15.b2) || (no r1.b2 && r15.b2) || (r1.b3 && no r15.b3) || (no r1.b3 && r15.b3) || (r1.b4 && no r15.b4) || (no r1.b4 && r15.b4) ]
+[ (r1.b0 && no r16.b0) || (no r1.b0 && r16.b0) || (r1.b1 && no r16.b1) || (no r1.b1 && r16.b1) || (r1.b2 && no r16.b2) || (no r1.b2 && r16.b2) || (r1.b3 && no r16.b3) || (no r1.b3 && r16.b3) || (r1.b4 && no r16.b4) || (no r1.b4 && r16.b4) ]
+[ (r1.b0 && no r17.b0) || (no r1.b0 && r17.b0) || (r1.b1 && no r17.b1) || (no r1.b1 && r17.b1) || (r1.b2 && no r17.b2) || (no r1.b2 && r17.b2) || (r1.b3 && no r17.b3) || (no r1.b3 && r17.b3) || (r1.b4 && no r17.b4) || (no r1.b4 && r17.b4) ]
+[ (r1.b0 && no r18.b0) || (no r1.b0 && r18.b0) || (r1.b1 && no r18.b1) || (no r1.b1 && r18.b1) || (r1.b2 && no r18.b2) || (no r1.b2 && r18.b2) || (r1.b3 && no r18.b3) || (no r1.b3 && r18.b3) || (r1.b4 && no r18.b4) || (no r1.b4 && r18.b4) ]
+[ (r1.b0 && no r19.b0) || (no r1.b0 && r19.b0) || (r1.b1 && no r19.b1) || (no r1.b1 && r19.b1) || (r1.b2 && no r19.b2) || (no r1.b2 && r19.b2) || (r1.b3 && no r19.b3) || (no r1.b3 && r19.b3) || (r1.b4 && no r19.b4) || (no r1.b4 && r19.b4) ]
+[ (r1.b0 && no r20.b0) || (no r1.b0 && r20.b0) || (r1.b1 && no r20.b1) || (no r1.b1 && r20.b1) || (r1.b2 && no r20.b2) || (no r1.b2 && r20.b2) || (r1.b3 && no r20.b3) || (no r1.b3 && r20.b3) || (r1.b4 && no r20.b4) || (no r1.b4 && r20.b4) ]
+[ (r1.b0 && no r21.b0) || (no r1.b0 && r21.b0) || (r1.b1 && no r21.b1) || (no r1.b1 && r21.b1) || (r1.b2 && no r21.b2) || (no r1.b2 && r21.b2) || (r1.b3 && no r21.b3) || (no r1.b3 && r21.b3) || (r1.b4 && no r21.b4) || (no r1.b4 && r21.b4) ]
+[ (r1.b0 && no r22.b0) || (no r1.b0 && r22.b0) || (r1.b1 && no r22.b1) || (no r1.b1 && r22.b1) || (r1.b2 && no r22.b2) || (no r1.b2 && r22.b2) || (r1.b3 && no r22.b3) || (no r1.b3 && r22.b3) || (r1.b4 && no r22.b4) || (no r1.b4 && r22.b4) ]
+[ (r1.b0 && no r23.b0) || (no r1.b0 && r23.b0) || (r1.b1 && no r23.b1) || (no r1.b1 && r23.b1) || (r1.b2 && no r23.b2) || (no r1.b2 && r23.b2) || (r1.b3 && no r23.b3) || (no r1.b3 && r23.b3) || (r1.b4 && no r23.b4) || (no r1.b4 && r23.b4) ]
+[ (r1.b0 && no r24.b0) || (no r1.b0 && r24.b0) || (r1.b1 && no r24.b1) || (no r1.b1 && r24.b1) || (r1.b2 && no r24.b2) || (no r1.b2 && r24.b2) || (r1.b3 && no r24.b3) || (no r1.b3 && r24.b3) || (r1.b4 && no r24.b4) || (no r1.b4 && r24.b4) ]
+[ (r1.b0 && no r25.b0) || (no r1.b0 && r25.b0) || (r1.b1 && no r25.b1) || (no r1.b1 && r25.b1) || (r1.b2 && no r25.b2) || (no r1.b2 && r25.b2) || (r1.b3 && no r25.b3) || (no r1.b3 && r25.b3) || (r1.b4 && no r25.b4) || (no r1.b4 && r25.b4) ]
+[ (r1.b0 && no r26.b0) || (no r1.b0 && r26.b0) || (r1.b1 && no r26.b1) || (no r1.b1 && r26.b1) || (r1.b2 && no r26.b2) || (no r1.b2 && r26.b2) || (r1.b3 && no r26.b3) || (no r1.b3 && r26.b3) || (r1.b4 && no r26.b4) || (no r1.b4 && r26.b4) ]
+[ (r1.b0 && no r27.b0) || (no r1.b0 && r27.b0) || (r1.b1 && no r27.b1) || (no r1.b1 && r27.b1) || (r1.b2 && no r27.b2) || (no r1.b2 && r27.b2) || (r1.b3 && no r27.b3) || (no r1.b3 && r27.b3) || (r1.b4 && no r27.b4) || (no r1.b4 && r27.b4) ]
+[ (r1.b0 && no r28.b0) || (no r1.b0 && r28.b0) || (r1.b1 && no r28.b1) || (no r1.b1 && r28.b1) || (r1.b2 && no r28.b2) || (no r1.b2 && r28.b2) || (r1.b3 && no r28.b3) || (no r1.b3 && r28.b3) || (r1.b4 && no r28.b4) || (no r1.b4 && r28.b4) ]
+[ (r1.b0 && no r29.b0) || (no r1.b0 && r29.b0) || (r1.b1 && no r29.b1) || (no r1.b1 && r29.b1) || (r1.b2 && no r29.b2) || (no r1.b2 && r29.b2) || (r1.b3 && no r29.b3) || (no r1.b3 && r29.b3) || (r1.b4 && no r29.b4) || (no r1.b4 && r29.b4) ]
+[ (r1.b0 && no r30.b0) || (no r1.b0 && r30.b0) || (r1.b1 && no r30.b1) || (no r1.b1 && r30.b1) || (r1.b2 && no r30.b2) || (no r1.b2 && r30.b2) || (r1.b3 && no r30.b3) || (no r1.b3 && r30.b3) || (r1.b4 && no r30.b4) || (no r1.b4 && r30.b4) ]
+[ (r1.b0 && no r31.b0) || (no r1.b0 && r31.b0) || (r1.b1 && no r31.b1) || (no r1.b1 && r31.b1) || (r1.b2 && no r31.b2) || (no r1.b2 && r31.b2) || (r1.b3 && no r31.b3) || (no r1.b3 && r31.b3) || (r1.b4 && no r31.b4) || (no r1.b4 && r31.b4) ]
+[ (r2.b0 && no r3.b0) || (no r2.b0 && r3.b0) || (r2.b1 && no r3.b1) || (no r2.b1 && r3.b1) || (r2.b2 && no r3.b2) || (no r2.b2 && r3.b2) || (r2.b3 && no r3.b3) || (no r2.b3 && r3.b3) || (r2.b4 && no r3.b4) || (no r2.b4 && r3.b4) ]
+[ (r2.b0 && no r4.b0) || (no r2.b0 && r4.b0) || (r2.b1 && no r4.b1) || (no r2.b1 && r4.b1) || (r2.b2 && no r4.b2) || (no r2.b2 && r4.b2) || (r2.b3 && no r4.b3) || (no r2.b3 && r4.b3) || (r2.b4 && no r4.b4) || (no r2.b4 && r4.b4) ]
+[ (r2.b0 && no r5.b0) || (no r2.b0 && r5.b0) || (r2.b1 && no r5.b1) || (no r2.b1 && r5.b1) || (r2.b2 && no r5.b2) || (no r2.b2 && r5.b2) || (r2.b3 && no r5.b3) || (no r2.b3 && r5.b3) || (r2.b4 && no r5.b4) || (no r2.b4 && r5.b4) ]
+[ (r2.b0 && no r6.b0) || (no r2.b0 && r6.b0) || (r2.b1 && no r6.b1) || (no r2.b1 && r6.b1) || (r2.b2 && no r6.b2) || (no r2.b2 && r6.b2) || (r2.b3 && no r6.b3) || (no r2.b3 && r6.b3) || (r2.b4 && no r6.b4) || (no r2.b4 && r6.b4) ]
+[ (r2.b0 && no r7.b0) || (no r2.b0 && r7.b0) || (r2.b1 && no r7.b1) || (no r2.b1 && r7.b1) || (r2.b2 && no r7.b2) || (no r2.b2 && r7.b2) || (r2.b3 && no r7.b3) || (no r2.b3 && r7.b3) || (r2.b4 && no r7.b4) || (no r2.b4 && r7.b4) ]
+[ (r2.b0 && no r8.b0) || (no r2.b0 && r8.b0) || (r2.b1 && no r8.b1) || (no r2.b1 && r8.b1) || (r2.b2 && no r8.b2) || (no r2.b2 && r8.b2) || (r2.b3 && no r8.b3) || (no r2.b3 && r8.b3) || (r2.b4 && no r8.b4) || (no r2.b4 && r8.b4) ]
+[ (r2.b0 && no r9.b0) || (no r2.b0 && r9.b0) || (r2.b1 && no r9.b1) || (no r2.b1 && r9.b1) || (r2.b2 && no r9.b2) || (no r2.b2 && r9.b2) || (r2.b3 && no r9.b3) || (no r2.b3 && r9.b3) || (r2.b4 && no r9.b4) || (no r2.b4 && r9.b4) ]
+[ (r2.b0 && no r10.b0) || (no r2.b0 && r10.b0) || (r2.b1 && no r10.b1) || (no r2.b1 && r10.b1) || (r2.b2 && no r10.b2) || (no r2.b2 && r10.b2) || (r2.b3 && no r10.b3) || (no r2.b3 && r10.b3) || (r2.b4 && no r10.b4) || (no r2.b4 && r10.b4) ]
+[ (r2.b0 && no r11.b0) || (no r2.b0 && r11.b0) || (r2.b1 && no r11.b1) || (no r2.b1 && r11.b1) || (r2.b2 && no r11.b2) || (no r2.b2 && r11.b2) || (r2.b3 && no r11.b3) || (no r2.b3 && r11.b3) || (r2.b4 && no r11.b4) || (no r2.b4 && r11.b4) ]
+[ (r2.b0 && no r12.b0) || (no r2.b0 && r12.b0) || (r2.b1 && no r12.b1) || (no r2.b1 && r12.b1) || (r2.b2 && no r12.b2) || (no r2.b2 && r12.b2) || (r2.b3 && no r12.b3) || (no r2.b3 && r12.b3) || (r2.b4 && no r12.b4) || (no r2.b4 && r12.b4) ]
+[ (r2.b0 && no r13.b0) || (no r2.b0 && r13.b0) || (r2.b1 && no r13.b1) || (no r2.b1 && r13.b1) || (r2.b2 && no r13.b2) || (no r2.b2 && r13.b2) || (r2.b3 && no r13.b3) || (no r2.b3 && r13.b3) || (r2.b4 && no r13.b4) || (no r2.b4 && r13.b4) ]
+[ (r2.b0 && no r14.b0) || (no r2.b0 && r14.b0) || (r2.b1 && no r14.b1) || (no r2.b1 && r14.b1) || (r2.b2 && no r14.b2) || (no r2.b2 && r14.b2) || (r2.b3 && no r14.b3) || (no r2.b3 && r14.b3) || (r2.b4 && no r14.b4) || (no r2.b4 && r14.b4) ]
+[ (r2.b0 && no r15.b0) || (no r2.b0 && r15.b0) || (r2.b1 && no r15.b1) || (no r2.b1 && r15.b1) || (r2.b2 && no r15.b2) || (no r2.b2 && r15.b2) || (r2.b3 && no r15.b3) || (no r2.b3 && r15.b3) || (r2.b4 && no r15.b4) || (no r2.b4 && r15.b4) ]
+[ (r2.b0 && no r16.b0) || (no r2.b0 && r16.b0) || (r2.b1 && no r16.b1) || (no r2.b1 && r16.b1) || (r2.b2 && no r16.b2) || (no r2.b2 && r16.b2) || (r2.b3 && no r16.b3) || (no r2.b3 && r16.b3) || (r2.b4 && no r16.b4) || (no r2.b4 && r16.b4) ]
+[ (r2.b0 && no r17.b0) || (no r2.b0 && r17.b0) || (r2.b1 && no r17.b1) || (no r2.b1 && r17.b1) || (r2.b2 && no r17.b2) || (no r2.b2 && r17.b2) || (r2.b3 && no r17.b3) || (no r2.b3 && r17.b3) || (r2.b4 && no r17.b4) || (no r2.b4 && r17.b4) ]
+[ (r2.b0 && no r18.b0) || (no r2.b0 && r18.b0) || (r2.b1 && no r18.b1) || (no r2.b1 && r18.b1) || (r2.b2 && no r18.b2) || (no r2.b2 && r18.b2) || (r2.b3 && no r18.b3) || (no r2.b3 && r18.b3) || (r2.b4 && no r18.b4) || (no r2.b4 && r18.b4) ]
+[ (r2.b0 && no r19.b0) || (no r2.b0 && r19.b0) || (r2.b1 && no r19.b1) || (no r2.b1 && r19.b1) || (r2.b2 && no r19.b2) || (no r2.b2 && r19.b2) || (r2.b3 && no r19.b3) || (no r2.b3 && r19.b3) || (r2.b4 && no r19.b4) || (no r2.b4 && r19.b4) ]
+[ (r2.b0 && no r20.b0) || (no r2.b0 && r20.b0) || (r2.b1 && no r20.b1) || (no r2.b1 && r20.b1) || (r2.b2 && no r20.b2) || (no r2.b2 && r20.b2) || (r2.b3 && no r20.b3) || (no r2.b3 && r20.b3) || (r2.b4 && no r20.b4) || (no r2.b4 && r20.b4) ]
+[ (r2.b0 && no r21.b0) || (no r2.b0 && r21.b0) || (r2.b1 && no r21.b1) || (no r2.b1 && r21.b1) || (r2.b2 && no r21.b2) || (no r2.b2 && r21.b2) || (r2.b3 && no r21.b3) || (no r2.b3 && r21.b3) || (r2.b4 && no r21.b4) || (no r2.b4 && r21.b4) ]
+[ (r2.b0 && no r22.b0) || (no r2.b0 && r22.b0) || (r2.b1 && no r22.b1) || (no r2.b1 && r22.b1) || (r2.b2 && no r22.b2) || (no r2.b2 && r22.b2) || (r2.b3 && no r22.b3) || (no r2.b3 && r22.b3) || (r2.b4 && no r22.b4) || (no r2.b4 && r22.b4) ]
+[ (r2.b0 && no r23.b0) || (no r2.b0 && r23.b0) || (r2.b1 && no r23.b1) || (no r2.b1 && r23.b1) || (r2.b2 && no r23.b2) || (no r2.b2 && r23.b2) || (r2.b3 && no r23.b3) || (no r2.b3 && r23.b3) || (r2.b4 && no r23.b4) || (no r2.b4 && r23.b4) ]
+[ (r2.b0 && no r24.b0) || (no r2.b0 && r24.b0) || (r2.b1 && no r24.b1) || (no r2.b1 && r24.b1) || (r2.b2 && no r24.b2) || (no r2.b2 && r24.b2) || (r2.b3 && no r24.b3) || (no r2.b3 && r24.b3) || (r2.b4 && no r24.b4) || (no r2.b4 && r24.b4) ]
+[ (r2.b0 && no r25.b0) || (no r2.b0 && r25.b0) || (r2.b1 && no r25.b1) || (no r2.b1 && r25.b1) || (r2.b2 && no r25.b2) || (no r2.b2 && r25.b2) || (r2.b3 && no r25.b3) || (no r2.b3 && r25.b3) || (r2.b4 && no r25.b4) || (no r2.b4 && r25.b4) ]
+[ (r2.b0 && no r26.b0) || (no r2.b0 && r26.b0) || (r2.b1 && no r26.b1) || (no r2.b1 && r26.b1) || (r2.b2 && no r26.b2) || (no r2.b2 && r26.b2) || (r2.b3 && no r26.b3) || (no r2.b3 && r26.b3) || (r2.b4 && no r26.b4) || (no r2.b4 && r26.b4) ]
+[ (r2.b0 && no r27.b0) || (no r2.b0 && r27.b0) || (r2.b1 && no r27.b1) || (no r2.b1 && r27.b1) || (r2.b2 && no r27.b2) || (no r2.b2 && r27.b2) || (r2.b3 && no r27.b3) || (no r2.b3 && r27.b3) || (r2.b4 && no r27.b4) || (no r2.b4 && r27.b4) ]
+[ (r2.b0 && no r28.b0) || (no r2.b0 && r28.b0) || (r2.b1 && no r28.b1) || (no r2.b1 && r28.b1) || (r2.b2 && no r28.b2) || (no r2.b2 && r28.b2) || (r2.b3 && no r28.b3) || (no r2.b3 && r28.b3) || (r2.b4 && no r28.b4) || (no r2.b4 && r28.b4) ]
+[ (r2.b0 && no r29.b0) || (no r2.b0 && r29.b0) || (r2.b1 && no r29.b1) || (no r2.b1 && r29.b1) || (r2.b2 && no r29.b2) || (no r2.b2 && r29.b2) || (r2.b3 && no r29.b3) || (no r2.b3 && r29.b3) || (r2.b4 && no r29.b4) || (no r2.b4 && r29.b4) ]
+[ (r2.b0 && no r30.b0) || (no r2.b0 && r30.b0) || (r2.b1 && no r30.b1) || (no r2.b1 && r30.b1) || (r2.b2 && no r30.b2) || (no r2.b2 && r30.b2) || (r2.b3 && no r30.b3) || (no r2.b3 && r30.b3) || (r2.b4 && no r30.b4) || (no r2.b4 && r30.b4) ]
+[ (r2.b0 && no r31.b0) || (no r2.b0 && r31.b0) || (r2.b1 && no r31.b1) || (no r2.b1 && r31.b1) || (r2.b2 && no r31.b2) || (no r2.b2 && r31.b2) || (r2.b3 && no r31.b3) || (no r2.b3 && r31.b3) || (r2.b4 && no r31.b4) || (no r2.b4 && r31.b4) ]
+[ (r3.b0 && no r4.b0) || (no r3.b0 && r4.b0) || (r3.b1 && no r4.b1) || (no r3.b1 && r4.b1) || (r3.b2 && no r4.b2) || (no r3.b2 && r4.b2) || (r3.b3 && no r4.b3) || (no r3.b3 && r4.b3) || (r3.b4 && no r4.b4) || (no r3.b4 && r4.b4) ]
+[ (r3.b0 && no r5.b0) || (no r3.b0 && r5.b0) || (r3.b1 && no r5.b1) || (no r3.b1 && r5.b1) || (r3.b2 && no r5.b2) || (no r3.b2 && r5.b2) || (r3.b3 && no r5.b3) || (no r3.b3 && r5.b3) || (r3.b4 && no r5.b4) || (no r3.b4 && r5.b4) ]
+[ (r3.b0 && no r6.b0) || (no r3.b0 && r6.b0) || (r3.b1 && no r6.b1) || (no r3.b1 && r6.b1) || (r3.b2 && no r6.b2) || (no r3.b2 && r6.b2) || (r3.b3 && no r6.b3) || (no r3.b3 && r6.b3) || (r3.b4 && no r6.b4) || (no r3.b4 && r6.b4) ]
+[ (r3.b0 && no r7.b0) || (no r3.b0 && r7.b0) || (r3.b1 && no r7.b1) || (no r3.b1 && r7.b1) || (r3.b2 && no r7.b2) || (no r3.b2 && r7.b2) || (r3.b3 && no r7.b3) || (no r3.b3 && r7.b3) || (r3.b4 && no r7.b4) || (no r3.b4 && r7.b4) ]
+[ (r3.b0 && no r8.b0) || (no r3.b0 && r8.b0) || (r3.b1 && no r8.b1) || (no r3.b1 && r8.b1) || (r3.b2 && no r8.b2) || (no r3.b2 && r8.b2) || (r3.b3 && no r8.b3) || (no r3.b3 && r8.b3) || (r3.b4 && no r8.b4) || (no r3.b4 && r8.b4) ]
+[ (r3.b0 && no r9.b0) || (no r3.b0 && r9.b0) || (r3.b1 && no r9.b1) || (no r3.b1 && r9.b1) || (r3.b2 && no r9.b2) || (no r3.b2 && r9.b2) || (r3.b3 && no r9.b3) || (no r3.b3 && r9.b3) || (r3.b4 && no r9.b4) || (no r3.b4 && r9.b4) ]
+[ (r3.b0 && no r10.b0) || (no r3.b0 && r10.b0) || (r3.b1 && no r10.b1) || (no r3.b1 && r10.b1) || (r3.b2 && no r10.b2) || (no r3.b2 && r10.b2) || (r3.b3 && no r10.b3) || (no r3.b3 && r10.b3) || (r3.b4 && no r10.b4) || (no r3.b4 && r10.b4) ]
+[ (r3.b0 && no r11.b0) || (no r3.b0 && r11.b0) || (r3.b1 && no r11.b1) || (no r3.b1 && r11.b1) || (r3.b2 && no r11.b2) || (no r3.b2 && r11.b2) || (r3.b3 && no r11.b3) || (no r3.b3 && r11.b3) || (r3.b4 && no r11.b4) || (no r3.b4 && r11.b4) ]
+[ (r3.b0 && no r12.b0) || (no r3.b0 && r12.b0) || (r3.b1 && no r12.b1) || (no r3.b1 && r12.b1) || (r3.b2 && no r12.b2) || (no r3.b2 && r12.b2) || (r3.b3 && no r12.b3) || (no r3.b3 && r12.b3) || (r3.b4 && no r12.b4) || (no r3.b4 && r12.b4) ]
+[ (r3.b0 && no r13.b0) || (no r3.b0 && r13.b0) || (r3.b1 && no r13.b1) || (no r3.b1 && r13.b1) || (r3.b2 && no r13.b2) || (no r3.b2 && r13.b2) || (r3.b3 && no r13.b3) || (no r3.b3 && r13.b3) || (r3.b4 && no r13.b4) || (no r3.b4 && r13.b4) ]
+[ (r3.b0 && no r14.b0) || (no r3.b0 && r14.b0) || (r3.b1 && no r14.b1) || (no r3.b1 && r14.b1) || (r3.b2 && no r14.b2) || (no r3.b2 && r14.b2) || (r3.b3 && no r14.b3) || (no r3.b3 && r14.b3) || (r3.b4 && no r14.b4) || (no r3.b4 && r14.b4) ]
+[ (r3.b0 && no r15.b0) || (no r3.b0 && r15.b0) || (r3.b1 && no r15.b1) || (no r3.b1 && r15.b1) || (r3.b2 && no r15.b2) || (no r3.b2 && r15.b2) || (r3.b3 && no r15.b3) || (no r3.b3 && r15.b3) || (r3.b4 && no r15.b4) || (no r3.b4 && r15.b4) ]
+[ (r3.b0 && no r16.b0) || (no r3.b0 && r16.b0) || (r3.b1 && no r16.b1) || (no r3.b1 && r16.b1) || (r3.b2 && no r16.b2) || (no r3.b2 && r16.b2) || (r3.b3 && no r16.b3) || (no r3.b3 && r16.b3) || (r3.b4 && no r16.b4) || (no r3.b4 && r16.b4) ]
+[ (r3.b0 && no r17.b0) || (no r3.b0 && r17.b0) || (r3.b1 && no r17.b1) || (no r3.b1 && r17.b1) || (r3.b2 && no r17.b2) || (no r3.b2 && r17.b2) || (r3.b3 && no r17.b3) || (no r3.b3 && r17.b3) || (r3.b4 && no r17.b4) || (no r3.b4 && r17.b4) ]
+[ (r3.b0 && no r18.b0) || (no r3.b0 && r18.b0) || (r3.b1 && no r18.b1) || (no r3.b1 && r18.b1) || (r3.b2 && no r18.b2) || (no r3.b2 && r18.b2) || (r3.b3 && no r18.b3) || (no r3.b3 && r18.b3) || (r3.b4 && no r18.b4) || (no r3.b4 && r18.b4) ]
+[ (r3.b0 && no r19.b0) || (no r3.b0 && r19.b0) || (r3.b1 && no r19.b1) || (no r3.b1 && r19.b1) || (r3.b2 && no r19.b2) || (no r3.b2 && r19.b2) || (r3.b3 && no r19.b3) || (no r3.b3 && r19.b3) || (r3.b4 && no r19.b4) || (no r3.b4 && r19.b4) ]
+[ (r3.b0 && no r20.b0) || (no r3.b0 && r20.b0) || (r3.b1 && no r20.b1) || (no r3.b1 && r20.b1) || (r3.b2 && no r20.b2) || (no r3.b2 && r20.b2) || (r3.b3 && no r20.b3) || (no r3.b3 && r20.b3) || (r3.b4 && no r20.b4) || (no r3.b4 && r20.b4) ]
+[ (r3.b0 && no r21.b0) || (no r3.b0 && r21.b0) || (r3.b1 && no r21.b1) || (no r3.b1 && r21.b1) || (r3.b2 && no r21.b2) || (no r3.b2 && r21.b2) || (r3.b3 && no r21.b3) || (no r3.b3 && r21.b3) || (r3.b4 && no r21.b4) || (no r3.b4 && r21.b4) ]
+[ (r3.b0 && no r22.b0) || (no r3.b0 && r22.b0) || (r3.b1 && no r22.b1) || (no r3.b1 && r22.b1) || (r3.b2 && no r22.b2) || (no r3.b2 && r22.b2) || (r3.b3 && no r22.b3) || (no r3.b3 && r22.b3) || (r3.b4 && no r22.b4) || (no r3.b4 && r22.b4) ]
+[ (r3.b0 && no r23.b0) || (no r3.b0 && r23.b0) || (r3.b1 && no r23.b1) || (no r3.b1 && r23.b1) || (r3.b2 && no r23.b2) || (no r3.b2 && r23.b2) || (r3.b3 && no r23.b3) || (no r3.b3 && r23.b3) || (r3.b4 && no r23.b4) || (no r3.b4 && r23.b4) ]
+[ (r3.b0 && no r24.b0) || (no r3.b0 && r24.b0) || (r3.b1 && no r24.b1) || (no r3.b1 && r24.b1) || (r3.b2 && no r24.b2) || (no r3.b2 && r24.b2) || (r3.b3 && no r24.b3) || (no r3.b3 && r24.b3) || (r3.b4 && no r24.b4) || (no r3.b4 && r24.b4) ]
+[ (r3.b0 && no r25.b0) || (no r3.b0 && r25.b0) || (r3.b1 && no r25.b1) || (no r3.b1 && r25.b1) || (r3.b2 && no r25.b2) || (no r3.b2 && r25.b2) || (r3.b3 && no r25.b3) || (no r3.b3 && r25.b3) || (r3.b4 && no r25.b4) || (no r3.b4 && r25.b4) ]
+[ (r3.b0 && no r26.b0) || (no r3.b0 && r26.b0) || (r3.b1 && no r26.b1) || (no r3.b1 && r26.b1) || (r3.b2 && no r26.b2) || (no r3.b2 && r26.b2) || (r3.b3 && no r26.b3) || (no r3.b3 && r26.b3) || (r3.b4 && no r26.b4) || (no r3.b4 && r26.b4) ]
+[ (r3.b0 && no r27.b0) || (no r3.b0 && r27.b0) || (r3.b1 && no r27.b1) || (no r3.b1 && r27.b1) || (r3.b2 && no r27.b2) || (no r3.b2 && r27.b2) || (r3.b3 && no r27.b3) || (no r3.b3 && r27.b3) || (r3.b4 && no r27.b4) || (no r3.b4 && r27.b4) ]
+[ (r3.b0 && no r28.b0) || (no r3.b0 && r28.b0) || (r3.b1 && no r28.b1) || (no r3.b1 && r28.b1) || (r3.b2 && no r28.b2) || (no r3.b2 && r28.b2) || (r3.b3 && no r28.b3) || (no r3.b3 && r28.b3) || (r3.b4 && no r28.b4) || (no r3.b4 && r28.b4) ]
+[ (r3.b0 && no r29.b0) || (no r3.b0 && r29.b0) || (r3.b1 && no r29.b1) || (no r3.b1 && r29.b1) || (r3.b2 && no r29.b2) || (no r3.b2 && r29.b2) || (r3.b3 && no r29.b3) || (no r3.b3 && r29.b3) || (r3.b4 && no r29.b4) || (no r3.b4 && r29.b4) ]
+[ (r3.b0 && no r30.b0) || (no r3.b0 && r30.b0) || (r3.b1 && no r30.b1) || (no r3.b1 && r30.b1) || (r3.b2 && no r30.b2) || (no r3.b2 && r30.b2) || (r3.b3 && no r30.b3) || (no r3.b3 && r30.b3) || (r3.b4 && no r30.b4) || (no r3.b4 && r30.b4) ]
+[ (r3.b0 && no r31.b0) || (no r3.b0 && r31.b0) || (r3.b1 && no r31.b1) || (no r3.b1 && r31.b1) || (r3.b2 && no r31.b2) || (no r3.b2 && r31.b2) || (r3.b3 && no r31.b3) || (no r3.b3 && r31.b3) || (r3.b4 && no r31.b4) || (no r3.b4 && r31.b4) ]
+[ (r4.b0 && no r5.b0) || (no r4.b0 && r5.b0) || (r4.b1 && no r5.b1) || (no r4.b1 && r5.b1) || (r4.b2 && no r5.b2) || (no r4.b2 && r5.b2) || (r4.b3 && no r5.b3) || (no r4.b3 && r5.b3) || (r4.b4 && no r5.b4) || (no r4.b4 && r5.b4) ]
+[ (r4.b0 && no r6.b0) || (no r4.b0 && r6.b0) || (r4.b1 && no r6.b1) || (no r4.b1 && r6.b1) || (r4.b2 && no r6.b2) || (no r4.b2 && r6.b2) || (r4.b3 && no r6.b3) || (no r4.b3 && r6.b3) || (r4.b4 && no r6.b4) || (no r4.b4 && r6.b4) ]
+[ (r4.b0 && no r7.b0) || (no r4.b0 && r7.b0) || (r4.b1 && no r7.b1) || (no r4.b1 && r7.b1) || (r4.b2 && no r7.b2) || (no r4.b2 && r7.b2) || (r4.b3 && no r7.b3) || (no r4.b3 && r7.b3) || (r4.b4 && no r7.b4) || (no r4.b4 && r7.b4) ]
+[ (r4.b0 && no r8.b0) || (no r4.b0 && r8.b0) || (r4.b1 && no r8.b1) || (no r4.b1 && r8.b1) || (r4.b2 && no r8.b2) || (no r4.b2 && r8.b2) || (r4.b3 && no r8.b3) || (no r4.b3 && r8.b3) || (r4.b4 && no r8.b4) || (no r4.b4 && r8.b4) ]
+[ (r4.b0 && no r9.b0) || (no r4.b0 && r9.b0) || (r4.b1 && no r9.b1) || (no r4.b1 && r9.b1) || (r4.b2 && no r9.b2) || (no r4.b2 && r9.b2) || (r4.b3 && no r9.b3) || (no r4.b3 && r9.b3) || (r4.b4 && no r9.b4) || (no r4.b4 && r9.b4) ]
+[ (r4.b0 && no r10.b0) || (no r4.b0 && r10.b0) || (r4.b1 && no r10.b1) || (no r4.b1 && r10.b1) || (r4.b2 && no r10.b2) || (no r4.b2 && r10.b2) || (r4.b3 && no r10.b3) || (no r4.b3 && r10.b3) || (r4.b4 && no r10.b4) || (no r4.b4 && r10.b4) ]
+[ (r4.b0 && no r11.b0) || (no r4.b0 && r11.b0) || (r4.b1 && no r11.b1) || (no r4.b1 && r11.b1) || (r4.b2 && no r11.b2) || (no r4.b2 && r11.b2) || (r4.b3 && no r11.b3) || (no r4.b3 && r11.b3) || (r4.b4 && no r11.b4) || (no r4.b4 && r11.b4) ]
+[ (r4.b0 && no r12.b0) || (no r4.b0 && r12.b0) || (r4.b1 && no r12.b1) || (no r4.b1 && r12.b1) || (r4.b2 && no r12.b2) || (no r4.b2 && r12.b2) || (r4.b3 && no r12.b3) || (no r4.b3 && r12.b3) || (r4.b4 && no r12.b4) || (no r4.b4 && r12.b4) ]
+[ (r4.b0 && no r13.b0) || (no r4.b0 && r13.b0) || (r4.b1 && no r13.b1) || (no r4.b1 && r13.b1) || (r4.b2 && no r13.b2) || (no r4.b2 && r13.b2) || (r4.b3 && no r13.b3) || (no r4.b3 && r13.b3) || (r4.b4 && no r13.b4) || (no r4.b4 && r13.b4) ]
+[ (r4.b0 && no r14.b0) || (no r4.b0 && r14.b0) || (r4.b1 && no r14.b1) || (no r4.b1 && r14.b1) || (r4.b2 && no r14.b2) || (no r4.b2 && r14.b2) || (r4.b3 && no r14.b3) || (no r4.b3 && r14.b3) || (r4.b4 && no r14.b4) || (no r4.b4 && r14.b4) ]
+[ (r4.b0 && no r15.b0) || (no r4.b0 && r15.b0) || (r4.b1 && no r15.b1) || (no r4.b1 && r15.b1) || (r4.b2 && no r15.b2) || (no r4.b2 && r15.b2) || (r4.b3 && no r15.b3) || (no r4.b3 && r15.b3) || (r4.b4 && no r15.b4) || (no r4.b4 && r15.b4) ]
+[ (r4.b0 && no r16.b0) || (no r4.b0 && r16.b0) || (r4.b1 && no r16.b1) || (no r4.b1 && r16.b1) || (r4.b2 && no r16.b2) || (no r4.b2 && r16.b2) || (r4.b3 && no r16.b3) || (no r4.b3 && r16.b3) || (r4.b4 && no r16.b4) || (no r4.b4 && r16.b4) ]
+[ (r4.b0 && no r17.b0) || (no r4.b0 && r17.b0) || (r4.b1 && no r17.b1) || (no r4.b1 && r17.b1) || (r4.b2 && no r17.b2) || (no r4.b2 && r17.b2) || (r4.b3 && no r17.b3) || (no r4.b3 && r17.b3) || (r4.b4 && no r17.b4) || (no r4.b4 && r17.b4) ]
+[ (r4.b0 && no r18.b0) || (no r4.b0 && r18.b0) || (r4.b1 && no r18.b1) || (no r4.b1 && r18.b1) || (r4.b2 && no r18.b2) || (no r4.b2 && r18.b2) || (r4.b3 && no r18.b3) || (no r4.b3 && r18.b3) || (r4.b4 && no r18.b4) || (no r4.b4 && r18.b4) ]
+[ (r4.b0 && no r19.b0) || (no r4.b0 && r19.b0) || (r4.b1 && no r19.b1) || (no r4.b1 && r19.b1) || (r4.b2 && no r19.b2) || (no r4.b2 && r19.b2) || (r4.b3 && no r19.b3) || (no r4.b3 && r19.b3) || (r4.b4 && no r19.b4) || (no r4.b4 && r19.b4) ]
+[ (r4.b0 && no r20.b0) || (no r4.b0 && r20.b0) || (r4.b1 && no r20.b1) || (no r4.b1 && r20.b1) || (r4.b2 && no r20.b2) || (no r4.b2 && r20.b2) || (r4.b3 && no r20.b3) || (no r4.b3 && r20.b3) || (r4.b4 && no r20.b4) || (no r4.b4 && r20.b4) ]
+[ (r4.b0 && no r21.b0) || (no r4.b0 && r21.b0) || (r4.b1 && no r21.b1) || (no r4.b1 && r21.b1) || (r4.b2 && no r21.b2) || (no r4.b2 && r21.b2) || (r4.b3 && no r21.b3) || (no r4.b3 && r21.b3) || (r4.b4 && no r21.b4) || (no r4.b4 && r21.b4) ]
+[ (r4.b0 && no r22.b0) || (no r4.b0 && r22.b0) || (r4.b1 && no r22.b1) || (no r4.b1 && r22.b1) || (r4.b2 && no r22.b2) || (no r4.b2 && r22.b2) || (r4.b3 && no r22.b3) || (no r4.b3 && r22.b3) || (r4.b4 && no r22.b4) || (no r4.b4 && r22.b4) ]
+[ (r4.b0 && no r23.b0) || (no r4.b0 && r23.b0) || (r4.b1 && no r23.b1) || (no r4.b1 && r23.b1) || (r4.b2 && no r23.b2) || (no r4.b2 && r23.b2) || (r4.b3 && no r23.b3) || (no r4.b3 && r23.b3) || (r4.b4 && no r23.b4) || (no r4.b4 && r23.b4) ]
+[ (r4.b0 && no r24.b0) || (no r4.b0 && r24.b0) || (r4.b1 && no r24.b1) || (no r4.b1 && r24.b1) || (r4.b2 && no r24.b2) || (no r4.b2 && r24.b2) || (r4.b3 && no r24.b3) || (no r4.b3 && r24.b3) || (r4.b4 && no r24.b4) || (no r4.b4 && r24.b4) ]
+[ (r4.b0 && no r25.b0) || (no r4.b0 && r25.b0) || (r4.b1 && no r25.b1) || (no r4.b1 && r25.b1) || (r4.b2 && no r25.b2) || (no r4.b2 && r25.b2) || (r4.b3 && no r25.b3) || (no r4.b3 && r25.b3) || (r4.b4 && no r25.b4) || (no r4.b4 && r25.b4) ]
+[ (r4.b0 && no r26.b0) || (no r4.b0 && r26.b0) || (r4.b1 && no r26.b1) || (no r4.b1 && r26.b1) || (r4.b2 && no r26.b2) || (no r4.b2 && r26.b2) || (r4.b3 && no r26.b3) || (no r4.b3 && r26.b3) || (r4.b4 && no r26.b4) || (no r4.b4 && r26.b4) ]
+[ (r4.b0 && no r27.b0) || (no r4.b0 && r27.b0) || (r4.b1 && no r27.b1) || (no r4.b1 && r27.b1) || (r4.b2 && no r27.b2) || (no r4.b2 && r27.b2) || (r4.b3 && no r27.b3) || (no r4.b3 && r27.b3) || (r4.b4 && no r27.b4) || (no r4.b4 && r27.b4) ]
+[ (r4.b0 && no r28.b0) || (no r4.b0 && r28.b0) || (r4.b1 && no r28.b1) || (no r4.b1 && r28.b1) || (r4.b2 && no r28.b2) || (no r4.b2 && r28.b2) || (r4.b3 && no r28.b3) || (no r4.b3 && r28.b3) || (r4.b4 && no r28.b4) || (no r4.b4 && r28.b4) ]
+[ (r4.b0 && no r29.b0) || (no r4.b0 && r29.b0) || (r4.b1 && no r29.b1) || (no r4.b1 && r29.b1) || (r4.b2 && no r29.b2) || (no r4.b2 && r29.b2) || (r4.b3 && no r29.b3) || (no r4.b3 && r29.b3) || (r4.b4 && no r29.b4) || (no r4.b4 && r29.b4) ]
+[ (r4.b0 && no r30.b0) || (no r4.b0 && r30.b0) || (r4.b1 && no r30.b1) || (no r4.b1 && r30.b1) || (r4.b2 && no r30.b2) || (no r4.b2 && r30.b2) || (r4.b3 && no r30.b3) || (no r4.b3 && r30.b3) || (r4.b4 && no r30.b4) || (no r4.b4 && r30.b4) ]
+[ (r4.b0 && no r31.b0) || (no r4.b0 && r31.b0) || (r4.b1 && no r31.b1) || (no r4.b1 && r31.b1) || (r4.b2 && no r31.b2) || (no r4.b2 && r31.b2) || (r4.b3 && no r31.b3) || (no r4.b3 && r31.b3) || (r4.b4 && no r31.b4) || (no r4.b4 && r31.b4) ]
+[ (r5.b0 && no r6.b0) || (no r5.b0 && r6.b0) || (r5.b1 && no r6.b1) || (no r5.b1 && r6.b1) || (r5.b2 && no r6.b2) || (no r5.b2 && r6.b2) || (r5.b3 && no r6.b3) || (no r5.b3 && r6.b3) || (r5.b4 && no r6.b4) || (no r5.b4 && r6.b4) ]
+[ (r5.b0 && no r7.b0) || (no r5.b0 && r7.b0) || (r5.b1 && no r7.b1) || (no r5.b1 && r7.b1) || (r5.b2 && no r7.b2) || (no r5.b2 && r7.b2) || (r5.b3 && no r7.b3) || (no r5.b3 && r7.b3) || (r5.b4 && no r7.b4) || (no r5.b4 && r7.b4) ]
+[ (r5.b0 && no r8.b0) || (no r5.b0 && r8.b0) || (r5.b1 && no r8.b1) || (no r5.b1 && r8.b1) || (r5.b2 && no r8.b2) || (no r5.b2 && r8.b2) || (r5.b3 && no r8.b3) || (no r5.b3 && r8.b3) || (r5.b4 && no r8.b4) || (no r5.b4 && r8.b4) ]
+[ (r5.b0 && no r9.b0) || (no r5.b0 && r9.b0) || (r5.b1 && no r9.b1) || (no r5.b1 && r9.b1) || (r5.b2 && no r9.b2) || (no r5.b2 && r9.b2) || (r5.b3 && no r9.b3) || (no r5.b3 && r9.b3) || (r5.b4 && no r9.b4) || (no r5.b4 && r9.b4) ]
+[ (r5.b0 && no r10.b0) || (no r5.b0 && r10.b0) || (r5.b1 && no r10.b1) || (no r5.b1 && r10.b1) || (r5.b2 && no r10.b2) || (no r5.b2 && r10.b2) || (r5.b3 && no r10.b3) || (no r5.b3 && r10.b3) || (r5.b4 && no r10.b4) || (no r5.b4 && r10.b4) ]
+[ (r5.b0 && no r11.b0) || (no r5.b0 && r11.b0) || (r5.b1 && no r11.b1) || (no r5.b1 && r11.b1) || (r5.b2 && no r11.b2) || (no r5.b2 && r11.b2) || (r5.b3 && no r11.b3) || (no r5.b3 && r11.b3) || (r5.b4 && no r11.b4) || (no r5.b4 && r11.b4) ]
+[ (r5.b0 && no r12.b0) || (no r5.b0 && r12.b0) || (r5.b1 && no r12.b1) || (no r5.b1 && r12.b1) || (r5.b2 && no r12.b2) || (no r5.b2 && r12.b2) || (r5.b3 && no r12.b3) || (no r5.b3 && r12.b3) || (r5.b4 && no r12.b4) || (no r5.b4 && r12.b4) ]
+[ (r5.b0 && no r13.b0) || (no r5.b0 && r13.b0) || (r5.b1 && no r13.b1) || (no r5.b1 && r13.b1) || (r5.b2 && no r13.b2) || (no r5.b2 && r13.b2) || (r5.b3 && no r13.b3) || (no r5.b3 && r13.b3) || (r5.b4 && no r13.b4) || (no r5.b4 && r13.b4) ]
+[ (r5.b0 && no r14.b0) || (no r5.b0 && r14.b0) || (r5.b1 && no r14.b1) || (no r5.b1 && r14.b1) || (r5.b2 && no r14.b2) || (no r5.b2 && r14.b2) || (r5.b3 && no r14.b3) || (no r5.b3 && r14.b3) || (r5.b4 && no r14.b4) || (no r5.b4 && r14.b4) ]
+[ (r5.b0 && no r15.b0) || (no r5.b0 && r15.b0) || (r5.b1 && no r15.b1) || (no r5.b1 && r15.b1) || (r5.b2 && no r15.b2) || (no r5.b2 && r15.b2) || (r5.b3 && no r15.b3) || (no r5.b3 && r15.b3) || (r5.b4 && no r15.b4) || (no r5.b4 && r15.b4) ]
+[ (r5.b0 && no r16.b0) || (no r5.b0 && r16.b0) || (r5.b1 && no r16.b1) || (no r5.b1 && r16.b1) || (r5.b2 && no r16.b2) || (no r5.b2 && r16.b2) || (r5.b3 && no r16.b3) || (no r5.b3 && r16.b3) || (r5.b4 && no r16.b4) || (no r5.b4 && r16.b4) ]
+[ (r5.b0 && no r17.b0) || (no r5.b0 && r17.b0) || (r5.b1 && no r17.b1) || (no r5.b1 && r17.b1) || (r5.b2 && no r17.b2) || (no r5.b2 && r17.b2) || (r5.b3 && no r17.b3) || (no r5.b3 && r17.b3) || (r5.b4 && no r17.b4) || (no r5.b4 && r17.b4) ]
+[ (r5.b0 && no r18.b0) || (no r5.b0 && r18.b0) || (r5.b1 && no r18.b1) || (no r5.b1 && r18.b1) || (r5.b2 && no r18.b2) || (no r5.b2 && r18.b2) || (r5.b3 && no r18.b3) || (no r5.b3 && r18.b3) || (r5.b4 && no r18.b4) || (no r5.b4 && r18.b4) ]
+[ (r5.b0 && no r19.b0) || (no r5.b0 && r19.b0) || (r5.b1 && no r19.b1) || (no r5.b1 && r19.b1) || (r5.b2 && no r19.b2) || (no r5.b2 && r19.b2) || (r5.b3 && no r19.b3) || (no r5.b3 && r19.b3) || (r5.b4 && no r19.b4) || (no r5.b4 && r19.b4) ]
+[ (r5.b0 && no r20.b0) || (no r5.b0 && r20.b0) || (r5.b1 && no r20.b1) || (no r5.b1 && r20.b1) || (r5.b2 && no r20.b2) || (no r5.b2 && r20.b2) || (r5.b3 && no r20.b3) || (no r5.b3 && r20.b3) || (r5.b4 && no r20.b4) || (no r5.b4 && r20.b4) ]
+[ (r5.b0 && no r21.b0) || (no r5.b0 && r21.b0) || (r5.b1 && no r21.b1) || (no r5.b1 && r21.b1) || (r5.b2 && no r21.b2) || (no r5.b2 && r21.b2) || (r5.b3 && no r21.b3) || (no r5.b3 && r21.b3) || (r5.b4 && no r21.b4) || (no r5.b4 && r21.b4) ]
+[ (r5.b0 && no r22.b0) || (no r5.b0 && r22.b0) || (r5.b1 && no r22.b1) || (no r5.b1 && r22.b1) || (r5.b2 && no r22.b2) || (no r5.b2 && r22.b2) || (r5.b3 && no r22.b3) || (no r5.b3 && r22.b3) || (r5.b4 && no r22.b4) || (no r5.b4 && r22.b4) ]
+[ (r5.b0 && no r23.b0) || (no r5.b0 && r23.b0) || (r5.b1 && no r23.b1) || (no r5.b1 && r23.b1) || (r5.b2 && no r23.b2) || (no r5.b2 && r23.b2) || (r5.b3 && no r23.b3) || (no r5.b3 && r23.b3) || (r5.b4 && no r23.b4) || (no r5.b4 && r23.b4) ]
+[ (r5.b0 && no r24.b0) || (no r5.b0 && r24.b0) || (r5.b1 && no r24.b1) || (no r5.b1 && r24.b1) || (r5.b2 && no r24.b2) || (no r5.b2 && r24.b2) || (r5.b3 && no r24.b3) || (no r5.b3 && r24.b3) || (r5.b4 && no r24.b4) || (no r5.b4 && r24.b4) ]
+[ (r5.b0 && no r25.b0) || (no r5.b0 && r25.b0) || (r5.b1 && no r25.b1) || (no r5.b1 && r25.b1) || (r5.b2 && no r25.b2) || (no r5.b2 && r25.b2) || (r5.b3 && no r25.b3) || (no r5.b3 && r25.b3) || (r5.b4 && no r25.b4) || (no r5.b4 && r25.b4) ]
+[ (r5.b0 && no r26.b0) || (no r5.b0 && r26.b0) || (r5.b1 && no r26.b1) || (no r5.b1 && r26.b1) || (r5.b2 && no r26.b2) || (no r5.b2 && r26.b2) || (r5.b3 && no r26.b3) || (no r5.b3 && r26.b3) || (r5.b4 && no r26.b4) || (no r5.b4 && r26.b4) ]
+[ (r5.b0 && no r27.b0) || (no r5.b0 && r27.b0) || (r5.b1 && no r27.b1) || (no r5.b1 && r27.b1) || (r5.b2 && no r27.b2) || (no r5.b2 && r27.b2) || (r5.b3 && no r27.b3) || (no r5.b3 && r27.b3) || (r5.b4 && no r27.b4) || (no r5.b4 && r27.b4) ]
+[ (r5.b0 && no r28.b0) || (no r5.b0 && r28.b0) || (r5.b1 && no r28.b1) || (no r5.b1 && r28.b1) || (r5.b2 && no r28.b2) || (no r5.b2 && r28.b2) || (r5.b3 && no r28.b3) || (no r5.b3 && r28.b3) || (r5.b4 && no r28.b4) || (no r5.b4 && r28.b4) ]
+[ (r5.b0 && no r29.b0) || (no r5.b0 && r29.b0) || (r5.b1 && no r29.b1) || (no r5.b1 && r29.b1) || (r5.b2 && no r29.b2) || (no r5.b2 && r29.b2) || (r5.b3 && no r29.b3) || (no r5.b3 && r29.b3) || (r5.b4 && no r29.b4) || (no r5.b4 && r29.b4) ]
+[ (r5.b0 && no r30.b0) || (no r5.b0 && r30.b0) || (r5.b1 && no r30.b1) || (no r5.b1 && r30.b1) || (r5.b2 && no r30.b2) || (no r5.b2 && r30.b2) || (r5.b3 && no r30.b3) || (no r5.b3 && r30.b3) || (r5.b4 && no r30.b4) || (no r5.b4 && r30.b4) ]
+[ (r5.b0 && no r31.b0) || (no r5.b0 && r31.b0) || (r5.b1 && no r31.b1) || (no r5.b1 && r31.b1) || (r5.b2 && no r31.b2) || (no r5.b2 && r31.b2) || (r5.b3 && no r31.b3) || (no r5.b3 && r31.b3) || (r5.b4 && no r31.b4) || (no r5.b4 && r31.b4) ]
+[ (r6.b0 && no r7.b0) || (no r6.b0 && r7.b0) || (r6.b1 && no r7.b1) || (no r6.b1 && r7.b1) || (r6.b2 && no r7.b2) || (no r6.b2 && r7.b2) || (r6.b3 && no r7.b3) || (no r6.b3 && r7.b3) || (r6.b4 && no r7.b4) || (no r6.b4 && r7.b4) ]
+[ (r6.b0 && no r8.b0) || (no r6.b0 && r8.b0) || (r6.b1 && no r8.b1) || (no r6.b1 && r8.b1) || (r6.b2 && no r8.b2) || (no r6.b2 && r8.b2) || (r6.b3 && no r8.b3) || (no r6.b3 && r8.b3) || (r6.b4 && no r8.b4) || (no r6.b4 && r8.b4) ]
+[ (r6.b0 && no r9.b0) || (no r6.b0 && r9.b0) || (r6.b1 && no r9.b1) || (no r6.b1 && r9.b1) || (r6.b2 && no r9.b2) || (no r6.b2 && r9.b2) || (r6.b3 && no r9.b3) || (no r6.b3 && r9.b3) || (r6.b4 && no r9.b4) || (no r6.b4 && r9.b4) ]
+[ (r6.b0 && no r10.b0) || (no r6.b0 && r10.b0) || (r6.b1 && no r10.b1) || (no r6.b1 && r10.b1) || (r6.b2 && no r10.b2) || (no r6.b2 && r10.b2) || (r6.b3 && no r10.b3) || (no r6.b3 && r10.b3) || (r6.b4 && no r10.b4) || (no r6.b4 && r10.b4) ]
+[ (r6.b0 && no r11.b0) || (no r6.b0 && r11.b0) || (r6.b1 && no r11.b1) || (no r6.b1 && r11.b1) || (r6.b2 && no r11.b2) || (no r6.b2 && r11.b2) || (r6.b3 && no r11.b3) || (no r6.b3 && r11.b3) || (r6.b4 && no r11.b4) || (no r6.b4 && r11.b4) ]
+[ (r6.b0 && no r12.b0) || (no r6.b0 && r12.b0) || (r6.b1 && no r12.b1) || (no r6.b1 && r12.b1) || (r6.b2 && no r12.b2) || (no r6.b2 && r12.b2) || (r6.b3 && no r12.b3) || (no r6.b3 && r12.b3) || (r6.b4 && no r12.b4) || (no r6.b4 && r12.b4) ]
+[ (r6.b0 && no r13.b0) || (no r6.b0 && r13.b0) || (r6.b1 && no r13.b1) || (no r6.b1 && r13.b1) || (r6.b2 && no r13.b2) || (no r6.b2 && r13.b2) || (r6.b3 && no r13.b3) || (no r6.b3 && r13.b3) || (r6.b4 && no r13.b4) || (no r6.b4 && r13.b4) ]
+[ (r6.b0 && no r14.b0) || (no r6.b0 && r14.b0) || (r6.b1 && no r14.b1) || (no r6.b1 && r14.b1) || (r6.b2 && no r14.b2) || (no r6.b2 && r14.b2) || (r6.b3 && no r14.b3) || (no r6.b3 && r14.b3) || (r6.b4 && no r14.b4) || (no r6.b4 && r14.b4) ]
+[ (r6.b0 && no r15.b0) || (no r6.b0 && r15.b0) || (r6.b1 && no r15.b1) || (no r6.b1 && r15.b1) || (r6.b2 && no r15.b2) || (no r6.b2 && r15.b2) || (r6.b3 && no r15.b3) || (no r6.b3 && r15.b3) || (r6.b4 && no r15.b4) || (no r6.b4 && r15.b4) ]
+[ (r6.b0 && no r16.b0) || (no r6.b0 && r16.b0) || (r6.b1 && no r16.b1) || (no r6.b1 && r16.b1) || (r6.b2 && no r16.b2) || (no r6.b2 && r16.b2) || (r6.b3 && no r16.b3) || (no r6.b3 && r16.b3) || (r6.b4 && no r16.b4) || (no r6.b4 && r16.b4) ]
+[ (r6.b0 && no r17.b0) || (no r6.b0 && r17.b0) || (r6.b1 && no r17.b1) || (no r6.b1 && r17.b1) || (r6.b2 && no r17.b2) || (no r6.b2 && r17.b2) || (r6.b3 && no r17.b3) || (no r6.b3 && r17.b3) || (r6.b4 && no r17.b4) || (no r6.b4 && r17.b4) ]
+[ (r6.b0 && no r18.b0) || (no r6.b0 && r18.b0) || (r6.b1 && no r18.b1) || (no r6.b1 && r18.b1) || (r6.b2 && no r18.b2) || (no r6.b2 && r18.b2) || (r6.b3 && no r18.b3) || (no r6.b3 && r18.b3) || (r6.b4 && no r18.b4) || (no r6.b4 && r18.b4) ]
+[ (r6.b0 && no r19.b0) || (no r6.b0 && r19.b0) || (r6.b1 && no r19.b1) || (no r6.b1 && r19.b1) || (r6.b2 && no r19.b2) || (no r6.b2 && r19.b2) || (r6.b3 && no r19.b3) || (no r6.b3 && r19.b3) || (r6.b4 && no r19.b4) || (no r6.b4 && r19.b4) ]
+[ (r6.b0 && no r20.b0) || (no r6.b0 && r20.b0) || (r6.b1 && no r20.b1) || (no r6.b1 && r20.b1) || (r6.b2 && no r20.b2) || (no r6.b2 && r20.b2) || (r6.b3 && no r20.b3) || (no r6.b3 && r20.b3) || (r6.b4 && no r20.b4) || (no r6.b4 && r20.b4) ]
+[ (r6.b0 && no r21.b0) || (no r6.b0 && r21.b0) || (r6.b1 && no r21.b1) || (no r6.b1 && r21.b1) || (r6.b2 && no r21.b2) || (no r6.b2 && r21.b2) || (r6.b3 && no r21.b3) || (no r6.b3 && r21.b3) || (r6.b4 && no r21.b4) || (no r6.b4 && r21.b4) ]
+[ (r6.b0 && no r22.b0) || (no r6.b0 && r22.b0) || (r6.b1 && no r22.b1) || (no r6.b1 && r22.b1) || (r6.b2 && no r22.b2) || (no r6.b2 && r22.b2) || (r6.b3 && no r22.b3) || (no r6.b3 && r22.b3) || (r6.b4 && no r22.b4) || (no r6.b4 && r22.b4) ]
+[ (r6.b0 && no r23.b0) || (no r6.b0 && r23.b0) || (r6.b1 && no r23.b1) || (no r6.b1 && r23.b1) || (r6.b2 && no r23.b2) || (no r6.b2 && r23.b2) || (r6.b3 && no r23.b3) || (no r6.b3 && r23.b3) || (r6.b4 && no r23.b4) || (no r6.b4 && r23.b4) ]
+[ (r6.b0 && no r24.b0) || (no r6.b0 && r24.b0) || (r6.b1 && no r24.b1) || (no r6.b1 && r24.b1) || (r6.b2 && no r24.b2) || (no r6.b2 && r24.b2) || (r6.b3 && no r24.b3) || (no r6.b3 && r24.b3) || (r6.b4 && no r24.b4) || (no r6.b4 && r24.b4) ]
+[ (r6.b0 && no r25.b0) || (no r6.b0 && r25.b0) || (r6.b1 && no r25.b1) || (no r6.b1 && r25.b1) || (r6.b2 && no r25.b2) || (no r6.b2 && r25.b2) || (r6.b3 && no r25.b3) || (no r6.b3 && r25.b3) || (r6.b4 && no r25.b4) || (no r6.b4 && r25.b4) ]
+[ (r6.b0 && no r26.b0) || (no r6.b0 && r26.b0) || (r6.b1 && no r26.b1) || (no r6.b1 && r26.b1) || (r6.b2 && no r26.b2) || (no r6.b2 && r26.b2) || (r6.b3 && no r26.b3) || (no r6.b3 && r26.b3) || (r6.b4 && no r26.b4) || (no r6.b4 && r26.b4) ]
+[ (r6.b0 && no r27.b0) || (no r6.b0 && r27.b0) || (r6.b1 && no r27.b1) || (no r6.b1 && r27.b1) || (r6.b2 && no r27.b2) || (no r6.b2 && r27.b2) || (r6.b3 && no r27.b3) || (no r6.b3 && r27.b3) || (r6.b4 && no r27.b4) || (no r6.b4 && r27.b4) ]
+[ (r6.b0 && no r28.b0) || (no r6.b0 && r28.b0) || (r6.b1 && no r28.b1) || (no r6.b1 && r28.b1) || (r6.b2 && no r28.b2) || (no r6.b2 && r28.b2) || (r6.b3 && no r28.b3) || (no r6.b3 && r28.b3) || (r6.b4 && no r28.b4) || (no r6.b4 && r28.b4) ]
+[ (r6.b0 && no r29.b0) || (no r6.b0 && r29.b0) || (r6.b1 && no r29.b1) || (no r6.b1 && r29.b1) || (r6.b2 && no r29.b2) || (no r6.b2 && r29.b2) || (r6.b3 && no r29.b3) || (no r6.b3 && r29.b3) || (r6.b4 && no r29.b4) || (no r6.b4 && r29.b4) ]
+[ (r6.b0 && no r30.b0) || (no r6.b0 && r30.b0) || (r6.b1 && no r30.b1) || (no r6.b1 && r30.b1) || (r6.b2 && no r30.b2) || (no r6.b2 && r30.b2) || (r6.b3 && no r30.b3) || (no r6.b3 && r30.b3) || (r6.b4 && no r30.b4) || (no r6.b4 && r30.b4) ]
+[ (r6.b0 && no r31.b0) || (no r6.b0 && r31.b0) || (r6.b1 && no r31.b1) || (no r6.b1 && r31.b1) || (r6.b2 && no r31.b2) || (no r6.b2 && r31.b2) || (r6.b3 && no r31.b3) || (no r6.b3 && r31.b3) || (r6.b4 && no r31.b4) || (no r6.b4 && r31.b4) ]
+[ (r7.b0 && no r8.b0) || (no r7.b0 && r8.b0) || (r7.b1 && no r8.b1) || (no r7.b1 && r8.b1) || (r7.b2 && no r8.b2) || (no r7.b2 && r8.b2) || (r7.b3 && no r8.b3) || (no r7.b3 && r8.b3) || (r7.b4 && no r8.b4) || (no r7.b4 && r8.b4) ]
+[ (r7.b0 && no r9.b0) || (no r7.b0 && r9.b0) || (r7.b1 && no r9.b1) || (no r7.b1 && r9.b1) || (r7.b2 && no r9.b2) || (no r7.b2 && r9.b2) || (r7.b3 && no r9.b3) || (no r7.b3 && r9.b3) || (r7.b4 && no r9.b4) || (no r7.b4 && r9.b4) ]
+[ (r7.b0 && no r10.b0) || (no r7.b0 && r10.b0) || (r7.b1 && no r10.b1) || (no r7.b1 && r10.b1) || (r7.b2 && no r10.b2) || (no r7.b2 && r10.b2) || (r7.b3 && no r10.b3) || (no r7.b3 && r10.b3) || (r7.b4 && no r10.b4) || (no r7.b4 && r10.b4) ]
+[ (r7.b0 && no r11.b0) || (no r7.b0 && r11.b0) || (r7.b1 && no r11.b1) || (no r7.b1 && r11.b1) || (r7.b2 && no r11.b2) || (no r7.b2 && r11.b2) || (r7.b3 && no r11.b3) || (no r7.b3 && r11.b3) || (r7.b4 && no r11.b4) || (no r7.b4 && r11.b4) ]
+[ (r7.b0 && no r12.b0) || (no r7.b0 && r12.b0) || (r7.b1 && no r12.b1) || (no r7.b1 && r12.b1) || (r7.b2 && no r12.b2) || (no r7.b2 && r12.b2) || (r7.b3 && no r12.b3) || (no r7.b3 && r12.b3) || (r7.b4 && no r12.b4) || (no r7.b4 && r12.b4) ]
+[ (r7.b0 && no r13.b0) || (no r7.b0 && r13.b0) || (r7.b1 && no r13.b1) || (no r7.b1 && r13.b1) || (r7.b2 && no r13.b2) || (no r7.b2 && r13.b2) || (r7.b3 && no r13.b3) || (no r7.b3 && r13.b3) || (r7.b4 && no r13.b4) || (no r7.b4 && r13.b4) ]
+[ (r7.b0 && no r14.b0) || (no r7.b0 && r14.b0) || (r7.b1 && no r14.b1) || (no r7.b1 && r14.b1) || (r7.b2 && no r14.b2) || (no r7.b2 && r14.b2) || (r7.b3 && no r14.b3) || (no r7.b3 && r14.b3) || (r7.b4 && no r14.b4) || (no r7.b4 && r14.b4) ]
+[ (r7.b0 && no r15.b0) || (no r7.b0 && r15.b0) || (r7.b1 && no r15.b1) || (no r7.b1 && r15.b1) || (r7.b2 && no r15.b2) || (no r7.b2 && r15.b2) || (r7.b3 && no r15.b3) || (no r7.b3 && r15.b3) || (r7.b4 && no r15.b4) || (no r7.b4 && r15.b4) ]
+[ (r7.b0 && no r16.b0) || (no r7.b0 && r16.b0) || (r7.b1 && no r16.b1) || (no r7.b1 && r16.b1) || (r7.b2 && no r16.b2) || (no r7.b2 && r16.b2) || (r7.b3 && no r16.b3) || (no r7.b3 && r16.b3) || (r7.b4 && no r16.b4) || (no r7.b4 && r16.b4) ]
+[ (r7.b0 && no r17.b0) || (no r7.b0 && r17.b0) || (r7.b1 && no r17.b1) || (no r7.b1 && r17.b1) || (r7.b2 && no r17.b2) || (no r7.b2 && r17.b2) || (r7.b3 && no r17.b3) || (no r7.b3 && r17.b3) || (r7.b4 && no r17.b4) || (no r7.b4 && r17.b4) ]
+[ (r7.b0 && no r18.b0) || (no r7.b0 && r18.b0) || (r7.b1 && no r18.b1) || (no r7.b1 && r18.b1) || (r7.b2 && no r18.b2) || (no r7.b2 && r18.b2) || (r7.b3 && no r18.b3) || (no r7.b3 && r18.b3) || (r7.b4 && no r18.b4) || (no r7.b4 && r18.b4) ]
+[ (r7.b0 && no r19.b0) || (no r7.b0 && r19.b0) || (r7.b1 && no r19.b1) || (no r7.b1 && r19.b1) || (r7.b2 && no r19.b2) || (no r7.b2 && r19.b2) || (r7.b3 && no r19.b3) || (no r7.b3 && r19.b3) || (r7.b4 && no r19.b4) || (no r7.b4 && r19.b4) ]
+[ (r7.b0 && no r20.b0) || (no r7.b0 && r20.b0) || (r7.b1 && no r20.b1) || (no r7.b1 && r20.b1) || (r7.b2 && no r20.b2) || (no r7.b2 && r20.b2) || (r7.b3 && no r20.b3) || (no r7.b3 && r20.b3) || (r7.b4 && no r20.b4) || (no r7.b4 && r20.b4) ]
+[ (r7.b0 && no r21.b0) || (no r7.b0 && r21.b0) || (r7.b1 && no r21.b1) || (no r7.b1 && r21.b1) || (r7.b2 && no r21.b2) || (no r7.b2 && r21.b2) || (r7.b3 && no r21.b3) || (no r7.b3 && r21.b3) || (r7.b4 && no r21.b4) || (no r7.b4 && r21.b4) ]
+[ (r7.b0 && no r22.b0) || (no r7.b0 && r22.b0) || (r7.b1 && no r22.b1) || (no r7.b1 && r22.b1) || (r7.b2 && no r22.b2) || (no r7.b2 && r22.b2) || (r7.b3 && no r22.b3) || (no r7.b3 && r22.b3) || (r7.b4 && no r22.b4) || (no r7.b4 && r22.b4) ]
+[ (r7.b0 && no r23.b0) || (no r7.b0 && r23.b0) || (r7.b1 && no r23.b1) || (no r7.b1 && r23.b1) || (r7.b2 && no r23.b2) || (no r7.b2 && r23.b2) || (r7.b3 && no r23.b3) || (no r7.b3 && r23.b3) || (r7.b4 && no r23.b4) || (no r7.b4 && r23.b4) ]
+[ (r7.b0 && no r24.b0) || (no r7.b0 && r24.b0) || (r7.b1 && no r24.b1) || (no r7.b1 && r24.b1) || (r7.b2 && no r24.b2) || (no r7.b2 && r24.b2) || (r7.b3 && no r24.b3) || (no r7.b3 && r24.b3) || (r7.b4 && no r24.b4) || (no r7.b4 && r24.b4) ]
+[ (r7.b0 && no r25.b0) || (no r7.b0 && r25.b0) || (r7.b1 && no r25.b1) || (no r7.b1 && r25.b1) || (r7.b2 && no r25.b2) || (no r7.b2 && r25.b2) || (r7.b3 && no r25.b3) || (no r7.b3 && r25.b3) || (r7.b4 && no r25.b4) || (no r7.b4 && r25.b4) ]
+[ (r7.b0 && no r26.b0) || (no r7.b0 && r26.b0) || (r7.b1 && no r26.b1) || (no r7.b1 && r26.b1) || (r7.b2 && no r26.b2) || (no r7.b2 && r26.b2) || (r7.b3 && no r26.b3) || (no r7.b3 && r26.b3) || (r7.b4 && no r26.b4) || (no r7.b4 && r26.b4) ]
+[ (r7.b0 && no r27.b0) || (no r7.b0 && r27.b0) || (r7.b1 && no r27.b1) || (no r7.b1 && r27.b1) || (r7.b2 && no r27.b2) || (no r7.b2 && r27.b2) || (r7.b3 && no r27.b3) || (no r7.b3 && r27.b3) || (r7.b4 && no r27.b4) || (no r7.b4 && r27.b4) ]
+[ (r7.b0 && no r28.b0) || (no r7.b0 && r28.b0) || (r7.b1 && no r28.b1) || (no r7.b1 && r28.b1) || (r7.b2 && no r28.b2) || (no r7.b2 && r28.b2) || (r7.b3 && no r28.b3) || (no r7.b3 && r28.b3) || (r7.b4 && no r28.b4) || (no r7.b4 && r28.b4) ]
+[ (r7.b0 && no r29.b0) || (no r7.b0 && r29.b0) || (r7.b1 && no r29.b1) || (no r7.b1 && r29.b1) || (r7.b2 && no r29.b2) || (no r7.b2 && r29.b2) || (r7.b3 && no r29.b3) || (no r7.b3 && r29.b3) || (r7.b4 && no r29.b4) || (no r7.b4 && r29.b4) ]
+[ (r7.b0 && no r30.b0) || (no r7.b0 && r30.b0) || (r7.b1 && no r30.b1) || (no r7.b1 && r30.b1) || (r7.b2 && no r30.b2) || (no r7.b2 && r30.b2) || (r7.b3 && no r30.b3) || (no r7.b3 && r30.b3) || (r7.b4 && no r30.b4) || (no r7.b4 && r30.b4) ]
+[ (r7.b0 && no r31.b0) || (no r7.b0 && r31.b0) || (r7.b1 && no r31.b1) || (no r7.b1 && r31.b1) || (r7.b2 && no r31.b2) || (no r7.b2 && r31.b2) || (r7.b3 && no r31.b3) || (no r7.b3 && r31.b3) || (r7.b4 && no r31.b4) || (no r7.b4 && r31.b4) ]
+[ (r8.b0 && no r9.b0) || (no r8.b0 && r9.b0) || (r8.b1 && no r9.b1) || (no r8.b1 && r9.b1) || (r8.b2 && no r9.b2) || (no r8.b2 && r9.b2) || (r8.b3 && no r9.b3) || (no r8.b3 && r9.b3) || (r8.b4 && no r9.b4) || (no r8.b4 && r9.b4) ]
+[ (r8.b0 && no r10.b0) || (no r8.b0 && r10.b0) || (r8.b1 && no r10.b1) || (no r8.b1 && r10.b1) || (r8.b2 && no r10.b2) || (no r8.b2 && r10.b2) || (r8.b3 && no r10.b3) || (no r8.b3 && r10.b3) || (r8.b4 && no r10.b4) || (no r8.b4 && r10.b4) ]
+[ (r8.b0 && no r11.b0) || (no r8.b0 && r11.b0) || (r8.b1 && no r11.b1) || (no r8.b1 && r11.b1) || (r8.b2 && no r11.b2) || (no r8.b2 && r11.b2) || (r8.b3 && no r11.b3) || (no r8.b3 && r11.b3) || (r8.b4 && no r11.b4) || (no r8.b4 && r11.b4) ]
+[ (r8.b0 && no r12.b0) || (no r8.b0 && r12.b0) || (r8.b1 && no r12.b1) || (no r8.b1 && r12.b1) || (r8.b2 && no r12.b2) || (no r8.b2 && r12.b2) || (r8.b3 && no r12.b3) || (no r8.b3 && r12.b3) || (r8.b4 && no r12.b4) || (no r8.b4 && r12.b4) ]
+[ (r8.b0 && no r13.b0) || (no r8.b0 && r13.b0) || (r8.b1 && no r13.b1) || (no r8.b1 && r13.b1) || (r8.b2 && no r13.b2) || (no r8.b2 && r13.b2) || (r8.b3 && no r13.b3) || (no r8.b3 && r13.b3) || (r8.b4 && no r13.b4) || (no r8.b4 && r13.b4) ]
+[ (r8.b0 && no r14.b0) || (no r8.b0 && r14.b0) || (r8.b1 && no r14.b1) || (no r8.b1 && r14.b1) || (r8.b2 && no r14.b2) || (no r8.b2 && r14.b2) || (r8.b3 && no r14.b3) || (no r8.b3 && r14.b3) || (r8.b4 && no r14.b4) || (no r8.b4 && r14.b4) ]
+[ (r8.b0 && no r15.b0) || (no r8.b0 && r15.b0) || (r8.b1 && no r15.b1) || (no r8.b1 && r15.b1) || (r8.b2 && no r15.b2) || (no r8.b2 && r15.b2) || (r8.b3 && no r15.b3) || (no r8.b3 && r15.b3) || (r8.b4 && no r15.b4) || (no r8.b4 && r15.b4) ]
+[ (r8.b0 && no r16.b0) || (no r8.b0 && r16.b0) || (r8.b1 && no r16.b1) || (no r8.b1 && r16.b1) || (r8.b2 && no r16.b2) || (no r8.b2 && r16.b2) || (r8.b3 && no r16.b3) || (no r8.b3 && r16.b3) || (r8.b4 && no r16.b4) || (no r8.b4 && r16.b4) ]
+[ (r8.b0 && no r17.b0) || (no r8.b0 && r17.b0) || (r8.b1 && no r17.b1) || (no r8.b1 && r17.b1) || (r8.b2 && no r17.b2) || (no r8.b2 && r17.b2) || (r8.b3 && no r17.b3) || (no r8.b3 && r17.b3) || (r8.b4 && no r17.b4) || (no r8.b4 && r17.b4) ]
+[ (r8.b0 && no r18.b0) || (no r8.b0 && r18.b0) || (r8.b1 && no r18.b1) || (no r8.b1 && r18.b1) || (r8.b2 && no r18.b2) || (no r8.b2 && r18.b2) || (r8.b3 && no r18.b3) || (no r8.b3 && r18.b3) || (r8.b4 && no r18.b4) || (no r8.b4 && r18.b4) ]
+[ (r8.b0 && no r19.b0) || (no r8.b0 && r19.b0) || (r8.b1 && no r19.b1) || (no r8.b1 && r19.b1) || (r8.b2 && no r19.b2) || (no r8.b2 && r19.b2) || (r8.b3 && no r19.b3) || (no r8.b3 && r19.b3) || (r8.b4 && no r19.b4) || (no r8.b4 && r19.b4) ]
+[ (r8.b0 && no r20.b0) || (no r8.b0 && r20.b0) || (r8.b1 && no r20.b1) || (no r8.b1 && r20.b1) || (r8.b2 && no r20.b2) || (no r8.b2 && r20.b2) || (r8.b3 && no r20.b3) || (no r8.b3 && r20.b3) || (r8.b4 && no r20.b4) || (no r8.b4 && r20.b4) ]
+[ (r8.b0 && no r21.b0) || (no r8.b0 && r21.b0) || (r8.b1 && no r21.b1) || (no r8.b1 && r21.b1) || (r8.b2 && no r21.b2) || (no r8.b2 && r21.b2) || (r8.b3 && no r21.b3) || (no r8.b3 && r21.b3) || (r8.b4 && no r21.b4) || (no r8.b4 && r21.b4) ]
+[ (r8.b0 && no r22.b0) || (no r8.b0 && r22.b0) || (r8.b1 && no r22.b1) || (no r8.b1 && r22.b1) || (r8.b2 && no r22.b2) || (no r8.b2 && r22.b2) || (r8.b3 && no r22.b3) || (no r8.b3 && r22.b3) || (r8.b4 && no r22.b4) || (no r8.b4 && r22.b4) ]
+[ (r8.b0 && no r23.b0) || (no r8.b0 && r23.b0) || (r8.b1 && no r23.b1) || (no r8.b1 && r23.b1) || (r8.b2 && no r23.b2) || (no r8.b2 && r23.b2) || (r8.b3 && no r23.b3) || (no r8.b3 && r23.b3) || (r8.b4 && no r23.b4) || (no r8.b4 && r23.b4) ]
+[ (r8.b0 && no r24.b0) || (no r8.b0 && r24.b0) || (r8.b1 && no r24.b1) || (no r8.b1 && r24.b1) || (r8.b2 && no r24.b2) || (no r8.b2 && r24.b2) || (r8.b3 && no r24.b3) || (no r8.b3 && r24.b3) || (r8.b4 && no r24.b4) || (no r8.b4 && r24.b4) ]
+[ (r8.b0 && no r25.b0) || (no r8.b0 && r25.b0) || (r8.b1 && no r25.b1) || (no r8.b1 && r25.b1) || (r8.b2 && no r25.b2) || (no r8.b2 && r25.b2) || (r8.b3 && no r25.b3) || (no r8.b3 && r25.b3) || (r8.b4 && no r25.b4) || (no r8.b4 && r25.b4) ]
+[ (r8.b0 && no r26.b0) || (no r8.b0 && r26.b0) || (r8.b1 && no r26.b1) || (no r8.b1 && r26.b1) || (r8.b2 && no r26.b2) || (no r8.b2 && r26.b2) || (r8.b3 && no r26.b3) || (no r8.b3 && r26.b3) || (r8.b4 && no r26.b4) || (no r8.b4 && r26.b4) ]
+[ (r8.b0 && no r27.b0) || (no r8.b0 && r27.b0) || (r8.b1 && no r27.b1) || (no r8.b1 && r27.b1) || (r8.b2 && no r27.b2) || (no r8.b2 && r27.b2) || (r8.b3 && no r27.b3) || (no r8.b3 && r27.b3) || (r8.b4 && no r27.b4) || (no r8.b4 && r27.b4) ]
+[ (r8.b0 && no r28.b0) || (no r8.b0 && r28.b0) || (r8.b1 && no r28.b1) || (no r8.b1 && r28.b1) || (r8.b2 && no r28.b2) || (no r8.b2 && r28.b2) || (r8.b3 && no r28.b3) || (no r8.b3 && r28.b3) || (r8.b4 && no r28.b4) || (no r8.b4 && r28.b4) ]
+[ (r8.b0 && no r29.b0) || (no r8.b0 && r29.b0) || (r8.b1 && no r29.b1) || (no r8.b1 && r29.b1) || (r8.b2 && no r29.b2) || (no r8.b2 && r29.b2) || (r8.b3 && no r29.b3) || (no r8.b3 && r29.b3) || (r8.b4 && no r29.b4) || (no r8.b4 && r29.b4) ]
+[ (r8.b0 && no r30.b0) || (no r8.b0 && r30.b0) || (r8.b1 && no r30.b1) || (no r8.b1 && r30.b1) || (r8.b2 && no r30.b2) || (no r8.b2 && r30.b2) || (r8.b3 && no r30.b3) || (no r8.b3 && r30.b3) || (r8.b4 && no r30.b4) || (no r8.b4 && r30.b4) ]
+[ (r8.b0 && no r31.b0) || (no r8.b0 && r31.b0) || (r8.b1 && no r31.b1) || (no r8.b1 && r31.b1) || (r8.b2 && no r31.b2) || (no r8.b2 && r31.b2) || (r8.b3 && no r31.b3) || (no r8.b3 && r31.b3) || (r8.b4 && no r31.b4) || (no r8.b4 && r31.b4) ]
+[ (r9.b0 && no r10.b0) || (no r9.b0 && r10.b0) || (r9.b1 && no r10.b1) || (no r9.b1 && r10.b1) || (r9.b2 && no r10.b2) || (no r9.b2 && r10.b2) || (r9.b3 && no r10.b3) || (no r9.b3 && r10.b3) || (r9.b4 && no r10.b4) || (no r9.b4 && r10.b4) ]
+[ (r9.b0 && no r11.b0) || (no r9.b0 && r11.b0) || (r9.b1 && no r11.b1) || (no r9.b1 && r11.b1) || (r9.b2 && no r11.b2) || (no r9.b2 && r11.b2) || (r9.b3 && no r11.b3) || (no r9.b3 && r11.b3) || (r9.b4 && no r11.b4) || (no r9.b4 && r11.b4) ]
+[ (r9.b0 && no r12.b0) || (no r9.b0 && r12.b0) || (r9.b1 && no r12.b1) || (no r9.b1 && r12.b1) || (r9.b2 && no r12.b2) || (no r9.b2 && r12.b2) || (r9.b3 && no r12.b3) || (no r9.b3 && r12.b3) || (r9.b4 && no r12.b4) || (no r9.b4 && r12.b4) ]
+[ (r9.b0 && no r13.b0) || (no r9.b0 && r13.b0) || (r9.b1 && no r13.b1) || (no r9.b1 && r13.b1) || (r9.b2 && no r13.b2) || (no r9.b2 && r13.b2) || (r9.b3 && no r13.b3) || (no r9.b3 && r13.b3) || (r9.b4 && no r13.b4) || (no r9.b4 && r13.b4) ]
+[ (r9.b0 && no r14.b0) || (no r9.b0 && r14.b0) || (r9.b1 && no r14.b1) || (no r9.b1 && r14.b1) || (r9.b2 && no r14.b2) || (no r9.b2 && r14.b2) || (r9.b3 && no r14.b3) || (no r9.b3 && r14.b3) || (r9.b4 && no r14.b4) || (no r9.b4 && r14.b4) ]
+[ (r9.b0 && no r15.b0) || (no r9.b0 && r15.b0) || (r9.b1 && no r15.b1) || (no r9.b1 && r15.b1) || (r9.b2 && no r15.b2) || (no r9.b2 && r15.b2) || (r9.b3 && no r15.b3) || (no r9.b3 && r15.b3) || (r9.b4 && no r15.b4) || (no r9.b4 && r15.b4) ]
+[ (r9.b0 && no r16.b0) || (no r9.b0 && r16.b0) || (r9.b1 && no r16.b1) || (no r9.b1 && r16.b1) || (r9.b2 && no r16.b2) || (no r9.b2 && r16.b2) || (r9.b3 && no r16.b3) || (no r9.b3 && r16.b3) || (r9.b4 && no r16.b4) || (no r9.b4 && r16.b4) ]
+[ (r9.b0 && no r17.b0) || (no r9.b0 && r17.b0) || (r9.b1 && no r17.b1) || (no r9.b1 && r17.b1) || (r9.b2 && no r17.b2) || (no r9.b2 && r17.b2) || (r9.b3 && no r17.b3) || (no r9.b3 && r17.b3) || (r9.b4 && no r17.b4) || (no r9.b4 && r17.b4) ]
+[ (r9.b0 && no r18.b0) || (no r9.b0 && r18.b0) || (r9.b1 && no r18.b1) || (no r9.b1 && r18.b1) || (r9.b2 && no r18.b2) || (no r9.b2 && r18.b2) || (r9.b3 && no r18.b3) || (no r9.b3 && r18.b3) || (r9.b4 && no r18.b4) || (no r9.b4 && r18.b4) ]
+[ (r9.b0 && no r19.b0) || (no r9.b0 && r19.b0) || (r9.b1 && no r19.b1) || (no r9.b1 && r19.b1) || (r9.b2 && no r19.b2) || (no r9.b2 && r19.b2) || (r9.b3 && no r19.b3) || (no r9.b3 && r19.b3) || (r9.b4 && no r19.b4) || (no r9.b4 && r19.b4) ]
+[ (r9.b0 && no r20.b0) || (no r9.b0 && r20.b0) || (r9.b1 && no r20.b1) || (no r9.b1 && r20.b1) || (r9.b2 && no r20.b2) || (no r9.b2 && r20.b2) || (r9.b3 && no r20.b3) || (no r9.b3 && r20.b3) || (r9.b4 && no r20.b4) || (no r9.b4 && r20.b4) ]
+[ (r9.b0 && no r21.b0) || (no r9.b0 && r21.b0) || (r9.b1 && no r21.b1) || (no r9.b1 && r21.b1) || (r9.b2 && no r21.b2) || (no r9.b2 && r21.b2) || (r9.b3 && no r21.b3) || (no r9.b3 && r21.b3) || (r9.b4 && no r21.b4) || (no r9.b4 && r21.b4) ]
+[ (r9.b0 && no r22.b0) || (no r9.b0 && r22.b0) || (r9.b1 && no r22.b1) || (no r9.b1 && r22.b1) || (r9.b2 && no r22.b2) || (no r9.b2 && r22.b2) || (r9.b3 && no r22.b3) || (no r9.b3 && r22.b3) || (r9.b4 && no r22.b4) || (no r9.b4 && r22.b4) ]
+[ (r9.b0 && no r23.b0) || (no r9.b0 && r23.b0) || (r9.b1 && no r23.b1) || (no r9.b1 && r23.b1) || (r9.b2 && no r23.b2) || (no r9.b2 && r23.b2) || (r9.b3 && no r23.b3) || (no r9.b3 && r23.b3) || (r9.b4 && no r23.b4) || (no r9.b4 && r23.b4) ]
+[ (r9.b0 && no r24.b0) || (no r9.b0 && r24.b0) || (r9.b1 && no r24.b1) || (no r9.b1 && r24.b1) || (r9.b2 && no r24.b2) || (no r9.b2 && r24.b2) || (r9.b3 && no r24.b3) || (no r9.b3 && r24.b3) || (r9.b4 && no r24.b4) || (no r9.b4 && r24.b4) ]
+[ (r9.b0 && no r25.b0) || (no r9.b0 && r25.b0) || (r9.b1 && no r25.b1) || (no r9.b1 && r25.b1) || (r9.b2 && no r25.b2) || (no r9.b2 && r25.b2) || (r9.b3 && no r25.b3) || (no r9.b3 && r25.b3) || (r9.b4 && no r25.b4) || (no r9.b4 && r25.b4) ]
+[ (r9.b0 && no r26.b0) || (no r9.b0 && r26.b0) || (r9.b1 && no r26.b1) || (no r9.b1 && r26.b1) || (r9.b2 && no r26.b2) || (no r9.b2 && r26.b2) || (r9.b3 && no r26.b3) || (no r9.b3 && r26.b3) || (r9.b4 && no r26.b4) || (no r9.b4 && r26.b4) ]
+[ (r9.b0 && no r27.b0) || (no r9.b0 && r27.b0) || (r9.b1 && no r27.b1) || (no r9.b1 && r27.b1) || (r9.b2 && no r27.b2) || (no r9.b2 && r27.b2) || (r9.b3 && no r27.b3) || (no r9.b3 && r27.b3) || (r9.b4 && no r27.b4) || (no r9.b4 && r27.b4) ]
+[ (r9.b0 && no r28.b0) || (no r9.b0 && r28.b0) || (r9.b1 && no r28.b1) || (no r9.b1 && r28.b1) || (r9.b2 && no r28.b2) || (no r9.b2 && r28.b2) || (r9.b3 && no r28.b3) || (no r9.b3 && r28.b3) || (r9.b4 && no r28.b4) || (no r9.b4 && r28.b4) ]
+[ (r9.b0 && no r29.b0) || (no r9.b0 && r29.b0) || (r9.b1 && no r29.b1) || (no r9.b1 && r29.b1) || (r9.b2 && no r29.b2) || (no r9.b2 && r29.b2) || (r9.b3 && no r29.b3) || (no r9.b3 && r29.b3) || (r9.b4 && no r29.b4) || (no r9.b4 && r29.b4) ]
+[ (r9.b0 && no r30.b0) || (no r9.b0 && r30.b0) || (r9.b1 && no r30.b1) || (no r9.b1 && r30.b1) || (r9.b2 && no r30.b2) || (no r9.b2 && r30.b2) || (r9.b3 && no r30.b3) || (no r9.b3 && r30.b3) || (r9.b4 && no r30.b4) || (no r9.b4 && r30.b4) ]
+[ (r9.b0 && no r31.b0) || (no r9.b0 && r31.b0) || (r9.b1 && no r31.b1) || (no r9.b1 && r31.b1) || (r9.b2 && no r31.b2) || (no r9.b2 && r31.b2) || (r9.b3 && no r31.b3) || (no r9.b3 && r31.b3) || (r9.b4 && no r31.b4) || (no r9.b4 && r31.b4) ]
+[ (r10.b0 && no r11.b0) || (no r10.b0 && r11.b0) || (r10.b1 && no r11.b1) || (no r10.b1 && r11.b1) || (r10.b2 && no r11.b2) || (no r10.b2 && r11.b2) || (r10.b3 && no r11.b3) || (no r10.b3 && r11.b3) || (r10.b4 && no r11.b4) || (no r10.b4 && r11.b4) ]
+[ (r10.b0 && no r12.b0) || (no r10.b0 && r12.b0) || (r10.b1 && no r12.b1) || (no r10.b1 && r12.b1) || (r10.b2 && no r12.b2) || (no r10.b2 && r12.b2) || (r10.b3 && no r12.b3) || (no r10.b3 && r12.b3) || (r10.b4 && no r12.b4) || (no r10.b4 && r12.b4) ]
+[ (r10.b0 && no r13.b0) || (no r10.b0 && r13.b0) || (r10.b1 && no r13.b1) || (no r10.b1 && r13.b1) || (r10.b2 && no r13.b2) || (no r10.b2 && r13.b2) || (r10.b3 && no r13.b3) || (no r10.b3 && r13.b3) || (r10.b4 && no r13.b4) || (no r10.b4 && r13.b4) ]
+[ (r10.b0 && no r14.b0) || (no r10.b0 && r14.b0) || (r10.b1 && no r14.b1) || (no r10.b1 && r14.b1) || (r10.b2 && no r14.b2) || (no r10.b2 && r14.b2) || (r10.b3 && no r14.b3) || (no r10.b3 && r14.b3) || (r10.b4 && no r14.b4) || (no r10.b4 && r14.b4) ]
+[ (r10.b0 && no r15.b0) || (no r10.b0 && r15.b0) || (r10.b1 && no r15.b1) || (no r10.b1 && r15.b1) || (r10.b2 && no r15.b2) || (no r10.b2 && r15.b2) || (r10.b3 && no r15.b3) || (no r10.b3 && r15.b3) || (r10.b4 && no r15.b4) || (no r10.b4 && r15.b4) ]
+[ (r10.b0 && no r16.b0) || (no r10.b0 && r16.b0) || (r10.b1 && no r16.b1) || (no r10.b1 && r16.b1) || (r10.b2 && no r16.b2) || (no r10.b2 && r16.b2) || (r10.b3 && no r16.b3) || (no r10.b3 && r16.b3) || (r10.b4 && no r16.b4) || (no r10.b4 && r16.b4) ]
+[ (r10.b0 && no r17.b0) || (no r10.b0 && r17.b0) || (r10.b1 && no r17.b1) || (no r10.b1 && r17.b1) || (r10.b2 && no r17.b2) || (no r10.b2 && r17.b2) || (r10.b3 && no r17.b3) || (no r10.b3 && r17.b3) || (r10.b4 && no r17.b4) || (no r10.b4 && r17.b4) ]
+[ (r10.b0 && no r18.b0) || (no r10.b0 && r18.b0) || (r10.b1 && no r18.b1) || (no r10.b1 && r18.b1) || (r10.b2 && no r18.b2) || (no r10.b2 && r18.b2) || (r10.b3 && no r18.b3) || (no r10.b3 && r18.b3) || (r10.b4 && no r18.b4) || (no r10.b4 && r18.b4) ]
+[ (r10.b0 && no r19.b0) || (no r10.b0 && r19.b0) || (r10.b1 && no r19.b1) || (no r10.b1 && r19.b1) || (r10.b2 && no r19.b2) || (no r10.b2 && r19.b2) || (r10.b3 && no r19.b3) || (no r10.b3 && r19.b3) || (r10.b4 && no r19.b4) || (no r10.b4 && r19.b4) ]
+[ (r10.b0 && no r20.b0) || (no r10.b0 && r20.b0) || (r10.b1 && no r20.b1) || (no r10.b1 && r20.b1) || (r10.b2 && no r20.b2) || (no r10.b2 && r20.b2) || (r10.b3 && no r20.b3) || (no r10.b3 && r20.b3) || (r10.b4 && no r20.b4) || (no r10.b4 && r20.b4) ]
+[ (r10.b0 && no r21.b0) || (no r10.b0 && r21.b0) || (r10.b1 && no r21.b1) || (no r10.b1 && r21.b1) || (r10.b2 && no r21.b2) || (no r10.b2 && r21.b2) || (r10.b3 && no r21.b3) || (no r10.b3 && r21.b3) || (r10.b4 && no r21.b4) || (no r10.b4 && r21.b4) ]
+[ (r10.b0 && no r22.b0) || (no r10.b0 && r22.b0) || (r10.b1 && no r22.b1) || (no r10.b1 && r22.b1) || (r10.b2 && no r22.b2) || (no r10.b2 && r22.b2) || (r10.b3 && no r22.b3) || (no r10.b3 && r22.b3) || (r10.b4 && no r22.b4) || (no r10.b4 && r22.b4) ]
+[ (r10.b0 && no r23.b0) || (no r10.b0 && r23.b0) || (r10.b1 && no r23.b1) || (no r10.b1 && r23.b1) || (r10.b2 && no r23.b2) || (no r10.b2 && r23.b2) || (r10.b3 && no r23.b3) || (no r10.b3 && r23.b3) || (r10.b4 && no r23.b4) || (no r10.b4 && r23.b4) ]
+[ (r10.b0 && no r24.b0) || (no r10.b0 && r24.b0) || (r10.b1 && no r24.b1) || (no r10.b1 && r24.b1) || (r10.b2 && no r24.b2) || (no r10.b2 && r24.b2) || (r10.b3 && no r24.b3) || (no r10.b3 && r24.b3) || (r10.b4 && no r24.b4) || (no r10.b4 && r24.b4) ]
+[ (r10.b0 && no r25.b0) || (no r10.b0 && r25.b0) || (r10.b1 && no r25.b1) || (no r10.b1 && r25.b1) || (r10.b2 && no r25.b2) || (no r10.b2 && r25.b2) || (r10.b3 && no r25.b3) || (no r10.b3 && r25.b3) || (r10.b4 && no r25.b4) || (no r10.b4 && r25.b4) ]
+[ (r10.b0 && no r26.b0) || (no r10.b0 && r26.b0) || (r10.b1 && no r26.b1) || (no r10.b1 && r26.b1) || (r10.b2 && no r26.b2) || (no r10.b2 && r26.b2) || (r10.b3 && no r26.b3) || (no r10.b3 && r26.b3) || (r10.b4 && no r26.b4) || (no r10.b4 && r26.b4) ]
+[ (r10.b0 && no r27.b0) || (no r10.b0 && r27.b0) || (r10.b1 && no r27.b1) || (no r10.b1 && r27.b1) || (r10.b2 && no r27.b2) || (no r10.b2 && r27.b2) || (r10.b3 && no r27.b3) || (no r10.b3 && r27.b3) || (r10.b4 && no r27.b4) || (no r10.b4 && r27.b4) ]
+[ (r10.b0 && no r28.b0) || (no r10.b0 && r28.b0) || (r10.b1 && no r28.b1) || (no r10.b1 && r28.b1) || (r10.b2 && no r28.b2) || (no r10.b2 && r28.b2) || (r10.b3 && no r28.b3) || (no r10.b3 && r28.b3) || (r10.b4 && no r28.b4) || (no r10.b4 && r28.b4) ]
+[ (r10.b0 && no r29.b0) || (no r10.b0 && r29.b0) || (r10.b1 && no r29.b1) || (no r10.b1 && r29.b1) || (r10.b2 && no r29.b2) || (no r10.b2 && r29.b2) || (r10.b3 && no r29.b3) || (no r10.b3 && r29.b3) || (r10.b4 && no r29.b4) || (no r10.b4 && r29.b4) ]
+[ (r10.b0 && no r30.b0) || (no r10.b0 && r30.b0) || (r10.b1 && no r30.b1) || (no r10.b1 && r30.b1) || (r10.b2 && no r30.b2) || (no r10.b2 && r30.b2) || (r10.b3 && no r30.b3) || (no r10.b3 && r30.b3) || (r10.b4 && no r30.b4) || (no r10.b4 && r30.b4) ]
+[ (r10.b0 && no r31.b0) || (no r10.b0 && r31.b0) || (r10.b1 && no r31.b1) || (no r10.b1 && r31.b1) || (r10.b2 && no r31.b2) || (no r10.b2 && r31.b2) || (r10.b3 && no r31.b3) || (no r10.b3 && r31.b3) || (r10.b4 && no r31.b4) || (no r10.b4 && r31.b4) ]
+[ (r11.b0 && no r12.b0) || (no r11.b0 && r12.b0) || (r11.b1 && no r12.b1) || (no r11.b1 && r12.b1) || (r11.b2 && no r12.b2) || (no r11.b2 && r12.b2) || (r11.b3 && no r12.b3) || (no r11.b3 && r12.b3) || (r11.b4 && no r12.b4) || (no r11.b4 && r12.b4) ]
+[ (r11.b0 && no r13.b0) || (no r11.b0 && r13.b0) || (r11.b1 && no r13.b1) || (no r11.b1 && r13.b1) || (r11.b2 && no r13.b2) || (no r11.b2 && r13.b2) || (r11.b3 && no r13.b3) || (no r11.b3 && r13.b3) || (r11.b4 && no r13.b4) || (no r11.b4 && r13.b4) ]
+[ (r11.b0 && no r14.b0) || (no r11.b0 && r14.b0) || (r11.b1 && no r14.b1) || (no r11.b1 && r14.b1) || (r11.b2 && no r14.b2) || (no r11.b2 && r14.b2) || (r11.b3 && no r14.b3) || (no r11.b3 && r14.b3) || (r11.b4 && no r14.b4) || (no r11.b4 && r14.b4) ]
+[ (r11.b0 && no r15.b0) || (no r11.b0 && r15.b0) || (r11.b1 && no r15.b1) || (no r11.b1 && r15.b1) || (r11.b2 && no r15.b2) || (no r11.b2 && r15.b2) || (r11.b3 && no r15.b3) || (no r11.b3 && r15.b3) || (r11.b4 && no r15.b4) || (no r11.b4 && r15.b4) ]
+[ (r11.b0 && no r16.b0) || (no r11.b0 && r16.b0) || (r11.b1 && no r16.b1) || (no r11.b1 && r16.b1) || (r11.b2 && no r16.b2) || (no r11.b2 && r16.b2) || (r11.b3 && no r16.b3) || (no r11.b3 && r16.b3) || (r11.b4 && no r16.b4) || (no r11.b4 && r16.b4) ]
+[ (r11.b0 && no r17.b0) || (no r11.b0 && r17.b0) || (r11.b1 && no r17.b1) || (no r11.b1 && r17.b1) || (r11.b2 && no r17.b2) || (no r11.b2 && r17.b2) || (r11.b3 && no r17.b3) || (no r11.b3 && r17.b3) || (r11.b4 && no r17.b4) || (no r11.b4 && r17.b4) ]
+[ (r11.b0 && no r18.b0) || (no r11.b0 && r18.b0) || (r11.b1 && no r18.b1) || (no r11.b1 && r18.b1) || (r11.b2 && no r18.b2) || (no r11.b2 && r18.b2) || (r11.b3 && no r18.b3) || (no r11.b3 && r18.b3) || (r11.b4 && no r18.b4) || (no r11.b4 && r18.b4) ]
+[ (r11.b0 && no r19.b0) || (no r11.b0 && r19.b0) || (r11.b1 && no r19.b1) || (no r11.b1 && r19.b1) || (r11.b2 && no r19.b2) || (no r11.b2 && r19.b2) || (r11.b3 && no r19.b3) || (no r11.b3 && r19.b3) || (r11.b4 && no r19.b4) || (no r11.b4 && r19.b4) ]
+[ (r11.b0 && no r20.b0) || (no r11.b0 && r20.b0) || (r11.b1 && no r20.b1) || (no r11.b1 && r20.b1) || (r11.b2 && no r20.b2) || (no r11.b2 && r20.b2) || (r11.b3 && no r20.b3) || (no r11.b3 && r20.b3) || (r11.b4 && no r20.b4) || (no r11.b4 && r20.b4) ]
+[ (r11.b0 && no r21.b0) || (no r11.b0 && r21.b0) || (r11.b1 && no r21.b1) || (no r11.b1 && r21.b1) || (r11.b2 && no r21.b2) || (no r11.b2 && r21.b2) || (r11.b3 && no r21.b3) || (no r11.b3 && r21.b3) || (r11.b4 && no r21.b4) || (no r11.b4 && r21.b4) ]
+[ (r11.b0 && no r22.b0) || (no r11.b0 && r22.b0) || (r11.b1 && no r22.b1) || (no r11.b1 && r22.b1) || (r11.b2 && no r22.b2) || (no r11.b2 && r22.b2) || (r11.b3 && no r22.b3) || (no r11.b3 && r22.b3) || (r11.b4 && no r22.b4) || (no r11.b4 && r22.b4) ]
+[ (r11.b0 && no r23.b0) || (no r11.b0 && r23.b0) || (r11.b1 && no r23.b1) || (no r11.b1 && r23.b1) || (r11.b2 && no r23.b2) || (no r11.b2 && r23.b2) || (r11.b3 && no r23.b3) || (no r11.b3 && r23.b3) || (r11.b4 && no r23.b4) || (no r11.b4 && r23.b4) ]
+[ (r11.b0 && no r24.b0) || (no r11.b0 && r24.b0) || (r11.b1 && no r24.b1) || (no r11.b1 && r24.b1) || (r11.b2 && no r24.b2) || (no r11.b2 && r24.b2) || (r11.b3 && no r24.b3) || (no r11.b3 && r24.b3) || (r11.b4 && no r24.b4) || (no r11.b4 && r24.b4) ]
+[ (r11.b0 && no r25.b0) || (no r11.b0 && r25.b0) || (r11.b1 && no r25.b1) || (no r11.b1 && r25.b1) || (r11.b2 && no r25.b2) || (no r11.b2 && r25.b2) || (r11.b3 && no r25.b3) || (no r11.b3 && r25.b3) || (r11.b4 && no r25.b4) || (no r11.b4 && r25.b4) ]
+[ (r11.b0 && no r26.b0) || (no r11.b0 && r26.b0) || (r11.b1 && no r26.b1) || (no r11.b1 && r26.b1) || (r11.b2 && no r26.b2) || (no r11.b2 && r26.b2) || (r11.b3 && no r26.b3) || (no r11.b3 && r26.b3) || (r11.b4 && no r26.b4) || (no r11.b4 && r26.b4) ]
+[ (r11.b0 && no r27.b0) || (no r11.b0 && r27.b0) || (r11.b1 && no r27.b1) || (no r11.b1 && r27.b1) || (r11.b2 && no r27.b2) || (no r11.b2 && r27.b2) || (r11.b3 && no r27.b3) || (no r11.b3 && r27.b3) || (r11.b4 && no r27.b4) || (no r11.b4 && r27.b4) ]
+[ (r11.b0 && no r28.b0) || (no r11.b0 && r28.b0) || (r11.b1 && no r28.b1) || (no r11.b1 && r28.b1) || (r11.b2 && no r28.b2) || (no r11.b2 && r28.b2) || (r11.b3 && no r28.b3) || (no r11.b3 && r28.b3) || (r11.b4 && no r28.b4) || (no r11.b4 && r28.b4) ]
+[ (r11.b0 && no r29.b0) || (no r11.b0 && r29.b0) || (r11.b1 && no r29.b1) || (no r11.b1 && r29.b1) || (r11.b2 && no r29.b2) || (no r11.b2 && r29.b2) || (r11.b3 && no r29.b3) || (no r11.b3 && r29.b3) || (r11.b4 && no r29.b4) || (no r11.b4 && r29.b4) ]
+[ (r11.b0 && no r30.b0) || (no r11.b0 && r30.b0) || (r11.b1 && no r30.b1) || (no r11.b1 && r30.b1) || (r11.b2 && no r30.b2) || (no r11.b2 && r30.b2) || (r11.b3 && no r30.b3) || (no r11.b3 && r30.b3) || (r11.b4 && no r30.b4) || (no r11.b4 && r30.b4) ]
+[ (r11.b0 && no r31.b0) || (no r11.b0 && r31.b0) || (r11.b1 && no r31.b1) || (no r11.b1 && r31.b1) || (r11.b2 && no r31.b2) || (no r11.b2 && r31.b2) || (r11.b3 && no r31.b3) || (no r11.b3 && r31.b3) || (r11.b4 && no r31.b4) || (no r11.b4 && r31.b4) ]
+[ (r12.b0 && no r13.b0) || (no r12.b0 && r13.b0) || (r12.b1 && no r13.b1) || (no r12.b1 && r13.b1) || (r12.b2 && no r13.b2) || (no r12.b2 && r13.b2) || (r12.b3 && no r13.b3) || (no r12.b3 && r13.b3) || (r12.b4 && no r13.b4) || (no r12.b4 && r13.b4) ]
+[ (r12.b0 && no r14.b0) || (no r12.b0 && r14.b0) || (r12.b1 && no r14.b1) || (no r12.b1 && r14.b1) || (r12.b2 && no r14.b2) || (no r12.b2 && r14.b2) || (r12.b3 && no r14.b3) || (no r12.b3 && r14.b3) || (r12.b4 && no r14.b4) || (no r12.b4 && r14.b4) ]
+[ (r12.b0 && no r15.b0) || (no r12.b0 && r15.b0) || (r12.b1 && no r15.b1) || (no r12.b1 && r15.b1) || (r12.b2 && no r15.b2) || (no r12.b2 && r15.b2) || (r12.b3 && no r15.b3) || (no r12.b3 && r15.b3) || (r12.b4 && no r15.b4) || (no r12.b4 && r15.b4) ]
+[ (r12.b0 && no r16.b0) || (no r12.b0 && r16.b0) || (r12.b1 && no r16.b1) || (no r12.b1 && r16.b1) || (r12.b2 && no r16.b2) || (no r12.b2 && r16.b2) || (r12.b3 && no r16.b3) || (no r12.b3 && r16.b3) || (r12.b4 && no r16.b4) || (no r12.b4 && r16.b4) ]
+[ (r12.b0 && no r17.b0) || (no r12.b0 && r17.b0) || (r12.b1 && no r17.b1) || (no r12.b1 && r17.b1) || (r12.b2 && no r17.b2) || (no r12.b2 && r17.b2) || (r12.b3 && no r17.b3) || (no r12.b3 && r17.b3) || (r12.b4 && no r17.b4) || (no r12.b4 && r17.b4) ]
+[ (r12.b0 && no r18.b0) || (no r12.b0 && r18.b0) || (r12.b1 && no r18.b1) || (no r12.b1 && r18.b1) || (r12.b2 && no r18.b2) || (no r12.b2 && r18.b2) || (r12.b3 && no r18.b3) || (no r12.b3 && r18.b3) || (r12.b4 && no r18.b4) || (no r12.b4 && r18.b4) ]
+[ (r12.b0 && no r19.b0) || (no r12.b0 && r19.b0) || (r12.b1 && no r19.b1) || (no r12.b1 && r19.b1) || (r12.b2 && no r19.b2) || (no r12.b2 && r19.b2) || (r12.b3 && no r19.b3) || (no r12.b3 && r19.b3) || (r12.b4 && no r19.b4) || (no r12.b4 && r19.b4) ]
+[ (r12.b0 && no r20.b0) || (no r12.b0 && r20.b0) || (r12.b1 && no r20.b1) || (no r12.b1 && r20.b1) || (r12.b2 && no r20.b2) || (no r12.b2 && r20.b2) || (r12.b3 && no r20.b3) || (no r12.b3 && r20.b3) || (r12.b4 && no r20.b4) || (no r12.b4 && r20.b4) ]
+[ (r12.b0 && no r21.b0) || (no r12.b0 && r21.b0) || (r12.b1 && no r21.b1) || (no r12.b1 && r21.b1) || (r12.b2 && no r21.b2) || (no r12.b2 && r21.b2) || (r12.b3 && no r21.b3) || (no r12.b3 && r21.b3) || (r12.b4 && no r21.b4) || (no r12.b4 && r21.b4) ]
+[ (r12.b0 && no r22.b0) || (no r12.b0 && r22.b0) || (r12.b1 && no r22.b1) || (no r12.b1 && r22.b1) || (r12.b2 && no r22.b2) || (no r12.b2 && r22.b2) || (r12.b3 && no r22.b3) || (no r12.b3 && r22.b3) || (r12.b4 && no r22.b4) || (no r12.b4 && r22.b4) ]
+[ (r12.b0 && no r23.b0) || (no r12.b0 && r23.b0) || (r12.b1 && no r23.b1) || (no r12.b1 && r23.b1) || (r12.b2 && no r23.b2) || (no r12.b2 && r23.b2) || (r12.b3 && no r23.b3) || (no r12.b3 && r23.b3) || (r12.b4 && no r23.b4) || (no r12.b4 && r23.b4) ]
+[ (r12.b0 && no r24.b0) || (no r12.b0 && r24.b0) || (r12.b1 && no r24.b1) || (no r12.b1 && r24.b1) || (r12.b2 && no r24.b2) || (no r12.b2 && r24.b2) || (r12.b3 && no r24.b3) || (no r12.b3 && r24.b3) || (r12.b4 && no r24.b4) || (no r12.b4 && r24.b4) ]
+[ (r12.b0 && no r25.b0) || (no r12.b0 && r25.b0) || (r12.b1 && no r25.b1) || (no r12.b1 && r25.b1) || (r12.b2 && no r25.b2) || (no r12.b2 && r25.b2) || (r12.b3 && no r25.b3) || (no r12.b3 && r25.b3) || (r12.b4 && no r25.b4) || (no r12.b4 && r25.b4) ]
+[ (r12.b0 && no r26.b0) || (no r12.b0 && r26.b0) || (r12.b1 && no r26.b1) || (no r12.b1 && r26.b1) || (r12.b2 && no r26.b2) || (no r12.b2 && r26.b2) || (r12.b3 && no r26.b3) || (no r12.b3 && r26.b3) || (r12.b4 && no r26.b4) || (no r12.b4 && r26.b4) ]
+[ (r12.b0 && no r27.b0) || (no r12.b0 && r27.b0) || (r12.b1 && no r27.b1) || (no r12.b1 && r27.b1) || (r12.b2 && no r27.b2) || (no r12.b2 && r27.b2) || (r12.b3 && no r27.b3) || (no r12.b3 && r27.b3) || (r12.b4 && no r27.b4) || (no r12.b4 && r27.b4) ]
+[ (r12.b0 && no r28.b0) || (no r12.b0 && r28.b0) || (r12.b1 && no r28.b1) || (no r12.b1 && r28.b1) || (r12.b2 && no r28.b2) || (no r12.b2 && r28.b2) || (r12.b3 && no r28.b3) || (no r12.b3 && r28.b3) || (r12.b4 && no r28.b4) || (no r12.b4 && r28.b4) ]
+[ (r12.b0 && no r29.b0) || (no r12.b0 && r29.b0) || (r12.b1 && no r29.b1) || (no r12.b1 && r29.b1) || (r12.b2 && no r29.b2) || (no r12.b2 && r29.b2) || (r12.b3 && no r29.b3) || (no r12.b3 && r29.b3) || (r12.b4 && no r29.b4) || (no r12.b4 && r29.b4) ]
+[ (r12.b0 && no r30.b0) || (no r12.b0 && r30.b0) || (r12.b1 && no r30.b1) || (no r12.b1 && r30.b1) || (r12.b2 && no r30.b2) || (no r12.b2 && r30.b2) || (r12.b3 && no r30.b3) || (no r12.b3 && r30.b3) || (r12.b4 && no r30.b4) || (no r12.b4 && r30.b4) ]
+[ (r12.b0 && no r31.b0) || (no r12.b0 && r31.b0) || (r12.b1 && no r31.b1) || (no r12.b1 && r31.b1) || (r12.b2 && no r31.b2) || (no r12.b2 && r31.b2) || (r12.b3 && no r31.b3) || (no r12.b3 && r31.b3) || (r12.b4 && no r31.b4) || (no r12.b4 && r31.b4) ]
+[ (r13.b0 && no r14.b0) || (no r13.b0 && r14.b0) || (r13.b1 && no r14.b1) || (no r13.b1 && r14.b1) || (r13.b2 && no r14.b2) || (no r13.b2 && r14.b2) || (r13.b3 && no r14.b3) || (no r13.b3 && r14.b3) || (r13.b4 && no r14.b4) || (no r13.b4 && r14.b4) ]
+[ (r13.b0 && no r15.b0) || (no r13.b0 && r15.b0) || (r13.b1 && no r15.b1) || (no r13.b1 && r15.b1) || (r13.b2 && no r15.b2) || (no r13.b2 && r15.b2) || (r13.b3 && no r15.b3) || (no r13.b3 && r15.b3) || (r13.b4 && no r15.b4) || (no r13.b4 && r15.b4) ]
+[ (r13.b0 && no r16.b0) || (no r13.b0 && r16.b0) || (r13.b1 && no r16.b1) || (no r13.b1 && r16.b1) || (r13.b2 && no r16.b2) || (no r13.b2 && r16.b2) || (r13.b3 && no r16.b3) || (no r13.b3 && r16.b3) || (r13.b4 && no r16.b4) || (no r13.b4 && r16.b4) ]
+[ (r13.b0 && no r17.b0) || (no r13.b0 && r17.b0) || (r13.b1 && no r17.b1) || (no r13.b1 && r17.b1) || (r13.b2 && no r17.b2) || (no r13.b2 && r17.b2) || (r13.b3 && no r17.b3) || (no r13.b3 && r17.b3) || (r13.b4 && no r17.b4) || (no r13.b4 && r17.b4) ]
+[ (r13.b0 && no r18.b0) || (no r13.b0 && r18.b0) || (r13.b1 && no r18.b1) || (no r13.b1 && r18.b1) || (r13.b2 && no r18.b2) || (no r13.b2 && r18.b2) || (r13.b3 && no r18.b3) || (no r13.b3 && r18.b3) || (r13.b4 && no r18.b4) || (no r13.b4 && r18.b4) ]
+[ (r13.b0 && no r19.b0) || (no r13.b0 && r19.b0) || (r13.b1 && no r19.b1) || (no r13.b1 && r19.b1) || (r13.b2 && no r19.b2) || (no r13.b2 && r19.b2) || (r13.b3 && no r19.b3) || (no r13.b3 && r19.b3) || (r13.b4 && no r19.b4) || (no r13.b4 && r19.b4) ]
+[ (r13.b0 && no r20.b0) || (no r13.b0 && r20.b0) || (r13.b1 && no r20.b1) || (no r13.b1 && r20.b1) || (r13.b2 && no r20.b2) || (no r13.b2 && r20.b2) || (r13.b3 && no r20.b3) || (no r13.b3 && r20.b3) || (r13.b4 && no r20.b4) || (no r13.b4 && r20.b4) ]
+[ (r13.b0 && no r21.b0) || (no r13.b0 && r21.b0) || (r13.b1 && no r21.b1) || (no r13.b1 && r21.b1) || (r13.b2 && no r21.b2) || (no r13.b2 && r21.b2) || (r13.b3 && no r21.b3) || (no r13.b3 && r21.b3) || (r13.b4 && no r21.b4) || (no r13.b4 && r21.b4) ]
+[ (r13.b0 && no r22.b0) || (no r13.b0 && r22.b0) || (r13.b1 && no r22.b1) || (no r13.b1 && r22.b1) || (r13.b2 && no r22.b2) || (no r13.b2 && r22.b2) || (r13.b3 && no r22.b3) || (no r13.b3 && r22.b3) || (r13.b4 && no r22.b4) || (no r13.b4 && r22.b4) ]
+[ (r13.b0 && no r23.b0) || (no r13.b0 && r23.b0) || (r13.b1 && no r23.b1) || (no r13.b1 && r23.b1) || (r13.b2 && no r23.b2) || (no r13.b2 && r23.b2) || (r13.b3 && no r23.b3) || (no r13.b3 && r23.b3) || (r13.b4 && no r23.b4) || (no r13.b4 && r23.b4) ]
+[ (r13.b0 && no r24.b0) || (no r13.b0 && r24.b0) || (r13.b1 && no r24.b1) || (no r13.b1 && r24.b1) || (r13.b2 && no r24.b2) || (no r13.b2 && r24.b2) || (r13.b3 && no r24.b3) || (no r13.b3 && r24.b3) || (r13.b4 && no r24.b4) || (no r13.b4 && r24.b4) ]
+[ (r13.b0 && no r25.b0) || (no r13.b0 && r25.b0) || (r13.b1 && no r25.b1) || (no r13.b1 && r25.b1) || (r13.b2 && no r25.b2) || (no r13.b2 && r25.b2) || (r13.b3 && no r25.b3) || (no r13.b3 && r25.b3) || (r13.b4 && no r25.b4) || (no r13.b4 && r25.b4) ]
+[ (r13.b0 && no r26.b0) || (no r13.b0 && r26.b0) || (r13.b1 && no r26.b1) || (no r13.b1 && r26.b1) || (r13.b2 && no r26.b2) || (no r13.b2 && r26.b2) || (r13.b3 && no r26.b3) || (no r13.b3 && r26.b3) || (r13.b4 && no r26.b4) || (no r13.b4 && r26.b4) ]
+[ (r13.b0 && no r27.b0) || (no r13.b0 && r27.b0) || (r13.b1 && no r27.b1) || (no r13.b1 && r27.b1) || (r13.b2 && no r27.b2) || (no r13.b2 && r27.b2) || (r13.b3 && no r27.b3) || (no r13.b3 && r27.b3) || (r13.b4 && no r27.b4) || (no r13.b4 && r27.b4) ]
+[ (r13.b0 && no r28.b0) || (no r13.b0 && r28.b0) || (r13.b1 && no r28.b1) || (no r13.b1 && r28.b1) || (r13.b2 && no r28.b2) || (no r13.b2 && r28.b2) || (r13.b3 && no r28.b3) || (no r13.b3 && r28.b3) || (r13.b4 && no r28.b4) || (no r13.b4 && r28.b4) ]
+[ (r13.b0 && no r29.b0) || (no r13.b0 && r29.b0) || (r13.b1 && no r29.b1) || (no r13.b1 && r29.b1) || (r13.b2 && no r29.b2) || (no r13.b2 && r29.b2) || (r13.b3 && no r29.b3) || (no r13.b3 && r29.b3) || (r13.b4 && no r29.b4) || (no r13.b4 && r29.b4) ]
+[ (r13.b0 && no r30.b0) || (no r13.b0 && r30.b0) || (r13.b1 && no r30.b1) || (no r13.b1 && r30.b1) || (r13.b2 && no r30.b2) || (no r13.b2 && r30.b2) || (r13.b3 && no r30.b3) || (no r13.b3 && r30.b3) || (r13.b4 && no r30.b4) || (no r13.b4 && r30.b4) ]
+[ (r13.b0 && no r31.b0) || (no r13.b0 && r31.b0) || (r13.b1 && no r31.b1) || (no r13.b1 && r31.b1) || (r13.b2 && no r31.b2) || (no r13.b2 && r31.b2) || (r13.b3 && no r31.b3) || (no r13.b3 && r31.b3) || (r13.b4 && no r31.b4) || (no r13.b4 && r31.b4) ]
+[ (r14.b0 && no r15.b0) || (no r14.b0 && r15.b0) || (r14.b1 && no r15.b1) || (no r14.b1 && r15.b1) || (r14.b2 && no r15.b2) || (no r14.b2 && r15.b2) || (r14.b3 && no r15.b3) || (no r14.b3 && r15.b3) || (r14.b4 && no r15.b4) || (no r14.b4 && r15.b4) ]
+[ (r14.b0 && no r16.b0) || (no r14.b0 && r16.b0) || (r14.b1 && no r16.b1) || (no r14.b1 && r16.b1) || (r14.b2 && no r16.b2) || (no r14.b2 && r16.b2) || (r14.b3 && no r16.b3) || (no r14.b3 && r16.b3) || (r14.b4 && no r16.b4) || (no r14.b4 && r16.b4) ]
+[ (r14.b0 && no r17.b0) || (no r14.b0 && r17.b0) || (r14.b1 && no r17.b1) || (no r14.b1 && r17.b1) || (r14.b2 && no r17.b2) || (no r14.b2 && r17.b2) || (r14.b3 && no r17.b3) || (no r14.b3 && r17.b3) || (r14.b4 && no r17.b4) || (no r14.b4 && r17.b4) ]
+[ (r14.b0 && no r18.b0) || (no r14.b0 && r18.b0) || (r14.b1 && no r18.b1) || (no r14.b1 && r18.b1) || (r14.b2 && no r18.b2) || (no r14.b2 && r18.b2) || (r14.b3 && no r18.b3) || (no r14.b3 && r18.b3) || (r14.b4 && no r18.b4) || (no r14.b4 && r18.b4) ]
+[ (r14.b0 && no r19.b0) || (no r14.b0 && r19.b0) || (r14.b1 && no r19.b1) || (no r14.b1 && r19.b1) || (r14.b2 && no r19.b2) || (no r14.b2 && r19.b2) || (r14.b3 && no r19.b3) || (no r14.b3 && r19.b3) || (r14.b4 && no r19.b4) || (no r14.b4 && r19.b4) ]
+[ (r14.b0 && no r20.b0) || (no r14.b0 && r20.b0) || (r14.b1 && no r20.b1) || (no r14.b1 && r20.b1) || (r14.b2 && no r20.b2) || (no r14.b2 && r20.b2) || (r14.b3 && no r20.b3) || (no r14.b3 && r20.b3) || (r14.b4 && no r20.b4) || (no r14.b4 && r20.b4) ]
+[ (r14.b0 && no r21.b0) || (no r14.b0 && r21.b0) || (r14.b1 && no r21.b1) || (no r14.b1 && r21.b1) || (r14.b2 && no r21.b2) || (no r14.b2 && r21.b2) || (r14.b3 && no r21.b3) || (no r14.b3 && r21.b3) || (r14.b4 && no r21.b4) || (no r14.b4 && r21.b4) ]
+[ (r14.b0 && no r22.b0) || (no r14.b0 && r22.b0) || (r14.b1 && no r22.b1) || (no r14.b1 && r22.b1) || (r14.b2 && no r22.b2) || (no r14.b2 && r22.b2) || (r14.b3 && no r22.b3) || (no r14.b3 && r22.b3) || (r14.b4 && no r22.b4) || (no r14.b4 && r22.b4) ]
+[ (r14.b0 && no r23.b0) || (no r14.b0 && r23.b0) || (r14.b1 && no r23.b1) || (no r14.b1 && r23.b1) || (r14.b2 && no r23.b2) || (no r14.b2 && r23.b2) || (r14.b3 && no r23.b3) || (no r14.b3 && r23.b3) || (r14.b4 && no r23.b4) || (no r14.b4 && r23.b4) ]
+[ (r14.b0 && no r24.b0) || (no r14.b0 && r24.b0) || (r14.b1 && no r24.b1) || (no r14.b1 && r24.b1) || (r14.b2 && no r24.b2) || (no r14.b2 && r24.b2) || (r14.b3 && no r24.b3) || (no r14.b3 && r24.b3) || (r14.b4 && no r24.b4) || (no r14.b4 && r24.b4) ]
+[ (r14.b0 && no r25.b0) || (no r14.b0 && r25.b0) || (r14.b1 && no r25.b1) || (no r14.b1 && r25.b1) || (r14.b2 && no r25.b2) || (no r14.b2 && r25.b2) || (r14.b3 && no r25.b3) || (no r14.b3 && r25.b3) || (r14.b4 && no r25.b4) || (no r14.b4 && r25.b4) ]
+[ (r14.b0 && no r26.b0) || (no r14.b0 && r26.b0) || (r14.b1 && no r26.b1) || (no r14.b1 && r26.b1) || (r14.b2 && no r26.b2) || (no r14.b2 && r26.b2) || (r14.b3 && no r26.b3) || (no r14.b3 && r26.b3) || (r14.b4 && no r26.b4) || (no r14.b4 && r26.b4) ]
+[ (r14.b0 && no r27.b0) || (no r14.b0 && r27.b0) || (r14.b1 && no r27.b1) || (no r14.b1 && r27.b1) || (r14.b2 && no r27.b2) || (no r14.b2 && r27.b2) || (r14.b3 && no r27.b3) || (no r14.b3 && r27.b3) || (r14.b4 && no r27.b4) || (no r14.b4 && r27.b4) ]
+[ (r14.b0 && no r28.b0) || (no r14.b0 && r28.b0) || (r14.b1 && no r28.b1) || (no r14.b1 && r28.b1) || (r14.b2 && no r28.b2) || (no r14.b2 && r28.b2) || (r14.b3 && no r28.b3) || (no r14.b3 && r28.b3) || (r14.b4 && no r28.b4) || (no r14.b4 && r28.b4) ]
+[ (r14.b0 && no r29.b0) || (no r14.b0 && r29.b0) || (r14.b1 && no r29.b1) || (no r14.b1 && r29.b1) || (r14.b2 && no r29.b2) || (no r14.b2 && r29.b2) || (r14.b3 && no r29.b3) || (no r14.b3 && r29.b3) || (r14.b4 && no r29.b4) || (no r14.b4 && r29.b4) ]
+[ (r14.b0 && no r30.b0) || (no r14.b0 && r30.b0) || (r14.b1 && no r30.b1) || (no r14.b1 && r30.b1) || (r14.b2 && no r30.b2) || (no r14.b2 && r30.b2) || (r14.b3 && no r30.b3) || (no r14.b3 && r30.b3) || (r14.b4 && no r30.b4) || (no r14.b4 && r30.b4) ]
+[ (r14.b0 && no r31.b0) || (no r14.b0 && r31.b0) || (r14.b1 && no r31.b1) || (no r14.b1 && r31.b1) || (r14.b2 && no r31.b2) || (no r14.b2 && r31.b2) || (r14.b3 && no r31.b3) || (no r14.b3 && r31.b3) || (r14.b4 && no r31.b4) || (no r14.b4 && r31.b4) ]
+[ (r15.b0 && no r16.b0) || (no r15.b0 && r16.b0) || (r15.b1 && no r16.b1) || (no r15.b1 && r16.b1) || (r15.b2 && no r16.b2) || (no r15.b2 && r16.b2) || (r15.b3 && no r16.b3) || (no r15.b3 && r16.b3) || (r15.b4 && no r16.b4) || (no r15.b4 && r16.b4) ]
+[ (r15.b0 && no r17.b0) || (no r15.b0 && r17.b0) || (r15.b1 && no r17.b1) || (no r15.b1 && r17.b1) || (r15.b2 && no r17.b2) || (no r15.b2 && r17.b2) || (r15.b3 && no r17.b3) || (no r15.b3 && r17.b3) || (r15.b4 && no r17.b4) || (no r15.b4 && r17.b4) ]
+[ (r15.b0 && no r18.b0) || (no r15.b0 && r18.b0) || (r15.b1 && no r18.b1) || (no r15.b1 && r18.b1) || (r15.b2 && no r18.b2) || (no r15.b2 && r18.b2) || (r15.b3 && no r18.b3) || (no r15.b3 && r18.b3) || (r15.b4 && no r18.b4) || (no r15.b4 && r18.b4) ]
+[ (r15.b0 && no r19.b0) || (no r15.b0 && r19.b0) || (r15.b1 && no r19.b1) || (no r15.b1 && r19.b1) || (r15.b2 && no r19.b2) || (no r15.b2 && r19.b2) || (r15.b3 && no r19.b3) || (no r15.b3 && r19.b3) || (r15.b4 && no r19.b4) || (no r15.b4 && r19.b4) ]
+[ (r15.b0 && no r20.b0) || (no r15.b0 && r20.b0) || (r15.b1 && no r20.b1) || (no r15.b1 && r20.b1) || (r15.b2 && no r20.b2) || (no r15.b2 && r20.b2) || (r15.b3 && no r20.b3) || (no r15.b3 && r20.b3) || (r15.b4 && no r20.b4) || (no r15.b4 && r20.b4) ]
+[ (r15.b0 && no r21.b0) || (no r15.b0 && r21.b0) || (r15.b1 && no r21.b1) || (no r15.b1 && r21.b1) || (r15.b2 && no r21.b2) || (no r15.b2 && r21.b2) || (r15.b3 && no r21.b3) || (no r15.b3 && r21.b3) || (r15.b4 && no r21.b4) || (no r15.b4 && r21.b4) ]
+[ (r15.b0 && no r22.b0) || (no r15.b0 && r22.b0) || (r15.b1 && no r22.b1) || (no r15.b1 && r22.b1) || (r15.b2 && no r22.b2) || (no r15.b2 && r22.b2) || (r15.b3 && no r22.b3) || (no r15.b3 && r22.b3) || (r15.b4 && no r22.b4) || (no r15.b4 && r22.b4) ]
+[ (r15.b0 && no r23.b0) || (no r15.b0 && r23.b0) || (r15.b1 && no r23.b1) || (no r15.b1 && r23.b1) || (r15.b2 && no r23.b2) || (no r15.b2 && r23.b2) || (r15.b3 && no r23.b3) || (no r15.b3 && r23.b3) || (r15.b4 && no r23.b4) || (no r15.b4 && r23.b4) ]
+[ (r15.b0 && no r24.b0) || (no r15.b0 && r24.b0) || (r15.b1 && no r24.b1) || (no r15.b1 && r24.b1) || (r15.b2 && no r24.b2) || (no r15.b2 && r24.b2) || (r15.b3 && no r24.b3) || (no r15.b3 && r24.b3) || (r15.b4 && no r24.b4) || (no r15.b4 && r24.b4) ]
+[ (r15.b0 && no r25.b0) || (no r15.b0 && r25.b0) || (r15.b1 && no r25.b1) || (no r15.b1 && r25.b1) || (r15.b2 && no r25.b2) || (no r15.b2 && r25.b2) || (r15.b3 && no r25.b3) || (no r15.b3 && r25.b3) || (r15.b4 && no r25.b4) || (no r15.b4 && r25.b4) ]
+[ (r15.b0 && no r26.b0) || (no r15.b0 && r26.b0) || (r15.b1 && no r26.b1) || (no r15.b1 && r26.b1) || (r15.b2 && no r26.b2) || (no r15.b2 && r26.b2) || (r15.b3 && no r26.b3) || (no r15.b3 && r26.b3) || (r15.b4 && no r26.b4) || (no r15.b4 && r26.b4) ]
+[ (r15.b0 && no r27.b0) || (no r15.b0 && r27.b0) || (r15.b1 && no r27.b1) || (no r15.b1 && r27.b1) || (r15.b2 && no r27.b2) || (no r15.b2 && r27.b2) || (r15.b3 && no r27.b3) || (no r15.b3 && r27.b3) || (r15.b4 && no r27.b4) || (no r15.b4 && r27.b4) ]
+[ (r15.b0 && no r28.b0) || (no r15.b0 && r28.b0) || (r15.b1 && no r28.b1) || (no r15.b1 && r28.b1) || (r15.b2 && no r28.b2) || (no r15.b2 && r28.b2) || (r15.b3 && no r28.b3) || (no r15.b3 && r28.b3) || (r15.b4 && no r28.b4) || (no r15.b4 && r28.b4) ]
+[ (r15.b0 && no r29.b0) || (no r15.b0 && r29.b0) || (r15.b1 && no r29.b1) || (no r15.b1 && r29.b1) || (r15.b2 && no r29.b2) || (no r15.b2 && r29.b2) || (r15.b3 && no r29.b3) || (no r15.b3 && r29.b3) || (r15.b4 && no r29.b4) || (no r15.b4 && r29.b4) ]
+[ (r15.b0 && no r30.b0) || (no r15.b0 && r30.b0) || (r15.b1 && no r30.b1) || (no r15.b1 && r30.b1) || (r15.b2 && no r30.b2) || (no r15.b2 && r30.b2) || (r15.b3 && no r30.b3) || (no r15.b3 && r30.b3) || (r15.b4 && no r30.b4) || (no r15.b4 && r30.b4) ]
+[ (r15.b0 && no r31.b0) || (no r15.b0 && r31.b0) || (r15.b1 && no r31.b1) || (no r15.b1 && r31.b1) || (r15.b2 && no r31.b2) || (no r15.b2 && r31.b2) || (r15.b3 && no r31.b3) || (no r15.b3 && r31.b3) || (r15.b4 && no r31.b4) || (no r15.b4 && r31.b4) ]
+[ (r16.b0 && no r17.b0) || (no r16.b0 && r17.b0) || (r16.b1 && no r17.b1) || (no r16.b1 && r17.b1) || (r16.b2 && no r17.b2) || (no r16.b2 && r17.b2) || (r16.b3 && no r17.b3) || (no r16.b3 && r17.b3) || (r16.b4 && no r17.b4) || (no r16.b4 && r17.b4) ]
+[ (r16.b0 && no r18.b0) || (no r16.b0 && r18.b0) || (r16.b1 && no r18.b1) || (no r16.b1 && r18.b1) || (r16.b2 && no r18.b2) || (no r16.b2 && r18.b2) || (r16.b3 && no r18.b3) || (no r16.b3 && r18.b3) || (r16.b4 && no r18.b4) || (no r16.b4 && r18.b4) ]
+[ (r16.b0 && no r19.b0) || (no r16.b0 && r19.b0) || (r16.b1 && no r19.b1) || (no r16.b1 && r19.b1) || (r16.b2 && no r19.b2) || (no r16.b2 && r19.b2) || (r16.b3 && no r19.b3) || (no r16.b3 && r19.b3) || (r16.b4 && no r19.b4) || (no r16.b4 && r19.b4) ]
+[ (r16.b0 && no r20.b0) || (no r16.b0 && r20.b0) || (r16.b1 && no r20.b1) || (no r16.b1 && r20.b1) || (r16.b2 && no r20.b2) || (no r16.b2 && r20.b2) || (r16.b3 && no r20.b3) || (no r16.b3 && r20.b3) || (r16.b4 && no r20.b4) || (no r16.b4 && r20.b4) ]
+[ (r16.b0 && no r21.b0) || (no r16.b0 && r21.b0) || (r16.b1 && no r21.b1) || (no r16.b1 && r21.b1) || (r16.b2 && no r21.b2) || (no r16.b2 && r21.b2) || (r16.b3 && no r21.b3) || (no r16.b3 && r21.b3) || (r16.b4 && no r21.b4) || (no r16.b4 && r21.b4) ]
+[ (r16.b0 && no r22.b0) || (no r16.b0 && r22.b0) || (r16.b1 && no r22.b1) || (no r16.b1 && r22.b1) || (r16.b2 && no r22.b2) || (no r16.b2 && r22.b2) || (r16.b3 && no r22.b3) || (no r16.b3 && r22.b3) || (r16.b4 && no r22.b4) || (no r16.b4 && r22.b4) ]
+[ (r16.b0 && no r23.b0) || (no r16.b0 && r23.b0) || (r16.b1 && no r23.b1) || (no r16.b1 && r23.b1) || (r16.b2 && no r23.b2) || (no r16.b2 && r23.b2) || (r16.b3 && no r23.b3) || (no r16.b3 && r23.b3) || (r16.b4 && no r23.b4) || (no r16.b4 && r23.b4) ]
+[ (r16.b0 && no r24.b0) || (no r16.b0 && r24.b0) || (r16.b1 && no r24.b1) || (no r16.b1 && r24.b1) || (r16.b2 && no r24.b2) || (no r16.b2 && r24.b2) || (r16.b3 && no r24.b3) || (no r16.b3 && r24.b3) || (r16.b4 && no r24.b4) || (no r16.b4 && r24.b4) ]
+[ (r16.b0 && no r25.b0) || (no r16.b0 && r25.b0) || (r16.b1 && no r25.b1) || (no r16.b1 && r25.b1) || (r16.b2 && no r25.b2) || (no r16.b2 && r25.b2) || (r16.b3 && no r25.b3) || (no r16.b3 && r25.b3) || (r16.b4 && no r25.b4) || (no r16.b4 && r25.b4) ]
+[ (r16.b0 && no r26.b0) || (no r16.b0 && r26.b0) || (r16.b1 && no r26.b1) || (no r16.b1 && r26.b1) || (r16.b2 && no r26.b2) || (no r16.b2 && r26.b2) || (r16.b3 && no r26.b3) || (no r16.b3 && r26.b3) || (r16.b4 && no r26.b4) || (no r16.b4 && r26.b4) ]
+[ (r16.b0 && no r27.b0) || (no r16.b0 && r27.b0) || (r16.b1 && no r27.b1) || (no r16.b1 && r27.b1) || (r16.b2 && no r27.b2) || (no r16.b2 && r27.b2) || (r16.b3 && no r27.b3) || (no r16.b3 && r27.b3) || (r16.b4 && no r27.b4) || (no r16.b4 && r27.b4) ]
+[ (r16.b0 && no r28.b0) || (no r16.b0 && r28.b0) || (r16.b1 && no r28.b1) || (no r16.b1 && r28.b1) || (r16.b2 && no r28.b2) || (no r16.b2 && r28.b2) || (r16.b3 && no r28.b3) || (no r16.b3 && r28.b3) || (r16.b4 && no r28.b4) || (no r16.b4 && r28.b4) ]
+[ (r16.b0 && no r29.b0) || (no r16.b0 && r29.b0) || (r16.b1 && no r29.b1) || (no r16.b1 && r29.b1) || (r16.b2 && no r29.b2) || (no r16.b2 && r29.b2) || (r16.b3 && no r29.b3) || (no r16.b3 && r29.b3) || (r16.b4 && no r29.b4) || (no r16.b4 && r29.b4) ]
+[ (r16.b0 && no r30.b0) || (no r16.b0 && r30.b0) || (r16.b1 && no r30.b1) || (no r16.b1 && r30.b1) || (r16.b2 && no r30.b2) || (no r16.b2 && r30.b2) || (r16.b3 && no r30.b3) || (no r16.b3 && r30.b3) || (r16.b4 && no r30.b4) || (no r16.b4 && r30.b4) ]
+[ (r16.b0 && no r31.b0) || (no r16.b0 && r31.b0) || (r16.b1 && no r31.b1) || (no r16.b1 && r31.b1) || (r16.b2 && no r31.b2) || (no r16.b2 && r31.b2) || (r16.b3 && no r31.b3) || (no r16.b3 && r31.b3) || (r16.b4 && no r31.b4) || (no r16.b4 && r31.b4) ]
+[ (r17.b0 && no r18.b0) || (no r17.b0 && r18.b0) || (r17.b1 && no r18.b1) || (no r17.b1 && r18.b1) || (r17.b2 && no r18.b2) || (no r17.b2 && r18.b2) || (r17.b3 && no r18.b3) || (no r17.b3 && r18.b3) || (r17.b4 && no r18.b4) || (no r17.b4 && r18.b4) ]
+[ (r17.b0 && no r19.b0) || (no r17.b0 && r19.b0) || (r17.b1 && no r19.b1) || (no r17.b1 && r19.b1) || (r17.b2 && no r19.b2) || (no r17.b2 && r19.b2) || (r17.b3 && no r19.b3) || (no r17.b3 && r19.b3) || (r17.b4 && no r19.b4) || (no r17.b4 && r19.b4) ]
+[ (r17.b0 && no r20.b0) || (no r17.b0 && r20.b0) || (r17.b1 && no r20.b1) || (no r17.b1 && r20.b1) || (r17.b2 && no r20.b2) || (no r17.b2 && r20.b2) || (r17.b3 && no r20.b3) || (no r17.b3 && r20.b3) || (r17.b4 && no r20.b4) || (no r17.b4 && r20.b4) ]
+[ (r17.b0 && no r21.b0) || (no r17.b0 && r21.b0) || (r17.b1 && no r21.b1) || (no r17.b1 && r21.b1) || (r17.b2 && no r21.b2) || (no r17.b2 && r21.b2) || (r17.b3 && no r21.b3) || (no r17.b3 && r21.b3) || (r17.b4 && no r21.b4) || (no r17.b4 && r21.b4) ]
+[ (r17.b0 && no r22.b0) || (no r17.b0 && r22.b0) || (r17.b1 && no r22.b1) || (no r17.b1 && r22.b1) || (r17.b2 && no r22.b2) || (no r17.b2 && r22.b2) || (r17.b3 && no r22.b3) || (no r17.b3 && r22.b3) || (r17.b4 && no r22.b4) || (no r17.b4 && r22.b4) ]
+[ (r17.b0 && no r23.b0) || (no r17.b0 && r23.b0) || (r17.b1 && no r23.b1) || (no r17.b1 && r23.b1) || (r17.b2 && no r23.b2) || (no r17.b2 && r23.b2) || (r17.b3 && no r23.b3) || (no r17.b3 && r23.b3) || (r17.b4 && no r23.b4) || (no r17.b4 && r23.b4) ]
+[ (r17.b0 && no r24.b0) || (no r17.b0 && r24.b0) || (r17.b1 && no r24.b1) || (no r17.b1 && r24.b1) || (r17.b2 && no r24.b2) || (no r17.b2 && r24.b2) || (r17.b3 && no r24.b3) || (no r17.b3 && r24.b3) || (r17.b4 && no r24.b4) || (no r17.b4 && r24.b4) ]
+[ (r17.b0 && no r25.b0) || (no r17.b0 && r25.b0) || (r17.b1 && no r25.b1) || (no r17.b1 && r25.b1) || (r17.b2 && no r25.b2) || (no r17.b2 && r25.b2) || (r17.b3 && no r25.b3) || (no r17.b3 && r25.b3) || (r17.b4 && no r25.b4) || (no r17.b4 && r25.b4) ]
+[ (r17.b0 && no r26.b0) || (no r17.b0 && r26.b0) || (r17.b1 && no r26.b1) || (no r17.b1 && r26.b1) || (r17.b2 && no r26.b2) || (no r17.b2 && r26.b2) || (r17.b3 && no r26.b3) || (no r17.b3 && r26.b3) || (r17.b4 && no r26.b4) || (no r17.b4 && r26.b4) ]
+[ (r17.b0 && no r27.b0) || (no r17.b0 && r27.b0) || (r17.b1 && no r27.b1) || (no r17.b1 && r27.b1) || (r17.b2 && no r27.b2) || (no r17.b2 && r27.b2) || (r17.b3 && no r27.b3) || (no r17.b3 && r27.b3) || (r17.b4 && no r27.b4) || (no r17.b4 && r27.b4) ]
+[ (r17.b0 && no r28.b0) || (no r17.b0 && r28.b0) || (r17.b1 && no r28.b1) || (no r17.b1 && r28.b1) || (r17.b2 && no r28.b2) || (no r17.b2 && r28.b2) || (r17.b3 && no r28.b3) || (no r17.b3 && r28.b3) || (r17.b4 && no r28.b4) || (no r17.b4 && r28.b4) ]
+[ (r17.b0 && no r29.b0) || (no r17.b0 && r29.b0) || (r17.b1 && no r29.b1) || (no r17.b1 && r29.b1) || (r17.b2 && no r29.b2) || (no r17.b2 && r29.b2) || (r17.b3 && no r29.b3) || (no r17.b3 && r29.b3) || (r17.b4 && no r29.b4) || (no r17.b4 && r29.b4) ]
+[ (r17.b0 && no r30.b0) || (no r17.b0 && r30.b0) || (r17.b1 && no r30.b1) || (no r17.b1 && r30.b1) || (r17.b2 && no r30.b2) || (no r17.b2 && r30.b2) || (r17.b3 && no r30.b3) || (no r17.b3 && r30.b3) || (r17.b4 && no r30.b4) || (no r17.b4 && r30.b4) ]
+[ (r17.b0 && no r31.b0) || (no r17.b0 && r31.b0) || (r17.b1 && no r31.b1) || (no r17.b1 && r31.b1) || (r17.b2 && no r31.b2) || (no r17.b2 && r31.b2) || (r17.b3 && no r31.b3) || (no r17.b3 && r31.b3) || (r17.b4 && no r31.b4) || (no r17.b4 && r31.b4) ]
+[ (r18.b0 && no r19.b0) || (no r18.b0 && r19.b0) || (r18.b1 && no r19.b1) || (no r18.b1 && r19.b1) || (r18.b2 && no r19.b2) || (no r18.b2 && r19.b2) || (r18.b3 && no r19.b3) || (no r18.b3 && r19.b3) || (r18.b4 && no r19.b4) || (no r18.b4 && r19.b4) ]
+[ (r18.b0 && no r20.b0) || (no r18.b0 && r20.b0) || (r18.b1 && no r20.b1) || (no r18.b1 && r20.b1) || (r18.b2 && no r20.b2) || (no r18.b2 && r20.b2) || (r18.b3 && no r20.b3) || (no r18.b3 && r20.b3) || (r18.b4 && no r20.b4) || (no r18.b4 && r20.b4) ]
+[ (r18.b0 && no r21.b0) || (no r18.b0 && r21.b0) || (r18.b1 && no r21.b1) || (no r18.b1 && r21.b1) || (r18.b2 && no r21.b2) || (no r18.b2 && r21.b2) || (r18.b3 && no r21.b3) || (no r18.b3 && r21.b3) || (r18.b4 && no r21.b4) || (no r18.b4 && r21.b4) ]
+[ (r18.b0 && no r22.b0) || (no r18.b0 && r22.b0) || (r18.b1 && no r22.b1) || (no r18.b1 && r22.b1) || (r18.b2 && no r22.b2) || (no r18.b2 && r22.b2) || (r18.b3 && no r22.b3) || (no r18.b3 && r22.b3) || (r18.b4 && no r22.b4) || (no r18.b4 && r22.b4) ]
+[ (r18.b0 && no r23.b0) || (no r18.b0 && r23.b0) || (r18.b1 && no r23.b1) || (no r18.b1 && r23.b1) || (r18.b2 && no r23.b2) || (no r18.b2 && r23.b2) || (r18.b3 && no r23.b3) || (no r18.b3 && r23.b3) || (r18.b4 && no r23.b4) || (no r18.b4 && r23.b4) ]
+[ (r18.b0 && no r24.b0) || (no r18.b0 && r24.b0) || (r18.b1 && no r24.b1) || (no r18.b1 && r24.b1) || (r18.b2 && no r24.b2) || (no r18.b2 && r24.b2) || (r18.b3 && no r24.b3) || (no r18.b3 && r24.b3) || (r18.b4 && no r24.b4) || (no r18.b4 && r24.b4) ]
+[ (r18.b0 && no r25.b0) || (no r18.b0 && r25.b0) || (r18.b1 && no r25.b1) || (no r18.b1 && r25.b1) || (r18.b2 && no r25.b2) || (no r18.b2 && r25.b2) || (r18.b3 && no r25.b3) || (no r18.b3 && r25.b3) || (r18.b4 && no r25.b4) || (no r18.b4 && r25.b4) ]
+[ (r18.b0 && no r26.b0) || (no r18.b0 && r26.b0) || (r18.b1 && no r26.b1) || (no r18.b1 && r26.b1) || (r18.b2 && no r26.b2) || (no r18.b2 && r26.b2) || (r18.b3 && no r26.b3) || (no r18.b3 && r26.b3) || (r18.b4 && no r26.b4) || (no r18.b4 && r26.b4) ]
+[ (r18.b0 && no r27.b0) || (no r18.b0 && r27.b0) || (r18.b1 && no r27.b1) || (no r18.b1 && r27.b1) || (r18.b2 && no r27.b2) || (no r18.b2 && r27.b2) || (r18.b3 && no r27.b3) || (no r18.b3 && r27.b3) || (r18.b4 && no r27.b4) || (no r18.b4 && r27.b4) ]
+[ (r18.b0 && no r28.b0) || (no r18.b0 && r28.b0) || (r18.b1 && no r28.b1) || (no r18.b1 && r28.b1) || (r18.b2 && no r28.b2) || (no r18.b2 && r28.b2) || (r18.b3 && no r28.b3) || (no r18.b3 && r28.b3) || (r18.b4 && no r28.b4) || (no r18.b4 && r28.b4) ]
+[ (r18.b0 && no r29.b0) || (no r18.b0 && r29.b0) || (r18.b1 && no r29.b1) || (no r18.b1 && r29.b1) || (r18.b2 && no r29.b2) || (no r18.b2 && r29.b2) || (r18.b3 && no r29.b3) || (no r18.b3 && r29.b3) || (r18.b4 && no r29.b4) || (no r18.b4 && r29.b4) ]
+[ (r18.b0 && no r30.b0) || (no r18.b0 && r30.b0) || (r18.b1 && no r30.b1) || (no r18.b1 && r30.b1) || (r18.b2 && no r30.b2) || (no r18.b2 && r30.b2) || (r18.b3 && no r30.b3) || (no r18.b3 && r30.b3) || (r18.b4 && no r30.b4) || (no r18.b4 && r30.b4) ]
+[ (r18.b0 && no r31.b0) || (no r18.b0 && r31.b0) || (r18.b1 && no r31.b1) || (no r18.b1 && r31.b1) || (r18.b2 && no r31.b2) || (no r18.b2 && r31.b2) || (r18.b3 && no r31.b3) || (no r18.b3 && r31.b3) || (r18.b4 && no r31.b4) || (no r18.b4 && r31.b4) ]
+[ (r19.b0 && no r20.b0) || (no r19.b0 && r20.b0) || (r19.b1 && no r20.b1) || (no r19.b1 && r20.b1) || (r19.b2 && no r20.b2) || (no r19.b2 && r20.b2) || (r19.b3 && no r20.b3) || (no r19.b3 && r20.b3) || (r19.b4 && no r20.b4) || (no r19.b4 && r20.b4) ]
+[ (r19.b0 && no r21.b0) || (no r19.b0 && r21.b0) || (r19.b1 && no r21.b1) || (no r19.b1 && r21.b1) || (r19.b2 && no r21.b2) || (no r19.b2 && r21.b2) || (r19.b3 && no r21.b3) || (no r19.b3 && r21.b3) || (r19.b4 && no r21.b4) || (no r19.b4 && r21.b4) ]
+[ (r19.b0 && no r22.b0) || (no r19.b0 && r22.b0) || (r19.b1 && no r22.b1) || (no r19.b1 && r22.b1) || (r19.b2 && no r22.b2) || (no r19.b2 && r22.b2) || (r19.b3 && no r22.b3) || (no r19.b3 && r22.b3) || (r19.b4 && no r22.b4) || (no r19.b4 && r22.b4) ]
+[ (r19.b0 && no r23.b0) || (no r19.b0 && r23.b0) || (r19.b1 && no r23.b1) || (no r19.b1 && r23.b1) || (r19.b2 && no r23.b2) || (no r19.b2 && r23.b2) || (r19.b3 && no r23.b3) || (no r19.b3 && r23.b3) || (r19.b4 && no r23.b4) || (no r19.b4 && r23.b4) ]
+[ (r19.b0 && no r24.b0) || (no r19.b0 && r24.b0) || (r19.b1 && no r24.b1) || (no r19.b1 && r24.b1) || (r19.b2 && no r24.b2) || (no r19.b2 && r24.b2) || (r19.b3 && no r24.b3) || (no r19.b3 && r24.b3) || (r19.b4 && no r24.b4) || (no r19.b4 && r24.b4) ]
+[ (r19.b0 && no r25.b0) || (no r19.b0 && r25.b0) || (r19.b1 && no r25.b1) || (no r19.b1 && r25.b1) || (r19.b2 && no r25.b2) || (no r19.b2 && r25.b2) || (r19.b3 && no r25.b3) || (no r19.b3 && r25.b3) || (r19.b4 && no r25.b4) || (no r19.b4 && r25.b4) ]
+[ (r19.b0 && no r26.b0) || (no r19.b0 && r26.b0) || (r19.b1 && no r26.b1) || (no r19.b1 && r26.b1) || (r19.b2 && no r26.b2) || (no r19.b2 && r26.b2) || (r19.b3 && no r26.b3) || (no r19.b3 && r26.b3) || (r19.b4 && no r26.b4) || (no r19.b4 && r26.b4) ]
+[ (r19.b0 && no r27.b0) || (no r19.b0 && r27.b0) || (r19.b1 && no r27.b1) || (no r19.b1 && r27.b1) || (r19.b2 && no r27.b2) || (no r19.b2 && r27.b2) || (r19.b3 && no r27.b3) || (no r19.b3 && r27.b3) || (r19.b4 && no r27.b4) || (no r19.b4 && r27.b4) ]
+[ (r19.b0 && no r28.b0) || (no r19.b0 && r28.b0) || (r19.b1 && no r28.b1) || (no r19.b1 && r28.b1) || (r19.b2 && no r28.b2) || (no r19.b2 && r28.b2) || (r19.b3 && no r28.b3) || (no r19.b3 && r28.b3) || (r19.b4 && no r28.b4) || (no r19.b4 && r28.b4) ]
+[ (r19.b0 && no r29.b0) || (no r19.b0 && r29.b0) || (r19.b1 && no r29.b1) || (no r19.b1 && r29.b1) || (r19.b2 && no r29.b2) || (no r19.b2 && r29.b2) || (r19.b3 && no r29.b3) || (no r19.b3 && r29.b3) || (r19.b4 && no r29.b4) || (no r19.b4 && r29.b4) ]
+[ (r19.b0 && no r30.b0) || (no r19.b0 && r30.b0) || (r19.b1 && no r30.b1) || (no r19.b1 && r30.b1) || (r19.b2 && no r30.b2) || (no r19.b2 && r30.b2) || (r19.b3 && no r30.b3) || (no r19.b3 && r30.b3) || (r19.b4 && no r30.b4) || (no r19.b4 && r30.b4) ]
+[ (r19.b0 && no r31.b0) || (no r19.b0 && r31.b0) || (r19.b1 && no r31.b1) || (no r19.b1 && r31.b1) || (r19.b2 && no r31.b2) || (no r19.b2 && r31.b2) || (r19.b3 && no r31.b3) || (no r19.b3 && r31.b3) || (r19.b4 && no r31.b4) || (no r19.b4 && r31.b4) ]
+[ (r20.b0 && no r21.b0) || (no r20.b0 && r21.b0) || (r20.b1 && no r21.b1) || (no r20.b1 && r21.b1) || (r20.b2 && no r21.b2) || (no r20.b2 && r21.b2) || (r20.b3 && no r21.b3) || (no r20.b3 && r21.b3) || (r20.b4 && no r21.b4) || (no r20.b4 && r21.b4) ]
+[ (r20.b0 && no r22.b0) || (no r20.b0 && r22.b0) || (r20.b1 && no r22.b1) || (no r20.b1 && r22.b1) || (r20.b2 && no r22.b2) || (no r20.b2 && r22.b2) || (r20.b3 && no r22.b3) || (no r20.b3 && r22.b3) || (r20.b4 && no r22.b4) || (no r20.b4 && r22.b4) ]
+[ (r20.b0 && no r23.b0) || (no r20.b0 && r23.b0) || (r20.b1 && no r23.b1) || (no r20.b1 && r23.b1) || (r20.b2 && no r23.b2) || (no r20.b2 && r23.b2) || (r20.b3 && no r23.b3) || (no r20.b3 && r23.b3) || (r20.b4 && no r23.b4) || (no r20.b4 && r23.b4) ]
+[ (r20.b0 && no r24.b0) || (no r20.b0 && r24.b0) || (r20.b1 && no r24.b1) || (no r20.b1 && r24.b1) || (r20.b2 && no r24.b2) || (no r20.b2 && r24.b2) || (r20.b3 && no r24.b3) || (no r20.b3 && r24.b3) || (r20.b4 && no r24.b4) || (no r20.b4 && r24.b4) ]
+[ (r20.b0 && no r25.b0) || (no r20.b0 && r25.b0) || (r20.b1 && no r25.b1) || (no r20.b1 && r25.b1) || (r20.b2 && no r25.b2) || (no r20.b2 && r25.b2) || (r20.b3 && no r25.b3) || (no r20.b3 && r25.b3) || (r20.b4 && no r25.b4) || (no r20.b4 && r25.b4) ]
+[ (r20.b0 && no r26.b0) || (no r20.b0 && r26.b0) || (r20.b1 && no r26.b1) || (no r20.b1 && r26.b1) || (r20.b2 && no r26.b2) || (no r20.b2 && r26.b2) || (r20.b3 && no r26.b3) || (no r20.b3 && r26.b3) || (r20.b4 && no r26.b4) || (no r20.b4 && r26.b4) ]
+[ (r20.b0 && no r27.b0) || (no r20.b0 && r27.b0) || (r20.b1 && no r27.b1) || (no r20.b1 && r27.b1) || (r20.b2 && no r27.b2) || (no r20.b2 && r27.b2) || (r20.b3 && no r27.b3) || (no r20.b3 && r27.b3) || (r20.b4 && no r27.b4) || (no r20.b4 && r27.b4) ]
+[ (r20.b0 && no r28.b0) || (no r20.b0 && r28.b0) || (r20.b1 && no r28.b1) || (no r20.b1 && r28.b1) || (r20.b2 && no r28.b2) || (no r20.b2 && r28.b2) || (r20.b3 && no r28.b3) || (no r20.b3 && r28.b3) || (r20.b4 && no r28.b4) || (no r20.b4 && r28.b4) ]
+[ (r20.b0 && no r29.b0) || (no r20.b0 && r29.b0) || (r20.b1 && no r29.b1) || (no r20.b1 && r29.b1) || (r20.b2 && no r29.b2) || (no r20.b2 && r29.b2) || (r20.b3 && no r29.b3) || (no r20.b3 && r29.b3) || (r20.b4 && no r29.b4) || (no r20.b4 && r29.b4) ]
+[ (r20.b0 && no r30.b0) || (no r20.b0 && r30.b0) || (r20.b1 && no r30.b1) || (no r20.b1 && r30.b1) || (r20.b2 && no r30.b2) || (no r20.b2 && r30.b2) || (r20.b3 && no r30.b3) || (no r20.b3 && r30.b3) || (r20.b4 && no r30.b4) || (no r20.b4 && r30.b4) ]
+[ (r20.b0 && no r31.b0) || (no r20.b0 && r31.b0) || (r20.b1 && no r31.b1) || (no r20.b1 && r31.b1) || (r20.b2 && no r31.b2) || (no r20.b2 && r31.b2) || (r20.b3 && no r31.b3) || (no r20.b3 && r31.b3) || (r20.b4 && no r31.b4) || (no r20.b4 && r31.b4) ]
+[ (r21.b0 && no r22.b0) || (no r21.b0 && r22.b0) || (r21.b1 && no r22.b1) || (no r21.b1 && r22.b1) || (r21.b2 && no r22.b2) || (no r21.b2 && r22.b2) || (r21.b3 && no r22.b3) || (no r21.b3 && r22.b3) || (r21.b4 && no r22.b4) || (no r21.b4 && r22.b4) ]
+[ (r21.b0 && no r23.b0) || (no r21.b0 && r23.b0) || (r21.b1 && no r23.b1) || (no r21.b1 && r23.b1) || (r21.b2 && no r23.b2) || (no r21.b2 && r23.b2) || (r21.b3 && no r23.b3) || (no r21.b3 && r23.b3) || (r21.b4 && no r23.b4) || (no r21.b4 && r23.b4) ]
+[ (r21.b0 && no r24.b0) || (no r21.b0 && r24.b0) || (r21.b1 && no r24.b1) || (no r21.b1 && r24.b1) || (r21.b2 && no r24.b2) || (no r21.b2 && r24.b2) || (r21.b3 && no r24.b3) || (no r21.b3 && r24.b3) || (r21.b4 && no r24.b4) || (no r21.b4 && r24.b4) ]
+[ (r21.b0 && no r25.b0) || (no r21.b0 && r25.b0) || (r21.b1 && no r25.b1) || (no r21.b1 && r25.b1) || (r21.b2 && no r25.b2) || (no r21.b2 && r25.b2) || (r21.b3 && no r25.b3) || (no r21.b3 && r25.b3) || (r21.b4 && no r25.b4) || (no r21.b4 && r25.b4) ]
+[ (r21.b0 && no r26.b0) || (no r21.b0 && r26.b0) || (r21.b1 && no r26.b1) || (no r21.b1 && r26.b1) || (r21.b2 && no r26.b2) || (no r21.b2 && r26.b2) || (r21.b3 && no r26.b3) || (no r21.b3 && r26.b3) || (r21.b4 && no r26.b4) || (no r21.b4 && r26.b4) ]
+[ (r21.b0 && no r27.b0) || (no r21.b0 && r27.b0) || (r21.b1 && no r27.b1) || (no r21.b1 && r27.b1) || (r21.b2 && no r27.b2) || (no r21.b2 && r27.b2) || (r21.b3 && no r27.b3) || (no r21.b3 && r27.b3) || (r21.b4 && no r27.b4) || (no r21.b4 && r27.b4) ]
+[ (r21.b0 && no r28.b0) || (no r21.b0 && r28.b0) || (r21.b1 && no r28.b1) || (no r21.b1 && r28.b1) || (r21.b2 && no r28.b2) || (no r21.b2 && r28.b2) || (r21.b3 && no r28.b3) || (no r21.b3 && r28.b3) || (r21.b4 && no r28.b4) || (no r21.b4 && r28.b4) ]
+[ (r21.b0 && no r29.b0) || (no r21.b0 && r29.b0) || (r21.b1 && no r29.b1) || (no r21.b1 && r29.b1) || (r21.b2 && no r29.b2) || (no r21.b2 && r29.b2) || (r21.b3 && no r29.b3) || (no r21.b3 && r29.b3) || (r21.b4 && no r29.b4) || (no r21.b4 && r29.b4) ]
+[ (r21.b0 && no r30.b0) || (no r21.b0 && r30.b0) || (r21.b1 && no r30.b1) || (no r21.b1 && r30.b1) || (r21.b2 && no r30.b2) || (no r21.b2 && r30.b2) || (r21.b3 && no r30.b3) || (no r21.b3 && r30.b3) || (r21.b4 && no r30.b4) || (no r21.b4 && r30.b4) ]
+[ (r21.b0 && no r31.b0) || (no r21.b0 && r31.b0) || (r21.b1 && no r31.b1) || (no r21.b1 && r31.b1) || (r21.b2 && no r31.b2) || (no r21.b2 && r31.b2) || (r21.b3 && no r31.b3) || (no r21.b3 && r31.b3) || (r21.b4 && no r31.b4) || (no r21.b4 && r31.b4) ]
+[ (r22.b0 && no r23.b0) || (no r22.b0 && r23.b0) || (r22.b1 && no r23.b1) || (no r22.b1 && r23.b1) || (r22.b2 && no r23.b2) || (no r22.b2 && r23.b2) || (r22.b3 && no r23.b3) || (no r22.b3 && r23.b3) || (r22.b4 && no r23.b4) || (no r22.b4 && r23.b4) ]
+[ (r22.b0 && no r24.b0) || (no r22.b0 && r24.b0) || (r22.b1 && no r24.b1) || (no r22.b1 && r24.b1) || (r22.b2 && no r24.b2) || (no r22.b2 && r24.b2) || (r22.b3 && no r24.b3) || (no r22.b3 && r24.b3) || (r22.b4 && no r24.b4) || (no r22.b4 && r24.b4) ]
+[ (r22.b0 && no r25.b0) || (no r22.b0 && r25.b0) || (r22.b1 && no r25.b1) || (no r22.b1 && r25.b1) || (r22.b2 && no r25.b2) || (no r22.b2 && r25.b2) || (r22.b3 && no r25.b3) || (no r22.b3 && r25.b3) || (r22.b4 && no r25.b4) || (no r22.b4 && r25.b4) ]
+[ (r22.b0 && no r26.b0) || (no r22.b0 && r26.b0) || (r22.b1 && no r26.b1) || (no r22.b1 && r26.b1) || (r22.b2 && no r26.b2) || (no r22.b2 && r26.b2) || (r22.b3 && no r26.b3) || (no r22.b3 && r26.b3) || (r22.b4 && no r26.b4) || (no r22.b4 && r26.b4) ]
+[ (r22.b0 && no r27.b0) || (no r22.b0 && r27.b0) || (r22.b1 && no r27.b1) || (no r22.b1 && r27.b1) || (r22.b2 && no r27.b2) || (no r22.b2 && r27.b2) || (r22.b3 && no r27.b3) || (no r22.b3 && r27.b3) || (r22.b4 && no r27.b4) || (no r22.b4 && r27.b4) ]
+[ (r22.b0 && no r28.b0) || (no r22.b0 && r28.b0) || (r22.b1 && no r28.b1) || (no r22.b1 && r28.b1) || (r22.b2 && no r28.b2) || (no r22.b2 && r28.b2) || (r22.b3 && no r28.b3) || (no r22.b3 && r28.b3) || (r22.b4 && no r28.b4) || (no r22.b4 && r28.b4) ]
+[ (r22.b0 && no r29.b0) || (no r22.b0 && r29.b0) || (r22.b1 && no r29.b1) || (no r22.b1 && r29.b1) || (r22.b2 && no r29.b2) || (no r22.b2 && r29.b2) || (r22.b3 && no r29.b3) || (no r22.b3 && r29.b3) || (r22.b4 && no r29.b4) || (no r22.b4 && r29.b4) ]
+[ (r22.b0 && no r30.b0) || (no r22.b0 && r30.b0) || (r22.b1 && no r30.b1) || (no r22.b1 && r30.b1) || (r22.b2 && no r30.b2) || (no r22.b2 && r30.b2) || (r22.b3 && no r30.b3) || (no r22.b3 && r30.b3) || (r22.b4 && no r30.b4) || (no r22.b4 && r30.b4) ]
+[ (r22.b0 && no r31.b0) || (no r22.b0 && r31.b0) || (r22.b1 && no r31.b1) || (no r22.b1 && r31.b1) || (r22.b2 && no r31.b2) || (no r22.b2 && r31.b2) || (r22.b3 && no r31.b3) || (no r22.b3 && r31.b3) || (r22.b4 && no r31.b4) || (no r22.b4 && r31.b4) ]
+[ (r23.b0 && no r24.b0) || (no r23.b0 && r24.b0) || (r23.b1 && no r24.b1) || (no r23.b1 && r24.b1) || (r23.b2 && no r24.b2) || (no r23.b2 && r24.b2) || (r23.b3 && no r24.b3) || (no r23.b3 && r24.b3) || (r23.b4 && no r24.b4) || (no r23.b4 && r24.b4) ]
+[ (r23.b0 && no r25.b0) || (no r23.b0 && r25.b0) || (r23.b1 && no r25.b1) || (no r23.b1 && r25.b1) || (r23.b2 && no r25.b2) || (no r23.b2 && r25.b2) || (r23.b3 && no r25.b3) || (no r23.b3 && r25.b3) || (r23.b4 && no r25.b4) || (no r23.b4 && r25.b4) ]
+[ (r23.b0 && no r26.b0) || (no r23.b0 && r26.b0) || (r23.b1 && no r26.b1) || (no r23.b1 && r26.b1) || (r23.b2 && no r26.b2) || (no r23.b2 && r26.b2) || (r23.b3 && no r26.b3) || (no r23.b3 && r26.b3) || (r23.b4 && no r26.b4) || (no r23.b4 && r26.b4) ]
+[ (r23.b0 && no r27.b0) || (no r23.b0 && r27.b0) || (r23.b1 && no r27.b1) || (no r23.b1 && r27.b1) || (r23.b2 && no r27.b2) || (no r23.b2 && r27.b2) || (r23.b3 && no r27.b3) || (no r23.b3 && r27.b3) || (r23.b4 && no r27.b4) || (no r23.b4 && r27.b4) ]
+[ (r23.b0 && no r28.b0) || (no r23.b0 && r28.b0) || (r23.b1 && no r28.b1) || (no r23.b1 && r28.b1) || (r23.b2 && no r28.b2) || (no r23.b2 && r28.b2) || (r23.b3 && no r28.b3) || (no r23.b3 && r28.b3) || (r23.b4 && no r28.b4) || (no r23.b4 && r28.b4) ]
+[ (r23.b0 && no r29.b0) || (no r23.b0 && r29.b0) || (r23.b1 && no r29.b1) || (no r23.b1 && r29.b1) || (r23.b2 && no r29.b2) || (no r23.b2 && r29.b2) || (r23.b3 && no r29.b3) || (no r23.b3 && r29.b3) || (r23.b4 && no r29.b4) || (no r23.b4 && r29.b4) ]
+[ (r23.b0 && no r30.b0) || (no r23.b0 && r30.b0) || (r23.b1 && no r30.b1) || (no r23.b1 && r30.b1) || (r23.b2 && no r30.b2) || (no r23.b2 && r30.b2) || (r23.b3 && no r30.b3) || (no r23.b3 && r30.b3) || (r23.b4 && no r30.b4) || (no r23.b4 && r30.b4) ]
+[ (r23.b0 && no r31.b0) || (no r23.b0 && r31.b0) || (r23.b1 && no r31.b1) || (no r23.b1 && r31.b1) || (r23.b2 && no r31.b2) || (no r23.b2 && r31.b2) || (r23.b3 && no r31.b3) || (no r23.b3 && r31.b3) || (r23.b4 && no r31.b4) || (no r23.b4 && r31.b4) ]
+[ (r24.b0 && no r25.b0) || (no r24.b0 && r25.b0) || (r24.b1 && no r25.b1) || (no r24.b1 && r25.b1) || (r24.b2 && no r25.b2) || (no r24.b2 && r25.b2) || (r24.b3 && no r25.b3) || (no r24.b3 && r25.b3) || (r24.b4 && no r25.b4) || (no r24.b4 && r25.b4) ]
+[ (r24.b0 && no r26.b0) || (no r24.b0 && r26.b0) || (r24.b1 && no r26.b1) || (no r24.b1 && r26.b1) || (r24.b2 && no r26.b2) || (no r24.b2 && r26.b2) || (r24.b3 && no r26.b3) || (no r24.b3 && r26.b3) || (r24.b4 && no r26.b4) || (no r24.b4 && r26.b4) ]
+[ (r24.b0 && no r27.b0) || (no r24.b0 && r27.b0) || (r24.b1 && no r27.b1) || (no r24.b1 && r27.b1) || (r24.b2 && no r27.b2) || (no r24.b2 && r27.b2) || (r24.b3 && no r27.b3) || (no r24.b3 && r27.b3) || (r24.b4 && no r27.b4) || (no r24.b4 && r27.b4) ]
+[ (r24.b0 && no r28.b0) || (no r24.b0 && r28.b0) || (r24.b1 && no r28.b1) || (no r24.b1 && r28.b1) || (r24.b2 && no r28.b2) || (no r24.b2 && r28.b2) || (r24.b3 && no r28.b3) || (no r24.b3 && r28.b3) || (r24.b4 && no r28.b4) || (no r24.b4 && r28.b4) ]
+[ (r24.b0 && no r29.b0) || (no r24.b0 && r29.b0) || (r24.b1 && no r29.b1) || (no r24.b1 && r29.b1) || (r24.b2 && no r29.b2) || (no r24.b2 && r29.b2) || (r24.b3 && no r29.b3) || (no r24.b3 && r29.b3) || (r24.b4 && no r29.b4) || (no r24.b4 && r29.b4) ]
+[ (r24.b0 && no r30.b0) || (no r24.b0 && r30.b0) || (r24.b1 && no r30.b1) || (no r24.b1 && r30.b1) || (r24.b2 && no r30.b2) || (no r24.b2 && r30.b2) || (r24.b3 && no r30.b3) || (no r24.b3 && r30.b3) || (r24.b4 && no r30.b4) || (no r24.b4 && r30.b4) ]
+[ (r24.b0 && no r31.b0) || (no r24.b0 && r31.b0) || (r24.b1 && no r31.b1) || (no r24.b1 && r31.b1) || (r24.b2 && no r31.b2) || (no r24.b2 && r31.b2) || (r24.b3 && no r31.b3) || (no r24.b3 && r31.b3) || (r24.b4 && no r31.b4) || (no r24.b4 && r31.b4) ]
+[ (r25.b0 && no r26.b0) || (no r25.b0 && r26.b0) || (r25.b1 && no r26.b1) || (no r25.b1 && r26.b1) || (r25.b2 && no r26.b2) || (no r25.b2 && r26.b2) || (r25.b3 && no r26.b3) || (no r25.b3 && r26.b3) || (r25.b4 && no r26.b4) || (no r25.b4 && r26.b4) ]
+[ (r25.b0 && no r27.b0) || (no r25.b0 && r27.b0) || (r25.b1 && no r27.b1) || (no r25.b1 && r27.b1) || (r25.b2 && no r27.b2) || (no r25.b2 && r27.b2) || (r25.b3 && no r27.b3) || (no r25.b3 && r27.b3) || (r25.b4 && no r27.b4) || (no r25.b4 && r27.b4) ]
+[ (r25.b0 && no r28.b0) || (no r25.b0 && r28.b0) || (r25.b1 && no r28.b1) || (no r25.b1 && r28.b1) || (r25.b2 && no r28.b2) || (no r25.b2 && r28.b2) || (r25.b3 && no r28.b3) || (no r25.b3 && r28.b3) || (r25.b4 && no r28.b4) || (no r25.b4 && r28.b4) ]
+[ (r25.b0 && no r29.b0) || (no r25.b0 && r29.b0) || (r25.b1 && no r29.b1) || (no r25.b1 && r29.b1) || (r25.b2 && no r29.b2) || (no r25.b2 && r29.b2) || (r25.b3 && no r29.b3) || (no r25.b3 && r29.b3) || (r25.b4 && no r29.b4) || (no r25.b4 && r29.b4) ]
+[ (r25.b0 && no r30.b0) || (no r25.b0 && r30.b0) || (r25.b1 && no r30.b1) || (no r25.b1 && r30.b1) || (r25.b2 && no r30.b2) || (no r25.b2 && r30.b2) || (r25.b3 && no r30.b3) || (no r25.b3 && r30.b3) || (r25.b4 && no r30.b4) || (no r25.b4 && r30.b4) ]
+[ (r25.b0 && no r31.b0) || (no r25.b0 && r31.b0) || (r25.b1 && no r31.b1) || (no r25.b1 && r31.b1) || (r25.b2 && no r31.b2) || (no r25.b2 && r31.b2) || (r25.b3 && no r31.b3) || (no r25.b3 && r31.b3) || (r25.b4 && no r31.b4) || (no r25.b4 && r31.b4) ]
+[ (r26.b0 && no r27.b0) || (no r26.b0 && r27.b0) || (r26.b1 && no r27.b1) || (no r26.b1 && r27.b1) || (r26.b2 && no r27.b2) || (no r26.b2 && r27.b2) || (r26.b3 && no r27.b3) || (no r26.b3 && r27.b3) || (r26.b4 && no r27.b4) || (no r26.b4 && r27.b4) ]
+[ (r26.b0 && no r28.b0) || (no r26.b0 && r28.b0) || (r26.b1 && no r28.b1) || (no r26.b1 && r28.b1) || (r26.b2 && no r28.b2) || (no r26.b2 && r28.b2) || (r26.b3 && no r28.b3) || (no r26.b3 && r28.b3) || (r26.b4 && no r28.b4) || (no r26.b4 && r28.b4) ]
+[ (r26.b0 && no r29.b0) || (no r26.b0 && r29.b0) || (r26.b1 && no r29.b1) || (no r26.b1 && r29.b1) || (r26.b2 && no r29.b2) || (no r26.b2 && r29.b2) || (r26.b3 && no r29.b3) || (no r26.b3 && r29.b3) || (r26.b4 && no r29.b4) || (no r26.b4 && r29.b4) ]
+[ (r26.b0 && no r30.b0) || (no r26.b0 && r30.b0) || (r26.b1 && no r30.b1) || (no r26.b1 && r30.b1) || (r26.b2 && no r30.b2) || (no r26.b2 && r30.b2) || (r26.b3 && no r30.b3) || (no r26.b3 && r30.b3) || (r26.b4 && no r30.b4) || (no r26.b4 && r30.b4) ]
+[ (r26.b0 && no r31.b0) || (no r26.b0 && r31.b0) || (r26.b1 && no r31.b1) || (no r26.b1 && r31.b1) || (r26.b2 && no r31.b2) || (no r26.b2 && r31.b2) || (r26.b3 && no r31.b3) || (no r26.b3 && r31.b3) || (r26.b4 && no r31.b4) || (no r26.b4 && r31.b4) ]
+[ (r27.b0 && no r28.b0) || (no r27.b0 && r28.b0) || (r27.b1 && no r28.b1) || (no r27.b1 && r28.b1) || (r27.b2 && no r28.b2) || (no r27.b2 && r28.b2) || (r27.b3 && no r28.b3) || (no r27.b3 && r28.b3) || (r27.b4 && no r28.b4) || (no r27.b4 && r28.b4) ]
+[ (r27.b0 && no r29.b0) || (no r27.b0 && r29.b0) || (r27.b1 && no r29.b1) || (no r27.b1 && r29.b1) || (r27.b2 && no r29.b2) || (no r27.b2 && r29.b2) || (r27.b3 && no r29.b3) || (no r27.b3 && r29.b3) || (r27.b4 && no r29.b4) || (no r27.b4 && r29.b4) ]
+[ (r27.b0 && no r30.b0) || (no r27.b0 && r30.b0) || (r27.b1 && no r30.b1) || (no r27.b1 && r30.b1) || (r27.b2 && no r30.b2) || (no r27.b2 && r30.b2) || (r27.b3 && no r30.b3) || (no r27.b3 && r30.b3) || (r27.b4 && no r30.b4) || (no r27.b4 && r30.b4) ]
+[ (r27.b0 && no r31.b0) || (no r27.b0 && r31.b0) || (r27.b1 && no r31.b1) || (no r27.b1 && r31.b1) || (r27.b2 && no r31.b2) || (no r27.b2 && r31.b2) || (r27.b3 && no r31.b3) || (no r27.b3 && r31.b3) || (r27.b4 && no r31.b4) || (no r27.b4 && r31.b4) ]
+[ (r28.b0 && no r29.b0) || (no r28.b0 && r29.b0) || (r28.b1 && no r29.b1) || (no r28.b1 && r29.b1) || (r28.b2 && no r29.b2) || (no r28.b2 && r29.b2) || (r28.b3 && no r29.b3) || (no r28.b3 && r29.b3) || (r28.b4 && no r29.b4) || (no r28.b4 && r29.b4) ]
+[ (r28.b0 && no r30.b0) || (no r28.b0 && r30.b0) || (r28.b1 && no r30.b1) || (no r28.b1 && r30.b1) || (r28.b2 && no r30.b2) || (no r28.b2 && r30.b2) || (r28.b3 && no r30.b3) || (no r28.b3 && r30.b3) || (r28.b4 && no r30.b4) || (no r28.b4 && r30.b4) ]
+[ (r28.b0 && no r31.b0) || (no r28.b0 && r31.b0) || (r28.b1 && no r31.b1) || (no r28.b1 && r31.b1) || (r28.b2 && no r31.b2) || (no r28.b2 && r31.b2) || (r28.b3 && no r31.b3) || (no r28.b3 && r31.b3) || (r28.b4 && no r31.b4) || (no r28.b4 && r31.b4) ]
+[ (r29.b0 && no r30.b0) || (no r29.b0 && r30.b0) || (r29.b1 && no r30.b1) || (no r29.b1 && r30.b1) || (r29.b2 && no r30.b2) || (no r29.b2 && r30.b2) || (r29.b3 && no r30.b3) || (no r29.b3 && r30.b3) || (r29.b4 && no r30.b4) || (no r29.b4 && r30.b4) ]
+[ (r29.b0 && no r31.b0) || (no r29.b0 && r31.b0) || (r29.b1 && no r31.b1) || (no r29.b1 && r31.b1) || (r29.b2 && no r31.b2) || (no r29.b2 && r31.b2) || (r29.b3 && no r31.b3) || (no r29.b3 && r31.b3) || (r29.b4 && no r31.b4) || (no r29.b4 && r31.b4) ]
+[ (r30.b0 && no r31.b0) || (no r30.b0 && r31.b0) || (r30.b1 && no r31.b1) || (no r30.b1 && r31.b1) || (r30.b2 && no r31.b2) || (no r30.b2 && r31.b2) || (r30.b3 && no r31.b3) || (no r30.b3 && r31.b3) || (r30.b4 && no r31.b4) || (no r30.b4 && r31.b4) ]
+[ r0.ch0 <=> ((r0.b0 && no r1.b0) || (no r0.b0 && r1.b0)) ]
+[ r0.ch1 <=> ((r0.b1 && no r1.b1) || (no r0.b1 && r1.b1)) ]
+[ r0.ch2 <=> ((r0.b2 && no r1.b2) || (no r0.b2 && r1.b2)) ]
+[ r0.ch3 <=> ((r0.b3 && no r1.b3) || (no r0.b3 && r1.b3)) ]
+[ r0.ch4 <=> ((r0.b4 && no r1.b4) || (no r0.b4 && r1.b4)) ]
+[ r1.ch0 <=> ((r1.b0 && no r2.b0) || (no r1.b0 && r2.b0)) ]
+[ r1.ch1 <=> ((r1.b1 && no r2.b1) || (no r1.b1 && r2.b1)) ]
+[ r1.ch2 <=> ((r1.b2 && no r2.b2) || (no r1.b2 && r2.b2)) ]
+[ r1.ch3 <=> ((r1.b3 && no r2.b3) || (no r1.b3 && r2.b3)) ]
+[ r1.ch4 <=> ((r1.b4 && no r2.b4) || (no r1.b4 && r2.b4)) ]
+[ r2.ch0 <=> ((r2.b0 && no r3.b0) || (no r2.b0 && r3.b0)) ]
+[ r2.ch1 <=> ((r2.b1 && no r3.b1) || (no r2.b1 && r3.b1)) ]
+[ r2.ch2 <=> ((r2.b2 && no r3.b2) || (no r2.b2 && r3.b2)) ]
+[ r2.ch3 <=> ((r2.b3 && no r3.b3) || (no r2.b3 && r3.b3)) ]
+[ r2.ch4 <=> ((r2.b4 && no r3.b4) || (no r2.b4 && r3.b4)) ]
+[ r3.ch0 <=> ((r3.b0 && no r4.b0) || (no r3.b0 && r4.b0)) ]
+[ r3.ch1 <=> ((r3.b1 && no r4.b1) || (no r3.b1 && r4.b1)) ]
+[ r3.ch2 <=> ((r3.b2 && no r4.b2) || (no r3.b2 && r4.b2)) ]
+[ r3.ch3 <=> ((r3.b3 && no r4.b3) || (no r3.b3 && r4.b3)) ]
+[ r3.ch4 <=> ((r3.b4 && no r4.b4) || (no r3.b4 && r4.b4)) ]
+[ r4.ch0 <=> ((r4.b0 && no r5.b0) || (no r4.b0 && r5.b0)) ]
+[ r4.ch1 <=> ((r4.b1 && no r5.b1) || (no r4.b1 && r5.b1)) ]
+[ r4.ch2 <=> ((r4.b2 && no r5.b2) || (no r4.b2 && r5.b2)) ]
+[ r4.ch3 <=> ((r4.b3 && no r5.b3) || (no r4.b3 && r5.b3)) ]
+[ r4.ch4 <=> ((r4.b4 && no r5.b4) || (no r4.b4 && r5.b4)) ]
+[ r5.ch0 <=> ((r5.b0 && no r6.b0) || (no r5.b0 && r6.b0)) ]
+[ r5.ch1 <=> ((r5.b1 && no r6.b1) || (no r5.b1 && r6.b1)) ]
+[ r5.ch2 <=> ((r5.b2 && no r6.b2) || (no r5.b2 && r6.b2)) ]
+[ r5.ch3 <=> ((r5.b3 && no r6.b3) || (no r5.b3 && r6.b3)) ]
+[ r5.ch4 <=> ((r5.b4 && no r6.b4) || (no r5.b4 && r6.b4)) ]
+[ r6.ch0 <=> ((r6.b0 && no r7.b0) || (no r6.b0 && r7.b0)) ]
+[ r6.ch1 <=> ((r6.b1 && no r7.b1) || (no r6.b1 && r7.b1)) ]
+[ r6.ch2 <=> ((r6.b2 && no r7.b2) || (no r6.b2 && r7.b2)) ]
+[ r6.ch3 <=> ((r6.b3 && no r7.b3) || (no r6.b3 && r7.b3)) ]
+[ r6.ch4 <=> ((r6.b4 && no r7.b4) || (no r6.b4 && r7.b4)) ]
+[ r7.ch0 <=> ((r7.b0 && no r8.b0) || (no r7.b0 && r8.b0)) ]
+[ r7.ch1 <=> ((r7.b1 && no r8.b1) || (no r7.b1 && r8.b1)) ]
+[ r7.ch2 <=> ((r7.b2 && no r8.b2) || (no r7.b2 && r8.b2)) ]
+[ r7.ch3 <=> ((r7.b3 && no r8.b3) || (no r7.b3 && r8.b3)) ]
+[ r7.ch4 <=> ((r7.b4 && no r8.b4) || (no r7.b4 && r8.b4)) ]
+[ r8.ch0 <=> ((r8.b0 && no r9.b0) || (no r8.b0 && r9.b0)) ]
+[ r8.ch1 <=> ((r8.b1 && no r9.b1) || (no r8.b1 && r9.b1)) ]
+[ r8.ch2 <=> ((r8.b2 && no r9.b2) || (no r8.b2 && r9.b2)) ]
+[ r8.ch3 <=> ((r8.b3 && no r9.b3) || (no r8.b3 && r9.b3)) ]
+[ r8.ch4 <=> ((r8.b4 && no r9.b4) || (no r8.b4 && r9.b4)) ]
+[ r9.ch0 <=> ((r9.b0 && no r10.b0) || (no r9.b0 && r10.b0)) ]
+[ r9.ch1 <=> ((r9.b1 && no r10.b1) || (no r9.b1 && r10.b1)) ]
+[ r9.ch2 <=> ((r9.b2 && no r10.b2) || (no r9.b2 && r10.b2)) ]
+[ r9.ch3 <=> ((r9.b3 && no r10.b3) || (no r9.b3 && r10.b3)) ]
+[ r9.ch4 <=> ((r9.b4 && no r10.b4) || (no r9.b4 && r10.b4)) ]
+[ r10.ch0 <=> ((r10.b0 && no r11.b0) || (no r10.b0 && r11.b0)) ]
+[ r10.ch1 <=> ((r10.b1 && no r11.b1) || (no r10.b1 && r11.b1)) ]
+[ r10.ch2 <=> ((r10.b2 && no r11.b2) || (no r10.b2 && r11.b2)) ]
+[ r10.ch3 <=> ((r10.b3 && no r11.b3) || (no r10.b3 && r11.b3)) ]
+[ r10.ch4 <=> ((r10.b4 && no r11.b4) || (no r10.b4 && r11.b4)) ]
+[ r11.ch0 <=> ((r11.b0 && no r12.b0) || (no r11.b0 && r12.b0)) ]
+[ r11.ch1 <=> ((r11.b1 && no r12.b1) || (no r11.b1 && r12.b1)) ]
+[ r11.ch2 <=> ((r11.b2 && no r12.b2) || (no r11.b2 && r12.b2)) ]
+[ r11.ch3 <=> ((r11.b3 && no r12.b3) || (no r11.b3 && r12.b3)) ]
+[ r11.ch4 <=> ((r11.b4 && no r12.b4) || (no r11.b4 && r12.b4)) ]
+[ r12.ch0 <=> ((r12.b0 && no r13.b0) || (no r12.b0 && r13.b0)) ]
+[ r12.ch1 <=> ((r12.b1 && no r13.b1) || (no r12.b1 && r13.b1)) ]
+[ r12.ch2 <=> ((r12.b2 && no r13.b2) || (no r12.b2 && r13.b2)) ]
+[ r12.ch3 <=> ((r12.b3 && no r13.b3) || (no r12.b3 && r13.b3)) ]
+[ r12.ch4 <=> ((r12.b4 && no r13.b4) || (no r12.b4 && r13.b4)) ]
+[ r13.ch0 <=> ((r13.b0 && no r14.b0) || (no r13.b0 && r14.b0)) ]
+[ r13.ch1 <=> ((r13.b1 && no r14.b1) || (no r13.b1 && r14.b1)) ]
+[ r13.ch2 <=> ((r13.b2 && no r14.b2) || (no r13.b2 && r14.b2)) ]
+[ r13.ch3 <=> ((r13.b3 && no r14.b3) || (no r13.b3 && r14.b3)) ]
+[ r13.ch4 <=> ((r13.b4 && no r14.b4) || (no r13.b4 && r14.b4)) ]
+[ r14.ch0 <=> ((r14.b0 && no r15.b0) || (no r14.b0 && r15.b0)) ]
+[ r14.ch1 <=> ((r14.b1 && no r15.b1) || (no r14.b1 && r15.b1)) ]
+[ r14.ch2 <=> ((r14.b2 && no r15.b2) || (no r14.b2 && r15.b2)) ]
+[ r14.ch3 <=> ((r14.b3 && no r15.b3) || (no r14.b3 && r15.b3)) ]
+[ r14.ch4 <=> ((r14.b4 && no r15.b4) || (no r14.b4 && r15.b4)) ]
+[ r15.ch0 <=> ((r15.b0 && no r16.b0) || (no r15.b0 && r16.b0)) ]
+[ r15.ch1 <=> ((r15.b1 && no r16.b1) || (no r15.b1 && r16.b1)) ]
+[ r15.ch2 <=> ((r15.b2 && no r16.b2) || (no r15.b2 && r16.b2)) ]
+[ r15.ch3 <=> ((r15.b3 && no r16.b3) || (no r15.b3 && r16.b3)) ]
+[ r15.ch4 <=> ((r15.b4 && no r16.b4) || (no r15.b4 && r16.b4)) ]
+[ r16.ch0 <=> ((r16.b0 && no r17.b0) || (no r16.b0 && r17.b0)) ]
+[ r16.ch1 <=> ((r16.b1 && no r17.b1) || (no r16.b1 && r17.b1)) ]
+[ r16.ch2 <=> ((r16.b2 && no r17.b2) || (no r16.b2 && r17.b2)) ]
+[ r16.ch3 <=> ((r16.b3 && no r17.b3) || (no r16.b3 && r17.b3)) ]
+[ r16.ch4 <=> ((r16.b4 && no r17.b4) || (no r16.b4 && r17.b4)) ]
+[ r17.ch0 <=> ((r17.b0 && no r18.b0) || (no r17.b0 && r18.b0)) ]
+[ r17.ch1 <=> ((r17.b1 && no r18.b1) || (no r17.b1 && r18.b1)) ]
+[ r17.ch2 <=> ((r17.b2 && no r18.b2) || (no r17.b2 && r18.b2)) ]
+[ r17.ch3 <=> ((r17.b3 && no r18.b3) || (no r17.b3 && r18.b3)) ]
+[ r17.ch4 <=> ((r17.b4 && no r18.b4) || (no r17.b4 && r18.b4)) ]
+[ r18.ch0 <=> ((r18.b0 && no r19.b0) || (no r18.b0 && r19.b0)) ]
+[ r18.ch1 <=> ((r18.b1 && no r19.b1) || (no r18.b1 && r19.b1)) ]
+[ r18.ch2 <=> ((r18.b2 && no r19.b2) || (no r18.b2 && r19.b2)) ]
+[ r18.ch3 <=> ((r18.b3 && no r19.b3) || (no r18.b3 && r19.b3)) ]
+[ r18.ch4 <=> ((r18.b4 && no r19.b4) || (no r18.b4 && r19.b4)) ]
+[ r19.ch0 <=> ((r19.b0 && no r20.b0) || (no r19.b0 && r20.b0)) ]
+[ r19.ch1 <=> ((r19.b1 && no r20.b1) || (no r19.b1 && r20.b1)) ]
+[ r19.ch2 <=> ((r19.b2 && no r20.b2) || (no r19.b2 && r20.b2)) ]
+[ r19.ch3 <=> ((r19.b3 && no r20.b3) || (no r19.b3 && r20.b3)) ]
+[ r19.ch4 <=> ((r19.b4 && no r20.b4) || (no r19.b4 && r20.b4)) ]
+[ r20.ch0 <=> ((r20.b0 && no r21.b0) || (no r20.b0 && r21.b0)) ]
+[ r20.ch1 <=> ((r20.b1 && no r21.b1) || (no r20.b1 && r21.b1)) ]
+[ r20.ch2 <=> ((r20.b2 && no r21.b2) || (no r20.b2 && r21.b2)) ]
+[ r20.ch3 <=> ((r20.b3 && no r21.b3) || (no r20.b3 && r21.b3)) ]
+[ r20.ch4 <=> ((r20.b4 && no r21.b4) || (no r20.b4 && r21.b4)) ]
+[ r21.ch0 <=> ((r21.b0 && no r22.b0) || (no r21.b0 && r22.b0)) ]
+[ r21.ch1 <=> ((r21.b1 && no r22.b1) || (no r21.b1 && r22.b1)) ]
+[ r21.ch2 <=> ((r21.b2 && no r22.b2) || (no r21.b2 && r22.b2)) ]
+[ r21.ch3 <=> ((r21.b3 && no r22.b3) || (no r21.b3 && r22.b3)) ]
+[ r21.ch4 <=> ((r21.b4 && no r22.b4) || (no r21.b4 && r22.b4)) ]
+[ r22.ch0 <=> ((r22.b0 && no r23.b0) || (no r22.b0 && r23.b0)) ]
+[ r22.ch1 <=> ((r22.b1 && no r23.b1) || (no r22.b1 && r23.b1)) ]
+[ r22.ch2 <=> ((r22.b2 && no r23.b2) || (no r22.b2 && r23.b2)) ]
+[ r22.ch3 <=> ((r22.b3 && no r23.b3) || (no r22.b3 && r23.b3)) ]
+[ r22.ch4 <=> ((r22.b4 && no r23.b4) || (no r22.b4 && r23.b4)) ]
+[ r23.ch0 <=> ((r23.b0 && no r24.b0) || (no r23.b0 && r24.b0)) ]
+[ r23.ch1 <=> ((r23.b1 && no r24.b1) || (no r23.b1 && r24.b1)) ]
+[ r23.ch2 <=> ((r23.b2 && no r24.b2) || (no r23.b2 && r24.b2)) ]
+[ r23.ch3 <=> ((r23.b3 && no r24.b3) || (no r23.b3 && r24.b3)) ]
+[ r23.ch4 <=> ((r23.b4 && no r24.b4) || (no r23.b4 && r24.b4)) ]
+[ r24.ch0 <=> ((r24.b0 && no r25.b0) || (no r24.b0 && r25.b0)) ]
+[ r24.ch1 <=> ((r24.b1 && no r25.b1) || (no r24.b1 && r25.b1)) ]
+[ r24.ch2 <=> ((r24.b2 && no r25.b2) || (no r24.b2 && r25.b2)) ]
+[ r24.ch3 <=> ((r24.b3 && no r25.b3) || (no r24.b3 && r25.b3)) ]
+[ r24.ch4 <=> ((r24.b4 && no r25.b4) || (no r24.b4 && r25.b4)) ]
+[ r25.ch0 <=> ((r25.b0 && no r26.b0) || (no r25.b0 && r26.b0)) ]
+[ r25.ch1 <=> ((r25.b1 && no r26.b1) || (no r25.b1 && r26.b1)) ]
+[ r25.ch2 <=> ((r25.b2 && no r26.b2) || (no r25.b2 && r26.b2)) ]
+[ r25.ch3 <=> ((r25.b3 && no r26.b3) || (no r25.b3 && r26.b3)) ]
+[ r25.ch4 <=> ((r25.b4 && no r26.b4) || (no r25.b4 && r26.b4)) ]
+[ r26.ch0 <=> ((r26.b0 && no r27.b0) || (no r26.b0 && r27.b0)) ]
+[ r26.ch1 <=> ((r26.b1 && no r27.b1) || (no r26.b1 && r27.b1)) ]
+[ r26.ch2 <=> ((r26.b2 && no r27.b2) || (no r26.b2 && r27.b2)) ]
+[ r26.ch3 <=> ((r26.b3 && no r27.b3) || (no r26.b3 && r27.b3)) ]
+[ r26.ch4 <=> ((r26.b4 && no r27.b4) || (no r26.b4 && r27.b4)) ]
+[ r27.ch0 <=> ((r27.b0 && no r28.b0) || (no r27.b0 && r28.b0)) ]
+[ r27.ch1 <=> ((r27.b1 && no r28.b1) || (no r27.b1 && r28.b1)) ]
+[ r27.ch2 <=> ((r27.b2 && no r28.b2) || (no r27.b2 && r28.b2)) ]
+[ r27.ch3 <=> ((r27.b3 && no r28.b3) || (no r27.b3 && r28.b3)) ]
+[ r27.ch4 <=> ((r27.b4 && no r28.b4) || (no r27.b4 && r28.b4)) ]
+[ r28.ch0 <=> ((r28.b0 && no r29.b0) || (no r28.b0 && r29.b0)) ]
+[ r28.ch1 <=> ((r28.b1 && no r29.b1) || (no r28.b1 && r29.b1)) ]
+[ r28.ch2 <=> ((r28.b2 && no r29.b2) || (no r28.b2 && r29.b2)) ]
+[ r28.ch3 <=> ((r28.b3 && no r29.b3) || (no r28.b3 && r29.b3)) ]
+[ r28.ch4 <=> ((r28.b4 && no r29.b4) || (no r28.b4 && r29.b4)) ]
+[ r29.ch0 <=> ((r29.b0 && no r30.b0) || (no r29.b0 && r30.b0)) ]
+[ r29.ch1 <=> ((r29.b1 && no r30.b1) || (no r29.b1 && r30.b1)) ]
+[ r29.ch2 <=> ((r29.b2 && no r30.b2) || (no r29.b2 && r30.b2)) ]
+[ r29.ch3 <=> ((r29.b3 && no r30.b3) || (no r29.b3 && r30.b3)) ]
+[ r29.ch4 <=> ((r29.b4 && no r30.b4) || (no r29.b4 && r30.b4)) ]
+[ r30.ch0 <=> ((r30.b0 && no r31.b0) || (no r30.b0 && r31.b0)) ]
+[ r30.ch1 <=> ((r30.b1 && no r31.b1) || (no r30.b1 && r31.b1)) ]
+[ r30.ch2 <=> ((r30.b2 && no r31.b2) || (no r30.b2 && r31.b2)) ]
+[ r30.ch3 <=> ((r30.b3 && no r31.b3) || (no r30.b3 && r31.b3)) ]
+[ r30.ch4 <=> ((r30.b4 && no r31.b4) || (no r30.b4 && r31.b4)) ]
+[ r31.ch0 <=> ((r31.b0 && no r0.b0) || (no r31.b0 && r0.b0)) ]
+[ r31.ch1 <=> ((r31.b1 && no r0.b1) || (no r31.b1 && r0.b1)) ]
+[ r31.ch2 <=> ((r31.b2 && no r0.b2) || (no r31.b2 && r0.b2)) ]
+[ r31.ch3 <=> ((r31.b3 && no r0.b3) || (no r31.b3 && r0.b3)) ]
+[ r31.ch4 <=> ((r31.b4 && no r0.b4) || (no r31.b4 && r0.b4)) ]
+[ #(r0.ch0 ++ r1.ch0 ++ r2.ch0 ++ r3.ch0 ++ r4.ch0 ++ r5.ch0 ++ r6.ch0 ++ r7.ch0 ++ r8.ch0 ++ r9.ch0 ++ r10.ch0 ++ r11.ch0 ++ r12.ch0 ++ r13.ch0 ++ r14.ch0 ++ r15.ch0 ++ r16.ch0 ++ r17.ch0 ++ r18.ch0 ++ r19.ch0 ++ r20.ch0 ++ r21.ch0 ++ r22.ch0 ++ r23.ch0 ++ r24.ch0 ++ r25.ch0 ++ r26.ch0 ++ r27.ch0 ++ r28.ch0 ++ r29.ch0 ++ r30.ch0 ++ r31.ch0) <= 8 ]
+[ #(r0.ch1 ++ r1.ch1 ++ r2.ch1 ++ r3.ch1 ++ r4.ch1 ++ r5.ch1 ++ r6.ch1 ++ r7.ch1 ++ r8.ch1 ++ r9.ch1 ++ r10.ch1 ++ r11.ch1 ++ r12.ch1 ++ r13.ch1 ++ r14.ch1 ++ r15.ch1 ++ r16.ch1 ++ r17.ch1 ++ r18.ch1 ++ r19.ch1 ++ r20.ch1 ++ r21.ch1 ++ r22.ch1 ++ r23.ch1 ++ r24.ch1 ++ r25.ch1 ++ r26.ch1 ++ r27.ch1 ++ r28.ch1 ++ r29.ch1 ++ r30.ch1 ++ r31.ch1) <= 8 ]
+[ #(r0.ch2 ++ r1.ch2 ++ r2.ch2 ++ r3.ch2 ++ r4.ch2 ++ r5.ch2 ++ r6.ch2 ++ r7.ch2 ++ r8.ch2 ++ r9.ch2 ++ r10.ch2 ++ r11.ch2 ++ r12.ch2 ++ r13.ch2 ++ r14.ch2 ++ r15.ch2 ++ r16.ch2 ++ r17.ch2 ++ r18.ch2 ++ r19.ch2 ++ r20.ch2 ++ r21.ch2 ++ r22.ch2 ++ r23.ch2 ++ r24.ch2 ++ r25.ch2 ++ r26.ch2 ++ r27.ch2 ++ r28.ch2 ++ r29.ch2 ++ r30.ch2 ++ r31.ch2) <= 8 ]
+[ #(r0.ch3 ++ r1.ch3 ++ r2.ch3 ++ r3.ch3 ++ r4.ch3 ++ r5.ch3 ++ r6.ch3 ++ r7.ch3 ++ r8.ch3 ++ r9.ch3 ++ r10.ch3 ++ r11.ch3 ++ r12.ch3 ++ r13.ch3 ++ r14.ch3 ++ r15.ch3 ++ r16.ch3 ++ r17.ch3 ++ r18.ch3 ++ r19.ch3 ++ r20.ch3 ++ r21.ch3 ++ r22.ch3 ++ r23.ch3 ++ r24.ch3 ++ r25.ch3 ++ r26.ch3 ++ r27.ch3 ++ r28.ch3 ++ r29.ch3 ++ r30.ch3 ++ r31.ch3) <= 8 ]
+[ #(r0.ch4 ++ r1.ch4 ++ r2.ch4 ++ r3.ch4 ++ r4.ch4 ++ r5.ch4 ++ r6.ch4 ++ r7.ch4 ++ r8.ch4 ++ r9.ch4 ++ r10.ch4 ++ r11.ch4 ++ r12.ch4 ++ r13.ch4 ++ r14.ch4 ++ r15.ch4 ++ r16.ch4 ++ r17.ch4 ++ r18.ch4 ++ r19.ch4 ++ r20.ch4 ++ r21.ch4 ++ r22.ch4 ++ r23.ch4 ++ r24.ch4 ++ r25.ch4 ++ r26.ch4 ++ r27.ch4 ++ r28.ch4 ++ r29.ch4 ++ r30.ch4 ++ r31.ch4) <= 8 ]

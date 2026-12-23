@@ -1,0 +1,4 @@
+//# OPTIONS --import=fm-base.cfr
+[ some System.programA && System.programA.ver = 1 ]
+[ some System.programB && System.programB.ver = 7 ]
+[ no System.libD ]

@@ -1,0 +1,16 @@
+//# OPTIONS --minint=0 --maxint=7
+// SSBE 3.2: prices in cents; quantities are nonnegative integers.
+// With Alloy, use --bitwidth 14 for intermediate costs (at most 8060).
+a -> integer
+    [ this >= 0 && this <= 7 ]
+b -> integer
+    [ this >= 0 && this <= 5 ]
+c -> integer
+    [ this >= 0 && this <= 4 ]
+d -> integer
+    [ this >= 0 && this <= 4 ]
+e -> integer
+    [ this >= 0 && this <= 3 ]
+f -> integer
+    [ this >= 0 && this <= 2 ]
+[ (215 * a) + (275 * b) + (335 * c) + (355 * d) + (420 * e) + (580 * f) = 1505 ]

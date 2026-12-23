@@ -1,0 +1,4 @@
+//# OPTIONS --minint=0 --maxint=4294967295
+// The second exported query has square only and uses circle's constant value 5.
+square -> integer
+[ (5 * square + square - 12) % 4294967296 = 0 ]

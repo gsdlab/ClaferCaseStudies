@@ -1,0 +1,116 @@
+//# OPTIONS --maxint=31
+// Chapter 5.3.1: KMP 'ok' verification (LEN=10, consistency)
+// Source: verif/KMP/files_1/ok.c (exact alphabet bisimulation: o, k, other)
+Problem
+  xor s0
+    o
+    k
+    other
+  xor s1
+    o
+    k
+    other
+  xor s2
+    o
+    k
+    other
+  xor s3
+    o
+    k
+    other
+  xor s4
+    o
+    k
+    other
+  xor s5
+    o
+    k
+    other
+  xor s6
+    o
+    k
+    other
+  xor s7
+    o
+    k
+    other
+  xor s8
+    o
+    k
+    other
+  xor s9
+    o
+    k
+    other
+  bm0 ?
+  [ bm0 <=> (s0.o && s1.k) ]
+  bm1 ?
+  [ bm1 <=> (s1.o && s2.k) ]
+  bm2 ?
+  [ bm2 <=> (s2.o && s3.k) ]
+  bm3 ?
+  [ bm3 <=> (s3.o && s4.k) ]
+  bm4 ?
+  [ bm4 <=> (s4.o && s5.k) ]
+  bm5 ?
+  [ bm5 <=> (s5.o && s6.k) ]
+  bm6 ?
+  [ bm6 <=> (s6.o && s7.k) ]
+  bm7 ?
+  [ bm7 <=> (s7.o && s8.k) ]
+  bm8 ?
+  [ bm8 <=> (s8.o && s9.k) ]
+  bruteRet -> integer
+  [ bruteRet = (if bm0 then 0 else (if bm1 then 1 else (if bm2 then 2 else (if bm3 then 3 else (if bm4 then 4 else (if bm5 then 5 else (if bm6 then 6 else (if bm7 then 7 else (if bm8 then 8 else 10))))))))) ]
+  seen0 ?
+  [ !seen0 ]
+  dm0 ?
+  [ dm0 <=> (seen0 && s0.k) ]
+  seen1 ?
+  [ seen1 <=> s0.o ]
+  dm1 ?
+  [ dm1 <=> (seen1 && s1.k) ]
+  seen2 ?
+  [ seen2 <=> s1.o ]
+  dm2 ?
+  [ dm2 <=> (seen2 && s2.k) ]
+  seen3 ?
+  [ seen3 <=> s2.o ]
+  dm3 ?
+  [ dm3 <=> (seen3 && s3.k) ]
+  seen4 ?
+  [ seen4 <=> s3.o ]
+  dm4 ?
+  [ dm4 <=> (seen4 && s4.k) ]
+  seen5 ?
+  [ seen5 <=> s4.o ]
+  dm5 ?
+  [ dm5 <=> (seen5 && s5.k) ]
+  seen6 ?
+  [ seen6 <=> s5.o ]
+  dm6 ?
+  [ dm6 <=> (seen6 && s6.k) ]
+  seen7 ?
+  [ seen7 <=> s6.o ]
+  dm7 ?
+  [ dm7 <=> (seen7 && s7.k) ]
+  seen8 ?
+  [ seen8 <=> s7.o ]
+  dm8 ?
+  [ dm8 <=> (seen8 && s8.k) ]
+  seen9 ?
+  [ seen9 <=> s8.o ]
+  dm9 ?
+  [ dm9 <=> (seen9 && s9.k) ]
+  dfaRet -> integer
+  [ dfaRet = (if dm1 then 0 else (if dm2 then 1 else (if dm3 then 2 else (if dm4 then 3 else (if dm5 then 4 else (if dm6 then 5 else (if dm7 then 6 else (if dm8 then 7 else (if dm9 then 8 else 10))))))))) ]
+  [ s0.o ]
+  [ s1.o ]
+  [ s2.o ]
+  [ s3.k ]
+  [ s4.other ]
+  [ s5.other ]
+  [ s6.other ]
+  [ s7.other ]
+  [ s8.other ]
+  [ s9.other ]

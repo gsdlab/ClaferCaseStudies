@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=10
+abstract Vertex
+  adj -> Vertex *
+  [ !(this in adj.dref) ]
+  [ all u : adj.dref | this in u.adj.dref ]
+d6 : Vertex 4
+  [ #adj = 6 ]
+d4 : Vertex
+  [ #adj = 4 ]
+d3 : Vertex 2
+  [ #adj = 3 ]
+d0 : Vertex
+  [ #adj = 0 ]

@@ -1,0 +1,107 @@
+//# OPTIONS --minint=0 --maxint=31
+// Ch17 §17.1.8 6-element stable merge sort from 8_sorting/1.py (concrete)
+Problem
+    a0 -> integer
+    [ a0 = 22 ]
+    a1 -> integer
+    [ a1 = 7 ]
+    a2 -> integer
+    [ a2 = 2 ]
+    a3 -> integer
+    [ a3 = 1 ]
+    a4 -> integer
+    [ a4 = 8 ]
+    a5 -> integer
+    [ a5 = 4 ]
+    l12_le ?
+    [ l12_le <=> (a1 <= a2) ]
+    l12_v0 -> integer = if l12_le then a1 else a2
+    l12_i0 -> integer = if l12_le then 1 else 2
+    l12_v1 -> integer = if l12_le then a2 else a1
+    l12_i1 -> integer = if l12_le then 2 else 1
+    L_c0 ?
+    [ L_c0 <=> (a0 <= l12_v0) ]
+    L_c1 ?
+    [ L_c1 <=> (a0 <= l12_v1) ]
+    L_v0 -> integer = if L_c0 then a0 else l12_v0
+    L_i0 -> integer = if L_c0 then 0 else l12_i0
+    L_v1 -> integer = if L_c0 then l12_v0 else (if L_c1 then a0 else l12_v1)
+    L_i1 -> integer = if L_c0 then l12_i0 else (if L_c1 then 0 else l12_i1)
+    L_v2 -> integer = if L_c1 then l12_v1 else a0
+    L_i2 -> integer = if L_c1 then l12_i1 else 0
+    r45_le ?
+    [ r45_le <=> (a4 <= a5) ]
+    r45_v0 -> integer = if r45_le then a4 else a5
+    r45_i0 -> integer = if r45_le then 4 else 5
+    r45_v1 -> integer = if r45_le then a5 else a4
+    r45_i1 -> integer = if r45_le then 5 else 4
+    R_c0 ?
+    [ R_c0 <=> (a3 <= r45_v0) ]
+    R_c1 ?
+    [ R_c1 <=> (a3 <= r45_v1) ]
+    R_v0 -> integer = if R_c0 then a3 else r45_v0
+    R_i0 -> integer = if R_c0 then 3 else r45_i0
+    R_v1 -> integer = if R_c0 then r45_v0 else (if R_c1 then a3 else r45_v1)
+    R_i1 -> integer = if R_c0 then r45_i0 else (if R_c1 then 3 else r45_i1)
+    R_v2 -> integer = if R_c1 then r45_v1 else a3
+    R_i2 -> integer = if R_c1 then r45_i1 else 3
+    li0 -> integer = 0
+    ri0 -> integer = 0
+    lv0 -> integer = if li0 = 0 then L_v0 else (if li0 = 1 then L_v1 else L_v2)
+    lid0 -> integer = if li0 = 0 then L_i0 else (if li0 = 1 then L_i1 else L_i2)
+    rv0 -> integer = if ri0 = 0 then R_v0 else (if ri0 = 1 then R_v1 else R_v2)
+    rid0 -> integer = if ri0 = 0 then R_i0 else (if ri0 = 1 then R_i1 else R_i2)
+    takeL0 ?
+    [ takeL0 <=> (ri0 = 3 || (li0 < 3 && lv0 <= rv0)) ]
+    ov0 -> integer = if takeL0 then lv0 else rv0
+    oid0 -> integer = if takeL0 then lid0 else rid0
+    li1 -> integer = if takeL0 then li0 + 1 else li0
+    ri1 -> integer = if takeL0 then ri0 else ri0 + 1
+    lv1 -> integer = if li1 = 0 then L_v0 else (if li1 = 1 then L_v1 else L_v2)
+    lid1 -> integer = if li1 = 0 then L_i0 else (if li1 = 1 then L_i1 else L_i2)
+    rv1 -> integer = if ri1 = 0 then R_v0 else (if ri1 = 1 then R_v1 else R_v2)
+    rid1 -> integer = if ri1 = 0 then R_i0 else (if ri1 = 1 then R_i1 else R_i2)
+    takeL1 ?
+    [ takeL1 <=> (ri1 = 3 || (li1 < 3 && lv1 <= rv1)) ]
+    ov1 -> integer = if takeL1 then lv1 else rv1
+    oid1 -> integer = if takeL1 then lid1 else rid1
+    li2 -> integer = if takeL1 then li1 + 1 else li1
+    ri2 -> integer = if takeL1 then ri1 else ri1 + 1
+    lv2 -> integer = if li2 = 0 then L_v0 else (if li2 = 1 then L_v1 else L_v2)
+    lid2 -> integer = if li2 = 0 then L_i0 else (if li2 = 1 then L_i1 else L_i2)
+    rv2 -> integer = if ri2 = 0 then R_v0 else (if ri2 = 1 then R_v1 else R_v2)
+    rid2 -> integer = if ri2 = 0 then R_i0 else (if ri2 = 1 then R_i1 else R_i2)
+    takeL2 ?
+    [ takeL2 <=> (ri2 = 3 || (li2 < 3 && lv2 <= rv2)) ]
+    ov2 -> integer = if takeL2 then lv2 else rv2
+    oid2 -> integer = if takeL2 then lid2 else rid2
+    li3 -> integer = if takeL2 then li2 + 1 else li2
+    ri3 -> integer = if takeL2 then ri2 else ri2 + 1
+    lv3 -> integer = if li3 = 0 then L_v0 else (if li3 = 1 then L_v1 else L_v2)
+    lid3 -> integer = if li3 = 0 then L_i0 else (if li3 = 1 then L_i1 else L_i2)
+    rv3 -> integer = if ri3 = 0 then R_v0 else (if ri3 = 1 then R_v1 else R_v2)
+    rid3 -> integer = if ri3 = 0 then R_i0 else (if ri3 = 1 then R_i1 else R_i2)
+    takeL3 ?
+    [ takeL3 <=> (ri3 = 3 || (li3 < 3 && lv3 <= rv3)) ]
+    ov3 -> integer = if takeL3 then lv3 else rv3
+    oid3 -> integer = if takeL3 then lid3 else rid3
+    li4 -> integer = if takeL3 then li3 + 1 else li3
+    ri4 -> integer = if takeL3 then ri3 else ri3 + 1
+    lv4 -> integer = if li4 = 0 then L_v0 else (if li4 = 1 then L_v1 else L_v2)
+    lid4 -> integer = if li4 = 0 then L_i0 else (if li4 = 1 then L_i1 else L_i2)
+    rv4 -> integer = if ri4 = 0 then R_v0 else (if ri4 = 1 then R_v1 else R_v2)
+    rid4 -> integer = if ri4 = 0 then R_i0 else (if ri4 = 1 then R_i1 else R_i2)
+    takeL4 ?
+    [ takeL4 <=> (ri4 = 3 || (li4 < 3 && lv4 <= rv4)) ]
+    ov4 -> integer = if takeL4 then lv4 else rv4
+    oid4 -> integer = if takeL4 then lid4 else rid4
+    li5 -> integer = if takeL4 then li4 + 1 else li4
+    ri5 -> integer = if takeL4 then ri4 else ri4 + 1
+    lv5 -> integer = if li5 = 0 then L_v0 else (if li5 = 1 then L_v1 else L_v2)
+    lid5 -> integer = if li5 = 0 then L_i0 else (if li5 = 1 then L_i1 else L_i2)
+    rv5 -> integer = if ri5 = 0 then R_v0 else (if ri5 = 1 then R_v1 else R_v2)
+    rid5 -> integer = if ri5 = 0 then R_i0 else (if ri5 = 1 then R_i1 else R_i2)
+    takeL5 ?
+    [ takeL5 <=> (ri5 = 3 || (li5 < 3 && lv5 <= rv5)) ]
+    ov5 -> integer = if takeL5 then lv5 else rv5
+    oid5 -> integer = if takeL5 then lid5 else rid5

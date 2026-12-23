@@ -1,0 +1,50 @@
+//# OPTIONS --minint=0 --maxint=20
+xor tick
+  initial t0 --> t1
+  t1 --> t2
+  t2 --> t3
+  t3 --> t4
+  t4 --> t5
+  t5 --> t6
+  t6 --> t7
+  t7 --> t8
+  t8 --> t9
+  t9 --> t10
+  t10 --> t11
+  t11 --> t12
+  t12 --> t13
+  t13 --> t14
+  t14 --> t15
+  t15 --> t0
+final reg
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3) ]
+  [ ch0 <=> ((b0 && !(X b0)) || (!b0 && X b0)) ]
+  [ ch1 <=> ((b1 && !(X b1)) || (!b1 && X b1)) ]
+  [ ch2 <=> ((b2 && !(X b2)) || (!b2 && X b2)) ]
+  [ ch3 <=> ((b3 && !(X b3)) || (!b3 && X b3)) ]
+  c0 -> integer := 0
+    [ this >= 0 && this <= 4 ]
+  [ !tick.t15 => (let nxt = c0.dref + (if ch0 then 1 else 0) in X (c0 = nxt)) ]
+  [ tick.t15 => (c0 + (if ch0 then 1 else 0) <= 4) ]
+  c1 -> integer := 0
+    [ this >= 0 && this <= 4 ]
+  [ !tick.t15 => (let nxt = c1.dref + (if ch1 then 1 else 0) in X (c1 = nxt)) ]
+  [ tick.t15 => (c1 + (if ch1 then 1 else 0) <= 4) ]
+  c2 -> integer := 0
+    [ this >= 0 && this <= 4 ]
+  [ !tick.t15 => (let nxt = c2.dref + (if ch2 then 1 else 0) in X (c2 = nxt)) ]
+  [ tick.t15 => (c2 + (if ch2 then 1 else 0) <= 4) ]
+  c3 -> integer := 0
+    [ this >= 0 && this <= 4 ]
+  [ !tick.t15 => (let nxt = c3.dref + (if ch3 then 1 else 0) in X (c3 = nxt)) ]
+  [ tick.t15 => (c3 + (if ch3 then 1 else 0) <= 4) ]
+[ initially (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3) ]
+[ initially (F (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3) && F (reg.b0 && !reg.b1 && !reg.b2 && !reg.b3) && F (!reg.b0 && reg.b1 && !reg.b2 && !reg.b3) && F (reg.b0 && reg.b1 && !reg.b2 && !reg.b3) && F (!reg.b0 && !reg.b1 && reg.b2 && !reg.b3) && F (reg.b0 && !reg.b1 && reg.b2 && !reg.b3) && F (!reg.b0 && reg.b1 && reg.b2 && !reg.b3) && F (reg.b0 && reg.b1 && reg.b2 && !reg.b3) && F (!reg.b0 && !reg.b1 && !reg.b2 && reg.b3) && F (reg.b0 && !reg.b1 && !reg.b2 && reg.b3) && F (!reg.b0 && reg.b1 && !reg.b2 && reg.b3) && F (reg.b0 && reg.b1 && !reg.b2 && reg.b3) && F (!reg.b0 && !reg.b1 && reg.b2 && reg.b3) && F (reg.b0 && !reg.b1 && reg.b2 && reg.b3) && F (!reg.b0 && reg.b1 && reg.b2 && reg.b3) && F (reg.b0 && reg.b1 && reg.b2 && reg.b3)) ]

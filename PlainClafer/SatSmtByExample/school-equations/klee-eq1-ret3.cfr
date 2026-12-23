@@ -1,0 +1,2 @@
+//# OPTIONS --import=klee-eq1-paths.cfr
+[ Run.outcome.ret3 ]

@@ -1,0 +1,5 @@
+//# OPTIONS --import=references-type-3.cfr
+// The source reduces the first square and fixes only the mate's first column.
+[ r0.c0.dref.first.dref = s0 && r0.c0.dref.first.dref = s0 && r0.c0.dref.second.dref = s0 ]
+[ r0.c1.dref.first.dref = s1 && r1.c0.dref.first.dref = s1 && r1.c0.dref.second.dref = s1 ]
+[ r0.c2.dref.first.dref = s2 && r2.c0.dref.first.dref = s2 && r2.c0.dref.second.dref = s2 ]

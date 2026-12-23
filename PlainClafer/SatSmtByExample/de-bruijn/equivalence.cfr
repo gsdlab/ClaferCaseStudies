@@ -1,0 +1,3 @@
+//# OPTIONS --import=recursive-base.cfr
+// A counterexample to the two window definitions, with all 64 input bits free.
+[ some p : Position | p.window.dref != (1 * #(p.bit) + 2 * #(p.successor.bit) + 4 * #(p.successor.successor.bit) + 8 * #(p.successor.successor.successor.bit) + 16 * #(p.successor.successor.successor.successor.bit) + 32 * #(p.successor.successor.successor.successor.successor.bit)) ]

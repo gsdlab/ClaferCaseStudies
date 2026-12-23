@@ -1,0 +1,14 @@
+// SSBE 6.2.16 temporal Clafer 3-state DFA for (0|(1(01*0)*1))* on '110'.
+final DFA
+    bit1 ?
+    done ?
+    xor state
+        s0
+        s1
+        s2
+    [ initially (state.s0) ]
+    [ !done => (state.s0 => ((!bit1 => X state.s0) && (bit1 => X state.s1))) ]
+    [ !done => (state.s1 => ((!bit1 => X state.s2) && (bit1 => X state.s0))) ]
+    [ !done => (state.s2 => ((!bit1 => X state.s1) && (bit1 => X state.s2))) ]
+    [ done => (X done && (state.s0 <=> X state.s0) && (state.s1 <=> X state.s1) && (state.s2 <=> X state.s2)) ]
+    [ initially (!done && bit1 && X (!done && bit1 && X (!done && !bit1 && X (done && state.s0)))) ]

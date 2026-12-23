@@ -1,0 +1,13 @@
+// SSBE 22.5.2 (dep/picosat/files/test_circ): circular dependency is SAT with unique install.
+Repo
+  mux p0
+    v2016
+  mux p1
+    v2018
+  mux p2
+    v2015
+  [ p0.v2016 => p2.v2015 ]
+  [ p1.v2018 => p0.v2016 ]
+  [ p2.v2015 => p1.v2018 ]
+  // User asks to install package 0; SAT pulls in the entire cycle {0, 1, 2}!
+  [ p0.v2016 ]

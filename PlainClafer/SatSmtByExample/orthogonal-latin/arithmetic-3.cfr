@@ -1,0 +1,39 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 12.2.1: each ordered symbol pair occurs at exactly one coordinate.
+abstract Cell -> integer
+  [ 0 <= this && this < 3 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  [ #(c0.dref ++ c1.dref ++ c2.dref) = 3 ]
+abstract Square
+  r0 : Row
+  r1 : Row
+  r2 : Row
+  [ #(r0.c0.dref ++ r1.c0.dref ++ r2.c0.dref) = 3 ]
+  [ #(r0.c1.dref ++ r1.c1.dref ++ r2.c1.dref) = 3 ]
+  [ #(r0.c2.dref ++ r1.c2.dref ++ r2.c2.dref) = 3 ]
+first : Square
+mate : Square
+abstract PairCode -> integer
+  [ 0 <= this && this < 9 ]
+code0_0 : PairCode
+  [ this = 3 * first.r0.c0.dref + mate.r0.c0.dref ]
+code0_1 : PairCode
+  [ this = 3 * first.r0.c1.dref + mate.r0.c1.dref ]
+code0_2 : PairCode
+  [ this = 3 * first.r0.c2.dref + mate.r0.c2.dref ]
+code1_0 : PairCode
+  [ this = 3 * first.r1.c0.dref + mate.r1.c0.dref ]
+code1_1 : PairCode
+  [ this = 3 * first.r1.c1.dref + mate.r1.c1.dref ]
+code1_2 : PairCode
+  [ this = 3 * first.r1.c2.dref + mate.r1.c2.dref ]
+code2_0 : PairCode
+  [ this = 3 * first.r2.c0.dref + mate.r2.c0.dref ]
+code2_1 : PairCode
+  [ this = 3 * first.r2.c1.dref + mate.r2.c1.dref ]
+code2_2 : PairCode
+  [ this = 3 * first.r2.c2.dref + mate.r2.c2.dref ]
+[ #PairCode.dref = 9 ]

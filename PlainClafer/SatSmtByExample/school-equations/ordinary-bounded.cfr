@@ -1,0 +1,6 @@
+//# OPTIONS --import=ordinary-int.cfr --minint=-64 --maxint=64
+// The unbounded equations force (5, 2, 1), so these bounds lose no solutions.
+// Products and differences of every allowed input fit the integer scope.
+[ circle >= -5 && circle <= 5 ]
+[ square >= -5 && square <= 5 ]
+[ triangle >= -5 && triangle <= 5 ]

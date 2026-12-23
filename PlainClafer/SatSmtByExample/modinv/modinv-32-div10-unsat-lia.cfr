@@ -1,0 +1,11 @@
+// SSBE 3.7: 10 has no modular inverse modulo 2^32 (UNSAT).
+Problem
+  mHi -> integer
+  mLo -> integer
+  q -> integer
+  p30 -> integer
+  [ p30 = 1073741824 ]
+  [ mHi >= 0 && mHi < 65536 ]
+  [ mLo >= 0 && mLo < 65536 ]
+  [ q >= 0 ]
+  [ 10 * (mHi * 65536 + mLo) = 4 * p30 * q + 1 ]

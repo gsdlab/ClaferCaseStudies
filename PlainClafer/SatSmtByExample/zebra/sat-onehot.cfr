@@ -1,0 +1,228 @@
+// SSBE 8.2.4 (zebra/SAT/zebra_SAT.py): pure Boolean 5-bit one-hot encoding (zero integers).
+ZebraSAT
+    Yellow
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Blue
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Red
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Ivory
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Green
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    [ Yellow.pos.p1 || Blue.pos.p1 || Red.pos.p1 || Ivory.pos.p1 || Green.pos.p1 ]
+    [ Yellow.pos.p2 || Blue.pos.p2 || Red.pos.p2 || Ivory.pos.p2 || Green.pos.p2 ]
+    [ Yellow.pos.p3 || Blue.pos.p3 || Red.pos.p3 || Ivory.pos.p3 || Green.pos.p3 ]
+    [ Yellow.pos.p4 || Blue.pos.p4 || Red.pos.p4 || Ivory.pos.p4 || Green.pos.p4 ]
+    [ Yellow.pos.p5 || Blue.pos.p5 || Red.pos.p5 || Ivory.pos.p5 || Green.pos.p5 ]
+
+    Norwegian
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Ukrainian
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Englishman
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Spaniard
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Japanese
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    [ Norwegian.pos.p1 || Ukrainian.pos.p1 || Englishman.pos.p1 || Spaniard.pos.p1 || Japanese.pos.p1 ]
+    [ Norwegian.pos.p2 || Ukrainian.pos.p2 || Englishman.pos.p2 || Spaniard.pos.p2 || Japanese.pos.p2 ]
+    [ Norwegian.pos.p3 || Ukrainian.pos.p3 || Englishman.pos.p3 || Spaniard.pos.p3 || Japanese.pos.p3 ]
+    [ Norwegian.pos.p4 || Ukrainian.pos.p4 || Englishman.pos.p4 || Spaniard.pos.p4 || Japanese.pos.p4 ]
+    [ Norwegian.pos.p5 || Ukrainian.pos.p5 || Englishman.pos.p5 || Spaniard.pos.p5 || Japanese.pos.p5 ]
+
+    Water
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Tea
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Milk
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    OrangeJuice
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Coffee
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    [ Water.pos.p1 || Tea.pos.p1 || Milk.pos.p1 || OrangeJuice.pos.p1 || Coffee.pos.p1 ]
+    [ Water.pos.p2 || Tea.pos.p2 || Milk.pos.p2 || OrangeJuice.pos.p2 || Coffee.pos.p2 ]
+    [ Water.pos.p3 || Tea.pos.p3 || Milk.pos.p3 || OrangeJuice.pos.p3 || Coffee.pos.p3 ]
+    [ Water.pos.p4 || Tea.pos.p4 || Milk.pos.p4 || OrangeJuice.pos.p4 || Coffee.pos.p4 ]
+    [ Water.pos.p5 || Tea.pos.p5 || Milk.pos.p5 || OrangeJuice.pos.p5 || Coffee.pos.p5 ]
+
+    Kools
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Chesterfield
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    OldGold
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    LuckyStrike
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Parliament
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    [ Kools.pos.p1 || Chesterfield.pos.p1 || OldGold.pos.p1 || LuckyStrike.pos.p1 || Parliament.pos.p1 ]
+    [ Kools.pos.p2 || Chesterfield.pos.p2 || OldGold.pos.p2 || LuckyStrike.pos.p2 || Parliament.pos.p2 ]
+    [ Kools.pos.p3 || Chesterfield.pos.p3 || OldGold.pos.p3 || LuckyStrike.pos.p3 || Parliament.pos.p3 ]
+    [ Kools.pos.p4 || Chesterfield.pos.p4 || OldGold.pos.p4 || LuckyStrike.pos.p4 || Parliament.pos.p4 ]
+    [ Kools.pos.p5 || Chesterfield.pos.p5 || OldGold.pos.p5 || LuckyStrike.pos.p5 || Parliament.pos.p5 ]
+
+    Fox
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Horse
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Snails
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    Dog
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    ZebraPet
+        xor pos
+            p1
+            p2
+            p3
+            p4
+            p5
+    [ Fox.pos.p1 || Horse.pos.p1 || Snails.pos.p1 || Dog.pos.p1 || ZebraPet.pos.p1 ]
+    [ Fox.pos.p2 || Horse.pos.p2 || Snails.pos.p2 || Dog.pos.p2 || ZebraPet.pos.p2 ]
+    [ Fox.pos.p3 || Horse.pos.p3 || Snails.pos.p3 || Dog.pos.p3 || ZebraPet.pos.p3 ]
+    [ Fox.pos.p4 || Horse.pos.p4 || Snails.pos.p4 || Dog.pos.p4 || ZebraPet.pos.p4 ]
+    [ Fox.pos.p5 || Horse.pos.p5 || Snails.pos.p5 || Dog.pos.p5 || ZebraPet.pos.p5 ]
+
+    // add_eq clauses from zebra_SAT.py
+    [ (Englishman.pos.p1 <=> Red.pos.p1) && (Englishman.pos.p2 <=> Red.pos.p2) && (Englishman.pos.p3 <=> Red.pos.p3) && (Englishman.pos.p4 <=> Red.pos.p4) && (Englishman.pos.p5 <=> Red.pos.p5) ]
+    [ (Spaniard.pos.p1 <=> Dog.pos.p1) && (Spaniard.pos.p2 <=> Dog.pos.p2) && (Spaniard.pos.p3 <=> Dog.pos.p3) && (Spaniard.pos.p4 <=> Dog.pos.p4) && (Spaniard.pos.p5 <=> Dog.pos.p5) ]
+    [ (Coffee.pos.p1 <=> Green.pos.p1) && (Coffee.pos.p2 <=> Green.pos.p2) && (Coffee.pos.p3 <=> Green.pos.p3) && (Coffee.pos.p4 <=> Green.pos.p4) && (Coffee.pos.p5 <=> Green.pos.p5) ]
+    [ (Ukrainian.pos.p1 <=> Tea.pos.p1) && (Ukrainian.pos.p2 <=> Tea.pos.p2) && (Ukrainian.pos.p3 <=> Tea.pos.p3) && (Ukrainian.pos.p4 <=> Tea.pos.p4) && (Ukrainian.pos.p5 <=> Tea.pos.p5) ]
+    [ (OldGold.pos.p1 <=> Snails.pos.p1) && (OldGold.pos.p2 <=> Snails.pos.p2) && (OldGold.pos.p3 <=> Snails.pos.p3) && (OldGold.pos.p4 <=> Snails.pos.p4) && (OldGold.pos.p5 <=> Snails.pos.p5) ]
+    [ (Kools.pos.p1 <=> Yellow.pos.p1) && (Kools.pos.p2 <=> Yellow.pos.p2) && (Kools.pos.p3 <=> Yellow.pos.p3) && (Kools.pos.p4 <=> Yellow.pos.p4) && (Kools.pos.p5 <=> Yellow.pos.p5) ]
+    [ (LuckyStrike.pos.p1 <=> OrangeJuice.pos.p1) && (LuckyStrike.pos.p2 <=> OrangeJuice.pos.p2) && (LuckyStrike.pos.p3 <=> OrangeJuice.pos.p3) && (LuckyStrike.pos.p4 <=> OrangeJuice.pos.p4) && (LuckyStrike.pos.p5 <=> OrangeJuice.pos.p5) ]
+    [ (Japanese.pos.p1 <=> Parliament.pos.p1) && (Japanese.pos.p2 <=> Parliament.pos.p2) && (Japanese.pos.p3 <=> Parliament.pos.p3) && (Japanese.pos.p4 <=> Parliament.pos.p4) && (Japanese.pos.p5 <=> Parliament.pos.p5) ]
+
+    // add_eq_var_n
+    [ Milk.pos.p3 ]
+    [ Norwegian.pos.p1 ]
+
+    // add_right(Ivory, Green)
+    [ (Ivory.pos.p1 && Green.pos.p2) || (Ivory.pos.p2 && Green.pos.p3) || (Ivory.pos.p3 && Green.pos.p4) || (Ivory.pos.p4 && Green.pos.p5) ]
+
+    // add_right_or_left
+    [ (Chesterfield.pos.p1 && Fox.pos.p2) || (Chesterfield.pos.p2 && (Fox.pos.p1 || Fox.pos.p3)) || (Chesterfield.pos.p3 && (Fox.pos.p2 || Fox.pos.p4)) || (Chesterfield.pos.p4 && (Fox.pos.p3 || Fox.pos.p5)) || (Chesterfield.pos.p5 && Fox.pos.p4) ]
+    [ (Kools.pos.p1 && Horse.pos.p2) || (Kools.pos.p2 && (Horse.pos.p1 || Horse.pos.p3)) || (Kools.pos.p3 && (Horse.pos.p2 || Horse.pos.p4)) || (Kools.pos.p4 && (Horse.pos.p3 || Horse.pos.p5)) || (Kools.pos.p5 && Horse.pos.p4) ]
+    [ (Norwegian.pos.p1 && Blue.pos.p2) || (Norwegian.pos.p2 && (Blue.pos.p1 || Blue.pos.p3)) || (Norwegian.pos.p3 && (Blue.pos.p2 || Blue.pos.p4)) || (Norwegian.pos.p4 && (Blue.pos.p3 || Blue.pos.p5)) || (Norwegian.pos.p5 && Blue.pos.p4) ]

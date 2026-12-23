@@ -1,0 +1,3 @@
+//# OPTIONS --import=conversion.cfr
+// Negative check: without an exponent, a 6-byte mantissa is <= 999999 and cannot overflow int32.
+[ no eval.hasExp && eval.int32OverflowUB ]

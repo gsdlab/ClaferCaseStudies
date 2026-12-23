@@ -1,0 +1,201 @@
+abstract State
+  on0 -> State
+  on1 -> State
+s0 : State
+s1 : State
+s2 : State
+s3 : State
+at_e -> State
+[ at_e = s0 ]
+at_0 -> State
+[ at_0 = at_e.on0 ]
+at_1 -> State
+[ at_1 = at_e.on1 ]
+at_10 -> State
+[ at_10 = at_1.on0 ]
+at_11 -> State
+[ at_11 = at_1.on1 ]
+at_100 -> State
+[ at_100 = at_10.on0 ]
+at_101 -> State
+[ at_101 = at_10.on1 ]
+at_110 -> State
+[ at_110 = at_11.on0 ]
+at_111 -> State
+[ at_111 = at_11.on1 ]
+at_1000 -> State
+[ at_1000 = at_100.on0 ]
+at_1001 -> State
+[ at_1001 = at_100.on1 ]
+at_1010 -> State
+[ at_1010 = at_101.on0 ]
+at_1011 -> State
+[ at_1011 = at_101.on1 ]
+at_1100 -> State
+[ at_1100 = at_110.on0 ]
+at_1101 -> State
+[ at_1101 = at_110.on1 ]
+at_1110 -> State
+[ at_1110 = at_111.on0 ]
+at_1111 -> State
+[ at_1111 = at_111.on1 ]
+at_10000 -> State
+[ at_10000 = at_1000.on0 ]
+at_10001 -> State
+[ at_10001 = at_1000.on1 ]
+at_10010 -> State
+[ at_10010 = at_1001.on0 ]
+at_10011 -> State
+[ at_10011 = at_1001.on1 ]
+at_10100 -> State
+[ at_10100 = at_1010.on0 ]
+at_10101 -> State
+[ at_10101 = at_1010.on1 ]
+at_10110 -> State
+[ at_10110 = at_1011.on0 ]
+at_10111 -> State
+[ at_10111 = at_1011.on1 ]
+at_11000 -> State
+[ at_11000 = at_1100.on0 ]
+at_11001 -> State
+[ at_11001 = at_1100.on1 ]
+at_11010 -> State
+[ at_11010 = at_1101.on0 ]
+at_11011 -> State
+[ at_11011 = at_1101.on1 ]
+at_11100 -> State
+[ at_11100 = at_1110.on0 ]
+at_11101 -> State
+[ at_11101 = at_1110.on1 ]
+at_11110 -> State
+[ at_11110 = at_1111.on0 ]
+at_11111 -> State
+[ at_11111 = at_1111.on1 ]
+at_100000 -> State
+[ at_100000 = at_10000.on0 ]
+at_100001 -> State
+[ at_100001 = at_10000.on1 ]
+at_100010 -> State
+[ at_100010 = at_10001.on0 ]
+at_100011 -> State
+[ at_100011 = at_10001.on1 ]
+at_100100 -> State
+[ at_100100 = at_10010.on0 ]
+at_100101 -> State
+[ at_100101 = at_10010.on1 ]
+at_100110 -> State
+[ at_100110 = at_10011.on0 ]
+at_100111 -> State
+[ at_100111 = at_10011.on1 ]
+at_101000 -> State
+[ at_101000 = at_10100.on0 ]
+at_101001 -> State
+[ at_101001 = at_10100.on1 ]
+at_101010 -> State
+[ at_101010 = at_10101.on0 ]
+at_101011 -> State
+[ at_101011 = at_10101.on1 ]
+at_101100 -> State
+[ at_101100 = at_10110.on0 ]
+at_101101 -> State
+[ at_101101 = at_10110.on1 ]
+at_101110 -> State
+[ at_101110 = at_10111.on0 ]
+at_101111 -> State
+[ at_101111 = at_10111.on1 ]
+at_110000 -> State
+[ at_110000 = at_11000.on0 ]
+at_110001 -> State
+[ at_110001 = at_11000.on1 ]
+at_110010 -> State
+[ at_110010 = at_11001.on0 ]
+at_110011 -> State
+[ at_110011 = at_11001.on1 ]
+at_110100 -> State
+[ at_110100 = at_11010.on0 ]
+at_110101 -> State
+[ at_110101 = at_11010.on1 ]
+at_110110 -> State
+[ at_110110 = at_11011.on0 ]
+at_110111 -> State
+[ at_110111 = at_11011.on1 ]
+at_111000 -> State
+[ at_111000 = at_11100.on0 ]
+at_111001 -> State
+[ at_111001 = at_11100.on1 ]
+at_111010 -> State
+[ at_111010 = at_11101.on0 ]
+at_111011 -> State
+[ at_111011 = at_11101.on1 ]
+at_111100 -> State
+[ at_111100 = at_11110.on0 ]
+at_111101 -> State
+[ at_111101 = at_11110.on1 ]
+at_111110 -> State
+[ at_111110 = at_11111.on0 ]
+at_111111 -> State
+[ at_111111 = at_11111.on1 ]
+[ at_0 = s3 ]
+[ at_1 != s3 ]
+[ at_10 != s3 ]
+[ at_11 = s3 ]
+[ at_100 != s3 ]
+[ at_101 != s3 ]
+[ at_110 = s3 ]
+[ at_111 != s3 ]
+[ at_1000 != s3 ]
+[ at_1001 = s3 ]
+[ at_1010 != s3 ]
+[ at_1011 != s3 ]
+[ at_1100 = s3 ]
+[ at_1101 != s3 ]
+[ at_1110 != s3 ]
+[ at_1111 = s3 ]
+[ at_10000 != s3 ]
+[ at_10001 != s3 ]
+[ at_10010 = s3 ]
+[ at_10011 != s3 ]
+[ at_10100 != s3 ]
+[ at_10101 = s3 ]
+[ at_10110 != s3 ]
+[ at_10111 != s3 ]
+[ at_11000 = s3 ]
+[ at_11001 != s3 ]
+[ at_11010 != s3 ]
+[ at_11011 = s3 ]
+[ at_11100 != s3 ]
+[ at_11101 != s3 ]
+[ at_11110 = s3 ]
+[ at_11111 != s3 ]
+[ at_100000 != s3 ]
+[ at_100001 = s3 ]
+[ at_100010 != s3 ]
+[ at_100011 != s3 ]
+[ at_100100 = s3 ]
+[ at_100101 != s3 ]
+[ at_100110 != s3 ]
+[ at_100111 = s3 ]
+[ at_101000 != s3 ]
+[ at_101001 != s3 ]
+[ at_101010 = s3 ]
+[ at_101011 != s3 ]
+[ at_101100 != s3 ]
+[ at_101101 = s3 ]
+[ at_101110 != s3 ]
+[ at_101111 != s3 ]
+[ at_110000 = s3 ]
+[ at_110001 != s3 ]
+[ at_110010 != s3 ]
+[ at_110011 = s3 ]
+[ at_110100 != s3 ]
+[ at_110101 != s3 ]
+[ at_110110 = s3 ]
+[ at_110111 != s3 ]
+[ at_111000 != s3 ]
+[ at_111001 = s3 ]
+[ at_111010 != s3 ]
+[ at_111011 != s3 ]
+[ at_111100 = s3 ]
+[ at_111101 != s3 ]
+[ at_111110 != s3 ]
+[ at_111111 = s3 ]

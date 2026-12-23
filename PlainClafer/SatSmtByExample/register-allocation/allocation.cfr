@@ -1,0 +1,124 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 9.4: register availability is presence; assignments are references.
+abstract Register
+rdi : Register
+rsi : Register
+rdx : Register
+rcx : Register
+r8 : Register ?
+r9 : Register ?
+r10 : Register ?
+r11 : Register ?
+r12 : Register ?
+r13 : Register ?
+r14 : Register ?
+r15 : Register ?
+
+// The native palette always uses a prefix of this register list.
+[ r9 => r8 ]
+[ r10 => r9 ]
+[ r11 => r10 ]
+[ r12 => r11 ]
+[ r13 => r12 ]
+[ r14 => r13 ]
+[ r15 => r14 ]
+
+abstract Variable
+  reg -> Register
+v1 : Variable
+  [ reg = rdi ]
+v2 : Variable
+  [ reg = rsi ]
+v3 : Variable
+  [ reg = rdx ]
+v4 : Variable
+  [ reg = rcx ]
+v5 : Variable
+v6 : Variable
+v7 : Variable
+v8 : Variable
+v9 : Variable
+v10 : Variable
+v11 : Variable
+v12 : Variable
+v13 : Variable
+v14 : Variable
+v15 : Variable
+v16 : Variable
+
+abstract LivePoint
+  abstract live -> Variable *
+  // Counting targets ensures simultaneous variables use distinct registers.
+  [ #live.dref.reg.dref = #live ]
+
+p0 : LivePoint
+  vars : live 4
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ]
+p1 : LivePoint
+  vars : live 5
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v7 ]
+p2 : LivePoint
+  vars : live 6
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ]
+p3 : LivePoint
+  vars : live 7
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v9 ]
+p4 : LivePoint
+  vars : live 8
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v8 ++ v9 ]
+p5 : LivePoint
+  vars : live 9
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v8 ++ v9 ++ v14 ]
+p6 : LivePoint
+  vars : live 10
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v8 ++ v9 ++ v11 ++ v14 ]
+p7 : LivePoint
+  vars : live 10
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v8 ++ v9 ++ v12 ++ v14 ]
+p8 : LivePoint
+  vars : live 10
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v8 ++ v9 ++ v14 ++ v15 ]
+p9 : LivePoint
+  vars : live 9
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v9 ++ v14 ++ v15 ]
+p10 : LivePoint
+  vars : live 8
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v9 ++ v14 ]
+p11 : LivePoint
+  vars : live 7
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v5 ++ v7 ++ v14 ]
+p12 : LivePoint
+  vars : live 4
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ]
+p13 : LivePoint
+  vars : live 5
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v6 ]
+p14 : LivePoint
+  vars : live 6
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v6 ++ v16 ]
+p15 : LivePoint
+  vars : live 7
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v6 ++ v10 ++ v16 ]
+p16 : LivePoint
+  vars : live 8
+  [ vars.dref = v1 ++ v2 ++ v3 ++ v4 ++ v6 ++ v10 ++ v13 ++ v16 ]
+p17 : LivePoint
+  vars : live 7
+  [ vars.dref = v1 ++ v2 ++ v4 ++ v6 ++ v10 ++ v13 ++ v16 ]
+p18 : LivePoint
+  vars : live 6
+  [ vars.dref = v1 ++ v2 ++ v4 ++ v6 ++ v10 ++ v16 ]
+p19 : LivePoint
+  vars : live 5
+  [ vars.dref = v1 ++ v4 ++ v6 ++ v10 ++ v16 ]
+p20 : LivePoint
+  vars : live 4
+  [ vars.dref = v1 ++ v4 ++ v10 ++ v16 ]
+p21 : LivePoint
+  vars : live 3
+  [ vars.dref = v1 ++ v4 ++ v10 ]
+p22 : LivePoint
+  vars : live 2
+  [ vars.dref = v1 ++ v10 ]
+
+registerCount -> integer = #Register

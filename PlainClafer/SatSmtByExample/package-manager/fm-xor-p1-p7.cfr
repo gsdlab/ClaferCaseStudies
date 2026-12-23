@@ -1,0 +1,4 @@
+//# OPTIONS --import=fm-xor-base.cfr
+[ System.programA.v1 && System.programB.v7 ]
+[ no System.libD.v1 && no System.libD.v2 && no System.libD.v3 && no System.libD.v4 && no System.libD.v5 ]
+[ no System.libD.v6 && no System.libD.v7 && no System.libD.v8 && no System.libD.v9 && no System.libD.v10 ]

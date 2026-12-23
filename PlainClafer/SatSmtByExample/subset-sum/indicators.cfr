@@ -1,0 +1,12 @@
+//# OPTIONS --minint=-32 --maxint=32
+// SSBE 3.5: the book's 0/1 integer encoding.
+abstract Indicator -> integer
+    [ this >= 0 && this <= 1 ]
+negativeSeven : Indicator
+negativeThree : Indicator
+negativeTwo : Indicator
+positiveFive : Indicator
+positiveEight : Indicator
+
+[ negativeSeven + negativeThree + negativeTwo + positiveFive + positiveEight >= 1 ]
+[ (-7 * negativeSeven) + (-3 * negativeThree) + (-2 * negativeTwo) + (5 * positiveFive) + (8 * positiveEight) = 0 ]

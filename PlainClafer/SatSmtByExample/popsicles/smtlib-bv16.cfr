@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=32
+// SSBE 10.1.1 (knapsack/1/popsicles.smt): zero-extended 16-bit unsigned arithmetic.
+// Zero-extending to 32 bits prevents 16-bit wraparound, so box1, box3, box5 <= 8.
+PopsiclesSMT
+    box1pop -> integer
+        [ this >= 0 && this <= 8 ]
+    box3pop -> integer
+        [ this >= 0 && this <= 8 ]
+    box5pop -> integer
+        [ this >= 0 && this <= 8 ]
+    cost_total -> integer
+        [ this = box1pop + 2 * box3pop + 3 * box5pop ]
+    pop_total -> integer
+        [ this = box1pop + 3 * box3pop + 5 * box5pop ]
+    [ cost_total = 8 ]
+
+<< maximize PopsiclesSMT.pop_total >>

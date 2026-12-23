@@ -1,0 +1,51 @@
+// SSBE 5.3.3 (KMP_restarts.c main()): temporal trace on haystack='eex eel', needle='eel' (--tl 12).
+final KmpRun
+    done ?
+    found ?
+    xor ipos
+        i0
+        i1
+        i2
+        i3
+        i4
+        i5
+        i6
+        i7
+    xor jpos
+        vn1
+        v0
+        v1
+        v2
+        v3
+    [ initially (!done && !found && ipos.i0 && jpos.v0) ]
+    [ done => (X done && (found <=> X found) && (ipos.i7 <=> X ipos.i7)) ]
+    [ (!done && ipos.i7) => X (done && !found && ipos.i7) ]
+    [ (!done && ipos.i0 && jpos.vn1) => X (!done && !found && ipos.i1 && jpos.v0) ]
+    [ (!done && ipos.i0 && jpos.v0) => X (!done && !found && ipos.i1 && jpos.v1) ]
+    [ (!done && ipos.i0 && jpos.v1) => X (!done && !found && ipos.i1 && jpos.v2) ]
+    [ (!done && ipos.i0 && jpos.v2) => X (!done && !found && ipos.i0 && jpos.v1) ]
+    [ (!done && ipos.i1 && jpos.vn1) => X (!done && !found && ipos.i2 && jpos.v0) ]
+    [ (!done && ipos.i1 && jpos.v0) => X (!done && !found && ipos.i2 && jpos.v1) ]
+    [ (!done && ipos.i1 && jpos.v1) => X (!done && !found && ipos.i2 && jpos.v2) ]
+    [ (!done && ipos.i1 && jpos.v2) => X (!done && !found && ipos.i1 && jpos.v1) ]
+    [ (!done && ipos.i2 && jpos.vn1) => X (!done && !found && ipos.i3 && jpos.v0) ]
+    [ (!done && ipos.i2 && jpos.v0) => X (!done && !found && ipos.i2 && jpos.vn1) ]
+    [ (!done && ipos.i2 && jpos.v1) => X (!done && !found && ipos.i2 && jpos.v0) ]
+    [ (!done && ipos.i2 && jpos.v2) => X (!done && !found && ipos.i2 && jpos.v1) ]
+    [ (!done && ipos.i3 && jpos.vn1) => X (!done && !found && ipos.i4 && jpos.v0) ]
+    [ (!done && ipos.i3 && jpos.v0) => X (!done && !found && ipos.i3 && jpos.vn1) ]
+    [ (!done && ipos.i3 && jpos.v1) => X (!done && !found && ipos.i3 && jpos.v0) ]
+    [ (!done && ipos.i3 && jpos.v2) => X (!done && !found && ipos.i3 && jpos.v1) ]
+    [ (!done && ipos.i4 && jpos.vn1) => X (!done && !found && ipos.i5 && jpos.v0) ]
+    [ (!done && ipos.i4 && jpos.v0) => X (!done && !found && ipos.i5 && jpos.v1) ]
+    [ (!done && ipos.i4 && jpos.v1) => X (!done && !found && ipos.i5 && jpos.v2) ]
+    [ (!done && ipos.i4 && jpos.v2) => X (!done && !found && ipos.i4 && jpos.v1) ]
+    [ (!done && ipos.i5 && jpos.vn1) => X (!done && !found && ipos.i6 && jpos.v0) ]
+    [ (!done && ipos.i5 && jpos.v0) => X (!done && !found && ipos.i6 && jpos.v1) ]
+    [ (!done && ipos.i5 && jpos.v1) => X (!done && !found && ipos.i6 && jpos.v2) ]
+    [ (!done && ipos.i5 && jpos.v2) => X (!done && !found && ipos.i5 && jpos.v1) ]
+    [ (!done && ipos.i6 && jpos.vn1) => X (!done && !found && ipos.i7 && jpos.v0) ]
+    [ (!done && ipos.i6 && jpos.v0) => X (!done && !found && ipos.i6 && jpos.vn1) ]
+    [ (!done && ipos.i6 && jpos.v1) => X (!done && !found && ipos.i6 && jpos.v0) ]
+    [ (!done && ipos.i6 && jpos.v2) => X (done && found && ipos.i7 && jpos.v3) ]
+    [ initially (sometime (done && found && ipos.i7)) ]

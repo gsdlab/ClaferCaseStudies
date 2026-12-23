@@ -1,0 +1,9 @@
+//# OPTIONS --import=rounded.cfr
+// SSBE 4.14, exercise 4: unbounded integer n and exact real division.
+n -> integer
+half : Rounded
+upperArgument : Rounded
+lowerArgument : Rounded
+[ 2 * half.value.dref = n.dref ]
+[ 2 * upperArgument.value.dref = n.dref + 1 ]
+[ 2 * lowerArgument.value.dref = n.dref - 1 ]

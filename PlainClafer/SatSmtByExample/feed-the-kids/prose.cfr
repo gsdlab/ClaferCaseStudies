@@ -1,0 +1,3 @@
+//# OPTIONS --import=preferences.cfr
+// Keep Hank's preference variant explicit.
+[ hank.likes.dref = apple ++ banana ++ date ]

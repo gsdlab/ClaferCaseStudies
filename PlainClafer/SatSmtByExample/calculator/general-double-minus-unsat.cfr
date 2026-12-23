@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Negative check: '--d' cannot return a value because factor() calls unsigned_factor().
+[ b0.value = 45 && b1.value = 45 && b2.value = 53 && calc.outcome.returned ]

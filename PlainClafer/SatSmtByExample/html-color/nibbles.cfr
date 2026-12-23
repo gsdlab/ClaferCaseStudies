@@ -1,0 +1,37 @@
+//# OPTIONS --minint=0 --maxint=255
+// SSBE 18.2: source recognizes four names, then short hex, then full hex.
+abstract Byte -> integer
+  [ 0 <= this && this <= 255 ]
+  hi -> integer
+  lo -> integer
+  [ 0 <= hi && hi <= 15 && 0 <= lo && lo <= 15 ]
+  [ this.dref = 16 * hi + lo ]
+abstract Color
+  r : Byte
+  g : Byte
+  b : Byte
+  rRepeated ?
+  [ rRepeated <=> (r.hi = r.lo) ]
+  gRepeated ?
+  [ gRepeated <=> (g.hi = g.lo) ]
+  bRepeated ?
+  [ bRepeated <=> (b.hi = b.lo) ]
+  xor representation
+    black
+    red
+    green
+    blue
+    shortHex
+    fullHex
+  code -> integer
+  [ representation.black <=> (r = 0 && g = 0 && b = 0) ]
+  [ representation.red <=> (r = 255 && g = 0 && b = 0) ]
+  [ representation.green <=> (r = 0 && g = 255 && b = 0) ]
+  [ representation.blue <=> (r = 0 && g = 0 && b = 255) ]
+  [ representation.shortHex <=> (rRepeated && gRepeated && bRepeated &&
+      no (representation.black ++ representation.red ++ representation.green ++ representation.blue)) ]
+  [ representation.fullHex <=> (no rRepeated || no gRepeated || no bRepeated) ]
+  [ code = (if representation.black then 1 else if representation.red then 2 else
+      if representation.green then 3 else if representation.blue then 4 else
+      if representation.shortHex then 5 else 6) ]
+color : Color

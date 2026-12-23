@@ -1,0 +1,3 @@
+//# OPTIONS --import=split-fixed.cfr
+[ conversion.yearOffset = 122 && conversion.outcome.date.month = feb ]
+[ conversion.outcome.date.day = 22 ]

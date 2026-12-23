@@ -1,0 +1,143 @@
+{
+  "coordinate_system": "Rows and columns in Clafer names and this file are zero-based; native printed coordinates are one-based.",
+  "mine_total": "Unspecified. Retain every hidden cell, including cells outside all clue neighborhoods.",
+  "cases": {
+    "board1": {
+      "rows": [
+        "01?10001?",
+        "01?100011",
+        "011100000",
+        "000000000",
+        "111110011",
+        "????1001?",
+        "????3101?",
+        "?????211?",
+        "?????????"
+      ],
+      "published_safe": [
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "source": "https://smt.st/current_tree/equations/minesweeper/1_SMT/with_tests.py"
+    },
+    "board2": {
+      "rows": [
+        "01110001?",
+        "01?100011",
+        "011100000",
+        "000000000",
+        "111110011",
+        "?11?1001?",
+        "???331011",
+        "?????2110",
+        "???????10"
+      ],
+      "published_safe": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "source": "https://smt.st/current_tree/equations/minesweeper/1_SMT/with_tests.py"
+    },
+    "board3": {
+      "rows": [
+        "01110001?",
+        "01?100011",
+        "011100000",
+        "000000000",
+        "111110011",
+        "?11?1001?",
+        "222331011",
+        "??2??2110",
+        "????22?10"
+      ],
+      "published_safe": [
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "source": "https://smt.st/current_tree/equations/minesweeper/1_SMT/with_tests.py"
+    },
+    "board4": {
+      "rows": [
+        "01110001?",
+        "01?100011",
+        "011100000",
+        "000000000",
+        "111110011",
+        "?11?1001?",
+        "222331011",
+        "?22??2110",
+        "???322?10"
+      ],
+      "published_safe": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "source": "https://smt.st/current_tree/equations/minesweeper/1_SMT/with_tests.py"
+    },
+    "fragment": {
+      "rows": [
+        "???",
+        "?30",
+        "?10"
+      ],
+      "source": "https://smt.st/current_tree/equations/minesweeper/1_SMT/main_EN.tex",
+      "notes": "The introductory 3-by-3 fragment; prose dots are revealed zero clues."
+    }
+  }
+}

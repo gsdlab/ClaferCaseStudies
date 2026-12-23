@@ -1,0 +1,26 @@
+//# OPTIONS --minint=0 --maxint=3
+// SSBE 12.1: all symbols are 0..order-1; row and column labels remain fixed.
+// One chosen symbol per cell is the first one-hot axis.
+abstract xor Cell
+  v0
+  v1
+  v2
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  [ one (c0.v0 ++ c1.v0 ++ c2.v0) ]
+  [ one (c0.v1 ++ c1.v1 ++ c2.v1) ]
+  [ one (c0.v2 ++ c1.v2 ++ c2.v2) ]
+r0 : Row
+r1 : Row
+r2 : Row
+[ one Row.c0.v0 ]
+[ one Row.c0.v1 ]
+[ one Row.c0.v2 ]
+[ one Row.c1.v0 ]
+[ one Row.c1.v1 ]
+[ one Row.c1.v2 ]
+[ one Row.c2.v0 ]
+[ one Row.c2.v1 ]
+[ one Row.c2.v2 ]

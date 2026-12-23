@@ -1,0 +1,8 @@
+//# OPTIONS --minint=0 --maxint=4080
+// SSBE 3.13: include the one-term representation required by the prose.
+first -> integer
+  [ this >= 1 && this <= 1050 ]
+terms -> integer
+  [ this >= 1 && this <= 45 ]
+[ first <= 1050 / terms ]
+[ terms * (2 * first + terms - 1) = 2100 ]

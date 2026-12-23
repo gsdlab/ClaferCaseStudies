@@ -5,6 +5,7 @@ This repository contains all published case stuides using [Clafer](http://clafer
   * Automotive
     * Body Domain - This contains published body domain case studies found in the technical report [Case Studies on E/E Architectures for Power Window and Central Door Locks Systems](http://gsd.uwaterloo.ca/publications/view/667). See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/PlainClafer/Automotive/BodyDomain) for details of supported Clafer versions and how to generate instances.
   * Previous Work - This contains case studies developed for the original power window, AADLtoClafer, and Data Center Resource Allocation. Most have been deprecated.
+  * SAT/SMT by Example - Comprehensive Clafer modeling study covering all 28 chapters of Dennis Yurichev's *SAT/SMT by Example* (April 21, 2026 edition; 692 encodings across 89 topic directories, verified with independent oracles and 227 unit tests on Choco, Z3, and Alloy). See the associated [README](PlainClafer/SatSmtByExample/README.md) and [FINDINGS](PlainClafer/SatSmtByExample/FINDINGS.md) for the full model catalog, 3-way evaluation, and validation instructions.
 * MPS - All case studies developed using ClaferMPS
   * Automotive
     * Body Domain - This contains published body domain case studies found in our submitted work to iSOLA'16. See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/MPS/Automotive/BodyDomain) for details for getting started with the MPS project.
@@ -28,6 +29,8 @@ clafersg --file=<model>.cfr --moo --prettify
 | [driverPowerWindow.cfr](PlainClafer/Automotive/BodyDomain/PowerWindow/driverPowerWindow.cfr) with its optimization goals uncommented, `BasicEndToEndLatency -> integer = 500`, and the other two timing requirements removed (multiplicity `0`) | [2], Table 10, row "None": 9 optimal instances with mass 837 g, parts cost $223, warranty parts cost 6452 $ per million, and margin latency 440-445 ms | 9 optimal instances with `totalCarMass` 837, `totalCarCost` 223, `totalCarWarrantyCost` 6452, and `BasicEndToEndLatencyMargin` 440 (3 instances) and 445 (6 instances); about 3 s ([2]: 56 s) |
 
 The other models have instances as well, but no published results to compare with. With their scope files (see below), the single-door and two-door power window and the door locks models have instances (`-n 1`) in about 1.5 s, 3 s and 5 s with 0.6.0 (2 s, 2 min and 5 s with 0.5.5); [2], Table 11, reports the first 10 instances in about 6 s, 20 s and 30 to 480 s, depending on the design decision, with Clafer 0.4.3.
+
+For the [SAT/SMT by Example](PlainClafer/SatSmtByExample/README.md) collection (verified with Java Clafer `0.6.2-dev` across Choco, Z3, and Alloy; 627/692 encodings checked with independent oracles), run individual models with `clafersg` or execute the full validation suite with `python3 PlainClafer/SatSmtByExample/verify.py --jar /path/to/clafersg.jar` and `python3 -m unittest discover -s PlainClafer/SatSmtByExample -p 'test*.py'`.
 
 ## Scope Files
 

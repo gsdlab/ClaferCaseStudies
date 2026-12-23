@@ -1,0 +1,156 @@
+// SSBE 6.2.18: ([az]+ *,)+[az]+ * exact DFA up to length 5.
+CsvAZ
+    xor c0
+        a
+        z
+        sp
+        comma
+        nul
+    xor c1
+        a
+        z
+        sp
+        comma
+        nul
+    xor c2
+        a
+        z
+        sp
+        comma
+        nul
+    xor c3
+        a
+        z
+        sp
+        comma
+        nul
+    xor c4
+        a
+        z
+        sp
+        comma
+        nul
+    [ c0.nul => c1.nul ]
+    [ c1.nul => c2.nul ]
+    [ c2.nul => c3.nul ]
+    [ c3.nul => c4.nul ]
+    xor st0
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor st1
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor st2
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor st3
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor st4
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor st5
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    [ st0.s0 ]
+    [ (c0.nul && st0.s0) => st1.s0 ]
+    [ (c0.nul && st0.s1) => st1.s1 ]
+    [ (c0.nul && st0.s2) => st1.s2 ]
+    [ (c0.nul && st0.s3) => st1.s3 ]
+    [ (c0.nul && st0.s4) => st1.s4 ]
+    [ (c0.nul && st0.s5) => st1.s5 ]
+    [ (c0.nul && st0.dead) => st1.dead ]
+    [ (!c0.nul && st0.s0) => (((c0.a || c0.z) => st1.s1) && (!(c0.a || c0.z) => st1.dead)) ]
+    [ (!c0.nul && st0.s1) => (((c0.a || c0.z) => st1.s1) && (c0.sp => st1.s2) && (c0.comma => st1.s3)) ]
+    [ (!c0.nul && st0.s2) => ((c0.sp => st1.s2) && (c0.comma => st1.s3) && ((c0.a || c0.z) => st1.dead)) ]
+    [ (!c0.nul && st0.s3) => (((c0.a || c0.z) => st1.s4) && (!(c0.a || c0.z) => st1.dead)) ]
+    [ (!c0.nul && st0.s4) => (((c0.a || c0.z) => st1.s4) && (c0.sp => st1.s5) && (c0.comma => st1.s3)) ]
+    [ (!c0.nul && st0.s5) => ((c0.sp => st1.s5) && (c0.comma => st1.s3) && ((c0.a || c0.z) => st1.dead)) ]
+    [ (!c0.nul && st0.dead) => st1.dead ]
+    [ (c1.nul && st1.s0) => st2.s0 ]
+    [ (c1.nul && st1.s1) => st2.s1 ]
+    [ (c1.nul && st1.s2) => st2.s2 ]
+    [ (c1.nul && st1.s3) => st2.s3 ]
+    [ (c1.nul && st1.s4) => st2.s4 ]
+    [ (c1.nul && st1.s5) => st2.s5 ]
+    [ (c1.nul && st1.dead) => st2.dead ]
+    [ (!c1.nul && st1.s0) => (((c1.a || c1.z) => st2.s1) && (!(c1.a || c1.z) => st2.dead)) ]
+    [ (!c1.nul && st1.s1) => (((c1.a || c1.z) => st2.s1) && (c1.sp => st2.s2) && (c1.comma => st2.s3)) ]
+    [ (!c1.nul && st1.s2) => ((c1.sp => st2.s2) && (c1.comma => st2.s3) && ((c1.a || c1.z) => st2.dead)) ]
+    [ (!c1.nul && st1.s3) => (((c1.a || c1.z) => st2.s4) && (!(c1.a || c1.z) => st2.dead)) ]
+    [ (!c1.nul && st1.s4) => (((c1.a || c1.z) => st2.s4) && (c1.sp => st2.s5) && (c1.comma => st2.s3)) ]
+    [ (!c1.nul && st1.s5) => ((c1.sp => st2.s5) && (c1.comma => st2.s3) && ((c1.a || c1.z) => st2.dead)) ]
+    [ (!c1.nul && st1.dead) => st2.dead ]
+    [ (c2.nul && st2.s0) => st3.s0 ]
+    [ (c2.nul && st2.s1) => st3.s1 ]
+    [ (c2.nul && st2.s2) => st3.s2 ]
+    [ (c2.nul && st2.s3) => st3.s3 ]
+    [ (c2.nul && st2.s4) => st3.s4 ]
+    [ (c2.nul && st2.s5) => st3.s5 ]
+    [ (c2.nul && st2.dead) => st3.dead ]
+    [ (!c2.nul && st2.s0) => (((c2.a || c2.z) => st3.s1) && (!(c2.a || c2.z) => st3.dead)) ]
+    [ (!c2.nul && st2.s1) => (((c2.a || c2.z) => st3.s1) && (c2.sp => st3.s2) && (c2.comma => st3.s3)) ]
+    [ (!c2.nul && st2.s2) => ((c2.sp => st3.s2) && (c2.comma => st3.s3) && ((c2.a || c2.z) => st3.dead)) ]
+    [ (!c2.nul && st2.s3) => (((c2.a || c2.z) => st3.s4) && (!(c2.a || c2.z) => st3.dead)) ]
+    [ (!c2.nul && st2.s4) => (((c2.a || c2.z) => st3.s4) && (c2.sp => st3.s5) && (c2.comma => st3.s3)) ]
+    [ (!c2.nul && st2.s5) => ((c2.sp => st3.s5) && (c2.comma => st3.s3) && ((c2.a || c2.z) => st3.dead)) ]
+    [ (!c2.nul && st2.dead) => st3.dead ]
+    [ (c3.nul && st3.s0) => st4.s0 ]
+    [ (c3.nul && st3.s1) => st4.s1 ]
+    [ (c3.nul && st3.s2) => st4.s2 ]
+    [ (c3.nul && st3.s3) => st4.s3 ]
+    [ (c3.nul && st3.s4) => st4.s4 ]
+    [ (c3.nul && st3.s5) => st4.s5 ]
+    [ (c3.nul && st3.dead) => st4.dead ]
+    [ (!c3.nul && st3.s0) => (((c3.a || c3.z) => st4.s1) && (!(c3.a || c3.z) => st4.dead)) ]
+    [ (!c3.nul && st3.s1) => (((c3.a || c3.z) => st4.s1) && (c3.sp => st4.s2) && (c3.comma => st4.s3)) ]
+    [ (!c3.nul && st3.s2) => ((c3.sp => st4.s2) && (c3.comma => st4.s3) && ((c3.a || c3.z) => st4.dead)) ]
+    [ (!c3.nul && st3.s3) => (((c3.a || c3.z) => st4.s4) && (!(c3.a || c3.z) => st4.dead)) ]
+    [ (!c3.nul && st3.s4) => (((c3.a || c3.z) => st4.s4) && (c3.sp => st4.s5) && (c3.comma => st4.s3)) ]
+    [ (!c3.nul && st3.s5) => ((c3.sp => st4.s5) && (c3.comma => st4.s3) && ((c3.a || c3.z) => st4.dead)) ]
+    [ (!c3.nul && st3.dead) => st4.dead ]
+    [ (c4.nul && st4.s0) => st5.s0 ]
+    [ (c4.nul && st4.s1) => st5.s1 ]
+    [ (c4.nul && st4.s2) => st5.s2 ]
+    [ (c4.nul && st4.s3) => st5.s3 ]
+    [ (c4.nul && st4.s4) => st5.s4 ]
+    [ (c4.nul && st4.s5) => st5.s5 ]
+    [ (c4.nul && st4.dead) => st5.dead ]
+    [ (!c4.nul && st4.s0) => (((c4.a || c4.z) => st5.s1) && (!(c4.a || c4.z) => st5.dead)) ]
+    [ (!c4.nul && st4.s1) => (((c4.a || c4.z) => st5.s1) && (c4.sp => st5.s2) && (c4.comma => st5.s3)) ]
+    [ (!c4.nul && st4.s2) => ((c4.sp => st5.s2) && (c4.comma => st5.s3) && ((c4.a || c4.z) => st5.dead)) ]
+    [ (!c4.nul && st4.s3) => (((c4.a || c4.z) => st5.s4) && (!(c4.a || c4.z) => st5.dead)) ]
+    [ (!c4.nul && st4.s4) => (((c4.a || c4.z) => st5.s4) && (c4.sp => st5.s5) && (c4.comma => st5.s3)) ]
+    [ (!c4.nul && st4.s5) => ((c4.sp => st5.s5) && (c4.comma => st5.s3) && ((c4.a || c4.z) => st5.dead)) ]
+    [ (!c4.nul && st4.dead) => st5.dead ]
+    [ st5.s4 || st5.s5 ]

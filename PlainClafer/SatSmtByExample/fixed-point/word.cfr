@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=1023
+// A full Q8.8 word. Each byte is unsigned; both together retain all 16 bits.
+// Floor clears the low byte. Ceiling increments the high byte modulo 256.
+abstract Word
+  whole -> integer
+  fraction -> integer
+  ceilingWhole -> integer
+  fractional ?
+  [ 0 <= whole && whole <= 255 ]
+  [ 0 <= fraction && fraction <= 255 ]
+  [ 0 <= ceilingWhole && ceilingWhole <= 255 ]
+  [ fractional <=> (fraction > 0) ]
+  [ ceilingWhole.dref = (whole.dref + #fractional) % 256 ]

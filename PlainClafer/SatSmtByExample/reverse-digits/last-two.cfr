@@ -1,0 +1,4 @@
+//# OPTIONS --import=digits.cfr
+// Equivalent: the hundreds contribution is divisible by four.
+[ (10*b + c) % 4 = 0 ]
+[ (10*b + a) % 4 = 0 ]

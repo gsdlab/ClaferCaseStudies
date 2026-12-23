@@ -1,0 +1,872 @@
+{
+  "source": "https://smt.st/current_tree/SGP/gen.py",
+  "book_parameters": [
+    {
+      "groups": 7,
+      "players_per_group": 3,
+      "weeks": 9,
+      "pdf_page": 336
+    },
+    {
+      "groups": 2,
+      "players_per_group": 2,
+      "weeks": 3,
+      "pdf_page": 336
+    },
+    {
+      "groups": 3,
+      "players_per_group": 2,
+      "weeks": 5,
+      "pdf_page": 336
+    },
+    {
+      "groups": 3,
+      "players_per_group": 3,
+      "weeks": 4,
+      "pdf_page": 336
+    },
+    {
+      "groups": 4,
+      "players_per_group": 2,
+      "weeks": 7,
+      "pdf_page": 336
+    },
+    {
+      "groups": 4,
+      "players_per_group": 3,
+      "weeks": 4,
+      "pdf_page": 336
+    },
+    {
+      "groups": 4,
+      "players_per_group": 4,
+      "weeks": 4,
+      "pdf_page": 336
+    },
+    {
+      "groups": 4,
+      "players_per_group": 4,
+      "weeks": 5,
+      "pdf_page": 336
+    },
+    {
+      "groups": 5,
+      "players_per_group": 2,
+      "weeks": 9,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 2,
+      "weeks": 11,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 2,
+      "weeks": 13,
+      "pdf_page": 337
+    },
+    {
+      "groups": 5,
+      "players_per_group": 3,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 5,
+      "players_per_group": 4,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 5,
+      "players_per_group": 5,
+      "weeks": 6,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 6,
+      "weeks": 3,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 2,
+      "weeks": 15,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 2,
+      "weeks": 17,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 4,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 2,
+      "weeks": 19,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 5,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 6,
+      "weeks": 4,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 4,
+      "weeks": 8,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 5,
+      "weeks": 6,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 8,
+      "weeks": 3,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 7,
+      "weeks": 4,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 3,
+      "weeks": 10,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 9,
+      "weeks": 3,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 7,
+      "weeks": 4,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 3,
+      "weeks": 11,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 9,
+      "weeks": 3,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 6,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 8,
+      "weeks": 4,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 5,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 4,
+      "weeks": 9,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 10,
+      "weeks": 3,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 7,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 3,
+      "weeks": 8,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 6,
+      "weeks": 6,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 5,
+      "weeks": 6,
+      "pdf_page": 337
+    },
+    {
+      "groups": 10,
+      "players_per_group": 3,
+      "weeks": 13,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 6,
+      "weeks": 5,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 4,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 5,
+      "weeks": 6,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 4,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 6,
+      "weeks": 4,
+      "pdf_page": 337
+    },
+    {
+      "groups": 6,
+      "players_per_group": 6,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 3,
+      "weeks": 10,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 4,
+      "weeks": 9,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 7,
+      "weeks": 7,
+      "pdf_page": 337
+    },
+    {
+      "groups": 7,
+      "players_per_group": 7,
+      "weeks": 8,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 3,
+      "weeks": 11,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 4,
+      "weeks": 10,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 4,
+      "weeks": 9,
+      "pdf_page": 337
+    },
+    {
+      "groups": 8,
+      "players_per_group": 8,
+      "weeks": 9,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 4,
+      "weeks": 11,
+      "pdf_page": 337
+    },
+    {
+      "groups": 9,
+      "players_per_group": 9,
+      "weeks": 10,
+      "pdf_page": 337
+    }
+  ],
+  "cases": {
+    "2-2-3": {
+      "groups": 2,
+      "players_per_group": 2,
+      "weeks": 3,
+      "symmetry": true
+    },
+    "2-2-3-free": {
+      "groups": 2,
+      "players_per_group": 2,
+      "weeks": 3,
+      "symmetry": false
+    },
+    "2-2-4": {
+      "groups": 2,
+      "players_per_group": 2,
+      "weeks": 4,
+      "symmetry": true
+    },
+    "5-4-5": {
+      "groups": 5,
+      "players_per_group": 4,
+      "weeks": 5,
+      "symmetry": true,
+      "witness": [
+        [
+          [
+            1,
+            6,
+            11,
+            16
+          ],
+          [
+            2,
+            7,
+            12,
+            17
+          ],
+          [
+            3,
+            8,
+            13,
+            18
+          ],
+          [
+            4,
+            9,
+            14,
+            19
+          ],
+          [
+            5,
+            10,
+            15,
+            20
+          ]
+        ],
+        [
+          [
+            1,
+            7,
+            13,
+            19
+          ],
+          [
+            2,
+            8,
+            14,
+            20
+          ],
+          [
+            3,
+            9,
+            15,
+            16
+          ],
+          [
+            4,
+            10,
+            11,
+            17
+          ],
+          [
+            5,
+            6,
+            12,
+            18
+          ]
+        ],
+        [
+          [
+            1,
+            8,
+            15,
+            17
+          ],
+          [
+            2,
+            9,
+            11,
+            18
+          ],
+          [
+            3,
+            10,
+            12,
+            19
+          ],
+          [
+            4,
+            6,
+            13,
+            20
+          ],
+          [
+            5,
+            7,
+            14,
+            16
+          ]
+        ],
+        [
+          [
+            1,
+            9,
+            12,
+            20
+          ],
+          [
+            2,
+            10,
+            13,
+            16
+          ],
+          [
+            3,
+            6,
+            14,
+            17
+          ],
+          [
+            4,
+            7,
+            15,
+            18
+          ],
+          [
+            5,
+            8,
+            11,
+            19
+          ]
+        ],
+        [
+          [
+            1,
+            10,
+            14,
+            18
+          ],
+          [
+            2,
+            6,
+            15,
+            19
+          ],
+          [
+            3,
+            7,
+            11,
+            20
+          ],
+          [
+            4,
+            8,
+            12,
+            16
+          ],
+          [
+            5,
+            9,
+            13,
+            17
+          ]
+        ]
+      ],
+      "witness_origin": "Independent affine construction on four copies of the five residues; canonicalized to the native symmetry rules."
+    },
+    "7-3-9": {
+      "groups": 7,
+      "players_per_group": 3,
+      "weeks": 9,
+      "symmetry": true,
+      "witness": [
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            5,
+            13
+          ],
+          [
+            6,
+            8,
+            19
+          ],
+          [
+            7,
+            16,
+            20
+          ],
+          [
+            9,
+            11,
+            14
+          ],
+          [
+            10,
+            15,
+            18
+          ],
+          [
+            12,
+            17,
+            21
+          ]
+        ],
+        [
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            2,
+            11,
+            18
+          ],
+          [
+            4,
+            13,
+            16
+          ],
+          [
+            5,
+            14,
+            19
+          ],
+          [
+            6,
+            9,
+            12
+          ],
+          [
+            7,
+            15,
+            17
+          ],
+          [
+            8,
+            20,
+            21
+          ]
+        ],
+        [
+          [
+            1,
+            6,
+            14
+          ],
+          [
+            2,
+            7,
+            9
+          ],
+          [
+            3,
+            15,
+            21
+          ],
+          [
+            4,
+            10,
+            11
+          ],
+          [
+            5,
+            12,
+            20
+          ],
+          [
+            8,
+            13,
+            18
+          ],
+          [
+            16,
+            17,
+            19
+          ]
+        ],
+        [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            2,
+            5,
+            17
+          ],
+          [
+            3,
+            6,
+            16
+          ],
+          [
+            4,
+            9,
+            18
+          ],
+          [
+            8,
+            12,
+            15
+          ],
+          [
+            10,
+            19,
+            20
+          ],
+          [
+            13,
+            14,
+            21
+          ]
+        ],
+        [
+          [
+            1,
+            9,
+            20
+          ],
+          [
+            2,
+            12,
+            13
+          ],
+          [
+            3,
+            7,
+            8
+          ],
+          [
+            4,
+            6,
+            15
+          ],
+          [
+            5,
+            16,
+            18
+          ],
+          [
+            10,
+            14,
+            17
+          ],
+          [
+            11,
+            19,
+            21
+          ]
+        ],
+        [
+          [
+            1,
+            12,
+            19
+          ],
+          [
+            2,
+            16,
+            21
+          ],
+          [
+            3,
+            9,
+            17
+          ],
+          [
+            4,
+            7,
+            14
+          ],
+          [
+            5,
+            8,
+            10
+          ],
+          [
+            6,
+            18,
+            20
+          ],
+          [
+            11,
+            13,
+            15
+          ]
+        ],
+        [
+          [
+            1,
+            13,
+            17
+          ],
+          [
+            2,
+            6,
+            10
+          ],
+          [
+            3,
+            11,
+            12
+          ],
+          [
+            4,
+            5,
+            21
+          ],
+          [
+            7,
+            18,
+            19
+          ],
+          [
+            8,
+            9,
+            16
+          ],
+          [
+            14,
+            15,
+            20
+          ]
+        ],
+        [
+          [
+            1,
+            15,
+            16
+          ],
+          [
+            2,
+            3,
+            20
+          ],
+          [
+            4,
+            8,
+            17
+          ],
+          [
+            5,
+            6,
+            11
+          ],
+          [
+            7,
+            10,
+            21
+          ],
+          [
+            9,
+            13,
+            19
+          ],
+          [
+            12,
+            14,
+            18
+          ]
+        ],
+        [
+          [
+            1,
+            18,
+            21
+          ],
+          [
+            2,
+            8,
+            14
+          ],
+          [
+            3,
+            4,
+            19
+          ],
+          [
+            5,
+            9,
+            15
+          ],
+          [
+            6,
+            7,
+            13
+          ],
+          [
+            10,
+            12,
+            16
+          ],
+          [
+            11,
+            17,
+            20
+          ]
+        ]
+      ],
+      "witness_origin": "https://smt.st/current_tree/SGP/result.txt"
+    }
+  }
+}

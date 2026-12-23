@@ -1,0 +1,3 @@
+//# OPTIONS --import=two-of-eight.cfr
+// The extra clause in tst2.cnf excludes only the b1/b8 solution.
+[ !(b1 && b8) ]

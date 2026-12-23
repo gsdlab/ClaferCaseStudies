@@ -1,0 +1,3 @@
+//# OPTIONS --import=smt-c-base.cfr
+[ (original xor f1_returns_true) || ((!original) xor f1_returns_false) ||
+  (optimized xor f2_returns_true) || (optimizedFalse xor f2_returns_false) ]

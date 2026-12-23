@@ -1,0 +1,6 @@
+//# OPTIONS --import=halves.cfr
+// Every integer has a unique representation n = 2*quotient + parity,
+// including negative n. Presence of odd selects parity one.
+quotient -> integer
+odd ?
+[ n.dref = 2 * quotient.dref + (if odd then 1 else 0) ]

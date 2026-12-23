@@ -1,0 +1,43 @@
+// SSBE 22.4.mk85 semantics check: under signed 4-bit comparison, constant 8 wraps to -8,
+// making order[i] <s 8 unsatisfiable (UNSAT). Confirms MK85 uses unsigned bvult.
+opt Sort
+  o0_0
+  o0_1
+  o0_2
+  o0_3
+  o1_0
+  o1_1
+  o1_2
+  o1_3
+  o2_0
+  o2_1
+  o2_2
+  o2_3
+  o3_0
+  o3_1
+  o3_2
+  o3_3
+  o4_0
+  o4_1
+  o4_2
+  o4_3
+  o5_0
+  o5_1
+  o5_2
+  o5_3
+  o6_0
+  o6_1
+  o6_2
+  o6_3
+  o7_0
+  o7_1
+  o7_2
+  o7_3
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]
+  [ 0 = 1 ]

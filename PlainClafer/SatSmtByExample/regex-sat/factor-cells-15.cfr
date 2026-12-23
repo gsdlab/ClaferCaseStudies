@@ -1,0 +1,61 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 22.2.1: Explicit 15-cell structural match for ^(11+?)\1+$ on '1'*15.
+abstract UnaryPos
+  idx -> integer
+  copyIdx -> integer
+    [ this >= 0 && this < 15 ]
+  offset -> integer
+    [ this >= 0 && this < 15 ]
+
+match15
+  groupLen -> integer
+    [ this >= 2 && this <= 7 ]
+  repeatCount -> integer
+    [ this >= 2 && this <= 7 ]
+  [ groupLen * repeatCount = 15 ]
+  p0 : UnaryPos
+    [ idx = 0 && copyIdx = 0 / groupLen && offset = 0 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p1 : UnaryPos
+    [ idx = 1 && copyIdx = 1 / groupLen && offset = 1 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p2 : UnaryPos
+    [ idx = 2 && copyIdx = 2 / groupLen && offset = 2 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p3 : UnaryPos
+    [ idx = 3 && copyIdx = 3 / groupLen && offset = 3 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p4 : UnaryPos
+    [ idx = 4 && copyIdx = 4 / groupLen && offset = 4 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p5 : UnaryPos
+    [ idx = 5 && copyIdx = 5 / groupLen && offset = 5 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p6 : UnaryPos
+    [ idx = 6 && copyIdx = 6 / groupLen && offset = 6 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p7 : UnaryPos
+    [ idx = 7 && copyIdx = 7 / groupLen && offset = 7 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p8 : UnaryPos
+    [ idx = 8 && copyIdx = 8 / groupLen && offset = 8 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p9 : UnaryPos
+    [ idx = 9 && copyIdx = 9 / groupLen && offset = 9 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p10 : UnaryPos
+    [ idx = 10 && copyIdx = 10 / groupLen && offset = 10 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p11 : UnaryPos
+    [ idx = 11 && copyIdx = 11 / groupLen && offset = 11 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p12 : UnaryPos
+    [ idx = 12 && copyIdx = 12 / groupLen && offset = 12 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p13 : UnaryPos
+    [ idx = 13 && copyIdx = 13 / groupLen && offset = 13 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  p14 : UnaryPos
+    [ idx = 14 && copyIdx = 14 / groupLen && offset = 14 % groupLen ]
+    [ copyIdx < repeatCount && offset < groupLen ]
+  [ p14.copyIdx = repeatCount - 1 && p14.offset = groupLen - 1 ]

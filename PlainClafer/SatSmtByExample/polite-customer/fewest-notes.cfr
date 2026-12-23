@@ -1,0 +1,3 @@
+//# OPTIONS --import=transaction.cfr
+// Native polite2.py: minimize the total number of notes exchanged.
+<< minimize banknoteCount >>

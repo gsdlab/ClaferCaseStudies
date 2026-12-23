@@ -1,0 +1,7626 @@
+//# OPTIONS --minint=0 --maxint=8
+// Hidden cells remain free; there is no supplied total mine count.
+abstract Row
+  c0 ?
+  c1 ?
+  c2 ?
+  c3 ?
+  c4 ?
+  c5 ?
+  c6 ?
+  c7 ?
+  c8 ?
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+r6 : Row
+r7 : Row
+r8 : Row
+outside 0 // The source uses an empty one-cell border.
+[ no r0.c0 ]
+n0_0
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || outside) ]
+  [ q2.low <=> (q1.low && outside) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c1) ]
+  [ q3.low <=> (q2.low && r0.c1) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || outside) ]
+  [ q4.low <=> (q3.low && outside) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c0) ]
+  [ q5.low <=> (q4.low && r1.c0) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c1) ]
+  [ q6.low <=> (q5.low && r1.c1) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r0.c1 ]
+n0_1
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c0) ]
+  [ q2.low <=> (q1.low && r0.c0) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c2) ]
+  [ q3.low <=> (q2.low && r0.c2) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c0) ]
+  [ q4.low <=> (q3.low && r1.c0) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c1) ]
+  [ q5.low <=> (q4.low && r1.c1) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c2) ]
+  [ q6.low <=> (q5.low && r1.c2) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r0.c3 ]
+n0_3
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c2) ]
+  [ q2.low <=> (q1.low && r0.c2) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c4) ]
+  [ q3.low <=> (q2.low && r0.c4) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c2) ]
+  [ q4.low <=> (q3.low && r1.c2) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c3) ]
+  [ q5.low <=> (q4.low && r1.c3) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c4) ]
+  [ q6.low <=> (q5.low && r1.c4) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r0.c4 ]
+n0_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c3) ]
+  [ q2.low <=> (q1.low && r0.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c5) ]
+  [ q3.low <=> (q2.low && r0.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c3) ]
+  [ q4.low <=> (q3.low && r1.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c4) ]
+  [ q5.low <=> (q4.low && r1.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c5) ]
+  [ q6.low <=> (q5.low && r1.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r0.c5 ]
+n0_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c4) ]
+  [ q2.low <=> (q1.low && r0.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c6) ]
+  [ q3.low <=> (q2.low && r0.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c4) ]
+  [ q4.low <=> (q3.low && r1.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c5) ]
+  [ q5.low <=> (q4.low && r1.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c6) ]
+  [ q6.low <=> (q5.low && r1.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r0.c6 ]
+n0_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c5) ]
+  [ q2.low <=> (q1.low && r0.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c7) ]
+  [ q3.low <=> (q2.low && r0.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c5) ]
+  [ q4.low <=> (q3.low && r1.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c6) ]
+  [ q5.low <=> (q4.low && r1.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c7) ]
+  [ q6.low <=> (q5.low && r1.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r0.c7 ]
+n0_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || outside) ]
+  [ q0.low <=> (outside && outside) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r0.c6) ]
+  [ q2.low <=> (q1.low && r0.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r0.c8) ]
+  [ q3.low <=> (q2.low && r0.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r1.c6) ]
+  [ q4.low <=> (q3.low && r1.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r1.c7) ]
+  [ q5.low <=> (q4.low && r1.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r1.c8) ]
+  [ q6.low <=> (q5.low && r1.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r1.c0 ]
+n1_0
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || r0.c0) ]
+  [ q0.low <=> (outside && r0.c0) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c1) ]
+  [ q1.low <=> (q0.low && r0.c1) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || outside) ]
+  [ q2.low <=> (q1.low && outside) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c1) ]
+  [ q3.low <=> (q2.low && r1.c1) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || outside) ]
+  [ q4.low <=> (q3.low && outside) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c0) ]
+  [ q5.low <=> (q4.low && r2.c0) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c1) ]
+  [ q6.low <=> (q5.low && r2.c1) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r1.c1 ]
+n1_1
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c0 || r0.c1) ]
+  [ q0.low <=> (r0.c0 && r0.c1) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c2) ]
+  [ q1.low <=> (q0.low && r0.c2) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c0) ]
+  [ q2.low <=> (q1.low && r1.c0) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c2) ]
+  [ q3.low <=> (q2.low && r1.c2) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c0) ]
+  [ q4.low <=> (q3.low && r2.c0) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c1) ]
+  [ q5.low <=> (q4.low && r2.c1) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c2) ]
+  [ q6.low <=> (q5.low && r2.c2) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r1.c3 ]
+n1_3
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c2 || r0.c3) ]
+  [ q0.low <=> (r0.c2 && r0.c3) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c4) ]
+  [ q1.low <=> (q0.low && r0.c4) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c2) ]
+  [ q2.low <=> (q1.low && r1.c2) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c4) ]
+  [ q3.low <=> (q2.low && r1.c4) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c2) ]
+  [ q4.low <=> (q3.low && r2.c2) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c3) ]
+  [ q5.low <=> (q4.low && r2.c3) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c4) ]
+  [ q6.low <=> (q5.low && r2.c4) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r1.c4 ]
+n1_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c3 || r0.c4) ]
+  [ q0.low <=> (r0.c3 && r0.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c5) ]
+  [ q1.low <=> (q0.low && r0.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c3) ]
+  [ q2.low <=> (q1.low && r1.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c5) ]
+  [ q3.low <=> (q2.low && r1.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c3) ]
+  [ q4.low <=> (q3.low && r2.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c4) ]
+  [ q5.low <=> (q4.low && r2.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c5) ]
+  [ q6.low <=> (q5.low && r2.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r1.c5 ]
+n1_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c4 || r0.c5) ]
+  [ q0.low <=> (r0.c4 && r0.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c6) ]
+  [ q1.low <=> (q0.low && r0.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c4) ]
+  [ q2.low <=> (q1.low && r1.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c6) ]
+  [ q3.low <=> (q2.low && r1.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c4) ]
+  [ q4.low <=> (q3.low && r2.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c5) ]
+  [ q5.low <=> (q4.low && r2.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c6) ]
+  [ q6.low <=> (q5.low && r2.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r1.c6 ]
+n1_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c5 || r0.c6) ]
+  [ q0.low <=> (r0.c5 && r0.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c7) ]
+  [ q1.low <=> (q0.low && r0.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c5) ]
+  [ q2.low <=> (q1.low && r1.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c7) ]
+  [ q3.low <=> (q2.low && r1.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c5) ]
+  [ q4.low <=> (q3.low && r2.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c6) ]
+  [ q5.low <=> (q4.low && r2.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c7) ]
+  [ q6.low <=> (q5.low && r2.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r1.c7 ]
+n1_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c6 || r0.c7) ]
+  [ q0.low <=> (r0.c6 && r0.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r0.c8) ]
+  [ q1.low <=> (q0.low && r0.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c6) ]
+  [ q2.low <=> (q1.low && r1.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r1.c8) ]
+  [ q3.low <=> (q2.low && r1.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c6) ]
+  [ q4.low <=> (q3.low && r2.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c7) ]
+  [ q5.low <=> (q4.low && r2.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r2.c8) ]
+  [ q6.low <=> (q5.low && r2.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r1.c8 ]
+n1_8
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r0.c7 || r0.c8) ]
+  [ q0.low <=> (r0.c7 && r0.c8) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r1.c7) ]
+  [ q2.low <=> (q1.low && r1.c7) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || outside) ]
+  [ q3.low <=> (q2.low && outside) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r2.c7) ]
+  [ q4.low <=> (q3.low && r2.c7) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r2.c8) ]
+  [ q5.low <=> (q4.low && r2.c8) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || outside) ]
+  [ q6.low <=> (q5.low && outside) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r2.c0 ]
+n2_0
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || r1.c0) ]
+  [ q0.low <=> (outside && r1.c0) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c1) ]
+  [ q1.low <=> (q0.low && r1.c1) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || outside) ]
+  [ q2.low <=> (q1.low && outside) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c1) ]
+  [ q3.low <=> (q2.low && r2.c1) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || outside) ]
+  [ q4.low <=> (q3.low && outside) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c0) ]
+  [ q5.low <=> (q4.low && r3.c0) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c1) ]
+  [ q6.low <=> (q5.low && r3.c1) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r2.c1 ]
+n2_1
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c0 || r1.c1) ]
+  [ q0.low <=> (r1.c0 && r1.c1) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c2) ]
+  [ q1.low <=> (q0.low && r1.c2) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c0) ]
+  [ q2.low <=> (q1.low && r2.c0) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c2) ]
+  [ q3.low <=> (q2.low && r2.c2) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c0) ]
+  [ q4.low <=> (q3.low && r3.c0) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c1) ]
+  [ q5.low <=> (q4.low && r3.c1) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c2) ]
+  [ q6.low <=> (q5.low && r3.c2) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r2.c2 ]
+n2_2
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c1 || r1.c2) ]
+  [ q0.low <=> (r1.c1 && r1.c2) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c3) ]
+  [ q1.low <=> (q0.low && r1.c3) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c1) ]
+  [ q2.low <=> (q1.low && r2.c1) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c3) ]
+  [ q3.low <=> (q2.low && r2.c3) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c1) ]
+  [ q4.low <=> (q3.low && r3.c1) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c2) ]
+  [ q5.low <=> (q4.low && r3.c2) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c3) ]
+  [ q6.low <=> (q5.low && r3.c3) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r2.c3 ]
+n2_3
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c2 || r1.c3) ]
+  [ q0.low <=> (r1.c2 && r1.c3) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c4) ]
+  [ q1.low <=> (q0.low && r1.c4) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c2) ]
+  [ q2.low <=> (q1.low && r2.c2) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c4) ]
+  [ q3.low <=> (q2.low && r2.c4) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c2) ]
+  [ q4.low <=> (q3.low && r3.c2) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c3) ]
+  [ q5.low <=> (q4.low && r3.c3) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c4) ]
+  [ q6.low <=> (q5.low && r3.c4) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r2.c4 ]
+n2_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c3 || r1.c4) ]
+  [ q0.low <=> (r1.c3 && r1.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c5) ]
+  [ q1.low <=> (q0.low && r1.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c3) ]
+  [ q2.low <=> (q1.low && r2.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c5) ]
+  [ q3.low <=> (q2.low && r2.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c3) ]
+  [ q4.low <=> (q3.low && r3.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c4) ]
+  [ q5.low <=> (q4.low && r3.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c5) ]
+  [ q6.low <=> (q5.low && r3.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r2.c5 ]
+n2_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c4 || r1.c5) ]
+  [ q0.low <=> (r1.c4 && r1.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c6) ]
+  [ q1.low <=> (q0.low && r1.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c4) ]
+  [ q2.low <=> (q1.low && r2.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c6) ]
+  [ q3.low <=> (q2.low && r2.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c4) ]
+  [ q4.low <=> (q3.low && r3.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c5) ]
+  [ q5.low <=> (q4.low && r3.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c6) ]
+  [ q6.low <=> (q5.low && r3.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r2.c6 ]
+n2_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c5 || r1.c6) ]
+  [ q0.low <=> (r1.c5 && r1.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c7) ]
+  [ q1.low <=> (q0.low && r1.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c5) ]
+  [ q2.low <=> (q1.low && r2.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c7) ]
+  [ q3.low <=> (q2.low && r2.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c5) ]
+  [ q4.low <=> (q3.low && r3.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c6) ]
+  [ q5.low <=> (q4.low && r3.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c7) ]
+  [ q6.low <=> (q5.low && r3.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r2.c7 ]
+n2_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c6 || r1.c7) ]
+  [ q0.low <=> (r1.c6 && r1.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r1.c8) ]
+  [ q1.low <=> (q0.low && r1.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c6) ]
+  [ q2.low <=> (q1.low && r2.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r2.c8) ]
+  [ q3.low <=> (q2.low && r2.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c6) ]
+  [ q4.low <=> (q3.low && r3.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c7) ]
+  [ q5.low <=> (q4.low && r3.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r3.c8) ]
+  [ q6.low <=> (q5.low && r3.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r2.c8 ]
+n2_8
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r1.c7 || r1.c8) ]
+  [ q0.low <=> (r1.c7 && r1.c8) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r2.c7) ]
+  [ q2.low <=> (q1.low && r2.c7) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || outside) ]
+  [ q3.low <=> (q2.low && outside) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r3.c7) ]
+  [ q4.low <=> (q3.low && r3.c7) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r3.c8) ]
+  [ q5.low <=> (q4.low && r3.c8) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || outside) ]
+  [ q6.low <=> (q5.low && outside) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c0 ]
+n3_0
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || r2.c0) ]
+  [ q0.low <=> (outside && r2.c0) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c1) ]
+  [ q1.low <=> (q0.low && r2.c1) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || outside) ]
+  [ q2.low <=> (q1.low && outside) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c1) ]
+  [ q3.low <=> (q2.low && r3.c1) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || outside) ]
+  [ q4.low <=> (q3.low && outside) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c0) ]
+  [ q5.low <=> (q4.low && r4.c0) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c1) ]
+  [ q6.low <=> (q5.low && r4.c1) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c1 ]
+n3_1
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c0 || r2.c1) ]
+  [ q0.low <=> (r2.c0 && r2.c1) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c2) ]
+  [ q1.low <=> (q0.low && r2.c2) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c0) ]
+  [ q2.low <=> (q1.low && r3.c0) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c2) ]
+  [ q3.low <=> (q2.low && r3.c2) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c0) ]
+  [ q4.low <=> (q3.low && r4.c0) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c1) ]
+  [ q5.low <=> (q4.low && r4.c1) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c2) ]
+  [ q6.low <=> (q5.low && r4.c2) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c2 ]
+n3_2
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c1 || r2.c2) ]
+  [ q0.low <=> (r2.c1 && r2.c2) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c3) ]
+  [ q1.low <=> (q0.low && r2.c3) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c1) ]
+  [ q2.low <=> (q1.low && r3.c1) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c3) ]
+  [ q3.low <=> (q2.low && r3.c3) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c1) ]
+  [ q4.low <=> (q3.low && r4.c1) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c2) ]
+  [ q5.low <=> (q4.low && r4.c2) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c3) ]
+  [ q6.low <=> (q5.low && r4.c3) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c3 ]
+n3_3
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c2 || r2.c3) ]
+  [ q0.low <=> (r2.c2 && r2.c3) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c4) ]
+  [ q1.low <=> (q0.low && r2.c4) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c2) ]
+  [ q2.low <=> (q1.low && r3.c2) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c4) ]
+  [ q3.low <=> (q2.low && r3.c4) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c2) ]
+  [ q4.low <=> (q3.low && r4.c2) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c3) ]
+  [ q5.low <=> (q4.low && r4.c3) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c4) ]
+  [ q6.low <=> (q5.low && r4.c4) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c4 ]
+n3_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c3 || r2.c4) ]
+  [ q0.low <=> (r2.c3 && r2.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c5) ]
+  [ q1.low <=> (q0.low && r2.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c3) ]
+  [ q2.low <=> (q1.low && r3.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c5) ]
+  [ q3.low <=> (q2.low && r3.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c3) ]
+  [ q4.low <=> (q3.low && r4.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c4) ]
+  [ q5.low <=> (q4.low && r4.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c5) ]
+  [ q6.low <=> (q5.low && r4.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c5 ]
+n3_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c4 || r2.c5) ]
+  [ q0.low <=> (r2.c4 && r2.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c6) ]
+  [ q1.low <=> (q0.low && r2.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c4) ]
+  [ q2.low <=> (q1.low && r3.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c6) ]
+  [ q3.low <=> (q2.low && r3.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c4) ]
+  [ q4.low <=> (q3.low && r4.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c5) ]
+  [ q5.low <=> (q4.low && r4.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c6) ]
+  [ q6.low <=> (q5.low && r4.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c6 ]
+n3_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c5 || r2.c6) ]
+  [ q0.low <=> (r2.c5 && r2.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c7) ]
+  [ q1.low <=> (q0.low && r2.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c5) ]
+  [ q2.low <=> (q1.low && r3.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c7) ]
+  [ q3.low <=> (q2.low && r3.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c5) ]
+  [ q4.low <=> (q3.low && r4.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c6) ]
+  [ q5.low <=> (q4.low && r4.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c7) ]
+  [ q6.low <=> (q5.low && r4.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c7 ]
+n3_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c6 || r2.c7) ]
+  [ q0.low <=> (r2.c6 && r2.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r2.c8) ]
+  [ q1.low <=> (q0.low && r2.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c6) ]
+  [ q2.low <=> (q1.low && r3.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r3.c8) ]
+  [ q3.low <=> (q2.low && r3.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c6) ]
+  [ q4.low <=> (q3.low && r4.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c7) ]
+  [ q5.low <=> (q4.low && r4.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r4.c8) ]
+  [ q6.low <=> (q5.low && r4.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r3.c8 ]
+n3_8
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r2.c7 || r2.c8) ]
+  [ q0.low <=> (r2.c7 && r2.c8) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r3.c7) ]
+  [ q2.low <=> (q1.low && r3.c7) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || outside) ]
+  [ q3.low <=> (q2.low && outside) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r4.c7) ]
+  [ q4.low <=> (q3.low && r4.c7) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r4.c8) ]
+  [ q5.low <=> (q4.low && r4.c8) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || outside) ]
+  [ q6.low <=> (q5.low && outside) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r4.c0 ]
+n4_0
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (outside || r3.c0) ]
+  [ q0.low <=> (outside && r3.c0) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c1) ]
+  [ q1.low <=> (q0.low && r3.c1) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || outside) ]
+  [ q2.low <=> (q1.low && outside) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c1) ]
+  [ q3.low <=> (q2.low && r4.c1) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || outside) ]
+  [ q4.low <=> (q3.low && outside) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c0) ]
+  [ q5.low <=> (q4.low && r5.c0) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c1) ]
+  [ q6.low <=> (q5.low && r5.c1) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c1 ]
+n4_1
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c0 || r3.c1) ]
+  [ q0.low <=> (r3.c0 && r3.c1) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c2) ]
+  [ q1.low <=> (q0.low && r3.c2) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c0) ]
+  [ q2.low <=> (q1.low && r4.c0) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c2) ]
+  [ q3.low <=> (q2.low && r4.c2) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c0) ]
+  [ q4.low <=> (q3.low && r5.c0) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c1) ]
+  [ q5.low <=> (q4.low && r5.c1) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c2) ]
+  [ q6.low <=> (q5.low && r5.c2) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c2 ]
+n4_2
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c1 || r3.c2) ]
+  [ q0.low <=> (r3.c1 && r3.c2) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c3) ]
+  [ q1.low <=> (q0.low && r3.c3) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c1) ]
+  [ q2.low <=> (q1.low && r4.c1) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c3) ]
+  [ q3.low <=> (q2.low && r4.c3) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c1) ]
+  [ q4.low <=> (q3.low && r5.c1) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c2) ]
+  [ q5.low <=> (q4.low && r5.c2) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c3) ]
+  [ q6.low <=> (q5.low && r5.c3) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c3 ]
+n4_3
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c2 || r3.c3) ]
+  [ q0.low <=> (r3.c2 && r3.c3) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c4) ]
+  [ q1.low <=> (q0.low && r3.c4) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c2) ]
+  [ q2.low <=> (q1.low && r4.c2) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c4) ]
+  [ q3.low <=> (q2.low && r4.c4) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c2) ]
+  [ q4.low <=> (q3.low && r5.c2) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c3) ]
+  [ q5.low <=> (q4.low && r5.c3) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c4) ]
+  [ q6.low <=> (q5.low && r5.c4) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c4 ]
+n4_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c3 || r3.c4) ]
+  [ q0.low <=> (r3.c3 && r3.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c5) ]
+  [ q1.low <=> (q0.low && r3.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c3) ]
+  [ q2.low <=> (q1.low && r4.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c5) ]
+  [ q3.low <=> (q2.low && r4.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c3) ]
+  [ q4.low <=> (q3.low && r5.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c4) ]
+  [ q5.low <=> (q4.low && r5.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c5) ]
+  [ q6.low <=> (q5.low && r5.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c5 ]
+n4_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c4 || r3.c5) ]
+  [ q0.low <=> (r3.c4 && r3.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c6) ]
+  [ q1.low <=> (q0.low && r3.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c4) ]
+  [ q2.low <=> (q1.low && r4.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c6) ]
+  [ q3.low <=> (q2.low && r4.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c4) ]
+  [ q4.low <=> (q3.low && r5.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c5) ]
+  [ q5.low <=> (q4.low && r5.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c6) ]
+  [ q6.low <=> (q5.low && r5.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r4.c6 ]
+n4_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c5 || r3.c6) ]
+  [ q0.low <=> (r3.c5 && r3.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c7) ]
+  [ q1.low <=> (q0.low && r3.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c5) ]
+  [ q2.low <=> (q1.low && r4.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c7) ]
+  [ q3.low <=> (q2.low && r4.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c5) ]
+  [ q4.low <=> (q3.low && r5.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c6) ]
+  [ q5.low <=> (q4.low && r5.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c7) ]
+  [ q6.low <=> (q5.low && r5.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r4.c7 ]
+n4_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c6 || r3.c7) ]
+  [ q0.low <=> (r3.c6 && r3.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r3.c8) ]
+  [ q1.low <=> (q0.low && r3.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c6) ]
+  [ q2.low <=> (q1.low && r4.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r4.c8) ]
+  [ q3.low <=> (q2.low && r4.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c6) ]
+  [ q4.low <=> (q3.low && r5.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c7) ]
+  [ q5.low <=> (q4.low && r5.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r5.c8) ]
+  [ q6.low <=> (q5.low && r5.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r4.c8 ]
+n4_8
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r3.c7 || r3.c8) ]
+  [ q0.low <=> (r3.c7 && r3.c8) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || outside) ]
+  [ q1.low <=> (q0.low && outside) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r4.c7) ]
+  [ q2.low <=> (q1.low && r4.c7) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || outside) ]
+  [ q3.low <=> (q2.low && outside) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r5.c7) ]
+  [ q4.low <=> (q3.low && r5.c7) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r5.c8) ]
+  [ q5.low <=> (q4.low && r5.c8) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || outside) ]
+  [ q6.low <=> (q5.low && outside) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r5.c4 ]
+n5_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r4.c3 || r4.c4) ]
+  [ q0.low <=> (r4.c3 && r4.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r4.c5) ]
+  [ q1.low <=> (q0.low && r4.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r5.c3) ]
+  [ q2.low <=> (q1.low && r5.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r5.c5) ]
+  [ q3.low <=> (q2.low && r5.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r6.c3) ]
+  [ q4.low <=> (q3.low && r6.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r6.c4) ]
+  [ q5.low <=> (q4.low && r6.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r6.c5) ]
+  [ q6.low <=> (q5.low && r6.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r5.c5 ]
+n5_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r4.c4 || r4.c5) ]
+  [ q0.low <=> (r4.c4 && r4.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r4.c6) ]
+  [ q1.low <=> (q0.low && r4.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r5.c4) ]
+  [ q2.low <=> (q1.low && r5.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r5.c6) ]
+  [ q3.low <=> (q2.low && r5.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r6.c4) ]
+  [ q4.low <=> (q3.low && r6.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r6.c5) ]
+  [ q5.low <=> (q4.low && r6.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r6.c6) ]
+  [ q6.low <=> (q5.low && r6.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r5.c6 ]
+n5_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r4.c5 || r4.c6) ]
+  [ q0.low <=> (r4.c5 && r4.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r4.c7) ]
+  [ q1.low <=> (q0.low && r4.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r5.c5) ]
+  [ q2.low <=> (q1.low && r5.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r5.c7) ]
+  [ q3.low <=> (q2.low && r5.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r6.c5) ]
+  [ q4.low <=> (q3.low && r6.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r6.c6) ]
+  [ q5.low <=> (q4.low && r6.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r6.c7) ]
+  [ q6.low <=> (q5.low && r6.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r5.c7 ]
+n5_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r4.c6 || r4.c7) ]
+  [ q0.low <=> (r4.c6 && r4.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r4.c8) ]
+  [ q1.low <=> (q0.low && r4.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r5.c6) ]
+  [ q2.low <=> (q1.low && r5.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r5.c8) ]
+  [ q3.low <=> (q2.low && r5.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r6.c6) ]
+  [ q4.low <=> (q3.low && r6.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r6.c7) ]
+  [ q5.low <=> (q4.low && r6.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r6.c8) ]
+  [ q6.low <=> (q5.low && r6.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r6.c4 ]
+n6_4
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r5.c3 || r5.c4) ]
+  [ q0.low <=> (r5.c3 && r5.c4) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r5.c5) ]
+  [ q1.low <=> (q0.low && r5.c5) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r6.c3) ]
+  [ q2.low <=> (q1.low && r6.c3) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r6.c5) ]
+  [ q3.low <=> (q2.low && r6.c5) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r7.c3) ]
+  [ q4.low <=> (q3.low && r7.c3) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r7.c4) ]
+  [ q5.low <=> (q4.low && r7.c4) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r7.c5) ]
+  [ q6.low <=> (q5.low && r7.c5) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q24.low ]
+  [ q26.low ]
+[ no r6.c5 ]
+n6_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r5.c4 || r5.c5) ]
+  [ q0.low <=> (r5.c4 && r5.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r5.c6) ]
+  [ q1.low <=> (q0.low && r5.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r6.c4) ]
+  [ q2.low <=> (q1.low && r6.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r6.c6) ]
+  [ q3.low <=> (q2.low && r6.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r7.c4) ]
+  [ q4.low <=> (q3.low && r7.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r7.c5) ]
+  [ q5.low <=> (q4.low && r7.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r7.c6) ]
+  [ q6.low <=> (q5.low && r7.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r6.c6 ]
+n6_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r5.c5 || r5.c6) ]
+  [ q0.low <=> (r5.c5 && r5.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r5.c7) ]
+  [ q1.low <=> (q0.low && r5.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r6.c5) ]
+  [ q2.low <=> (q1.low && r6.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r6.c7) ]
+  [ q3.low <=> (q2.low && r6.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r7.c5) ]
+  [ q4.low <=> (q3.low && r7.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r7.c6) ]
+  [ q5.low <=> (q4.low && r7.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r7.c7) ]
+  [ q6.low <=> (q5.low && r7.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.high ]
+[ no r6.c7 ]
+n6_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r5.c6 || r5.c7) ]
+  [ q0.low <=> (r5.c6 && r5.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r5.c8) ]
+  [ q1.low <=> (q0.low && r5.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r6.c6) ]
+  [ q2.low <=> (q1.low && r6.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r6.c8) ]
+  [ q3.low <=> (q2.low && r6.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r7.c6) ]
+  [ q4.low <=> (q3.low && r7.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r7.c7) ]
+  [ q5.low <=> (q4.low && r7.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r7.c8) ]
+  [ q6.low <=> (q5.low && r7.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r7.c5 ]
+n7_5
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r6.c4 || r6.c5) ]
+  [ q0.low <=> (r6.c4 && r6.c5) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r6.c6) ]
+  [ q1.low <=> (q0.low && r6.c6) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r7.c4) ]
+  [ q2.low <=> (q1.low && r7.c4) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r7.c6) ]
+  [ q3.low <=> (q2.low && r7.c6) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r8.c4) ]
+  [ q4.low <=> (q3.low && r8.c4) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r8.c5) ]
+  [ q5.low <=> (q4.low && r8.c5) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r8.c6) ]
+  [ q6.low <=> (q5.low && r8.c6) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q26.low ]
+  [ q27.low ]
+[ no r7.c6 ]
+n7_6
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r6.c5 || r6.c6) ]
+  [ q0.low <=> (r6.c5 && r6.c6) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r6.c7) ]
+  [ q1.low <=> (q0.low && r6.c7) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r7.c5) ]
+  [ q2.low <=> (q1.low && r7.c5) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r7.c7) ]
+  [ q3.low <=> (q2.low && r7.c7) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r8.c5) ]
+  [ q4.low <=> (q3.low && r8.c5) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r8.c6) ]
+  [ q5.low <=> (q4.low && r8.c6) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r8.c7) ]
+  [ q6.low <=> (q5.low && r8.c7) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]
+[ no r7.c7 ]
+n7_7
+  q0
+    high ?
+    low ?
+  [ q0.high <=> (r6.c6 || r6.c7) ]
+  [ q0.low <=> (r6.c6 && r6.c7) ]
+  q1
+    high ?
+    low ?
+  [ q1.high <=> (q0.low || r6.c8) ]
+  [ q1.low <=> (q0.low && r6.c8) ]
+  q2
+    high ?
+    low ?
+  [ q2.high <=> (q1.low || r7.c6) ]
+  [ q2.low <=> (q1.low && r7.c6) ]
+  q3
+    high ?
+    low ?
+  [ q3.high <=> (q2.low || r7.c8) ]
+  [ q3.low <=> (q2.low && r7.c8) ]
+  q4
+    high ?
+    low ?
+  [ q4.high <=> (q3.low || r8.c6) ]
+  [ q4.low <=> (q3.low && r8.c6) ]
+  q5
+    high ?
+    low ?
+  [ q5.high <=> (q4.low || r8.c7) ]
+  [ q5.low <=> (q4.low && r8.c7) ]
+  q6
+    high ?
+    low ?
+  [ q6.high <=> (q5.low || r8.c8) ]
+  [ q6.low <=> (q5.low && r8.c8) ]
+  q7
+    high ?
+    low ?
+  [ q7.high <=> (q0.high || q1.high) ]
+  [ q7.low <=> (q0.high && q1.high) ]
+  q8
+    high ?
+    low ?
+  [ q8.high <=> (q7.low || q2.high) ]
+  [ q8.low <=> (q7.low && q2.high) ]
+  q9
+    high ?
+    low ?
+  [ q9.high <=> (q8.low || q3.high) ]
+  [ q9.low <=> (q8.low && q3.high) ]
+  q10
+    high ?
+    low ?
+  [ q10.high <=> (q9.low || q4.high) ]
+  [ q10.low <=> (q9.low && q4.high) ]
+  q11
+    high ?
+    low ?
+  [ q11.high <=> (q10.low || q5.high) ]
+  [ q11.low <=> (q10.low && q5.high) ]
+  q12
+    high ?
+    low ?
+  [ q12.high <=> (q11.low || q6.high) ]
+  [ q12.low <=> (q11.low && q6.high) ]
+  q13
+    high ?
+    low ?
+  [ q13.high <=> (q7.high || q8.high) ]
+  [ q13.low <=> (q7.high && q8.high) ]
+  q14
+    high ?
+    low ?
+  [ q14.high <=> (q13.low || q9.high) ]
+  [ q14.low <=> (q13.low && q9.high) ]
+  q15
+    high ?
+    low ?
+  [ q15.high <=> (q14.low || q10.high) ]
+  [ q15.low <=> (q14.low && q10.high) ]
+  q16
+    high ?
+    low ?
+  [ q16.high <=> (q15.low || q11.high) ]
+  [ q16.low <=> (q15.low && q11.high) ]
+  q17
+    high ?
+    low ?
+  [ q17.high <=> (q16.low || q12.high) ]
+  [ q17.low <=> (q16.low && q12.high) ]
+  q18
+    high ?
+    low ?
+  [ q18.high <=> (q13.high || q14.high) ]
+  [ q18.low <=> (q13.high && q14.high) ]
+  q19
+    high ?
+    low ?
+  [ q19.high <=> (q18.low || q15.high) ]
+  [ q19.low <=> (q18.low && q15.high) ]
+  q20
+    high ?
+    low ?
+  [ q20.high <=> (q19.low || q16.high) ]
+  [ q20.low <=> (q19.low && q16.high) ]
+  q21
+    high ?
+    low ?
+  [ q21.high <=> (q20.low || q17.high) ]
+  [ q21.low <=> (q20.low && q17.high) ]
+  q22
+    high ?
+    low ?
+  [ q22.high <=> (q18.high || q19.high) ]
+  [ q22.low <=> (q18.high && q19.high) ]
+  q23
+    high ?
+    low ?
+  [ q23.high <=> (q22.low || q20.high) ]
+  [ q23.low <=> (q22.low && q20.high) ]
+  q24
+    high ?
+    low ?
+  [ q24.high <=> (q23.low || q21.high) ]
+  [ q24.low <=> (q23.low && q21.high) ]
+  q25
+    high ?
+    low ?
+  [ q25.high <=> (q22.high || q23.high) ]
+  [ q25.low <=> (q22.high && q23.high) ]
+  q26
+    high ?
+    low ?
+  [ q26.high <=> (q25.low || q24.high) ]
+  [ q26.low <=> (q25.low && q24.high) ]
+  q27
+    high ?
+    low ?
+  [ q27.high <=> (q25.high || q26.high) ]
+  [ q27.low <=> (q25.high && q26.high) ]
+  [ no q27.low ]
+  [ q27.high ]

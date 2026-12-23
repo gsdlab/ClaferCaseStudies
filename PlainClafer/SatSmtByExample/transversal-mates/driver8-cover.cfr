@@ -1,0 +1,209 @@
+//# OPTIONS --minint=0 --maxint=10
+// SSBE 12.3: Order-8 transversal exact-cover mate search on 2-MOLS8 first square (70 transversals).
+// Order 8, 70 candidate transversals; select 8 disjoint transversals covering all 64 cells.
+8..8 cover
+  // Columns: 0 1 2 6 3 7 4 5
+  t0
+  // Columns: 0 1 3 7 4 2 6 5
+  t1
+  // Columns: 0 1 4 3 5 7 6 2
+  t2
+  // Columns: 0 1 6 7 2 4 3 5
+  t3
+  // Columns: 0 3 1 4 6 5 2 7
+  t4
+  // Columns: 0 3 4 6 1 7 2 5
+  t5
+  // Columns: 0 5 6 3 4 7 2 1
+  t6
+  // Columns: 0 5 7 4 6 2 3 1
+  t7
+  // Columns: 0 7 2 5 3 1 4 6
+  t8
+  // Columns: 1 2 7 3 5 0 6 4
+  t9
+  // Columns: 1 3 2 6 0 5 7 4
+  t10
+  // Columns: 1 4 6 2 0 5 3 7
+  t11
+  // Columns: 1 6 4 3 5 0 2 7
+  t12
+  // Columns: 1 6 7 3 5 4 0 2
+  t13
+  // Columns: 1 7 0 5 3 2 6 4
+  t14
+  // Columns: 1 7 2 3 5 6 0 4
+  t15
+  // Columns: 2 0 6 5 7 4 3 1
+  t16
+  // Columns: 2 1 3 7 5 0 6 4
+  t17
+  // Columns: 2 3 1 5 7 4 0 6
+  t18
+  // Columns: 2 3 7 0 4 5 1 6
+  t19
+  // Columns: 2 5 1 7 0 3 4 6
+  t20
+  // Columns: 2 5 3 7 4 6 1 0
+  t21
+  // Columns: 2 5 7 1 4 3 0 6
+  t22
+  // Columns: 2 6 4 5 1 7 3 0
+  t23
+  // Columns: 2 6 7 4 1 5 3 0
+  t24
+  // Columns: 2 7 3 1 0 5 6 4
+  t25
+  // Columns: 3 1 4 2 5 0 7 6
+  t26
+  // Columns: 3 1 6 2 4 7 0 5
+  t27
+  // Columns: 3 2 7 1 6 0 5 4
+  t28
+  // Columns: 3 4 1 5 7 2 0 6
+  t29
+  // Columns: 3 4 7 6 2 5 1 0
+  t30
+  // Columns: 3 6 7 4 5 1 0 2
+  t31
+  // Columns: 3 7 6 5 2 1 0 4
+  t32
+  // Columns: 4 0 2 6 5 3 7 1
+  t33
+  // Columns: 4 2 1 0 5 3 7 6
+  t34
+  // Columns: 4 2 3 1 7 0 6 5
+  t35
+  // Columns: 4 3 0 6 2 5 1 7
+  t36
+  // Columns: 4 3 5 6 2 1 0 7
+  t37
+  // Columns: 4 5 1 3 7 2 0 6
+  t38
+  // Columns: 4 6 0 1 2 5 3 7
+  t39
+  // Columns: 4 7 5 3 1 2 0 6
+  t40
+  // Columns: 5 0 2 1 3 6 7 4
+  t41
+  // Columns: 5 0 2 3 7 6 4 1
+  t42
+  // Columns: 5 0 4 1 6 3 2 7
+  t43
+  // Columns: 5 0 6 3 7 4 2 1
+  t44
+  // Columns: 5 3 4 0 7 1 2 6
+  t45
+  // Columns: 5 4 6 2 1 7 0 3
+  t46
+  // Columns: 5 4 7 0 3 2 1 6
+  t47
+  // Columns: 5 6 2 3 0 7 4 1
+  t48
+  // Columns: 5 6 4 3 1 7 2 0
+  t49
+  // Columns: 6 0 1 2 5 4 7 3
+  t50
+  // Columns: 6 0 7 3 5 4 1 2
+  t51
+  // Columns: 6 1 5 3 2 0 4 7
+  t52
+  // Columns: 6 4 1 0 7 2 5 3
+  t53
+  // Columns: 6 4 2 1 7 0 5 3
+  t54
+  // Columns: 6 7 3 0 5 1 2 4
+  t55
+  // Columns: 6 7 5 0 2 1 4 3
+  t56
+  // Columns: 7 0 4 2 1 6 3 5
+  t57
+  // Columns: 7 0 4 6 1 3 2 5
+  t58
+  // Columns: 7 1 4 0 6 3 5 2
+  t59
+  // Columns: 7 2 1 4 0 3 6 5
+  t60
+  // Columns: 7 2 3 0 4 6 1 5
+  t61
+  // Columns: 7 2 3 6 0 4 1 5
+  t62
+  // Columns: 7 4 2 5 3 0 1 6
+  t63
+  // Columns: 7 4 2 6 0 3 5 1
+  t64
+  // Columns: 7 4 5 0 2 6 3 1
+  t65
+  // Columns: 7 5 0 4 3 6 1 2
+  t66
+  // Columns: 7 5 1 3 2 6 0 4
+  t67
+  // Columns: 7 5 4 2 0 1 3 6
+  t68
+  // Columns: 7 6 0 5 2 4 3 1
+  t69
+
+[ one (cover.t0 ++ cover.t1 ++ cover.t2 ++ cover.t3 ++ cover.t4 ++ cover.t5 ++ cover.t6 ++ cover.t7 ++ cover.t8) ]
+[ one (cover.t9 ++ cover.t10 ++ cover.t11 ++ cover.t12 ++ cover.t13 ++ cover.t14 ++ cover.t15) ]
+[ one (cover.t16 ++ cover.t17 ++ cover.t18 ++ cover.t19 ++ cover.t20 ++ cover.t21 ++ cover.t22 ++ cover.t23 ++ cover.t24 ++ cover.t25) ]
+[ one (cover.t26 ++ cover.t27 ++ cover.t28 ++ cover.t29 ++ cover.t30 ++ cover.t31 ++ cover.t32) ]
+[ one (cover.t33 ++ cover.t34 ++ cover.t35 ++ cover.t36 ++ cover.t37 ++ cover.t38 ++ cover.t39 ++ cover.t40) ]
+[ one (cover.t41 ++ cover.t42 ++ cover.t43 ++ cover.t44 ++ cover.t45 ++ cover.t46 ++ cover.t47 ++ cover.t48 ++ cover.t49) ]
+[ one (cover.t50 ++ cover.t51 ++ cover.t52 ++ cover.t53 ++ cover.t54 ++ cover.t55 ++ cover.t56) ]
+[ one (cover.t57 ++ cover.t58 ++ cover.t59 ++ cover.t60 ++ cover.t61 ++ cover.t62 ++ cover.t63 ++ cover.t64 ++ cover.t65 ++ cover.t66 ++ cover.t67 ++ cover.t68 ++ cover.t69) ]
+[ one (cover.t16 ++ cover.t33 ++ cover.t41 ++ cover.t42 ++ cover.t43 ++ cover.t44 ++ cover.t50 ++ cover.t51 ++ cover.t57 ++ cover.t58) ]
+[ one (cover.t0 ++ cover.t1 ++ cover.t2 ++ cover.t3 ++ cover.t17 ++ cover.t26 ++ cover.t27 ++ cover.t52 ++ cover.t59) ]
+[ one (cover.t9 ++ cover.t28 ++ cover.t34 ++ cover.t35 ++ cover.t60 ++ cover.t61 ++ cover.t62) ]
+[ one (cover.t4 ++ cover.t5 ++ cover.t10 ++ cover.t18 ++ cover.t19 ++ cover.t36 ++ cover.t37 ++ cover.t45) ]
+[ one (cover.t11 ++ cover.t29 ++ cover.t30 ++ cover.t46 ++ cover.t47 ++ cover.t53 ++ cover.t54 ++ cover.t63 ++ cover.t64 ++ cover.t65) ]
+[ one (cover.t6 ++ cover.t7 ++ cover.t20 ++ cover.t21 ++ cover.t22 ++ cover.t38 ++ cover.t66 ++ cover.t67 ++ cover.t68) ]
+[ one (cover.t12 ++ cover.t13 ++ cover.t23 ++ cover.t24 ++ cover.t31 ++ cover.t39 ++ cover.t48 ++ cover.t49 ++ cover.t69) ]
+[ one (cover.t8 ++ cover.t14 ++ cover.t15 ++ cover.t25 ++ cover.t32 ++ cover.t40 ++ cover.t55 ++ cover.t56) ]
+[ one (cover.t14 ++ cover.t36 ++ cover.t39 ++ cover.t66 ++ cover.t69) ]
+[ one (cover.t4 ++ cover.t18 ++ cover.t20 ++ cover.t29 ++ cover.t34 ++ cover.t38 ++ cover.t50 ++ cover.t53 ++ cover.t60 ++ cover.t67) ]
+[ one (cover.t0 ++ cover.t8 ++ cover.t10 ++ cover.t15 ++ cover.t33 ++ cover.t41 ++ cover.t42 ++ cover.t48 ++ cover.t54 ++ cover.t63 ++ cover.t64) ]
+[ one (cover.t1 ++ cover.t17 ++ cover.t21 ++ cover.t25 ++ cover.t35 ++ cover.t55 ++ cover.t61 ++ cover.t62) ]
+[ one (cover.t2 ++ cover.t5 ++ cover.t12 ++ cover.t23 ++ cover.t26 ++ cover.t43 ++ cover.t45 ++ cover.t49 ++ cover.t57 ++ cover.t58 ++ cover.t59 ++ cover.t68) ]
+[ one (cover.t37 ++ cover.t40 ++ cover.t52 ++ cover.t56 ++ cover.t65) ]
+[ one (cover.t3 ++ cover.t6 ++ cover.t11 ++ cover.t16 ++ cover.t27 ++ cover.t32 ++ cover.t44 ++ cover.t46) ]
+[ one (cover.t7 ++ cover.t9 ++ cover.t13 ++ cover.t19 ++ cover.t22 ++ cover.t24 ++ cover.t28 ++ cover.t30 ++ cover.t31 ++ cover.t47 ++ cover.t51) ]
+[ one (cover.t19 ++ cover.t34 ++ cover.t45 ++ cover.t47 ++ cover.t53 ++ cover.t55 ++ cover.t56 ++ cover.t59 ++ cover.t61 ++ cover.t65) ]
+[ one (cover.t22 ++ cover.t25 ++ cover.t28 ++ cover.t35 ++ cover.t39 ++ cover.t41 ++ cover.t43 ++ cover.t54) ]
+[ one (cover.t11 ++ cover.t26 ++ cover.t27 ++ cover.t46 ++ cover.t50 ++ cover.t57 ++ cover.t68) ]
+[ one (cover.t2 ++ cover.t6 ++ cover.t9 ++ cover.t12 ++ cover.t13 ++ cover.t15 ++ cover.t38 ++ cover.t40 ++ cover.t42 ++ cover.t44 ++ cover.t48 ++ cover.t49 ++ cover.t51 ++ cover.t52 ++ cover.t67) ]
+[ one (cover.t4 ++ cover.t7 ++ cover.t24 ++ cover.t31 ++ cover.t60 ++ cover.t66) ]
+[ one (cover.t8 ++ cover.t14 ++ cover.t16 ++ cover.t18 ++ cover.t23 ++ cover.t29 ++ cover.t32 ++ cover.t63 ++ cover.t69) ]
+[ one (cover.t0 ++ cover.t5 ++ cover.t10 ++ cover.t30 ++ cover.t33 ++ cover.t36 ++ cover.t37 ++ cover.t58 ++ cover.t62 ++ cover.t64) ]
+[ one (cover.t1 ++ cover.t3 ++ cover.t17 ++ cover.t20 ++ cover.t21) ]
+[ one (cover.t10 ++ cover.t11 ++ cover.t20 ++ cover.t25 ++ cover.t48 ++ cover.t60 ++ cover.t62 ++ cover.t64 ++ cover.t68) ]
+[ one (cover.t5 ++ cover.t23 ++ cover.t24 ++ cover.t40 ++ cover.t46 ++ cover.t49 ++ cover.t57 ++ cover.t58) ]
+[ one (cover.t3 ++ cover.t30 ++ cover.t32 ++ cover.t36 ++ cover.t37 ++ cover.t39 ++ cover.t52 ++ cover.t56 ++ cover.t65 ++ cover.t67 ++ cover.t69) ]
+[ one (cover.t0 ++ cover.t8 ++ cover.t14 ++ cover.t41 ++ cover.t47 ++ cover.t63 ++ cover.t66) ]
+[ one (cover.t1 ++ cover.t6 ++ cover.t19 ++ cover.t21 ++ cover.t22 ++ cover.t27 ++ cover.t61) ]
+[ one (cover.t2 ++ cover.t9 ++ cover.t12 ++ cover.t13 ++ cover.t15 ++ cover.t17 ++ cover.t26 ++ cover.t31 ++ cover.t33 ++ cover.t34 ++ cover.t50 ++ cover.t51 ++ cover.t55) ]
+[ one (cover.t4 ++ cover.t7 ++ cover.t28 ++ cover.t43 ++ cover.t59) ]
+[ one (cover.t16 ++ cover.t18 ++ cover.t29 ++ cover.t35 ++ cover.t38 ++ cover.t42 ++ cover.t44 ++ cover.t45 ++ cover.t53 ++ cover.t54) ]
+[ one (cover.t9 ++ cover.t12 ++ cover.t17 ++ cover.t26 ++ cover.t28 ++ cover.t35 ++ cover.t52 ++ cover.t54 ++ cover.t63) ]
+[ one (cover.t8 ++ cover.t31 ++ cover.t32 ++ cover.t37 ++ cover.t45 ++ cover.t55 ++ cover.t56 ++ cover.t68) ]
+[ one (cover.t1 ++ cover.t7 ++ cover.t14 ++ cover.t29 ++ cover.t38 ++ cover.t40 ++ cover.t47 ++ cover.t53) ]
+[ one (cover.t20 ++ cover.t22 ++ cover.t33 ++ cover.t34 ++ cover.t43 ++ cover.t58 ++ cover.t59 ++ cover.t60 ++ cover.t64) ]
+[ one (cover.t3 ++ cover.t13 ++ cover.t16 ++ cover.t18 ++ cover.t44 ++ cover.t50 ++ cover.t51 ++ cover.t62 ++ cover.t69) ]
+[ one (cover.t4 ++ cover.t10 ++ cover.t11 ++ cover.t19 ++ cover.t24 ++ cover.t25 ++ cover.t30 ++ cover.t36 ++ cover.t39) ]
+[ one (cover.t15 ++ cover.t21 ++ cover.t41 ++ cover.t42 ++ cover.t57 ++ cover.t61 ++ cover.t65 ++ cover.t66 ++ cover.t67) ]
+[ one (cover.t0 ++ cover.t2 ++ cover.t5 ++ cover.t6 ++ cover.t23 ++ cover.t27 ++ cover.t46 ++ cover.t48 ++ cover.t49) ]
+[ one (cover.t13 ++ cover.t15 ++ cover.t18 ++ cover.t22 ++ cover.t27 ++ cover.t29 ++ cover.t31 ++ cover.t32 ++ cover.t37 ++ cover.t38 ++ cover.t40 ++ cover.t46 ++ cover.t67) ]
+[ one (cover.t19 ++ cover.t21 ++ cover.t30 ++ cover.t36 ++ cover.t47 ++ cover.t51 ++ cover.t61 ++ cover.t62 ++ cover.t63 ++ cover.t66) ]
+[ one (cover.t4 ++ cover.t5 ++ cover.t6 ++ cover.t12 ++ cover.t43 ++ cover.t44 ++ cover.t45 ++ cover.t49 ++ cover.t55 ++ cover.t58) ]
+[ one (cover.t3 ++ cover.t7 ++ cover.t11 ++ cover.t16 ++ cover.t23 ++ cover.t24 ++ cover.t39 ++ cover.t57 ++ cover.t65 ++ cover.t68 ++ cover.t69) ]
+[ one (cover.t0 ++ cover.t8 ++ cover.t20 ++ cover.t42 ++ cover.t48 ++ cover.t52 ++ cover.t56) ]
+[ one (cover.t28 ++ cover.t53 ++ cover.t54 ++ cover.t59 ++ cover.t64) ]
+[ one (cover.t1 ++ cover.t2 ++ cover.t9 ++ cover.t14 ++ cover.t17 ++ cover.t25 ++ cover.t35 ++ cover.t60) ]
+[ one (cover.t10 ++ cover.t26 ++ cover.t33 ++ cover.t34 ++ cover.t41 ++ cover.t50) ]
+[ one (cover.t21 ++ cover.t23 ++ cover.t24 ++ cover.t30 ++ cover.t49) ]
+[ one (cover.t6 ++ cover.t7 ++ cover.t16 ++ cover.t33 ++ cover.t42 ++ cover.t44 ++ cover.t48 ++ cover.t64 ++ cover.t65 ++ cover.t69) ]
+[ one (cover.t2 ++ cover.t13 ++ cover.t31 ++ cover.t51 ++ cover.t59 ++ cover.t66) ]
+[ one (cover.t46 ++ cover.t50 ++ cover.t53 ++ cover.t54 ++ cover.t56) ]
+[ one (cover.t9 ++ cover.t10 ++ cover.t14 ++ cover.t15 ++ cover.t17 ++ cover.t25 ++ cover.t28 ++ cover.t32 ++ cover.t41 ++ cover.t55 ++ cover.t67) ]
+[ one (cover.t0 ++ cover.t1 ++ cover.t3 ++ cover.t5 ++ cover.t27 ++ cover.t35 ++ cover.t57 ++ cover.t58 ++ cover.t60 ++ cover.t61 ++ cover.t62) ]
+[ one (cover.t8 ++ cover.t18 ++ cover.t19 ++ cover.t20 ++ cover.t22 ++ cover.t26 ++ cover.t29 ++ cover.t34 ++ cover.t38 ++ cover.t40 ++ cover.t45 ++ cover.t47 ++ cover.t63 ++ cover.t68) ]
+[ one (cover.t4 ++ cover.t11 ++ cover.t12 ++ cover.t36 ++ cover.t37 ++ cover.t39 ++ cover.t43 ++ cover.t52) ]

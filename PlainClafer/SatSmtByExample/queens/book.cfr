@@ -1,0 +1,26 @@
+//# OPTIONS --minint=-16 --maxint=16
+// SSBE 8.4: one queen per fixed row; retain rotations and reflections.
+abstract Queen
+    row -> integer
+    column -> integer
+        [ this >= 0 && this <= 7 ]
+q0 : Queen
+    [ row = 0 ]
+q1 : Queen
+    [ row = 1 ]
+q2 : Queen
+    [ row = 2 ]
+q3 : Queen
+    [ row = 3 ]
+q4 : Queen
+    [ row = 4 ]
+q5 : Queen
+    [ row = 5 ]
+q6 : Queen
+    [ row = 6 ]
+q7 : Queen
+    [ row = 7 ]
+
+[ all disj a; b : Queen | a.column != b.column ]
+[ all disj a; b : Queen | a.row + a.column != b.row + b.column ]
+[ all disj a; b : Queen | a.row - a.column != b.row - b.column ]

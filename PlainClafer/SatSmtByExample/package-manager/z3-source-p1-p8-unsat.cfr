@@ -1,0 +1,2 @@
+//# OPTIONS --import=z3-source-base.cfr
+[ Install.programA = 1 && Install.programB = 8 ]

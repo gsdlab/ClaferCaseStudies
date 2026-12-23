@@ -1,0 +1,202 @@
+//# OPTIONS --import=candidates.cfr
+// SSBE 14.3.fanout (Knuth TAOCP 7.2.2.2): observe every detectable single stuck-at
+// fault across all 50 wires (primary inputs, gate outputs, sub-stems, and fanout branches).
+// Note: branch fault (s->q stuck at 1) is logically undetectable (see fanout-sq1-undetectable.cfr).
+// x1 stuck at 0
+[ t5 || t7 || t9 || t11 || t13 || t15 || t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// x1 stuck at 1
+[ t4 || t6 || t8 || t10 || t12 || t14 || t16 || t18 || t20 || t22 || t24 || t26 || t28 || t30 ]
+// x2 stuck at 0
+[ t6 || t7 || t10 || t11 || t14 || t15 || t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// x2 stuck at 1
+[ t4 || t5 || t8 || t9 || t12 || t13 || t16 || t17 || t20 || t21 || t24 || t25 || t28 || t29 ]
+// y1 stuck at 0
+[ t5 || t6 || t7 || t13 || t14 || t15 || t21 || t22 || t23 || t29 || t30 || t31 ]
+// y1 stuck at 1
+[ t1 || t2 || t3 || t9 || t10 || t11 || t17 || t18 || t19 || t25 || t26 || t27 ]
+// y2 stuck at 0
+[ t9 || t10 || t11 || t13 || t14 || t15 || t25 || t26 || t27 || t29 || t30 || t31 ]
+// y2 stuck at 1
+[ t1 || t2 || t3 || t5 || t6 || t7 || t17 || t18 || t19 || t21 || t22 || t23 ]
+// y3 stuck at 0
+[ t17 || t18 || t19 || t21 || t22 || t23 || t25 || t26 || t27 || t29 || t30 || t31 ]
+// y3 stuck at 1
+[ t1 || t2 || t3 || t5 || t6 || t7 || t9 || t10 || t11 || t13 || t14 || t15 ]
+// z1 stuck at 0
+[ t5 || t7 || t13 || t15 || t21 || t23 || t29 || t31 ]
+// z1 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t6 || t8 || t9 || t10 || t11 || t12 || t14 || t16 || t17 || t18 || t19 || t20 || t22 || t24 || t25 || t26 || t27 || t28 || t30 ]
+// z2 stuck at 0
+[ t6 || t7 || t9 || t11 || t13 || t14 || t22 || t23 || t25 || t27 || t29 || t30 ]
+// z2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t8 || t10 || t12 || t15 || t16 || t17 || t18 || t19 || t20 || t21 || t24 || t26 || t28 || t31 ]
+// z3 stuck at 0
+[ t10 || t11 || t14 || t17 || t19 || t21 || t23 || t25 || t26 || t29 || t30 || t31 ]
+// z3 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t12 || t13 || t15 || t16 || t18 || t20 || t22 || t24 || t27 || t28 ]
+// z4 stuck at 0
+[ t15 || t18 || t19 || t22 || t23 || t26 || t30 ]
+// z4 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t20 || t21 || t24 || t25 || t27 || t28 || t29 || t31 ]
+// z5 stuck at 0
+[ t27 || t31 ]
+// z5 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t15 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t28 || t29 || t30 ]
+// a2 stuck at 0
+[ t9 || t11 || t13 || t15 || t25 || t27 || t29 || t31 ]
+// a2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t10 || t12 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t26 || t28 || t30 ]
+// a3 stuck at 0
+[ t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// a3 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t15 || t16 || t18 || t20 || t22 || t24 || t26 || t28 || t30 ]
+// b1 stuck at 0
+[ t6 || t7 || t14 || t15 || t22 || t23 || t30 || t31 ]
+// b1 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t8 || t9 || t10 || t11 || t12 || t13 || t16 || t17 || t18 || t19 || t20 || t21 || t24 || t25 || t26 || t27 || t28 || t29 ]
+// b2 stuck at 0
+[ t10 || t11 || t14 || t15 || t26 || t27 || t30 || t31 ]
+// b2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t12 || t13 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t28 || t29 ]
+// b3 stuck at 0
+[ t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// b3 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t15 || t16 || t17 || t20 || t21 || t24 || t25 || t28 || t29 ]
+// c1 stuck at 0
+[ t15 || t31 ]
+// c1 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t27 || t28 || t29 || t30 ]
+// c2 stuck at 0
+[ t15 || t27 || t31 ]
+// c2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t28 || t29 || t30 ]
+// p stuck at 0
+[ t27 || t31 ]
+// p stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t28 || t29 || t30 ]
+// q stuck at 0
+[ t15 ]
+// q stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t28 || t29 || t30 ]
+// s stuck at 0
+[ t10 || t11 || t14 || t15 || t17 || t19 || t21 || t23 || t25 || t26 || t29 || t30 ]
+// s stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t12 || t13 || t16 || t18 || t20 || t22 || t24 || t27 || t28 || t31 ]
+// x1_23 stuck at 0
+[ t9 || t11 || t13 || t15 || t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// x1_23 stuck at 1
+[ t8 || t10 || t12 || t14 || t16 || t18 || t20 || t22 || t24 || t26 || t28 || t30 ]
+// x2_23 stuck at 0
+[ t10 || t11 || t14 || t15 || t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// x2_23 stuck at 1
+[ t8 || t9 || t12 || t13 || t16 || t17 || t20 || t21 || t24 || t25 || t28 || t29 ]
+// x1->z1 stuck at 0
+[ t5 || t7 || t13 || t15 || t21 || t23 || t29 || t31 ]
+// x1->z1 stuck at 1
+[ t4 || t6 || t12 || t14 || t20 || t22 || t28 || t30 ]
+// x1->a2 stuck at 0
+[ t9 || t11 || t13 || t15 || t25 || t27 || t29 || t31 ]
+// x1->a2 stuck at 1
+[ t8 || t10 || t12 || t14 || t24 || t26 || t28 || t30 ]
+// x1->a3 stuck at 0
+[ t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// x1->a3 stuck at 1
+[ t16 || t18 || t20 || t22 || t24 || t26 || t28 || t30 ]
+// x2->b1 stuck at 0
+[ t6 || t7 || t14 || t15 || t22 || t23 || t30 || t31 ]
+// x2->b1 stuck at 1
+[ t4 || t5 || t12 || t13 || t20 || t21 || t28 || t29 ]
+// x2->b2 stuck at 0
+[ t10 || t11 || t14 || t15 || t26 || t27 || t30 || t31 ]
+// x2->b2 stuck at 1
+[ t8 || t9 || t12 || t13 || t24 || t25 || t28 || t29 ]
+// x2->b3 stuck at 0
+[ t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// x2->b3 stuck at 1
+[ t16 || t17 || t20 || t21 || t24 || t25 || t28 || t29 ]
+// y1->z1 stuck at 0
+[ t5 || t7 || t13 || t15 || t21 || t23 || t29 || t31 ]
+// y1->z1 stuck at 1
+[ t1 || t3 || t9 || t11 || t17 || t19 || t25 || t27 ]
+// y1->b1 stuck at 0
+[ t6 || t7 || t14 || t15 || t22 || t23 || t30 || t31 ]
+// y1->b1 stuck at 1
+[ t2 || t3 || t10 || t11 || t18 || t19 || t26 || t27 ]
+// y2->a2 stuck at 0
+[ t9 || t11 || t13 || t15 || t25 || t27 || t29 || t31 ]
+// y2->a2 stuck at 1
+[ t1 || t3 || t5 || t7 || t17 || t19 || t21 || t23 ]
+// y2->b2 stuck at 0
+[ t10 || t11 || t14 || t15 || t26 || t27 || t30 || t31 ]
+// y2->b2 stuck at 1
+[ t2 || t3 || t6 || t7 || t18 || t19 || t22 || t23 ]
+// y3->a3 stuck at 0
+[ t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// y3->a3 stuck at 1
+[ t1 || t3 || t5 || t7 || t9 || t11 || t13 || t15 ]
+// y3->b3 stuck at 0
+[ t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// y3->b3 stuck at 1
+[ t2 || t3 || t6 || t7 || t10 || t11 || t14 || t15 ]
+// a2->c1 stuck at 0
+[ t15 || t31 ]
+// a2->c1 stuck at 1
+[ t6 || t7 || t14 || t22 || t23 || t30 ]
+// a2->z2 stuck at 0
+[ t9 || t11 || t13 || t15 || t25 || t27 || t29 || t31 ]
+// a2->z2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t10 || t12 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t26 || t28 || t30 ]
+// b1->c1 stuck at 0
+[ t15 || t31 ]
+// b1->c1 stuck at 1
+[ t9 || t11 || t13 || t25 || t27 || t29 ]
+// b1->z2 stuck at 0
+[ t6 || t7 || t14 || t15 || t22 || t23 || t30 || t31 ]
+// b1->z2 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t8 || t9 || t10 || t11 || t12 || t13 || t16 || t17 || t18 || t19 || t20 || t21 || t24 || t25 || t26 || t27 || t28 || t29 ]
+// a3->p stuck at 0
+[ t27 || t31 ]
+// a3->p stuck at 1
+[ t10 || t11 || t14 || t26 || t30 ]
+// a3->s stuck at 0
+[ t17 || t19 || t21 || t23 || t25 || t27 || t29 || t31 ]
+// a3->s stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t15 || t16 || t18 || t20 || t22 || t24 || t26 || t28 || t30 ]
+// b2->p stuck at 0
+[ t27 || t31 ]
+// b2->p stuck at 1
+[ t17 || t19 || t21 || t23 || t25 || t29 ]
+// b2->s stuck at 0
+[ t10 || t11 || t14 || t15 || t26 || t27 || t30 || t31 ]
+// b2->s stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t12 || t13 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t28 || t29 ]
+// s->q stuck at 0
+[ t15 ]
+// s->z3 stuck at 0
+[ t10 || t11 || t14 || t15 || t17 || t19 || t21 || t23 || t25 || t26 || t29 || t30 ]
+// s->z3 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t12 || t13 || t16 || t18 || t20 || t22 || t24 || t27 || t28 || t31 ]
+// c1->q stuck at 0
+[ t15 ]
+// c1->q stuck at 1
+[ t10 || t11 || t14 || t17 || t19 || t21 || t23 || t25 || t26 || t29 || t30 ]
+// c1->z3 stuck at 0
+[ t15 || t31 ]
+// c1->z3 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t27 || t28 || t29 || t30 ]
+// b3->z5 stuck at 0
+[ t27 || t31 ]
+// b3->z5 stuck at 1
+[ t15 ]
+// b3->z4 stuck at 0
+[ t18 || t19 || t22 || t23 || t26 || t27 || t30 || t31 ]
+// b3->z4 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t15 || t16 || t17 || t20 || t21 || t24 || t25 || t28 || t29 ]
+// c2->z5 stuck at 0
+[ t27 || t31 ]
+// c2->z5 stuck at 1
+[ t18 || t19 || t22 || t23 || t26 || t30 ]
+// c2->z4 stuck at 0
+[ t15 || t27 || t31 ]
+// c2->z4 stuck at 1
+[ t0 || t1 || t2 || t3 || t4 || t5 || t6 || t7 || t8 || t9 || t10 || t11 || t12 || t13 || t14 || t16 || t17 || t18 || t19 || t20 || t21 || t22 || t23 || t24 || t25 || t26 || t28 || t29 || t30 ]

@@ -1,0 +1,52 @@
+//# OPTIONS --minint=0 --maxint=128
+// SSBE 14.8: room score counts common interests for each pair of roommates.
+enum Interest = i0 | i1 | i2 | i3 | i4 | i5 | i6 | i7
+abstract Student
+  rank -> integer
+  likes -> Interest 0..2
+s0 : Student
+  [ rank = 0 ]
+s1 : Student
+  [ rank = 1 ]
+s2 : Student
+  [ rank = 2 ]
+s3 : Student
+  [ rank = 3 ]
+s4 : Student
+  [ rank = 4 ]
+s5 : Student
+  [ rank = 5 ]
+s6 : Student
+  [ rank = 6 ]
+s7 : Student
+  [ rank = 7 ]
+s8 : Student
+  [ rank = 8 ]
+s9 : Student
+  [ rank = 9 ]
+s10 : Student
+  [ rank = 10 ]
+s11 : Student
+  [ rank = 11 ]
+s12 : Student
+  [ rank = 12 ]
+s13 : Student
+  [ rank = 13 ]
+s14 : Student
+  [ rank = 14 ]
+s15 : Student ?
+  [ rank = 15 ]
+abstract Room
+  first -> Student
+  second -> Student
+  third -> Student
+  [ first.rank < second.rank && second.rank < third.rank ]
+  score -> integer = #(first.likes.dref ** second.likes.dref) + #(first.likes.dref ** third.likes.dref) + #(second.likes.dref ** third.likes.dref)
+r0 : Room
+r1 : Room
+r2 : Room
+r3 : Room
+r4 : Room
+[ r0.first.rank < r1.first.rank && r1.first.rank < r2.first.rank && r2.first.rank < r3.first.rank && r3.first.rank < r4.first.rank ]
+[ #(Room.first.dref ++ Room.second.dref ++ Room.third.dref) = 15 ]
+totalScore -> integer = sum Room.score

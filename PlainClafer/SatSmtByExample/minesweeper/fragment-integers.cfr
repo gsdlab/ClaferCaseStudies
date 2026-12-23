@@ -1,0 +1,19 @@
+//# OPTIONS --minint=0 --maxint=8
+// Hidden cells remain free; there is no supplied total mine count.
+abstract Cell -> integer
+  [ this >= 0 && this <= 1 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+r0 : Row
+r1 : Row
+r2 : Row
+[ r1.c1 = 0 ]
+[ r0.c0 + r0.c1 + r0.c2 + r1.c0 + r1.c2 + r2.c0 + r2.c1 + r2.c2 = 3 ]
+[ r1.c2 = 0 ]
+[ r0.c1 + r0.c2 + r1.c1 + r2.c1 + r2.c2 = 0 ]
+[ r2.c1 = 0 ]
+[ r1.c0 + r1.c1 + r1.c2 + r2.c0 + r2.c2 = 1 ]
+[ r2.c2 = 0 ]
+[ r1.c1 + r1.c2 + r2.c1 = 0 ]

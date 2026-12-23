@@ -1,0 +1,2 @@
+//# OPTIONS --import=signed-int.cfr
+[ circle >= 0 && square >= 0 && triangle >= 0 ]

@@ -1,0 +1,4 @@
+//# OPTIONS --import=conversion.cfr
+// Synthesize a 7-byte input using a non-decimal exponent marker (S/s/F/f/D/d/L/l)
+// with a decimal point that evaluates to exact 42 and returns 42 from main().
+[ eval.usedNonStdExpMark && some eval.dot && eval.resultVal = 42 && eval.intReturn = 42 ]

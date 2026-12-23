@@ -1,0 +1,1708 @@
+//# OPTIONS --minint=0 --maxint=10
+// Choose exactly one transversal for each eventual mate symbol.
+// Child presence selects a candidate; no Boolean enum is needed.
+10..10 cover
+  // Columns, in row order: 0 2 1 3 4 9 6 5 7 8
+  t0
+  // Columns, in row order: 0 2 5 7 4 6 8 3 9 1
+  t1
+  // Columns, in row order: 0 2 6 1 9 3 8 4 5 7
+  t2
+  // Columns, in row order: 0 2 6 4 1 5 8 9 7 3
+  t3
+  // Columns, in row order: 0 2 6 4 3 9 8 7 1 5
+  t4
+  // Columns, in row order: 0 2 6 4 9 5 8 7 1 3
+  t5
+  // Columns, in row order: 0 2 6 7 9 1 5 3 4 8
+  t6
+  // Columns, in row order: 0 2 7 3 4 9 6 1 5 8
+  t7
+  // Columns, in row order: 0 2 8 6 1 4 7 5 9 3
+  t8
+  // Columns, in row order: 0 2 8 6 3 9 7 5 4 1
+  t9
+  // Columns, in row order: 0 2 8 7 1 4 5 3 9 6
+  t10
+  // Columns, in row order: 0 3 1 2 8 7 5 4 9 6
+  t11
+  // Columns, in row order: 0 3 1 6 2 5 9 7 8 4
+  t12
+  // Columns, in row order: 0 3 1 9 5 4 6 2 8 7
+  t13
+  // Columns, in row order: 0 3 6 9 5 8 1 2 4 7
+  t14
+  // Columns, in row order: 0 3 7 1 5 4 6 9 8 2
+  t15
+  // Columns, in row order: 0 3 7 1 8 9 5 6 4 2
+  t16
+  // Columns, in row order: 0 3 7 4 1 9 5 6 2 8
+  t17
+  // Columns, in row order: 0 3 7 8 4 9 6 2 5 1
+  t18
+  // Columns, in row order: 0 3 9 2 6 4 7 5 1 8
+  t19
+  // Columns, in row order: 0 3 9 2 8 5 7 4 1 6
+  t20
+  // Columns, in row order: 0 3 9 4 6 1 5 7 2 8
+  t21
+  // Columns, in row order: 0 3 9 6 2 4 1 7 5 8
+  t22
+  // Columns, in row order: 0 4 1 7 9 3 5 6 2 8
+  t23
+  // Columns, in row order: 0 4 2 3 5 8 6 1 9 7
+  t24
+  // Columns, in row order: 0 4 3 1 5 6 9 7 8 2
+  t25
+  // Columns, in row order: 0 4 3 2 6 7 9 1 5 8
+  t26
+  // Columns, in row order: 0 4 3 2 9 5 7 6 8 1
+  t27
+  // Columns, in row order: 0 4 5 6 3 7 9 1 8 2
+  t28
+  // Columns, in row order: 0 4 5 6 9 7 1 3 2 8
+  t29
+  // Columns, in row order: 0 4 6 8 9 3 1 2 5 7
+  t30
+  // Columns, in row order: 0 4 8 1 5 9 6 3 2 7
+  t31
+  // Columns, in row order: 0 4 8 2 6 5 7 9 3 1
+  t32
+  // Columns, in row order: 0 4 8 2 6 7 5 3 9 1
+  t33
+  // Columns, in row order: 0 4 8 6 1 7 9 2 5 3
+  t34
+  // Columns, in row order: 0 4 9 6 3 8 1 7 2 5
+  t35
+  // Columns, in row order: 0 4 9 7 1 6 5 3 2 8
+  t36
+  // Columns, in row order: 0 5 1 6 9 7 8 2 4 3
+  t37
+  // Columns, in row order: 0 5 2 8 4 3 7 1 9 6
+  t38
+  // Columns, in row order: 0 5 3 7 2 8 6 1 9 4
+  t39
+  // Columns, in row order: 0 5 3 9 1 6 7 2 8 4
+  t40
+  // Columns, in row order: 0 5 7 2 9 8 4 6 1 3
+  t41
+  // Columns, in row order: 0 5 7 8 3 6 1 9 4 2
+  t42
+  // Columns, in row order: 0 5 8 2 4 1 7 6 9 3
+  t43
+  // Columns, in row order: 0 5 8 2 4 7 1 3 9 6
+  t44
+  // Columns, in row order: 0 5 8 4 2 3 1 6 9 7
+  t45
+  // Columns, in row order: 0 5 8 9 3 7 6 4 1 2
+  t46
+  // Columns, in row order: 0 5 8 9 6 3 7 2 1 4
+  t47
+  // Columns, in row order: 0 6 2 3 1 5 8 9 7 4
+  t48
+  // Columns, in row order: 0 6 2 3 9 5 8 7 1 4
+  t49
+  // Columns, in row order: 0 6 3 2 5 1 9 4 7 8
+  t50
+  // Columns, in row order: 0 6 3 2 9 7 4 5 8 1
+  t51
+  // Columns, in row order: 0 6 3 8 2 4 1 7 9 5
+  t52
+  // Columns, in row order: 0 6 3 9 8 7 1 2 4 5
+  t53
+  // Columns, in row order: 0 6 5 8 4 1 9 2 7 3
+  t54
+  // Columns, in row order: 0 6 7 3 1 5 2 9 8 4
+  t55
+  // Columns, in row order: 0 7 1 2 6 4 8 9 3 5
+  t56
+  // Columns, in row order: 0 7 1 8 9 3 5 4 2 6
+  t57
+  // Columns, in row order: 0 7 2 3 1 6 8 9 5 4
+  t58
+  // Columns, in row order: 0 7 2 3 9 8 6 5 1 4
+  t59
+  // Columns, in row order: 0 7 2 4 8 1 6 9 3 5
+  t60
+  // Columns, in row order: 0 7 2 8 4 3 9 1 5 6
+  t61
+  // Columns, in row order: 0 7 3 4 1 9 8 6 2 5
+  t62
+  // Columns, in row order: 0 7 3 9 5 4 6 1 8 2
+  t63
+  // Columns, in row order: 0 7 6 2 9 1 5 3 8 4
+  t64
+  // Columns, in row order: 0 7 8 2 4 1 9 6 5 3
+  t65
+  // Columns, in row order: 0 7 8 4 5 1 6 9 2 3
+  t66
+  // Columns, in row order: 0 7 8 4 5 3 1 9 2 6
+  t67
+  // Columns, in row order: 0 7 9 2 6 4 8 3 1 5
+  t68
+  // Columns, in row order: 0 7 9 3 2 8 6 4 1 5
+  t69
+  // Columns, in row order: 0 8 1 3 2 7 6 4 9 5
+  t70
+  // Columns, in row order: 0 8 1 9 3 7 6 4 2 5
+  t71
+  // Columns, in row order: 0 8 1 9 5 4 6 2 7 3
+  t72
+  // Columns, in row order: 0 8 1 9 5 6 4 7 2 3
+  t73
+  // Columns, in row order: 0 8 2 3 1 6 7 5 9 4
+  t74
+  // Columns, in row order: 0 8 5 9 3 4 1 6 7 2
+  t75
+  // Columns, in row order: 0 8 6 4 1 7 2 5 9 3
+  t76
+  // Columns, in row order: 0 8 6 4 5 1 2 7 9 3
+  t77
+  // Columns, in row order: 0 8 7 3 9 5 1 6 4 2
+  t78
+  // Columns, in row order: 0 8 9 3 6 1 7 2 4 5
+  t79
+  // Columns, in row order: 0 9 1 6 3 7 8 4 2 5
+  t80
+  // Columns, in row order: 0 9 1 6 5 4 8 2 7 3
+  t81
+  // Columns, in row order: 0 9 3 1 2 4 7 6 8 5
+  t82
+  // Columns, in row order: 0 9 3 1 8 7 2 4 5 6
+  t83
+  // Columns, in row order: 0 9 3 7 5 8 4 1 2 6
+  t84
+  // Columns, in row order: 0 9 6 7 3 8 2 5 1 4
+  t85
+  // Columns, in row order: 0 9 6 7 4 5 8 1 3 2
+  t86
+  // Columns, in row order: 0 9 6 8 3 1 2 4 5 7
+  t87
+  // Columns, in row order: 0 9 6 8 3 1 5 4 7 2
+  t88
+  // Columns, in row order: 0 9 7 1 8 6 5 4 3 2
+  t89
+  // Columns, in row order: 0 9 7 4 8 5 2 6 1 3
+  t90
+  // Columns, in row order: 0 9 7 6 5 8 4 1 2 3
+  t91
+  // Columns, in row order: 0 9 8 3 4 7 1 2 5 6
+  t92
+  // Columns, in row order: 0 9 8 3 6 7 4 5 1 2
+  t93
+  // Columns, in row order: 0 9 8 6 2 5 7 4 3 1
+  t94
+  // Columns, in row order: 1 0 3 2 9 4 7 5 6 8
+  t95
+  // Columns, in row order: 1 0 3 5 9 8 4 7 2 6
+  t96
+  // Columns, in row order: 1 0 4 6 9 3 7 5 2 8
+  t97
+  // Columns, in row order: 1 0 6 2 4 5 8 3 7 9
+  t98
+  // Columns, in row order: 1 0 7 2 9 4 5 3 6 8
+  t99
+  // Columns, in row order: 1 0 7 6 8 5 2 3 4 9
+  t100
+  // Columns, in row order: 1 0 8 2 7 4 5 3 9 6
+  t101
+  // Columns, in row order: 1 0 8 5 2 4 6 3 9 7
+  t102
+  // Columns, in row order: 1 0 8 9 3 4 5 7 6 2
+  t103
+  // Columns, in row order: 1 3 0 7 4 8 6 5 2 9
+  t104
+  // Columns, in row order: 1 3 0 9 8 2 6 4 5 7
+  t105
+  // Columns, in row order: 1 3 2 9 0 4 5 7 6 8
+  t106
+  // Columns, in row order: 1 3 4 7 8 0 6 5 9 2
+  t107
+  // Columns, in row order: 1 3 4 7 8 5 6 9 0 2
+  t108
+  // Columns, in row order: 1 3 5 4 6 2 8 0 9 7
+  t109
+  // Columns, in row order: 1 3 5 4 7 0 9 2 8 6
+  t110
+  // Columns, in row order: 1 3 6 5 0 9 8 2 4 7
+  t111
+  // Columns, in row order: 1 3 7 4 8 9 5 2 6 0
+  t112
+  // Columns, in row order: 1 3 7 5 6 8 4 9 2 0
+  t113
+  // Columns, in row order: 1 3 7 5 8 0 6 4 9 2
+  t114
+  // Columns, in row order: 1 4 3 0 6 2 9 7 5 8
+  t115
+  // Columns, in row order: 1 4 3 5 6 8 9 2 7 0
+  t116
+  // Columns, in row order: 1 4 3 7 9 2 6 0 5 8
+  t117
+  // Columns, in row order: 1 4 5 6 7 8 2 0 9 3
+  t118
+  // Columns, in row order: 1 4 5 7 0 6 3 9 2 8
+  t119
+  // Columns, in row order: 1 5 0 4 7 3 2 9 8 6
+  t120
+  // Columns, in row order: 1 5 0 9 4 6 3 7 8 2
+  t121
+  // Columns, in row order: 1 5 0 9 4 8 2 7 6 3
+  t122
+  // Columns, in row order: 1 5 2 0 4 3 7 8 9 6
+  t123
+  // Columns, in row order: 1 5 2 0 4 8 3 7 9 6
+  t124
+  // Columns, in row order: 1 5 3 2 0 9 4 8 7 6
+  t125
+  // Columns, in row order: 1 5 3 7 0 6 8 2 4 9
+  t126
+  // Columns, in row order: 1 5 3 9 0 2 6 4 7 8
+  t127
+  // Columns, in row order: 1 5 7 6 9 2 4 3 8 0
+  t128
+  // Columns, in row order: 1 6 0 2 9 4 3 5 8 7
+  t129
+  // Columns, in row order: 1 6 0 5 9 3 8 4 2 7
+  t130
+  // Columns, in row order: 1 6 2 5 3 4 8 9 7 0
+  t131
+  // Columns, in row order: 1 6 2 9 3 4 5 8 7 0
+  t132
+  // Columns, in row order: 1 6 7 2 8 0 3 4 9 5
+  t133
+  // Columns, in row order: 1 6 7 5 3 4 2 9 8 0
+  t134
+  // Columns, in row order: 1 7 2 0 4 3 9 8 5 6
+  t135
+  // Columns, in row order: 1 7 3 4 8 9 2 5 6 0
+  t136
+  // Columns, in row order: 1 7 3 9 6 4 2 8 5 0
+  t137
+  // Columns, in row order: 1 7 4 3 9 0 6 5 8 2
+  t138
+  // Columns, in row order: 1 7 5 0 4 2 9 3 8 6
+  t139
+  // Columns, in row order: 1 7 5 3 9 0 8 4 6 2
+  t140
+  // Columns, in row order: 1 7 5 9 4 6 3 0 8 2
+  t141
+  // Columns, in row order: 1 7 5 9 4 8 2 0 6 3
+  t142
+  // Columns, in row order: 1 7 8 2 4 9 3 0 5 6
+  t143
+  // Columns, in row order: 1 7 8 2 6 4 5 3 0 9
+  t144
+  // Columns, in row order: 1 7 8 3 2 0 6 4 5 9
+  t145
+  // Columns, in row order: 1 7 8 6 0 2 9 5 4 3
+  t146
+  // Columns, in row order: 1 7 8 9 4 2 6 0 5 3
+  t147
+  // Columns, in row order: 1 8 0 2 9 4 7 5 6 3
+  t148
+  // Columns, in row order: 1 8 0 5 9 3 7 4 2 6
+  t149
+  // Columns, in row order: 1 8 2 0 7 5 9 3 4 6
+  t150
+  // Columns, in row order: 1 8 5 0 7 9 4 3 2 6
+  t151
+  // Columns, in row order: 1 8 5 4 7 6 9 2 0 3
+  t152
+  // Columns, in row order: 1 8 6 2 7 9 4 3 0 5
+  t153
+  // Columns, in row order: 1 8 6 5 2 9 4 3 7 0
+  t154
+  // Columns, in row order: 1 8 7 3 0 2 6 4 9 5
+  t155
+  // Columns, in row order: 1 8 7 5 0 6 9 2 4 3
+  t156
+  // Columns, in row order: 1 8 7 5 6 4 2 3 9 0
+  t157
+  // Columns, in row order: 1 9 2 5 8 0 4 3 7 6
+  t158
+  // Columns, in row order: 1 9 2 5 8 6 4 3 0 7
+  t159
+  // Columns, in row order: 1 9 2 6 0 4 3 5 7 8
+  t160
+  // Columns, in row order: 1 9 2 6 3 4 7 8 0 5
+  t161
+  // Columns, in row order: 1 9 3 4 7 5 2 0 8 6
+  t162
+  // Columns, in row order: 1 9 3 7 0 4 2 5 6 8
+  t163
+  // Columns, in row order: 1 9 3 7 0 4 8 2 6 5
+  t164
+  // Columns, in row order: 1 9 3 7 2 8 4 0 6 5
+  t165
+  // Columns, in row order: 1 9 4 0 6 5 8 3 2 7
+  t166
+  // Columns, in row order: 1 9 6 0 3 2 8 4 5 7
+  t167
+  // Columns, in row order: 1 9 6 5 3 0 8 4 7 2
+  t168
+  // Columns, in row order: 1 9 6 5 3 8 2 4 0 7
+  t169
+  // Columns, in row order: 1 9 6 7 4 8 3 2 0 5
+  t170
+  // Columns, in row order: 1 9 7 6 0 4 3 2 8 5
+  t171
+  // Columns, in row order: 1 9 8 5 3 0 7 4 2 6
+  t172
+  // Columns, in row order: 2 0 1 3 9 5 8 7 6 4
+  t173
+  // Columns, in row order: 2 0 1 8 3 4 6 5 7 9
+  t174
+  // Columns, in row order: 2 0 4 8 1 5 9 3 7 6
+  t175
+  // Columns, in row order: 2 0 5 1 9 4 7 8 3 6
+  t176
+  // Columns, in row order: 2 0 5 4 8 7 3 1 9 6
+  t177
+  // Columns, in row order: 2 0 7 4 5 3 9 1 6 8
+  t178
+  // Columns, in row order: 2 0 7 4 8 5 6 1 3 9
+  t179
+  // Columns, in row order: 2 0 7 4 9 5 6 8 3 1
+  t180
+  // Columns, in row order: 2 0 7 8 3 4 6 1 5 9
+  t181
+  // Columns, in row order: 2 0 8 9 7 3 4 6 5 1
+  t182
+  // Columns, in row order: 2 1 5 7 9 8 4 0 3 6
+  t183
+  // Columns, in row order: 2 1 5 9 3 6 7 0 8 4
+  t184
+  // Columns, in row order: 2 1 5 9 6 4 0 3 7 8
+  t185
+  // Columns, in row order: 2 1 6 0 3 9 8 7 5 4
+  t186
+  // Columns, in row order: 2 1 6 7 9 8 4 5 3 0
+  t187
+  // Columns, in row order: 2 1 7 8 3 6 9 4 5 0
+  t188
+  // Columns, in row order: 2 1 9 3 6 8 4 5 7 0
+  t189
+  // Columns, in row order: 2 1 9 3 6 8 4 7 0 5
+  t190
+  // Columns, in row order: 2 3 0 4 5 9 8 7 6 1
+  t191
+  // Columns, in row order: 2 3 0 7 1 4 8 6 5 9
+  t192
+  // Columns, in row order: 2 3 0 7 1 8 9 5 6 4
+  t193
+  // Columns, in row order: 2 3 1 9 7 5 6 0 8 4
+  t194
+  // Columns, in row order: 2 3 4 1 8 9 0 7 5 6
+  t195
+  // Columns, in row order: 2 3 6 8 1 5 7 4 0 9
+  t196
+  // Columns, in row order: 2 3 7 1 5 8 9 4 6 0
+  t197
+  // Columns, in row order: 2 3 9 5 6 1 7 0 4 8
+  t198
+  // Columns, in row order: 2 3 9 5 6 8 4 7 0 1
+  t199
+  // Columns, in row order: 2 4 0 5 1 8 9 6 7 3
+  t200
+  // Columns, in row order: 2 4 0 5 9 3 7 6 8 1
+  t201
+  // Columns, in row order: 2 4 0 5 9 7 6 3 8 1
+  t202
+  // Columns, in row order: 2 4 1 5 8 6 0 7 9 3
+  t203
+  // Columns, in row order: 2 4 6 5 1 9 0 3 7 8
+  t204
+  // Columns, in row order: 2 4 6 7 5 8 3 1 9 0
+  t205
+  // Columns, in row order: 2 4 9 0 7 5 6 3 8 1
+  t206
+  // Columns, in row order: 2 4 9 7 1 6 3 0 5 8
+  t207
+  // Columns, in row order: 2 5 1 0 3 9 8 7 6 4
+  t208
+  // Columns, in row order: 2 5 4 9 0 3 1 6 7 8
+  t209
+  // Columns, in row order: 2 5 4 9 0 6 1 7 3 8
+  t210
+  // Columns, in row order: 2 5 4 9 3 8 1 6 7 0
+  t211
+  // Columns, in row order: 2 5 7 0 3 8 1 6 4 9
+  t212
+  // Columns, in row order: 2 5 7 4 1 6 0 8 9 3
+  t213
+  // Columns, in row order: 2 5 8 1 7 9 0 3 4 6
+  t214
+  // Columns, in row order: 2 5 8 1 7 9 6 3 0 4
+  t215
+  // Columns, in row order: 2 6 4 3 1 9 0 5 7 8
+  t216
+  // Columns, in row order: 2 6 4 7 5 3 9 1 0 8
+  t217
+  // Columns, in row order: 2 6 4 9 5 3 1 0 7 8
+  t218
+  // Columns, in row order: 2 6 5 0 7 1 9 4 3 8
+  t219
+  // Columns, in row order: 2 6 7 5 8 9 4 1 3 0
+  t220
+  // Columns, in row order: 2 6 9 0 7 3 4 5 8 1
+  t221
+  // Columns, in row order: 2 7 1 9 8 3 0 4 6 5
+  t222
+  // Columns, in row order: 2 7 4 8 9 1 6 0 5 3
+  t223
+  // Columns, in row order: 2 7 4 8 9 3 1 0 5 6
+  t224
+  // Columns, in row order: 2 7 5 3 0 9 8 1 6 4
+  t225
+  // Columns, in row order: 2 7 6 8 9 1 3 4 5 0
+  t226
+  // Columns, in row order: 2 7 8 5 0 1 9 6 4 3
+  t227
+  // Columns, in row order: 2 7 8 9 5 4 1 3 6 0
+  t228
+  // Columns, in row order: 2 7 9 0 6 8 3 5 4 1
+  t229
+  // Columns, in row order: 2 9 1 0 8 7 4 5 6 3
+  t230
+  // Columns, in row order: 2 9 1 3 6 7 4 8 0 5
+  t231
+  // Columns, in row order: 2 9 6 4 3 7 1 8 0 5
+  t232
+  // Columns, in row order: 2 9 6 7 0 1 4 8 3 5
+  t233
+  // Columns, in row order: 2 9 7 0 5 4 1 3 6 8
+  t234
+  // Columns, in row order: 2 9 7 0 8 5 1 3 6 4
+  t235
+  // Columns, in row order: 2 9 7 1 0 4 3 6 8 5
+  t236
+  // Columns, in row order: 2 9 7 4 8 5 0 1 6 3
+  t237
+  // Columns, in row order: 2 9 8 4 7 5 1 0 3 6
+  t238
+  // Columns, in row order: 2 9 8 5 6 7 4 3 0 1
+  t239
+  // Columns, in row order: 3 0 1 2 8 7 4 9 6 5
+  t240
+  // Columns, in row order: 3 0 4 6 5 8 2 7 9 1
+  t241
+  // Columns, in row order: 3 0 4 8 1 6 9 2 5 7
+  t242
+  // Columns, in row order: 3 0 5 6 8 2 7 1 9 4
+  t243
+  // Columns, in row order: 3 0 6 1 9 7 5 8 4 2
+  t244
+  // Columns, in row order: 3 0 6 2 7 8 5 1 9 4
+  t245
+  // Columns, in row order: 3 0 6 2 9 5 7 8 1 4
+  t246
+  // Columns, in row order: 3 0 9 5 4 8 6 2 7 1
+  t247
+  // Columns, in row order: 3 0 9 5 8 6 4 7 1 2
+  t248
+  // Columns, in row order: 3 1 0 6 8 9 2 7 5 4
+  t249
+  // Columns, in row order: 3 1 2 6 9 4 0 7 5 8
+  t250
+  // Columns, in row order: 3 1 5 0 4 9 7 6 2 8
+  t251
+  // Columns, in row order: 3 1 5 6 9 7 4 0 8 2
+  t252
+  // Columns, in row order: 3 1 6 2 0 7 4 9 8 5
+  t253
+  // Columns, in row order: 3 1 6 4 9 7 5 2 8 0
+  t254
+  // Columns, in row order: 3 1 8 7 0 5 6 9 2 4
+  t255
+  // Columns, in row order: 3 2 0 5 6 8 9 1 4 7
+  t256
+  // Columns, in row order: 3 2 1 0 6 5 9 8 4 7
+  t257
+  // Columns, in row order: 3 2 1 5 4 9 6 0 7 8
+  t258
+  // Columns, in row order: 3 2 4 0 6 8 5 7 9 1
+  t259
+  // Columns, in row order: 3 2 5 1 4 6 7 0 8 9
+  t260
+  // Columns, in row order: 3 2 5 6 0 9 4 8 7 1
+  t261
+  // Columns, in row order: 3 2 6 0 1 9 4 8 5 7
+  t262
+  // Columns, in row order: 3 5 0 2 4 8 1 6 7 9
+  t263
+  // Columns, in row order: 3 5 0 6 9 7 1 8 4 2
+  t264
+  // Columns, in row order: 3 5 0 7 1 8 2 9 6 4
+  t265
+  // Columns, in row order: 3 5 0 8 7 6 1 9 4 2
+  t266
+  // Columns, in row order: 3 5 1 0 4 7 6 2 8 9
+  t267
+  // Columns, in row order: 3 5 1 8 6 2 4 9 7 0
+  t268
+  // Columns, in row order: 3 5 2 4 1 6 0 8 9 7
+  t269
+  // Columns, in row order: 3 5 2 8 0 6 4 7 1 9
+  t270
+  // Columns, in row order: 3 5 4 2 6 8 0 1 9 7
+  t271
+  // Columns, in row order: 3 5 8 1 4 9 0 7 6 2
+  t272
+  // Columns, in row order: 3 5 8 4 1 9 0 2 6 7
+  t273
+  // Columns, in row order: 3 5 8 6 0 2 1 7 9 4
+  t274
+  // Columns, in row order: 3 5 8 6 0 7 1 2 4 9
+  t275
+  // Columns, in row order: 3 6 0 5 8 9 2 7 1 4
+  t276
+  // Columns, in row order: 3 6 2 5 1 4 0 9 7 8
+  t277
+  // Columns, in row order: 3 6 2 5 9 4 0 7 1 8
+  t278
+  // Columns, in row order: 3 6 2 8 7 4 5 1 9 0
+  t279
+  // Columns, in row order: 3 6 5 1 4 7 2 0 8 9
+  t280
+  // Columns, in row order: 3 6 5 8 7 0 2 4 9 1
+  t281
+  // Columns, in row order: 3 6 8 7 1 2 5 0 9 4
+  t282
+  // Columns, in row order: 3 6 9 1 8 2 5 4 7 0
+  t283
+  // Columns, in row order: 3 6 9 7 1 0 4 8 2 5
+  t284
+  // Columns, in row order: 3 7 2 4 5 6 9 8 1 0
+  t285
+  // Columns, in row order: 3 7 2 5 9 8 6 0 1 4
+  t286
+  // Columns, in row order: 3 7 5 0 4 8 1 6 2 9
+  t287
+  // Columns, in row order: 3 7 5 6 0 2 9 1 8 4
+  t288
+  // Columns, in row order: 3 7 6 2 9 0 1 8 5 4
+  t289
+  // Columns, in row order: 3 7 6 4 1 2 0 9 8 5
+  t290
+  // Columns, in row order: 3 7 6 4 5 9 2 8 1 0
+  t291
+  // Columns, in row order: 3 7 6 8 0 2 1 9 4 5
+  t292
+  // Columns, in row order: 3 7 6 8 1 0 2 4 5 9
+  t293
+  // Columns, in row order: 3 7 9 2 4 8 1 0 6 5
+  t294
+  // Columns, in row order: 3 8 0 4 5 6 1 7 2 9
+  t295
+  // Columns, in row order: 3 8 0 4 5 9 2 7 6 1
+  t296
+  // Columns, in row order: 3 8 0 5 6 7 9 1 4 2
+  t297
+  // Columns, in row order: 3 8 0 7 1 4 2 6 5 9
+  t298
+  // Columns, in row order: 3 8 2 1 5 6 7 0 4 9
+  t299
+  // Columns, in row order: 3 8 2 4 9 5 0 7 6 1
+  t300
+  // Columns, in row order: 3 8 2 5 1 6 7 0 9 4
+  t301
+  // Columns, in row order: 3 8 4 1 5 9 6 0 7 2
+  t302
+  // Columns, in row order: 3 8 5 0 7 4 1 6 9 2
+  t303
+  // Columns, in row order: 3 8 9 0 6 2 4 7 5 1
+  t304
+  // Columns, in row order: 3 8 9 1 6 2 7 0 4 5
+  t305
+  // Columns, in row order: 3 9 0 4 5 6 1 8 2 7
+  t306
+  // Columns, in row order: 3 9 0 6 5 4 1 8 7 2
+  t307
+  // Columns, in row order: 3 9 1 6 7 4 0 2 8 5
+  t308
+  // Columns, in row order: 3 9 1 6 7 5 2 0 8 4
+  t309
+  // Columns, in row order: 3 9 2 4 8 5 0 1 6 7
+  t310
+  // Columns, in row order: 3 9 2 6 7 4 0 1 5 8
+  t311
+  // Columns, in row order: 3 9 6 0 5 2 7 4 1 8
+  t312
+  // Columns, in row order: 3 9 6 5 0 7 2 4 1 8
+  t313
+  // Columns, in row order: 3 9 6 7 0 5 2 8 1 4
+  t314
+  // Columns, in row order: 3 9 6 7 4 2 0 1 5 8
+  t315
+  // Columns, in row order: 3 9 8 5 6 7 4 0 1 2
+  t316
+  // Columns, in row order: 4 0 1 9 7 3 5 6 2 8
+  t317
+  // Columns, in row order: 4 0 3 2 7 1 9 6 5 8
+  t318
+  // Columns, in row order: 4 0 5 1 8 2 7 9 3 6
+  t319
+  // Columns, in row order: 4 0 5 6 8 1 7 2 3 9
+  t320
+  // Columns, in row order: 4 0 6 1 2 8 5 7 3 9
+  t321
+  // Columns, in row order: 4 0 7 3 5 8 6 2 1 9
+  t322
+  // Columns, in row order: 4 0 7 6 1 5 9 8 3 2
+  t323
+  // Columns, in row order: 4 0 7 8 3 2 6 9 5 1
+  t324
+  // Columns, in row order: 4 0 9 5 8 3 7 2 1 6
+  t325
+  // Columns, in row order: 4 0 9 6 3 2 8 7 5 1
+  t326
+  // Columns, in row order: 4 0 9 6 7 3 8 2 5 1
+  t327
+  // Columns, in row order: 4 1 0 2 6 8 9 5 3 7
+  t328
+  // Columns, in row order: 4 1 2 8 3 0 9 7 5 6
+  t329
+  // Columns, in row order: 4 1 3 8 6 5 9 7 0 2
+  t330
+  // Columns, in row order: 4 1 5 6 2 9 7 0 3 8
+  t331
+  // Columns, in row order: 4 1 5 7 3 8 0 9 2 6
+  t332
+  // Columns, in row order: 4 1 6 7 2 3 0 9 5 8
+  t333
+  // Columns, in row order: 4 1 6 8 3 9 5 7 0 2
+  t334
+  // Columns, in row order: 4 1 7 8 0 5 6 9 2 3
+  t335
+  // Columns, in row order: 4 1 7 8 6 3 5 0 9 2
+  t336
+  // Columns, in row order: 4 1 9 6 0 5 8 7 2 3
+  t337
+  // Columns, in row order: 4 2 1 5 3 0 9 7 8 6
+  t338
+  // Columns, in row order: 4 2 1 5 6 3 8 0 9 7
+  t339
+  // Columns, in row order: 4 2 3 1 8 9 7 5 6 0
+  t340
+  // Columns, in row order: 4 2 5 1 7 0 9 3 8 6
+  t341
+  // Columns, in row order: 4 2 5 6 3 1 7 0 8 9
+  t342
+  // Columns, in row order: 4 2 5 6 3 9 7 8 0 1
+  t343
+  // Columns, in row order: 4 2 5 9 3 8 1 0 6 7
+  t344
+  // Columns, in row order: 4 2 6 5 3 1 7 9 8 0
+  t345
+  // Columns, in row order: 4 2 7 1 8 9 5 3 6 0
+  t346
+  // Columns, in row order: 4 2 7 6 1 9 3 0 5 8
+  t347
+  // Columns, in row order: 4 5 0 2 6 7 8 3 1 9
+  t348
+  // Columns, in row order: 4 5 0 2 7 8 1 9 3 6
+  t349
+  // Columns, in row order: 4 5 0 6 2 8 1 7 3 9
+  t350
+  // Columns, in row order: 4 5 1 2 6 7 3 9 0 8
+  t351
+  // Columns, in row order: 4 5 1 2 7 0 8 6 9 3
+  t352
+  // Columns, in row order: 4 5 1 6 7 9 8 2 3 0
+  t353
+  // Columns, in row order: 4 5 1 7 2 3 0 9 6 8
+  t354
+  // Columns, in row order: 4 5 2 8 3 1 7 9 6 0
+  t355
+  // Columns, in row order: 4 5 3 2 0 7 1 8 9 6
+  t356
+  // Columns, in row order: 4 5 3 8 0 2 1 7 9 6
+  t357
+  // Columns, in row order: 4 5 7 2 0 9 3 6 1 8
+  t358
+  // Columns, in row order: 4 6 0 5 1 7 8 9 2 3
+  t359
+  // Columns, in row order: 4 6 0 8 1 9 3 5 2 7
+  t360
+  // Columns, in row order: 4 6 0 9 1 7 5 8 2 3
+  t361
+  // Columns, in row order: 4 6 0 9 5 3 1 8 2 7
+  t362
+  // Columns, in row order: 4 6 2 1 5 3 9 8 0 7
+  t363
+  // Columns, in row order: 4 6 7 2 5 9 3 0 1 8
+  t364
+  // Columns, in row order: 4 6 7 8 1 2 5 0 9 3
+  t365
+  // Columns, in row order: 4 6 9 1 8 2 5 7 0 3
+  t366
+  // Columns, in row order: 4 6 9 2 7 5 8 0 1 3
+  t367
+  // Columns, in row order: 4 6 9 3 7 1 5 2 8 0
+  t368
+  // Columns, in row order: 4 6 9 5 8 3 1 2 0 7
+  t369
+  // Columns, in row order: 4 6 9 7 1 0 3 5 2 8
+  t370
+  // Columns, in row order: 4 6 9 7 3 1 5 8 2 0
+  t371
+  // Columns, in row order: 4 7 1 9 5 0 6 8 2 3
+  t372
+  // Columns, in row order: 4 7 2 3 1 0 8 6 5 9
+  t373
+  // Columns, in row order: 4 7 2 3 1 8 5 6 0 9
+  t374
+  // Columns, in row order: 4 7 3 9 8 2 1 6 5 0
+  t375
+  // Columns, in row order: 4 7 5 6 2 8 1 0 3 9
+  t376
+  // Columns, in row order: 4 7 6 5 2 8 1 9 3 0
+  t377
+  // Columns, in row order: 4 7 9 5 2 0 6 3 8 1
+  t378
+  // Columns, in row order: 4 7 9 5 2 8 6 0 1 3
+  t379
+  // Columns, in row order: 4 7 9 5 6 3 8 0 1 2
+  t380
+  // Columns, in row order: 4 7 9 6 1 2 8 0 5 3
+  t381
+  // Columns, in row order: 4 8 0 2 7 1 9 6 5 3
+  t382
+  // Columns, in row order: 4 8 0 5 6 1 9 7 3 2
+  t383
+  // Columns, in row order: 4 8 0 7 5 1 6 3 2 9
+  t384
+  // Columns, in row order: 4 8 1 2 7 5 9 6 0 3
+  t385
+  // Columns, in row order: 4 8 1 5 2 7 6 0 9 3
+  t386
+  // Columns, in row order: 4 8 1 5 3 9 0 7 2 6
+  t387
+  // Columns, in row order: 4 8 1 7 2 5 6 0 3 9
+  t388
+  // Columns, in row order: 4 8 2 3 1 5 7 6 0 9
+  t389
+  // Columns, in row order: 4 8 5 1 7 9 0 3 2 6
+  t390
+  // Columns, in row order: 4 8 5 9 3 7 1 0 6 2
+  t391
+  // Columns, in row order: 4 8 6 1 5 9 3 7 0 2
+  t392
+  // Columns, in row order: 4 8 6 5 2 7 1 3 9 0
+  t393
+  // Columns, in row order: 4 8 7 5 0 9 6 2 3 1
+  t394
+  // Columns, in row order: 4 8 9 5 6 3 7 2 0 1
+  t395
+  // Columns, in row order: 4 9 0 3 7 1 5 6 8 2
+  t396
+  // Columns, in row order: 4 9 0 6 5 1 7 8 2 3
+  t397
+  // Columns, in row order: 4 9 2 1 7 8 5 0 3 6
+  t398
+  // Columns, in row order: 4 9 2 8 3 0 7 5 6 1
+  t399
+  // Columns, in row order: 4 9 3 1 5 2 7 0 8 6
+  t400
+  // Columns, in row order: 4 9 6 5 0 7 8 2 1 3
+  t401
+  // Columns, in row order: 4 9 7 3 6 5 0 8 1 2
+  t402
+  // Columns, in row order: 4 9 7 8 6 0 3 2 5 1
+  t403
+  // Columns, in row order: 4 9 7 8 6 5 3 0 1 2
+  t404
+  // Columns, in row order: 5 1 0 3 2 8 6 9 7 4
+  t405
+  // Columns, in row order: 5 1 0 4 9 3 8 6 2 7
+  t406
+  // Columns, in row order: 5 1 0 6 9 4 8 7 3 2
+  t407
+  // Columns, in row order: 5 1 0 8 2 6 9 3 4 7
+  t408
+  // Columns, in row order: 5 1 3 2 9 4 7 6 0 8
+  t409
+  // Columns, in row order: 5 1 3 8 0 4 2 7 9 6
+  t410
+  // Columns, in row order: 5 1 6 0 3 7 8 9 4 2
+  t411
+  // Columns, in row order: 5 1 6 4 2 3 0 9 7 8
+  t412
+  // Columns, in row order: 5 1 7 0 3 8 6 9 2 4
+  t413
+  // Columns, in row order: 5 1 7 3 4 8 2 6 9 0
+  t414
+  // Columns, in row order: 5 1 8 6 2 3 7 0 9 4
+  t415
+  // Columns, in row order: 5 1 8 9 0 3 4 6 2 7
+  t416
+  // Columns, in row order: 5 1 8 9 0 4 6 2 3 7
+  t417
+  // Columns, in row order: 5 1 9 2 8 0 4 3 7 6
+  t418
+  // Columns, in row order: 5 1 9 2 8 6 4 3 0 7
+  t419
+  // Columns, in row order: 5 1 9 3 0 6 8 2 4 7
+  t420
+  // Columns, in row order: 5 2 0 6 1 4 8 3 7 9
+  t421
+  // Columns, in row order: 5 2 1 6 9 4 3 7 0 8
+  t422
+  // Columns, in row order: 5 2 3 0 1 4 7 8 9 6
+  t423
+  // Columns, in row order: 5 2 4 0 3 8 9 7 1 6
+  t424
+  // Columns, in row order: 5 2 4 0 8 1 6 3 9 7
+  t425
+  // Columns, in row order: 5 2 4 3 0 1 6 9 7 8
+  t426
+  // Columns, in row order: 5 2 4 3 1 6 7 9 0 8
+  t427
+  // Columns, in row order: 5 2 7 4 3 6 9 8 1 0
+  t428
+  // Columns, in row order: 5 2 8 1 7 0 9 3 4 6
+  t429
+  // Columns, in row order: 5 2 8 6 3 1 7 0 4 9
+  t430
+  // Columns, in row order: 5 3 0 2 8 1 7 9 6 4
+  t431
+  // Columns, in row order: 5 3 0 8 4 1 9 7 6 2
+  t432
+  // Columns, in row order: 5 3 1 8 7 0 9 2 4 6
+  t433
+  // Columns, in row order: 5 3 4 1 8 7 6 9 0 2
+  t434
+  // Columns, in row order: 5 3 4 6 1 7 8 0 9 2
+  t435
+  // Columns, in row order: 5 3 4 6 2 8 0 7 9 1
+  t436
+  // Columns, in row order: 5 3 4 6 8 1 0 7 9 2
+  t437
+  // Columns, in row order: 5 3 4 9 1 0 7 6 2 8
+  t438
+  // Columns, in row order: 5 3 7 6 1 4 0 8 9 2
+  t439
+  // Columns, in row order: 5 3 7 8 0 4 6 2 1 9
+  t440
+  // Columns, in row order: 5 3 9 2 4 1 7 0 6 8
+  t441
+  // Columns, in row order: 5 3 9 2 7 8 4 0 1 6
+  t442
+  // Columns, in row order: 5 4 0 3 9 7 6 8 1 2
+  t443
+  // Columns, in row order: 5 4 1 6 8 3 0 2 7 9
+  t444
+  // Columns, in row order: 5 4 3 2 0 7 9 1 6 8
+  t445
+  // Columns, in row order: 5 4 6 0 1 2 7 9 3 8
+  t446
+  // Columns, in row order: 5 4 6 1 7 8 2 9 3 0
+  t447
+  // Columns, in row order: 5 4 8 3 0 7 6 2 1 9
+  t448
+  // Columns, in row order: 5 4 8 6 1 7 3 0 9 2
+  t449
+  // Columns, in row order: 5 6 0 2 8 1 3 9 7 4
+  t450
+  // Columns, in row order: 5 6 0 3 1 2 8 9 7 4
+  t451
+  // Columns, in row order: 5 6 0 3 9 2 8 7 1 4
+  t452
+  // Columns, in row order: 5 6 0 9 1 4 2 8 3 7
+  t453
+  // Columns, in row order: 5 6 3 2 8 7 4 1 0 9
+  t454
+  // Columns, in row order: 5 6 3 2 9 7 4 8 0 1
+  t455
+  // Columns, in row order: 5 6 3 8 9 2 4 7 0 1
+  t456
+  // Columns, in row order: 5 6 4 3 1 7 2 9 0 8
+  t457
+  // Columns, in row order: 5 6 4 3 9 7 8 2 1 0
+  t458
+  // Columns, in row order: 5 6 7 2 8 0 3 1 9 4
+  t459
+  // Columns, in row order: 5 6 7 2 8 0 4 1 3 9
+  t460
+  // Columns, in row order: 5 6 7 2 9 0 4 8 3 1
+  t461
+  // Columns, in row order: 5 6 7 3 1 0 2 8 9 4
+  t462
+  // Columns, in row order: 5 6 7 8 9 0 3 2 4 1
+  t463
+  // Columns, in row order: 5 6 7 8 9 4 3 2 1 0
+  t464
+  // Columns, in row order: 5 6 8 9 1 2 4 0 3 7
+  t465
+  // Columns, in row order: 5 6 9 0 2 4 3 7 1 8
+  t466
+  // Columns, in row order: 5 6 9 0 4 1 3 7 2 8
+  t467
+  // Columns, in row order: 5 6 9 0 8 1 3 2 4 7
+  t468
+  // Columns, in row order: 5 6 9 2 4 1 3 0 7 8
+  t469
+  // Columns, in row order: 5 7 1 0 4 3 8 6 2 9
+  t470
+  // Columns, in row order: 5 7 1 2 4 6 8 0 3 9
+  t471
+  // Columns, in row order: 5 7 1 2 8 6 3 9 0 4
+  t472
+  // Columns, in row order: 5 7 3 8 0 2 9 1 4 6
+  t473
+  // Columns, in row order: 5 7 3 9 1 8 2 0 6 4
+  t474
+  // Columns, in row order: 5 7 4 0 2 8 6 9 3 1
+  t475
+  // Columns, in row order: 5 7 4 0 8 1 6 9 3 2
+  t476
+  // Columns, in row order: 5 7 4 2 0 6 8 9 3 1
+  t477
+  // Columns, in row order: 5 7 4 6 2 8 9 1 3 0
+  t478
+  // Columns, in row order: 5 7 4 8 2 6 9 3 1 0
+  t479
+  // Columns, in row order: 5 7 4 9 8 0 6 1 3 2
+  t480
+  // Columns, in row order: 5 7 6 9 0 3 2 8 1 4
+  t481
+  // Columns, in row order: 5 7 8 4 2 3 0 9 6 1
+  t482
+  // Columns, in row order: 5 7 8 6 1 2 9 3 0 4
+  t483
+  // Columns, in row order: 5 8 0 9 1 4 3 6 7 2
+  t484
+  // Columns, in row order: 5 8 0 9 7 4 6 1 3 2
+  t485
+  // Columns, in row order: 5 8 1 9 3 2 6 0 7 4
+  t486
+  // Columns, in row order: 5 8 4 0 2 3 7 6 9 1
+  t487
+  // Columns, in row order: 5 8 4 0 2 7 6 3 9 1
+  t488
+  // Columns, in row order: 5 8 6 4 2 7 3 1 9 0
+  t489
+  // Columns, in row order: 5 8 7 0 1 4 3 6 9 2
+  t490
+  // Columns, in row order: 5 8 7 3 0 2 6 1 9 4
+  t491
+  // Columns, in row order: 5 8 7 4 9 3 0 2 6 1
+  t492
+  // Columns, in row order: 5 8 9 2 7 6 4 3 0 1
+  t493
+  // Columns, in row order: 5 9 0 3 2 6 7 8 1 4
+  t494
+  // Columns, in row order: 5 9 0 3 4 7 8 1 6 2
+  t495
+  // Columns, in row order: 5 9 0 6 7 4 8 1 3 2
+  t496
+  // Columns, in row order: 5 9 0 8 7 4 2 3 1 6
+  t497
+  // Columns, in row order: 5 9 1 6 3 2 8 0 7 4
+  t498
+  // Columns, in row order: 5 9 3 0 8 1 7 2 6 4
+  t499
+  // Columns, in row order: 5 9 4 8 3 0 7 1 2 6
+  t500
+  // Columns, in row order: 5 9 7 1 8 0 2 3 6 4
+  t501
+  // Columns, in row order: 5 9 8 1 2 4 0 3 6 7
+  t502
+  // Columns, in row order: 5 9 8 1 4 2 7 0 3 6
+  t503
+  // Columns, in row order: 5 9 8 6 7 1 4 0 3 2
+  t504
+  // Columns, in row order: 6 0 1 2 7 4 8 9 3 5
+  t505
+  // Columns, in row order: 6 0 3 8 9 2 7 5 4 1
+  t506
+  // Columns, in row order: 6 0 4 2 8 1 7 9 3 5
+  t507
+  // Columns, in row order: 6 0 4 8 2 3 9 1 5 7
+  t508
+  // Columns, in row order: 6 0 7 8 9 2 5 3 4 1
+  t509
+  // Columns, in row order: 6 0 8 4 1 2 9 5 3 7
+  t510
+  // Columns, in row order: 6 0 8 5 4 1 9 7 3 2
+  t511
+  // Columns, in row order: 6 0 8 9 5 4 3 7 1 2
+  t512
+  // Columns, in row order: 6 0 9 2 4 8 3 5 7 1
+  t513
+  // Columns, in row order: 6 0 9 2 7 4 8 3 1 5
+  t514
+  // Columns, in row order: 6 0 9 4 2 3 5 8 7 1
+  t515
+  // Columns, in row order: 6 0 9 5 8 1 2 3 4 7
+  t516
+  // Columns, in row order: 6 1 2 3 0 7 8 9 4 5
+  t517
+  // Columns, in row order: 6 1 2 3 9 0 8 7 5 4
+  t518
+  // Columns, in row order: 6 1 2 3 9 8 0 5 4 7
+  t519
+  // Columns, in row order: 6 1 2 3 9 8 5 7 0 4
+  t520
+  // Columns, in row order: 6 1 3 8 2 9 7 0 4 5
+  t521
+  // Columns, in row order: 6 1 3 9 8 7 2 4 5 0
+  t522
+  // Columns, in row order: 6 1 5 0 2 8 9 4 3 7
+  t523
+  // Columns, in row order: 6 1 5 4 8 7 2 9 0 3
+  t524
+  // Columns, in row order: 6 1 5 7 9 0 8 3 2 4
+  t525
+  // Columns, in row order: 6 1 8 2 5 4 7 9 0 3
+  t526
+  // Columns, in row order: 6 1 9 3 2 8 5 4 7 0
+  t527
+  // Columns, in row order: 6 2 1 0 8 9 3 5 4 7
+  t528
+  // Columns, in row order: 6 2 1 7 4 3 9 8 0 5
+  t529
+  // Columns, in row order: 6 2 3 0 1 4 7 5 8 9
+  t530
+  // Columns, in row order: 6 2 3 7 0 1 9 8 4 5
+  t531
+  // Columns, in row order: 6 2 3 9 7 8 1 0 4 5
+  t532
+  // Columns, in row order: 6 2 4 3 0 9 8 7 1 5
+  t533
+  // Columns, in row order: 6 2 4 9 1 8 5 0 7 3
+  t534
+  // Columns, in row order: 6 2 5 4 8 9 3 1 0 7
+  t535
+  // Columns, in row order: 6 2 5 4 9 1 3 0 8 7
+  t536
+  // Columns, in row order: 6 2 5 9 0 4 3 1 8 7
+  t537
+  // Columns, in row order: 6 2 7 0 1 4 5 3 8 9
+  t538
+  // Columns, in row order: 6 2 8 5 1 4 7 9 0 3
+  t539
+  // Columns, in row order: 6 2 8 7 1 4 5 3 0 9
+  t540
+  // Columns, in row order: 6 3 1 2 7 0 9 5 8 4
+  t541
+  // Columns, in row order: 6 3 1 2 8 7 5 4 0 9
+  t542
+  // Columns, in row order: 6 3 1 5 2 0 9 7 8 4
+  t543
+  // Columns, in row order: 6 3 2 5 0 7 8 9 4 1
+  t544
+  // Columns, in row order: 6 3 2 9 0 7 5 8 4 1
+  t545
+  // Columns, in row order: 6 3 2 9 1 4 0 8 5 7
+  t546
+  // Columns, in row order: 6 3 2 9 5 0 7 8 4 1
+  t547
+  // Columns, in row order: 6 3 2 9 5 4 7 8 1 0
+  t548
+  // Columns, in row order: 6 3 4 9 1 7 5 0 8 2
+  t549
+  // Columns, in row order: 6 3 5 8 7 4 1 9 0 2
+  t550
+  // Columns, in row order: 6 3 7 2 4 9 0 8 5 1
+  t551
+  // Columns, in row order: 6 3 7 5 1 4 0 9 8 2
+  t552
+  // Columns, in row order: 6 3 9 2 7 0 8 4 5 1
+  t553
+  // Columns, in row order: 6 3 9 2 7 8 5 4 0 1
+  t554
+  // Columns, in row order: 6 3 9 5 2 8 1 0 4 7
+  t555
+  // Columns, in row order: 6 3 9 7 1 4 5 8 0 2
+  t556
+  // Columns, in row order: 6 4 1 2 5 0 9 8 7 3
+  t557
+  // Columns, in row order: 6 4 1 3 5 0 2 7 8 9
+  t558
+  // Columns, in row order: 6 4 2 8 9 0 3 7 5 1
+  t559
+  // Columns, in row order: 6 4 3 0 5 8 1 7 2 9
+  t560
+  // Columns, in row order: 6 4 3 2 5 8 1 0 7 9
+  t561
+  // Columns, in row order: 6 4 5 8 0 9 3 1 2 7
+  t562
+  // Columns, in row order: 6 4 5 8 9 2 7 0 1 3
+  t563
+  // Columns, in row order: 6 4 8 5 1 9 0 3 2 7
+  t564
+  // Columns, in row order: 6 4 8 7 5 2 9 3 1 0
+  t565
+  // Columns, in row order: 6 5 2 8 4 3 7 1 0 9
+  t566
+  // Columns, in row order: 6 5 3 7 2 8 0 1 4 9
+  t567
+  // Columns, in row order: 6 5 3 7 9 1 0 8 4 2
+  t568
+  // Columns, in row order: 6 5 4 2 0 9 8 1 3 7
+  t569
+  // Columns, in row order: 6 5 4 2 9 1 0 3 8 7
+  t570
+  // Columns, in row order: 6 5 4 8 1 9 2 3 0 7
+  t571
+  // Columns, in row order: 6 5 7 8 0 3 2 4 1 9
+  t572
+  // Columns, in row order: 6 5 8 2 4 7 1 3 0 9
+  t573
+  // Columns, in row order: 6 5 8 4 2 0 1 7 3 9
+  t574
+  // Columns, in row order: 6 5 8 9 7 3 0 4 1 2
+  t575
+  // Columns, in row order: 6 5 9 0 4 1 3 7 8 2
+  t576
+  // Columns, in row order: 6 5 9 0 7 3 8 4 1 2
+  t577
+  // Columns, in row order: 6 8 1 9 7 3 0 4 2 5
+  t578
+  // Columns, in row order: 6 8 2 0 1 4 7 5 3 9
+  t579
+  // Columns, in row order: 6 8 4 3 1 9 0 5 7 2
+  t580
+  // Columns, in row order: 6 8 4 7 5 3 9 1 0 2
+  t581
+  // Columns, in row order: 6 8 4 9 1 7 2 0 5 3
+  t582
+  // Columns, in row order: 6 8 4 9 5 3 1 0 7 2
+  t583
+  // Columns, in row order: 6 8 5 0 7 1 9 4 3 2
+  t584
+  // Columns, in row order: 6 8 7 4 5 9 3 1 2 0
+  t585
+  // Columns, in row order: 6 8 9 2 7 4 1 3 0 5
+  t586
+  // Columns, in row order: 6 8 9 3 1 2 7 4 0 5
+  t587
+  // Columns, in row order: 6 8 9 3 7 1 2 4 5 0
+  t588
+  // Columns, in row order: 6 8 9 5 2 4 1 3 7 0
+  t589
+  // Columns, in row order: 6 8 9 7 2 4 3 1 5 0
+  t590
+  // Columns, in row order: 6 9 1 3 7 0 2 5 8 4
+  t591
+  // Columns, in row order: 6 9 1 7 4 2 8 0 3 5
+  t592
+  // Columns, in row order: 6 9 2 3 0 1 5 8 7 4
+  t593
+  // Columns, in row order: 6 9 2 3 7 0 8 1 5 4
+  t594
+  // Columns, in row order: 6 9 2 3 7 8 5 1 0 4
+  t595
+  // Columns, in row order: 6 9 2 5 0 4 8 1 3 7
+  t596
+  // Columns, in row order: 6 9 3 0 7 8 1 5 2 4
+  t597
+  // Columns, in row order: 6 9 3 5 2 8 0 4 7 1
+  t598
+  // Columns, in row order: 6 9 3 5 2 8 1 0 7 4
+  t599
+  // Columns, in row order: 6 9 3 5 8 1 0 4 7 2
+  t600
+  // Columns, in row order: 6 9 4 0 2 7 5 3 8 1
+  t601
+  // Columns, in row order: 6 9 7 3 0 2 5 1 8 4
+  t602
+  // Columns, in row order: 6 9 7 5 4 8 0 1 2 3
+  t603
+  // Columns, in row order: 6 9 8 5 2 0 7 4 3 1
+  t604
+  // Columns, in row order: 7 0 1 8 2 3 4 9 6 5
+  t605
+  // Columns, in row order: 7 0 3 4 1 2 8 6 9 5
+  t606
+  // Columns, in row order: 7 0 3 5 2 8 6 1 9 4
+  t607
+  // Columns, in row order: 7 0 4 1 2 8 6 9 3 5
+  t608
+  // Columns, in row order: 7 0 4 6 5 3 8 1 9 2
+  t609
+  // Columns, in row order: 7 0 5 6 2 8 3 1 9 4
+  t610
+  // Columns, in row order: 7 0 5 6 2 8 4 1 3 9
+  t611
+  // Columns, in row order: 7 0 5 6 9 1 4 8 3 2
+  t612
+  // Columns, in row order: 7 0 5 8 2 6 4 3 1 9
+  t613
+  // Columns, in row order: 7 0 5 8 9 2 4 3 1 6
+  t614
+  // Columns, in row order: 7 0 9 1 4 3 2 8 5 6
+  t615
+  // Columns, in row order: 7 0 9 4 2 3 5 1 6 8
+  t616
+  // Columns, in row order: 7 1 0 2 9 8 5 4 3 6
+  t617
+  // Columns, in row order: 7 1 0 4 5 3 2 9 8 6
+  t618
+  // Columns, in row order: 7 1 2 4 9 0 6 5 3 8
+  t619
+  // Columns, in row order: 7 1 2 4 9 3 5 6 0 8
+  t620
+  // Columns, in row order: 7 1 2 6 9 8 4 5 3 0
+  t621
+  // Columns, in row order: 7 1 3 8 9 5 6 4 0 2
+  t622
+  // Columns, in row order: 7 1 3 9 6 8 0 2 4 5
+  t623
+  // Columns, in row order: 7 1 8 6 3 9 0 5 4 2
+  t624
+  // Columns, in row order: 7 2 1 0 3 9 5 8 4 6
+  t625
+  // Columns, in row order: 7 2 3 0 1 9 4 8 5 6
+  t626
+  // Columns, in row order: 7 2 4 6 3 9 8 1 5 0
+  t627
+  // Columns, in row order: 7 2 5 9 0 6 3 4 1 8
+  t628
+  // Columns, in row order: 7 2 5 9 0 6 4 8 1 3
+  t629
+  // Columns, in row order: 7 2 8 9 4 5 1 3 6 0
+  t630
+  // Columns, in row order: 7 3 1 2 4 9 0 5 6 8
+  t631
+  // Columns, in row order: 7 3 1 6 5 2 8 4 9 0
+  t632
+  // Columns, in row order: 7 3 2 9 0 5 6 8 1 4
+  t633
+  // Columns, in row order: 7 3 4 2 6 1 0 9 5 8
+  t634
+  // Columns, in row order: 7 3 9 1 2 8 5 4 6 0
+  t635
+  // Columns, in row order: 7 3 9 2 0 1 5 4 6 8
+  t636
+  // Columns, in row order: 7 3 9 6 0 2 1 5 4 8
+  t637
+  // Columns, in row order: 7 4 0 2 6 8 5 1 3 9
+  t638
+  // Columns, in row order: 7 4 2 6 5 8 3 1 9 0
+  t639
+  // Columns, in row order: 7 4 2 8 3 0 6 1 5 9
+  t640
+  // Columns, in row order: 7 4 5 1 9 0 3 6 8 2
+  t641
+  // Columns, in row order: 7 4 5 8 6 0 3 1 9 2
+  t642
+  // Columns, in row order: 7 4 8 2 3 0 1 6 5 9
+  t643
+  // Columns, in row order: 7 4 8 2 6 5 0 3 1 9
+  t644
+  // Columns, in row order: 7 4 8 6 5 2 1 3 9 0
+  t645
+  // Columns, in row order: 7 4 9 0 1 8 5 2 6 3
+  t646
+  // Columns, in row order: 7 4 9 2 6 0 3 1 5 8
+  t647
+  // Columns, in row order: 7 4 9 5 3 0 6 1 8 2
+  t648
+  // Columns, in row order: 7 6 2 0 5 1 3 9 4 8
+  t649
+  // Columns, in row order: 7 6 2 1 9 3 5 8 0 4
+  t650
+  // Columns, in row order: 7 6 2 9 1 0 4 8 3 5
+  t651
+  // Columns, in row order: 7 6 2 9 5 0 3 1 4 8
+  t652
+  // Columns, in row order: 7 6 3 1 2 9 0 8 4 5
+  t653
+  // Columns, in row order: 7 6 3 2 9 5 1 8 0 4
+  t654
+  // Columns, in row order: 7 6 3 5 2 9 0 1 4 8
+  t655
+  // Columns, in row order: 7 6 3 8 1 5 2 4 0 9
+  t656
+  // Columns, in row order: 7 6 3 9 5 2 4 1 8 0
+  t657
+  // Columns, in row order: 7 6 4 1 2 3 0 9 8 5
+  t658
+  // Columns, in row order: 7 6 4 2 3 1 0 9 8 5
+  t659
+  // Columns, in row order: 7 6 4 2 5 0 8 1 9 3
+  t660
+  // Columns, in row order: 7 6 4 2 9 0 1 5 3 8
+  t661
+  // Columns, in row order: 7 6 4 8 1 0 2 5 9 3
+  t662
+  // Columns, in row order: 7 6 4 8 1 5 2 9 0 3
+  t663
+  // Columns, in row order: 7 6 4 8 3 9 2 5 1 0
+  t664
+  // Columns, in row order: 7 8 0 5 9 1 6 4 3 2
+  t665
+  // Columns, in row order: 7 8 1 0 2 5 6 4 3 9
+  t666
+  // Columns, in row order: 7 8 1 0 5 9 3 2 4 6
+  t667
+  // Columns, in row order: 7 8 4 2 3 9 0 1 5 6
+  t668
+  // Columns, in row order: 7 8 4 2 6 1 0 3 9 5
+  t669
+  // Columns, in row order: 7 8 4 9 1 6 0 2 5 3
+  t670
+  // Columns, in row order: 7 8 5 4 9 1 0 2 6 3
+  t671
+  // Columns, in row order: 7 8 9 1 2 6 3 4 5 0
+  t672
+  // Columns, in row order: 7 8 9 5 6 3 4 1 0 2
+  t673
+  // Columns, in row order: 7 9 2 0 4 1 3 6 5 8
+  t674
+  // Columns, in row order: 7 9 2 1 4 8 3 6 0 5
+  t675
+  // Columns, in row order: 7 9 2 6 0 1 4 8 3 5
+  t676
+  // Columns, in row order: 7 9 3 1 2 8 0 4 6 5
+  t677
+  // Columns, in row order: 7 9 4 0 3 1 5 6 8 2
+  t678
+  // Columns, in row order: 7 9 4 1 5 0 2 3 8 6
+  t679
+  // Columns, in row order: 7 9 8 1 0 2 5 4 3 6
+  t680
+  // Columns, in row order: 7 9 8 1 6 2 5 3 0 4
+  t681
+  // Columns, in row order: 8 0 1 3 2 7 4 9 6 5
+  t682
+  // Columns, in row order: 8 0 1 3 5 2 4 9 7 6
+  t683
+  // Columns, in row order: 8 0 1 6 3 2 9 5 7 4
+  t684
+  // Columns, in row order: 8 0 4 1 9 7 5 3 2 6
+  t685
+  // Columns, in row order: 8 0 6 4 3 7 2 5 1 9
+  t686
+  // Columns, in row order: 8 0 6 9 7 5 2 3 1 4
+  t687
+  // Columns, in row order: 8 0 7 4 3 2 9 6 1 5
+  t688
+  // Columns, in row order: 8 0 7 6 3 2 9 1 5 4
+  t689
+  // Columns, in row order: 8 0 7 6 5 4 3 1 9 2
+  t690
+  // Columns, in row order: 8 0 9 3 4 1 7 2 6 5
+  t691
+  // Columns, in row order: 8 0 9 3 7 6 4 5 1 2
+  t692
+  // Columns, in row order: 8 0 9 6 7 1 4 3 2 5
+  t693
+  // Columns, in row order: 8 1 0 7 4 6 9 5 3 2
+  t694
+  // Columns, in row order: 8 1 3 4 6 7 9 2 0 5
+  t695
+  // Columns, in row order: 8 1 3 7 9 4 0 2 5 6
+  t696
+  // Columns, in row order: 8 1 6 0 2 7 4 9 5 3
+  t697
+  // Columns, in row order: 8 1 6 4 2 5 0 9 7 3
+  t698
+  // Columns, in row order: 8 1 6 4 9 7 5 2 0 3
+  t699
+  // Columns, in row order: 8 1 6 7 9 0 4 5 3 2
+  t700
+  // Columns, in row order: 8 1 6 9 0 5 2 4 3 7
+  t701
+  // Columns, in row order: 8 1 7 4 6 0 9 2 3 5
+  t702
+  // Columns, in row order: 8 1 7 6 3 9 2 0 5 4
+  t703
+  // Columns, in row order: 8 1 7 6 9 4 0 2 5 3
+  t704
+  // Columns, in row order: 8 1 9 3 6 0 4 5 7 2
+  t705
+  // Columns, in row order: 8 2 0 4 7 6 9 5 1 3
+  t706
+  // Columns, in row order: 8 2 0 7 4 1 9 3 6 5
+  t707
+  // Columns, in row order: 8 2 0 9 6 4 3 1 5 7
+  t708
+  // Columns, in row order: 8 2 1 0 6 4 3 5 9 7
+  t709
+  // Columns, in row order: 8 2 1 3 6 0 4 5 7 9
+  t710
+  // Columns, in row order: 8 2 1 5 3 0 9 4 7 6
+  t711
+  // Columns, in row order: 8 2 1 5 3 6 9 4 0 7
+  t712
+  // Columns, in row order: 8 2 4 3 0 5 1 9 7 6
+  t713
+  // Columns, in row order: 8 2 4 3 0 6 1 5 9 7
+  t714
+  // Columns, in row order: 8 2 4 7 3 0 9 1 5 6
+  t715
+  // Columns, in row order: 8 2 4 9 3 6 1 0 5 7
+  t716
+  // Columns, in row order: 8 2 6 0 7 1 4 9 5 3
+  t717
+  // Columns, in row order: 8 2 6 4 3 0 1 5 7 9
+  t718
+  // Columns, in row order: 8 2 6 5 0 1 4 9 7 3
+  t719
+  // Columns, in row order: 8 2 6 9 7 0 4 1 5 3
+  t720
+  // Columns, in row order: 8 2 7 3 6 0 4 1 5 9
+  t721
+  // Columns, in row order: 8 3 0 5 6 1 7 9 2 4
+  t722
+  // Columns, in row order: 8 3 0 6 5 1 7 4 2 9
+  t723
+  // Columns, in row order: 8 3 2 1 7 4 0 9 5 6
+  t724
+  // Columns, in row order: 8 3 2 9 7 0 4 6 5 1
+  t725
+  // Columns, in row order: 8 3 4 6 5 9 7 2 0 1
+  t726
+  // Columns, in row order: 8 3 4 9 0 5 1 6 2 7
+  t727
+  // Columns, in row order: 8 3 6 7 4 1 0 2 5 9
+  t728
+  // Columns, in row order: 8 3 6 9 7 0 1 2 5 4
+  t729
+  // Columns, in row order: 8 3 6 9 7 5 0 4 1 2
+  t730
+  // Columns, in row order: 8 3 7 1 5 0 9 4 6 2
+  t731
+  // Columns, in row order: 8 3 9 4 2 5 1 0 6 7
+  t732
+  // Columns, in row order: 8 4 0 3 9 2 1 6 5 7
+  t733
+  // Columns, in row order: 8 4 3 0 5 9 7 2 6 1
+  t734
+  // Columns, in row order: 8 4 3 1 6 7 2 0 5 9
+  t735
+  // Columns, in row order: 8 4 6 0 5 2 1 3 9 7
+  t736
+  // Columns, in row order: 8 4 6 0 7 5 1 9 3 2
+  t737
+  // Columns, in row order: 8 4 6 7 5 0 3 1 9 2
+  t738
+  // Columns, in row order: 8 5 1 0 2 7 4 9 6 3
+  t739
+  // Columns, in row order: 8 5 1 6 3 7 2 4 0 9
+  t740
+  // Columns, in row order: 8 5 1 9 6 0 3 2 7 4
+  t741
+  // Columns, in row order: 8 5 2 0 3 1 7 9 6 4
+  t742
+  // Columns, in row order: 8 5 2 9 3 0 7 1 6 4
+  t743
+  // Columns, in row order: 8 5 3 4 6 1 0 2 7 9
+  t744
+  // Columns, in row order: 8 5 4 9 0 6 1 2 3 7
+  t745
+  // Columns, in row order: 8 5 4 9 3 0 1 6 7 2
+  t746
+  // Columns, in row order: 8 5 9 0 3 2 7 4 1 6
+  t747
+  // Columns, in row order: 8 5 9 0 4 1 7 2 6 3
+  t748
+  // Columns, in row order: 8 6 0 3 7 9 2 5 1 4
+  t749
+  // Columns, in row order: 8 6 0 7 2 4 5 1 3 9
+  t750
+  // Columns, in row order: 8 6 2 0 4 7 3 5 9 1
+  t751
+  // Columns, in row order: 8 6 2 5 9 1 4 0 3 7
+  t752
+  // Columns, in row order: 8 6 4 7 3 1 0 9 2 5
+  t753
+  // Columns, in row order: 8 6 7 5 3 9 2 0 1 4
+  t754
+  // Columns, in row order: 8 6 7 5 9 4 0 2 1 3
+  t755
+  // Columns, in row order: 8 7 1 5 4 9 2 0 3 6
+  t756
+  // Columns, in row order: 8 7 2 4 5 6 3 9 0 1
+  t757
+  // Columns, in row order: 8 7 2 5 9 4 0 3 1 6
+  t758
+  // Columns, in row order: 8 7 2 6 9 1 3 0 5 4
+  t759
+  // Columns, in row order: 8 7 2 9 0 4 3 6 1 5
+  t760
+  // Columns, in row order: 8 7 3 0 2 4 1 6 5 9
+  t761
+  // Columns, in row order: 8 7 3 0 5 1 9 4 6 2
+  t762
+  // Columns, in row order: 8 7 3 5 9 4 1 6 0 2
+  t763
+  // Columns, in row order: 8 7 4 3 5 6 1 9 0 2
+  t764
+  // Columns, in row order: 8 7 4 6 0 9 2 5 3 1
+  t765
+  // Columns, in row order: 8 7 4 6 5 9 2 3 0 1
+  t766
+  // Columns, in row order: 8 7 6 4 9 2 0 5 1 3
+  t767
+  // Columns, in row order: 8 7 6 9 4 2 0 1 5 3
+  t768
+  // Columns, in row order: 8 7 9 0 6 4 3 5 1 2
+  t769
+  // Columns, in row order: 8 7 9 6 0 1 3 4 2 5
+  t770
+  // Columns, in row order: 9 0 3 1 8 2 6 5 7 4
+  t771
+  // Columns, in row order: 9 0 3 5 8 1 6 2 7 4
+  t772
+  // Columns, in row order: 9 0 4 6 5 3 8 2 7 1
+  t773
+  // Columns, in row order: 9 0 5 3 7 6 8 2 1 4
+  t774
+  // Columns, in row order: 9 0 5 6 8 1 3 2 7 4
+  t775
+  // Columns, in row order: 9 0 6 1 2 3 5 8 7 4
+  t776
+  // Columns, in row order: 9 0 6 1 4 2 8 7 3 5
+  t777
+  // Columns, in row order: 9 0 6 2 3 1 5 8 7 4
+  t778
+  // Columns, in row order: 9 0 6 5 4 1 2 7 3 8
+  t779
+  // Columns, in row order: 9 0 6 8 2 5 3 1 4 7
+  t780
+  // Columns, in row order: 9 0 8 3 5 2 4 7 1 6
+  t781
+  // Columns, in row order: 9 1 0 3 2 6 5 7 8 4
+  t782
+  // Columns, in row order: 9 1 0 6 8 7 2 5 4 3
+  t783
+  // Columns, in row order: 9 1 0 7 4 3 8 6 2 5
+  t784
+  // Columns, in row order: 9 1 2 3 4 5 8 6 7 0
+  t785
+  // Columns, in row order: 9 1 2 6 3 7 8 0 4 5
+  t786
+  // Columns, in row order: 9 1 3 0 6 5 8 7 2 4
+  t787
+  // Columns, in row order: 9 1 3 2 6 4 0 5 7 8
+  t788
+  // Columns, in row order: 9 1 3 2 6 5 8 0 7 4
+  t789
+  // Columns, in row order: 9 1 3 2 8 5 0 4 7 6
+  t790
+  // Columns, in row order: 9 1 5 0 6 4 8 2 3 7
+  t791
+  // Columns, in row order: 9 1 5 3 6 0 8 2 7 4
+  t792
+  // Columns, in row order: 9 1 6 8 4 5 2 7 0 3
+  t793
+  // Columns, in row order: 9 1 7 2 3 6 5 0 8 4
+  t794
+  // Columns, in row order: 9 1 7 3 4 5 2 6 8 0
+  t795
+  // Columns, in row order: 9 1 7 6 8 5 2 4 3 0
+  t796
+  // Columns, in row order: 9 1 7 8 3 0 6 4 2 5
+  t797
+  // Columns, in row order: 9 1 7 8 3 6 5 4 2 0
+  t798
+  // Columns, in row order: 9 1 8 7 3 0 6 5 2 4
+  t799
+  // Columns, in row order: 9 2 4 1 8 0 6 5 7 3
+  t800
+  // Columns, in row order: 9 2 4 1 8 6 5 7 0 3
+  t801
+  // Columns, in row order: 9 2 4 6 1 5 8 0 7 3
+  t802
+  // Columns, in row order: 9 2 5 1 8 0 3 4 7 6
+  t803
+  // Columns, in row order: 9 2 5 1 8 6 3 4 0 7
+  t804
+  // Columns, in row order: 9 2 5 3 7 0 4 1 8 6
+  t805
+  // Columns, in row order: 9 3 0 7 8 2 6 5 1 4
+  t806
+  // Columns, in row order: 9 3 2 1 5 4 6 8 0 7
+  t807
+  // Columns, in row order: 9 3 4 2 8 5 1 6 0 7
+  t808
+  // Columns, in row order: 9 3 4 6 2 5 0 7 8 1
+  t809
+  // Columns, in row order: 9 3 5 6 7 1 0 4 2 8
+  t810
+  // Columns, in row order: 9 3 7 6 5 2 1 0 4 8
+  t811
+  // Columns, in row order: 9 4 0 2 8 7 5 1 6 3
+  t812
+  // Columns, in row order: 9 4 0 3 5 2 6 1 8 7
+  t813
+  // Columns, in row order: 9 4 0 6 8 2 1 7 3 5
+  t814
+  // Columns, in row order: 9 4 3 2 6 5 0 8 7 1
+  t815
+  // Columns, in row order: 9 4 5 8 6 0 3 2 7 1
+  t816
+  // Columns, in row order: 9 5 0 2 4 7 3 1 8 6
+  t817
+  // Columns, in row order: 9 5 0 2 4 7 8 1 6 3
+  t818
+  // Columns, in row order: 9 5 0 6 2 3 1 8 7 4
+  t819
+  // Columns, in row order: 9 5 0 8 4 1 2 7 6 3
+  t820
+  // Columns, in row order: 9 5 0 8 7 3 2 4 1 6
+  t821
+  // Columns, in row order: 9 5 2 1 4 3 0 8 7 6
+  t822
+  // Columns, in row order: 9 5 3 0 7 1 6 2 8 4
+  t823
+  // Columns, in row order: 9 5 4 7 2 0 6 1 3 8
+  t824
+  // Columns, in row order: 9 5 8 1 2 3 0 4 6 7
+  t825
+  // Columns, in row order: 9 5 8 2 3 1 0 4 6 7
+  t826
+  // Columns, in row order: 9 5 8 6 3 2 1 7 0 4
+  t827
+  // Columns, in row order: 9 5 8 6 7 1 0 2 4 3
+  t828
+  // Columns, in row order: 9 5 8 6 7 3 1 2 0 4
+  t829
+  // Columns, in row order: 9 7 2 0 1 4 5 8 3 6
+  t830
+  // Columns, in row order: 9 7 2 3 1 6 5 8 0 4
+  t831
+  // Columns, in row order: 9 7 3 2 8 1 0 4 6 5
+  t832
+  // Columns, in row order: 9 7 4 0 2 3 5 6 8 1
+  t833
+  // Columns, in row order: 9 7 4 2 5 6 8 0 1 3
+  t834
+  // Columns, in row order: 9 7 4 2 8 6 0 5 1 3
+  t835
+  // Columns, in row order: 9 7 5 3 4 2 0 1 8 6
+  t836
+  // Columns, in row order: 9 7 5 8 4 1 2 0 6 3
+  t837
+  // Columns, in row order: 9 7 8 5 2 0 6 4 3 1
+  t838
+  // Columns, in row order: 9 7 8 6 5 1 3 4 2 0
+  t839
+  // Columns, in row order: 9 8 0 7 1 6 3 5 2 4
+  t840
+  // Columns, in row order: 9 8 2 3 7 5 0 1 4 6
+  t841
+  // Columns, in row order: 9 8 2 3 7 5 6 1 0 4
+  t842
+  // Columns, in row order: 9 8 2 5 3 1 6 0 7 4
+  t843
+  // Columns, in row order: 9 8 4 3 2 5 1 6 7 0
+  t844
+  // Columns, in row order: 9 8 4 7 1 5 2 0 3 6
+  t845
+  // Columns, in row order: 9 8 5 0 7 1 4 6 2 3
+  t846
+  // Columns, in row order: 9 8 5 0 7 4 1 2 3 6
+  t847
+  // Columns, in row order: 9 8 5 1 7 4 2 6 0 3
+  t848
+  // Columns, in row order: 9 8 5 3 7 6 1 2 0 4
+  t849
+  // Columns, in row order: 9 8 5 7 3 1 2 0 6 4
+  t850
+  // Columns, in row order: 9 8 7 1 5 6 3 4 2 0
+  t851

@@ -1,0 +1,71 @@
+//# OPTIONS --maxint=31
+// Chapter 5.2: Temporal 8-bit Kernighan loop verification (equiv)
+// Source: verif/popcount/files/1.c (popcount64d)
+final Init
+  abstract Bit
+  final b0 : Bit ?
+  final b1 : Bit ?
+  final b2 : Bit ?
+  final b3 : Bit ?
+  final b4 : Bit ?
+  final b5 : Bit ?
+  final b6 : Bit ?
+  final b7 : Bit ?
+  final pop -> integer
+  [ pop = #Bit ]
+
+Reg
+  abstract RBit
+  b0 : RBit ?
+  [ initially (b0 <=> Init.b0) ]
+  b1 : RBit ?
+  [ initially (b1 <=> Init.b1) ]
+  b2 : RBit ?
+  [ initially (b2 <=> Init.b2) ]
+  b3 : RBit ?
+  [ initially (b3 <=> Init.b3) ]
+  b4 : RBit ?
+  [ initially (b4 <=> Init.b4) ]
+  b5 : RBit ?
+  [ initially (b5 <=> Init.b5) ]
+  b6 : RBit ?
+  [ initially (b6 <=> Init.b6) ]
+  b7 : RBit ?
+  [ initially (b7 <=> Init.b7) ]
+  [ X !b0 ]
+  [ (b1 && (b0)) <=> X b1 ]
+  [ (b2 && (b0 || b1)) <=> X b2 ]
+  [ (b3 && (b0 || b1 || b2)) <=> X b3 ]
+  [ (b4 && (b0 || b1 || b2 || b3)) <=> X b4 ]
+  [ (b5 && (b0 || b1 || b2 || b3 || b4)) <=> X b5 ]
+  [ (b6 && (b0 || b1 || b2 || b3 || b4 || b5)) <=> X b6 ]
+  [ (b7 && (b0 || b1 || b2 || b3 || b4 || b5 || b6)) <=> X b7 ]
+
+xor cnt
+  initial c0
+  c1
+  c2
+  c3
+  c4
+  c5
+  c6
+  c7
+  c8
+  [ c0 -[ some Reg.RBit ]-> c1 ]
+  [ c0 -[ no Reg.RBit ]-> c0 ]
+  [ c1 -[ some Reg.RBit ]-> c2 ]
+  [ c1 -[ no Reg.RBit ]-> c1 ]
+  [ c2 -[ some Reg.RBit ]-> c3 ]
+  [ c2 -[ no Reg.RBit ]-> c2 ]
+  [ c3 -[ some Reg.RBit ]-> c4 ]
+  [ c3 -[ no Reg.RBit ]-> c3 ]
+  [ c4 -[ some Reg.RBit ]-> c5 ]
+  [ c4 -[ no Reg.RBit ]-> c4 ]
+  [ c5 -[ some Reg.RBit ]-> c6 ]
+  [ c5 -[ no Reg.RBit ]-> c5 ]
+  [ c6 -[ some Reg.RBit ]-> c7 ]
+  [ c6 -[ no Reg.RBit ]-> c6 ]
+  [ c7 -[ some Reg.RBit ]-> c8 ]
+  [ c7 -[ no Reg.RBit ]-> c7 ]
+  [ c8 --> c8 ]
+[ initially (G (some Reg.RBit) || F (no Reg.RBit && !((cnt.c0 && Init.pop = 0) || (cnt.c1 && Init.pop = 1) || (cnt.c2 && Init.pop = 2) || (cnt.c3 && Init.pop = 3) || (cnt.c4 && Init.pop = 4) || (cnt.c5 && Init.pop = 5) || (cnt.c6 && Init.pop = 6) || (cnt.c7 && Init.pop = 7) || (cnt.c8 && Init.pop = 8)))) ]

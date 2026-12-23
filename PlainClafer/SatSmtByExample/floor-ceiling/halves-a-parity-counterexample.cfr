@@ -1,0 +1,2 @@
+//# OPTIONS --import=halves-parity.cfr
+[ half.ceilingValue.dref != upperArgument.floorValue.dref ]

@@ -1,0 +1,30 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 6.2.11: DD-Mon-YYYY | YYYY-Mon-DD (mandatory dash).
+Date
+    dayTens -> integer
+        [ this >= 0 && this <= 3 ]
+    dayOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    xor month
+        jan
+        feb
+        mar
+        apr
+        may
+        jun
+        jul
+        aug
+        sep
+        oct
+        nov
+        dec
+    xor century
+        c19
+        c20
+    yearTens -> integer
+        [ this >= 0 && this <= 9 ]
+    yearOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    xor order
+        dmy
+        ymd

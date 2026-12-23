@@ -1,0 +1,8 @@
+//# OPTIONS --import=scales.cfr
+// SSBE 8.9: preserve both labeled pan orientations.
+w1 : Weight
+  [ mass = 1 ]
+w3 : Weight
+  [ mass = 3 ]
+w9 : Weight
+  [ mass = 9 ]

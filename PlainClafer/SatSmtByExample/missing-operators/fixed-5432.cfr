@@ -1,0 +1,25 @@
+//# OPTIONS --minint=-544320 --maxint=544320
+// SSBE 8.18: one ordered tree shape, independent operators at its leaf gaps.
+abstract xor Operator
+  plus
+  minus
+  times
+gap1 : Operator
+gap2 : Operator
+gap3 : Operator
+gap4 : Operator
+gap5 : Operator
+gap6 : Operator
+gap7 : Operator
+gap8 : Operator
+[
+  let v2 = (if gap2.plus then (2 + 3) else if gap2.minus then (2 - 3) else (2 * 3)) in
+  let v1 = (if gap1.plus then (1 + v2) else if gap1.minus then (1 - v2) else (1 * v2)) in
+  let v3 = (if gap3.plus then (v1 + 4) else if gap3.minus then (v1 - 4) else (v1 * 4)) in
+  let v6 = (if gap6.plus then (6 + 7) else if gap6.minus then (6 - 7) else (6 * 7)) in
+  let v7 = (if gap7.plus then (v6 + 8) else if gap7.minus then (v6 - 8) else (v6 * 8)) in
+  let v8 = (if gap8.plus then (v7 + 9) else if gap8.minus then (v7 - 9) else (v7 * 9)) in
+  let v5 = (if gap5.plus then (5 + v8) else if gap5.minus then (5 - v8) else (5 * v8)) in
+  let v4 = (if gap4.plus then (v3 + v5) else if gap4.minus then (v3 - v5) else (v3 * v5)) in
+  v4 = 5432
+]

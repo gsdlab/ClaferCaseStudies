@@ -1,0 +1,2 @@
+//# OPTIONS --import=tree.cfr
+[ expression.value = 5432 ]

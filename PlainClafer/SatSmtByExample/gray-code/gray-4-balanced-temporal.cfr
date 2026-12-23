@@ -1,0 +1,96 @@
+xor tick
+  initial t0 --> t1
+  t1 --> t2
+  t2 --> t3
+  t3 --> t4
+  t4 --> t5
+  t5 --> t6
+  t6 --> t7
+  t7 --> t8
+  t8 --> t9
+  t9 --> t10
+  t10 --> t11
+  t11 --> t12
+  t12 --> t13
+  t13 --> t14
+  t14 --> t15
+  t15 --> t0
+final reg
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  ch0 ?
+  ch1 ?
+  ch2 ?
+  ch3 ?
+  [ one (ch0 ++ ch1 ++ ch2 ++ ch3) ]
+  [ ch0 <=> ((b0 && !(X b0)) || (!b0 && X b0)) ]
+  [ ch1 <=> ((b1 && !(X b1)) || (!b1 && X b1)) ]
+  [ ch2 <=> ((b2 && !(X b2)) || (!b2 && X b2)) ]
+  [ ch3 <=> ((b3 && !(X b3)) || (!b3 && X b3)) ]
+  xor c0
+    initial k0
+    k1
+    k2
+    k3
+    k4
+    [ !tick.t15 => (k0 -[ ch0 ]-> k1) ]
+    [ !tick.t15 => (k0 -[ !ch0 ]-> k0) ]
+    [ !tick.t15 => (k1 -[ ch0 ]-> k2) ]
+    [ !tick.t15 => (k1 -[ !ch0 ]-> k1) ]
+    [ !tick.t15 => (k2 -[ ch0 ]-> k3) ]
+    [ !tick.t15 => (k2 -[ !ch0 ]-> k2) ]
+    [ !tick.t15 => (k3 -[ ch0 ]-> k4) ]
+    [ !tick.t15 => (k3 -[ !ch0 ]-> k3) ]
+    [ k4 => !ch0 ]
+    [ !tick.t15 => (k4 -[ !ch0 ]-> k4) ]
+  xor c1
+    initial k0
+    k1
+    k2
+    k3
+    k4
+    [ !tick.t15 => (k0 -[ ch1 ]-> k1) ]
+    [ !tick.t15 => (k0 -[ !ch1 ]-> k0) ]
+    [ !tick.t15 => (k1 -[ ch1 ]-> k2) ]
+    [ !tick.t15 => (k1 -[ !ch1 ]-> k1) ]
+    [ !tick.t15 => (k2 -[ ch1 ]-> k3) ]
+    [ !tick.t15 => (k2 -[ !ch1 ]-> k2) ]
+    [ !tick.t15 => (k3 -[ ch1 ]-> k4) ]
+    [ !tick.t15 => (k3 -[ !ch1 ]-> k3) ]
+    [ k4 => !ch1 ]
+    [ !tick.t15 => (k4 -[ !ch1 ]-> k4) ]
+  xor c2
+    initial k0
+    k1
+    k2
+    k3
+    k4
+    [ !tick.t15 => (k0 -[ ch2 ]-> k1) ]
+    [ !tick.t15 => (k0 -[ !ch2 ]-> k0) ]
+    [ !tick.t15 => (k1 -[ ch2 ]-> k2) ]
+    [ !tick.t15 => (k1 -[ !ch2 ]-> k1) ]
+    [ !tick.t15 => (k2 -[ ch2 ]-> k3) ]
+    [ !tick.t15 => (k2 -[ !ch2 ]-> k2) ]
+    [ !tick.t15 => (k3 -[ ch2 ]-> k4) ]
+    [ !tick.t15 => (k3 -[ !ch2 ]-> k3) ]
+    [ k4 => !ch2 ]
+    [ !tick.t15 => (k4 -[ !ch2 ]-> k4) ]
+  xor c3
+    initial k0
+    k1
+    k2
+    k3
+    k4
+    [ !tick.t15 => (k0 -[ ch3 ]-> k1) ]
+    [ !tick.t15 => (k0 -[ !ch3 ]-> k0) ]
+    [ !tick.t15 => (k1 -[ ch3 ]-> k2) ]
+    [ !tick.t15 => (k1 -[ !ch3 ]-> k1) ]
+    [ !tick.t15 => (k2 -[ ch3 ]-> k3) ]
+    [ !tick.t15 => (k2 -[ !ch3 ]-> k2) ]
+    [ !tick.t15 => (k3 -[ ch3 ]-> k4) ]
+    [ !tick.t15 => (k3 -[ !ch3 ]-> k3) ]
+    [ k4 => !ch3 ]
+    [ !tick.t15 => (k4 -[ !ch3 ]-> k4) ]
+[ initially (F (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3) && F (reg.b0 && !reg.b1 && !reg.b2 && !reg.b3) && F (!reg.b0 && reg.b1 && !reg.b2 && !reg.b3) && F (reg.b0 && reg.b1 && !reg.b2 && !reg.b3) && F (!reg.b0 && !reg.b1 && reg.b2 && !reg.b3) && F (reg.b0 && !reg.b1 && reg.b2 && !reg.b3) && F (!reg.b0 && reg.b1 && reg.b2 && !reg.b3) && F (reg.b0 && reg.b1 && reg.b2 && !reg.b3) && F (!reg.b0 && !reg.b1 && !reg.b2 && reg.b3) && F (reg.b0 && !reg.b1 && !reg.b2 && reg.b3) && F (!reg.b0 && reg.b1 && !reg.b2 && reg.b3) && F (reg.b0 && reg.b1 && !reg.b2 && reg.b3) && F (!reg.b0 && !reg.b1 && reg.b2 && reg.b3) && F (reg.b0 && !reg.b1 && reg.b2 && reg.b3) && F (!reg.b0 && reg.b1 && reg.b2 && reg.b3) && F (reg.b0 && reg.b1 && reg.b2 && reg.b3)) ]

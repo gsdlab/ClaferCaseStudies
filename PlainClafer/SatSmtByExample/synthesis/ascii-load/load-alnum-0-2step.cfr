@@ -1,0 +1,393 @@
+//# OPTIONS --minint=0 --maxint=128
+// SSBE 15.2.5 (synth/pgm/load/load_const.py): Synthesize universal 2-step alphanumeric (0-9A-Za-z) sequence clearing EAX to 0x0.
+// Target CONST = 0x00000000, 2 steps, universal over ALL 2^32 initial EAX values.
+// Exact 32-bit known-bit abstract semantics for AND, XOR, SUB:
+// - Step 0: every bit is unknown (no k_j).
+// - AND imm: bit j with imm_j=0 becomes known-0; imm_j=1 preserves (k_j, v_j).
+// - XOR imm: preserves k_j; flips v_j when imm_j=1.
+// - SUB imm: exact ripple-borrow subtraction; bit j is known iff prev k_j and incoming borrow known.
+
+abstract AsciiByte
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  b4 ?
+  b5 ?
+  b6 ?
+  b7 ?
+  [ no b7 ]
+  bval -> integer = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0)
+  [ (bval >= 48 && bval <= 57) || (bval >= 65 && bval <= 90) || (bval >= 97 && bval <= 122) ]
+
+abstract Step
+  xor op
+    opAnd
+    opXor
+    opSub
+  byte0 : AsciiByte
+  byte1 : AsciiByte
+  byte2 : AsciiByte
+  byte3 : AsciiByte
+  k0 ?
+  v0 ?
+  k1 ?
+  v1 ?
+  k2 ?
+  v2 ?
+  k3 ?
+  v3 ?
+  k4 ?
+  v4 ?
+  k5 ?
+  v5 ?
+  k6 ?
+  v6 ?
+  k7 ?
+  v7 ?
+  k8 ?
+  v8 ?
+  k9 ?
+  v9 ?
+  k10 ?
+  v10 ?
+  k11 ?
+  v11 ?
+  k12 ?
+  v12 ?
+  k13 ?
+  v13 ?
+  k14 ?
+  v14 ?
+  k15 ?
+  v15 ?
+  k16 ?
+  v16 ?
+  k17 ?
+  v17 ?
+  k18 ?
+  v18 ?
+  k19 ?
+  v19 ?
+  k20 ?
+  v20 ?
+  k21 ?
+  v21 ?
+  k22 ?
+  v22 ?
+  k23 ?
+  v23 ?
+  k24 ?
+  v24 ?
+  k25 ?
+  v25 ?
+  k26 ?
+  v26 ?
+  k27 ?
+  v27 ?
+  k28 ?
+  v28 ?
+  k29 ?
+  v29 ?
+  k30 ?
+  v30 ?
+  k31 ?
+  v31 ?
+  bk0 ?
+  bv0 ?
+  bk1 ?
+  bv1 ?
+  bk2 ?
+  bv2 ?
+  bk3 ?
+  bv3 ?
+  bk4 ?
+  bv4 ?
+  bk5 ?
+  bv5 ?
+  bk6 ?
+  bv6 ?
+  bk7 ?
+  bv7 ?
+  bk8 ?
+  bv8 ?
+  bk9 ?
+  bv9 ?
+  bk10 ?
+  bv10 ?
+  bk11 ?
+  bv11 ?
+  bk12 ?
+  bv12 ?
+  bk13 ?
+  bv13 ?
+  bk14 ?
+  bv14 ?
+  bk15 ?
+  bv15 ?
+  bk16 ?
+  bv16 ?
+  bk17 ?
+  bv17 ?
+  bk18 ?
+  bv18 ?
+  bk19 ?
+  bv19 ?
+  bk20 ?
+  bv20 ?
+  bk21 ?
+  bv21 ?
+  bk22 ?
+  bv22 ?
+  bk23 ?
+  bv23 ?
+  bk24 ?
+  bv24 ?
+  bk25 ?
+  bv25 ?
+  bk26 ?
+  bv26 ?
+  bk27 ?
+  bv27 ?
+  bk28 ?
+  bv28 ?
+  bk29 ?
+  bv29 ?
+  bk30 ?
+  bv30 ?
+  bk31 ?
+  bv31 ?
+  bk32 ?
+  bv32 ?
+
+s0 : Step
+  [ bk0 && no bv0 ]
+  [ op.opAnd => (k0 <=> !byte0.b0) && (no v0) ]
+  [ op.opXor => (no k0 && no v0) ]
+  [ op.opSub => (no k0 && no v0 && no bk1 && no bv1) ]
+  [ op.opAnd => (k1 <=> !byte0.b1) && (no v1) ]
+  [ op.opXor => (no k1 && no v1) ]
+  [ op.opSub => (no k1 && no v1 && no bk2 && no bv2) ]
+  [ op.opAnd => (k2 <=> !byte0.b2) && (no v2) ]
+  [ op.opXor => (no k2 && no v2) ]
+  [ op.opSub => (no k2 && no v2 && no bk3 && no bv3) ]
+  [ op.opAnd => (k3 <=> !byte0.b3) && (no v3) ]
+  [ op.opXor => (no k3 && no v3) ]
+  [ op.opSub => (no k3 && no v3 && no bk4 && no bv4) ]
+  [ op.opAnd => (k4 <=> !byte0.b4) && (no v4) ]
+  [ op.opXor => (no k4 && no v4) ]
+  [ op.opSub => (no k4 && no v4 && no bk5 && no bv5) ]
+  [ op.opAnd => (k5 <=> !byte0.b5) && (no v5) ]
+  [ op.opXor => (no k5 && no v5) ]
+  [ op.opSub => (no k5 && no v5 && no bk6 && no bv6) ]
+  [ op.opAnd => (k6 <=> !byte0.b6) && (no v6) ]
+  [ op.opXor => (no k6 && no v6) ]
+  [ op.opSub => (no k6 && no v6 && no bk7 && no bv7) ]
+  [ op.opAnd => (k7 <=> !byte0.b7) && (no v7) ]
+  [ op.opXor => (no k7 && no v7) ]
+  [ op.opSub => (no k7 && no v7 && no bk8 && no bv8) ]
+  [ op.opAnd => (k8 <=> !byte1.b0) && (no v8) ]
+  [ op.opXor => (no k8 && no v8) ]
+  [ op.opSub => (no k8 && no v8 && no bk9 && no bv9) ]
+  [ op.opAnd => (k9 <=> !byte1.b1) && (no v9) ]
+  [ op.opXor => (no k9 && no v9) ]
+  [ op.opSub => (no k9 && no v9 && no bk10 && no bv10) ]
+  [ op.opAnd => (k10 <=> !byte1.b2) && (no v10) ]
+  [ op.opXor => (no k10 && no v10) ]
+  [ op.opSub => (no k10 && no v10 && no bk11 && no bv11) ]
+  [ op.opAnd => (k11 <=> !byte1.b3) && (no v11) ]
+  [ op.opXor => (no k11 && no v11) ]
+  [ op.opSub => (no k11 && no v11 && no bk12 && no bv12) ]
+  [ op.opAnd => (k12 <=> !byte1.b4) && (no v12) ]
+  [ op.opXor => (no k12 && no v12) ]
+  [ op.opSub => (no k12 && no v12 && no bk13 && no bv13) ]
+  [ op.opAnd => (k13 <=> !byte1.b5) && (no v13) ]
+  [ op.opXor => (no k13 && no v13) ]
+  [ op.opSub => (no k13 && no v13 && no bk14 && no bv14) ]
+  [ op.opAnd => (k14 <=> !byte1.b6) && (no v14) ]
+  [ op.opXor => (no k14 && no v14) ]
+  [ op.opSub => (no k14 && no v14 && no bk15 && no bv15) ]
+  [ op.opAnd => (k15 <=> !byte1.b7) && (no v15) ]
+  [ op.opXor => (no k15 && no v15) ]
+  [ op.opSub => (no k15 && no v15 && no bk16 && no bv16) ]
+  [ op.opAnd => (k16 <=> !byte2.b0) && (no v16) ]
+  [ op.opXor => (no k16 && no v16) ]
+  [ op.opSub => (no k16 && no v16 && no bk17 && no bv17) ]
+  [ op.opAnd => (k17 <=> !byte2.b1) && (no v17) ]
+  [ op.opXor => (no k17 && no v17) ]
+  [ op.opSub => (no k17 && no v17 && no bk18 && no bv18) ]
+  [ op.opAnd => (k18 <=> !byte2.b2) && (no v18) ]
+  [ op.opXor => (no k18 && no v18) ]
+  [ op.opSub => (no k18 && no v18 && no bk19 && no bv19) ]
+  [ op.opAnd => (k19 <=> !byte2.b3) && (no v19) ]
+  [ op.opXor => (no k19 && no v19) ]
+  [ op.opSub => (no k19 && no v19 && no bk20 && no bv20) ]
+  [ op.opAnd => (k20 <=> !byte2.b4) && (no v20) ]
+  [ op.opXor => (no k20 && no v20) ]
+  [ op.opSub => (no k20 && no v20 && no bk21 && no bv21) ]
+  [ op.opAnd => (k21 <=> !byte2.b5) && (no v21) ]
+  [ op.opXor => (no k21 && no v21) ]
+  [ op.opSub => (no k21 && no v21 && no bk22 && no bv22) ]
+  [ op.opAnd => (k22 <=> !byte2.b6) && (no v22) ]
+  [ op.opXor => (no k22 && no v22) ]
+  [ op.opSub => (no k22 && no v22 && no bk23 && no bv23) ]
+  [ op.opAnd => (k23 <=> !byte2.b7) && (no v23) ]
+  [ op.opXor => (no k23 && no v23) ]
+  [ op.opSub => (no k23 && no v23 && no bk24 && no bv24) ]
+  [ op.opAnd => (k24 <=> !byte3.b0) && (no v24) ]
+  [ op.opXor => (no k24 && no v24) ]
+  [ op.opSub => (no k24 && no v24 && no bk25 && no bv25) ]
+  [ op.opAnd => (k25 <=> !byte3.b1) && (no v25) ]
+  [ op.opXor => (no k25 && no v25) ]
+  [ op.opSub => (no k25 && no v25 && no bk26 && no bv26) ]
+  [ op.opAnd => (k26 <=> !byte3.b2) && (no v26) ]
+  [ op.opXor => (no k26 && no v26) ]
+  [ op.opSub => (no k26 && no v26 && no bk27 && no bv27) ]
+  [ op.opAnd => (k27 <=> !byte3.b3) && (no v27) ]
+  [ op.opXor => (no k27 && no v27) ]
+  [ op.opSub => (no k27 && no v27 && no bk28 && no bv28) ]
+  [ op.opAnd => (k28 <=> !byte3.b4) && (no v28) ]
+  [ op.opXor => (no k28 && no v28) ]
+  [ op.opSub => (no k28 && no v28 && no bk29 && no bv29) ]
+  [ op.opAnd => (k29 <=> !byte3.b5) && (no v29) ]
+  [ op.opXor => (no k29 && no v29) ]
+  [ op.opSub => (no k29 && no v29 && no bk30 && no bv30) ]
+  [ op.opAnd => (k30 <=> !byte3.b6) && (no v30) ]
+  [ op.opXor => (no k30 && no v30) ]
+  [ op.opSub => (no k30 && no v30 && no bk31 && no bv31) ]
+  [ op.opAnd => (k31 <=> !byte3.b7) && (no v31) ]
+  [ op.opXor => (no k31 && no v31) ]
+  [ op.opSub => (no k31 && no v31 && no bk32 && no bv32) ]
+
+s1 : Step
+  [ bk0 && no bv0 ]
+  [ op.opAnd => (k0 <=> (!byte0.b0 || s0.k0)) && (v0 <=> (byte0.b0 && s0.v0)) ]
+  [ op.opXor => (k0 <=> s0.k0) && (v0 <=> (s0.k0 && (s0.v0 <=> !byte0.b0))) ]
+  [ op.opSub => (k0 <=> (s0.k0 && bk0)) && (v0 <=> (s0.k0 && bk0 && ((s0.v0 <=> byte0.b0) <=> bv0))) && (bk1 <=> ((s0.k0 && bk0) || (s0.k0 && !s0.v0 && byte0.b0) || (s0.k0 && s0.v0 && !byte0.b0))) && (bv1 <=> ((s0.k0 && !s0.v0 && byte0.b0) || (s0.k0 && bk0 && ((!s0.v0 && bv0) || (byte0.b0 && bv0))))) ]
+  [ op.opAnd => (k1 <=> (!byte0.b1 || s0.k1)) && (v1 <=> (byte0.b1 && s0.v1)) ]
+  [ op.opXor => (k1 <=> s0.k1) && (v1 <=> (s0.k1 && (s0.v1 <=> !byte0.b1))) ]
+  [ op.opSub => (k1 <=> (s0.k1 && bk1)) && (v1 <=> (s0.k1 && bk1 && ((s0.v1 <=> byte0.b1) <=> bv1))) && (bk2 <=> ((s0.k1 && bk1) || (s0.k1 && !s0.v1 && byte0.b1) || (s0.k1 && s0.v1 && !byte0.b1))) && (bv2 <=> ((s0.k1 && !s0.v1 && byte0.b1) || (s0.k1 && bk1 && ((!s0.v1 && bv1) || (byte0.b1 && bv1))))) ]
+  [ op.opAnd => (k2 <=> (!byte0.b2 || s0.k2)) && (v2 <=> (byte0.b2 && s0.v2)) ]
+  [ op.opXor => (k2 <=> s0.k2) && (v2 <=> (s0.k2 && (s0.v2 <=> !byte0.b2))) ]
+  [ op.opSub => (k2 <=> (s0.k2 && bk2)) && (v2 <=> (s0.k2 && bk2 && ((s0.v2 <=> byte0.b2) <=> bv2))) && (bk3 <=> ((s0.k2 && bk2) || (s0.k2 && !s0.v2 && byte0.b2) || (s0.k2 && s0.v2 && !byte0.b2))) && (bv3 <=> ((s0.k2 && !s0.v2 && byte0.b2) || (s0.k2 && bk2 && ((!s0.v2 && bv2) || (byte0.b2 && bv2))))) ]
+  [ op.opAnd => (k3 <=> (!byte0.b3 || s0.k3)) && (v3 <=> (byte0.b3 && s0.v3)) ]
+  [ op.opXor => (k3 <=> s0.k3) && (v3 <=> (s0.k3 && (s0.v3 <=> !byte0.b3))) ]
+  [ op.opSub => (k3 <=> (s0.k3 && bk3)) && (v3 <=> (s0.k3 && bk3 && ((s0.v3 <=> byte0.b3) <=> bv3))) && (bk4 <=> ((s0.k3 && bk3) || (s0.k3 && !s0.v3 && byte0.b3) || (s0.k3 && s0.v3 && !byte0.b3))) && (bv4 <=> ((s0.k3 && !s0.v3 && byte0.b3) || (s0.k3 && bk3 && ((!s0.v3 && bv3) || (byte0.b3 && bv3))))) ]
+  [ op.opAnd => (k4 <=> (!byte0.b4 || s0.k4)) && (v4 <=> (byte0.b4 && s0.v4)) ]
+  [ op.opXor => (k4 <=> s0.k4) && (v4 <=> (s0.k4 && (s0.v4 <=> !byte0.b4))) ]
+  [ op.opSub => (k4 <=> (s0.k4 && bk4)) && (v4 <=> (s0.k4 && bk4 && ((s0.v4 <=> byte0.b4) <=> bv4))) && (bk5 <=> ((s0.k4 && bk4) || (s0.k4 && !s0.v4 && byte0.b4) || (s0.k4 && s0.v4 && !byte0.b4))) && (bv5 <=> ((s0.k4 && !s0.v4 && byte0.b4) || (s0.k4 && bk4 && ((!s0.v4 && bv4) || (byte0.b4 && bv4))))) ]
+  [ op.opAnd => (k5 <=> (!byte0.b5 || s0.k5)) && (v5 <=> (byte0.b5 && s0.v5)) ]
+  [ op.opXor => (k5 <=> s0.k5) && (v5 <=> (s0.k5 && (s0.v5 <=> !byte0.b5))) ]
+  [ op.opSub => (k5 <=> (s0.k5 && bk5)) && (v5 <=> (s0.k5 && bk5 && ((s0.v5 <=> byte0.b5) <=> bv5))) && (bk6 <=> ((s0.k5 && bk5) || (s0.k5 && !s0.v5 && byte0.b5) || (s0.k5 && s0.v5 && !byte0.b5))) && (bv6 <=> ((s0.k5 && !s0.v5 && byte0.b5) || (s0.k5 && bk5 && ((!s0.v5 && bv5) || (byte0.b5 && bv5))))) ]
+  [ op.opAnd => (k6 <=> (!byte0.b6 || s0.k6)) && (v6 <=> (byte0.b6 && s0.v6)) ]
+  [ op.opXor => (k6 <=> s0.k6) && (v6 <=> (s0.k6 && (s0.v6 <=> !byte0.b6))) ]
+  [ op.opSub => (k6 <=> (s0.k6 && bk6)) && (v6 <=> (s0.k6 && bk6 && ((s0.v6 <=> byte0.b6) <=> bv6))) && (bk7 <=> ((s0.k6 && bk6) || (s0.k6 && !s0.v6 && byte0.b6) || (s0.k6 && s0.v6 && !byte0.b6))) && (bv7 <=> ((s0.k6 && !s0.v6 && byte0.b6) || (s0.k6 && bk6 && ((!s0.v6 && bv6) || (byte0.b6 && bv6))))) ]
+  [ op.opAnd => (k7 <=> (!byte0.b7 || s0.k7)) && (v7 <=> (byte0.b7 && s0.v7)) ]
+  [ op.opXor => (k7 <=> s0.k7) && (v7 <=> (s0.k7 && (s0.v7 <=> !byte0.b7))) ]
+  [ op.opSub => (k7 <=> (s0.k7 && bk7)) && (v7 <=> (s0.k7 && bk7 && ((s0.v7 <=> byte0.b7) <=> bv7))) && (bk8 <=> ((s0.k7 && bk7) || (s0.k7 && !s0.v7 && byte0.b7) || (s0.k7 && s0.v7 && !byte0.b7))) && (bv8 <=> ((s0.k7 && !s0.v7 && byte0.b7) || (s0.k7 && bk7 && ((!s0.v7 && bv7) || (byte0.b7 && bv7))))) ]
+  [ op.opAnd => (k8 <=> (!byte1.b0 || s0.k8)) && (v8 <=> (byte1.b0 && s0.v8)) ]
+  [ op.opXor => (k8 <=> s0.k8) && (v8 <=> (s0.k8 && (s0.v8 <=> !byte1.b0))) ]
+  [ op.opSub => (k8 <=> (s0.k8 && bk8)) && (v8 <=> (s0.k8 && bk8 && ((s0.v8 <=> byte1.b0) <=> bv8))) && (bk9 <=> ((s0.k8 && bk8) || (s0.k8 && !s0.v8 && byte1.b0) || (s0.k8 && s0.v8 && !byte1.b0))) && (bv9 <=> ((s0.k8 && !s0.v8 && byte1.b0) || (s0.k8 && bk8 && ((!s0.v8 && bv8) || (byte1.b0 && bv8))))) ]
+  [ op.opAnd => (k9 <=> (!byte1.b1 || s0.k9)) && (v9 <=> (byte1.b1 && s0.v9)) ]
+  [ op.opXor => (k9 <=> s0.k9) && (v9 <=> (s0.k9 && (s0.v9 <=> !byte1.b1))) ]
+  [ op.opSub => (k9 <=> (s0.k9 && bk9)) && (v9 <=> (s0.k9 && bk9 && ((s0.v9 <=> byte1.b1) <=> bv9))) && (bk10 <=> ((s0.k9 && bk9) || (s0.k9 && !s0.v9 && byte1.b1) || (s0.k9 && s0.v9 && !byte1.b1))) && (bv10 <=> ((s0.k9 && !s0.v9 && byte1.b1) || (s0.k9 && bk9 && ((!s0.v9 && bv9) || (byte1.b1 && bv9))))) ]
+  [ op.opAnd => (k10 <=> (!byte1.b2 || s0.k10)) && (v10 <=> (byte1.b2 && s0.v10)) ]
+  [ op.opXor => (k10 <=> s0.k10) && (v10 <=> (s0.k10 && (s0.v10 <=> !byte1.b2))) ]
+  [ op.opSub => (k10 <=> (s0.k10 && bk10)) && (v10 <=> (s0.k10 && bk10 && ((s0.v10 <=> byte1.b2) <=> bv10))) && (bk11 <=> ((s0.k10 && bk10) || (s0.k10 && !s0.v10 && byte1.b2) || (s0.k10 && s0.v10 && !byte1.b2))) && (bv11 <=> ((s0.k10 && !s0.v10 && byte1.b2) || (s0.k10 && bk10 && ((!s0.v10 && bv10) || (byte1.b2 && bv10))))) ]
+  [ op.opAnd => (k11 <=> (!byte1.b3 || s0.k11)) && (v11 <=> (byte1.b3 && s0.v11)) ]
+  [ op.opXor => (k11 <=> s0.k11) && (v11 <=> (s0.k11 && (s0.v11 <=> !byte1.b3))) ]
+  [ op.opSub => (k11 <=> (s0.k11 && bk11)) && (v11 <=> (s0.k11 && bk11 && ((s0.v11 <=> byte1.b3) <=> bv11))) && (bk12 <=> ((s0.k11 && bk11) || (s0.k11 && !s0.v11 && byte1.b3) || (s0.k11 && s0.v11 && !byte1.b3))) && (bv12 <=> ((s0.k11 && !s0.v11 && byte1.b3) || (s0.k11 && bk11 && ((!s0.v11 && bv11) || (byte1.b3 && bv11))))) ]
+  [ op.opAnd => (k12 <=> (!byte1.b4 || s0.k12)) && (v12 <=> (byte1.b4 && s0.v12)) ]
+  [ op.opXor => (k12 <=> s0.k12) && (v12 <=> (s0.k12 && (s0.v12 <=> !byte1.b4))) ]
+  [ op.opSub => (k12 <=> (s0.k12 && bk12)) && (v12 <=> (s0.k12 && bk12 && ((s0.v12 <=> byte1.b4) <=> bv12))) && (bk13 <=> ((s0.k12 && bk12) || (s0.k12 && !s0.v12 && byte1.b4) || (s0.k12 && s0.v12 && !byte1.b4))) && (bv13 <=> ((s0.k12 && !s0.v12 && byte1.b4) || (s0.k12 && bk12 && ((!s0.v12 && bv12) || (byte1.b4 && bv12))))) ]
+  [ op.opAnd => (k13 <=> (!byte1.b5 || s0.k13)) && (v13 <=> (byte1.b5 && s0.v13)) ]
+  [ op.opXor => (k13 <=> s0.k13) && (v13 <=> (s0.k13 && (s0.v13 <=> !byte1.b5))) ]
+  [ op.opSub => (k13 <=> (s0.k13 && bk13)) && (v13 <=> (s0.k13 && bk13 && ((s0.v13 <=> byte1.b5) <=> bv13))) && (bk14 <=> ((s0.k13 && bk13) || (s0.k13 && !s0.v13 && byte1.b5) || (s0.k13 && s0.v13 && !byte1.b5))) && (bv14 <=> ((s0.k13 && !s0.v13 && byte1.b5) || (s0.k13 && bk13 && ((!s0.v13 && bv13) || (byte1.b5 && bv13))))) ]
+  [ op.opAnd => (k14 <=> (!byte1.b6 || s0.k14)) && (v14 <=> (byte1.b6 && s0.v14)) ]
+  [ op.opXor => (k14 <=> s0.k14) && (v14 <=> (s0.k14 && (s0.v14 <=> !byte1.b6))) ]
+  [ op.opSub => (k14 <=> (s0.k14 && bk14)) && (v14 <=> (s0.k14 && bk14 && ((s0.v14 <=> byte1.b6) <=> bv14))) && (bk15 <=> ((s0.k14 && bk14) || (s0.k14 && !s0.v14 && byte1.b6) || (s0.k14 && s0.v14 && !byte1.b6))) && (bv15 <=> ((s0.k14 && !s0.v14 && byte1.b6) || (s0.k14 && bk14 && ((!s0.v14 && bv14) || (byte1.b6 && bv14))))) ]
+  [ op.opAnd => (k15 <=> (!byte1.b7 || s0.k15)) && (v15 <=> (byte1.b7 && s0.v15)) ]
+  [ op.opXor => (k15 <=> s0.k15) && (v15 <=> (s0.k15 && (s0.v15 <=> !byte1.b7))) ]
+  [ op.opSub => (k15 <=> (s0.k15 && bk15)) && (v15 <=> (s0.k15 && bk15 && ((s0.v15 <=> byte1.b7) <=> bv15))) && (bk16 <=> ((s0.k15 && bk15) || (s0.k15 && !s0.v15 && byte1.b7) || (s0.k15 && s0.v15 && !byte1.b7))) && (bv16 <=> ((s0.k15 && !s0.v15 && byte1.b7) || (s0.k15 && bk15 && ((!s0.v15 && bv15) || (byte1.b7 && bv15))))) ]
+  [ op.opAnd => (k16 <=> (!byte2.b0 || s0.k16)) && (v16 <=> (byte2.b0 && s0.v16)) ]
+  [ op.opXor => (k16 <=> s0.k16) && (v16 <=> (s0.k16 && (s0.v16 <=> !byte2.b0))) ]
+  [ op.opSub => (k16 <=> (s0.k16 && bk16)) && (v16 <=> (s0.k16 && bk16 && ((s0.v16 <=> byte2.b0) <=> bv16))) && (bk17 <=> ((s0.k16 && bk16) || (s0.k16 && !s0.v16 && byte2.b0) || (s0.k16 && s0.v16 && !byte2.b0))) && (bv17 <=> ((s0.k16 && !s0.v16 && byte2.b0) || (s0.k16 && bk16 && ((!s0.v16 && bv16) || (byte2.b0 && bv16))))) ]
+  [ op.opAnd => (k17 <=> (!byte2.b1 || s0.k17)) && (v17 <=> (byte2.b1 && s0.v17)) ]
+  [ op.opXor => (k17 <=> s0.k17) && (v17 <=> (s0.k17 && (s0.v17 <=> !byte2.b1))) ]
+  [ op.opSub => (k17 <=> (s0.k17 && bk17)) && (v17 <=> (s0.k17 && bk17 && ((s0.v17 <=> byte2.b1) <=> bv17))) && (bk18 <=> ((s0.k17 && bk17) || (s0.k17 && !s0.v17 && byte2.b1) || (s0.k17 && s0.v17 && !byte2.b1))) && (bv18 <=> ((s0.k17 && !s0.v17 && byte2.b1) || (s0.k17 && bk17 && ((!s0.v17 && bv17) || (byte2.b1 && bv17))))) ]
+  [ op.opAnd => (k18 <=> (!byte2.b2 || s0.k18)) && (v18 <=> (byte2.b2 && s0.v18)) ]
+  [ op.opXor => (k18 <=> s0.k18) && (v18 <=> (s0.k18 && (s0.v18 <=> !byte2.b2))) ]
+  [ op.opSub => (k18 <=> (s0.k18 && bk18)) && (v18 <=> (s0.k18 && bk18 && ((s0.v18 <=> byte2.b2) <=> bv18))) && (bk19 <=> ((s0.k18 && bk18) || (s0.k18 && !s0.v18 && byte2.b2) || (s0.k18 && s0.v18 && !byte2.b2))) && (bv19 <=> ((s0.k18 && !s0.v18 && byte2.b2) || (s0.k18 && bk18 && ((!s0.v18 && bv18) || (byte2.b2 && bv18))))) ]
+  [ op.opAnd => (k19 <=> (!byte2.b3 || s0.k19)) && (v19 <=> (byte2.b3 && s0.v19)) ]
+  [ op.opXor => (k19 <=> s0.k19) && (v19 <=> (s0.k19 && (s0.v19 <=> !byte2.b3))) ]
+  [ op.opSub => (k19 <=> (s0.k19 && bk19)) && (v19 <=> (s0.k19 && bk19 && ((s0.v19 <=> byte2.b3) <=> bv19))) && (bk20 <=> ((s0.k19 && bk19) || (s0.k19 && !s0.v19 && byte2.b3) || (s0.k19 && s0.v19 && !byte2.b3))) && (bv20 <=> ((s0.k19 && !s0.v19 && byte2.b3) || (s0.k19 && bk19 && ((!s0.v19 && bv19) || (byte2.b3 && bv19))))) ]
+  [ op.opAnd => (k20 <=> (!byte2.b4 || s0.k20)) && (v20 <=> (byte2.b4 && s0.v20)) ]
+  [ op.opXor => (k20 <=> s0.k20) && (v20 <=> (s0.k20 && (s0.v20 <=> !byte2.b4))) ]
+  [ op.opSub => (k20 <=> (s0.k20 && bk20)) && (v20 <=> (s0.k20 && bk20 && ((s0.v20 <=> byte2.b4) <=> bv20))) && (bk21 <=> ((s0.k20 && bk20) || (s0.k20 && !s0.v20 && byte2.b4) || (s0.k20 && s0.v20 && !byte2.b4))) && (bv21 <=> ((s0.k20 && !s0.v20 && byte2.b4) || (s0.k20 && bk20 && ((!s0.v20 && bv20) || (byte2.b4 && bv20))))) ]
+  [ op.opAnd => (k21 <=> (!byte2.b5 || s0.k21)) && (v21 <=> (byte2.b5 && s0.v21)) ]
+  [ op.opXor => (k21 <=> s0.k21) && (v21 <=> (s0.k21 && (s0.v21 <=> !byte2.b5))) ]
+  [ op.opSub => (k21 <=> (s0.k21 && bk21)) && (v21 <=> (s0.k21 && bk21 && ((s0.v21 <=> byte2.b5) <=> bv21))) && (bk22 <=> ((s0.k21 && bk21) || (s0.k21 && !s0.v21 && byte2.b5) || (s0.k21 && s0.v21 && !byte2.b5))) && (bv22 <=> ((s0.k21 && !s0.v21 && byte2.b5) || (s0.k21 && bk21 && ((!s0.v21 && bv21) || (byte2.b5 && bv21))))) ]
+  [ op.opAnd => (k22 <=> (!byte2.b6 || s0.k22)) && (v22 <=> (byte2.b6 && s0.v22)) ]
+  [ op.opXor => (k22 <=> s0.k22) && (v22 <=> (s0.k22 && (s0.v22 <=> !byte2.b6))) ]
+  [ op.opSub => (k22 <=> (s0.k22 && bk22)) && (v22 <=> (s0.k22 && bk22 && ((s0.v22 <=> byte2.b6) <=> bv22))) && (bk23 <=> ((s0.k22 && bk22) || (s0.k22 && !s0.v22 && byte2.b6) || (s0.k22 && s0.v22 && !byte2.b6))) && (bv23 <=> ((s0.k22 && !s0.v22 && byte2.b6) || (s0.k22 && bk22 && ((!s0.v22 && bv22) || (byte2.b6 && bv22))))) ]
+  [ op.opAnd => (k23 <=> (!byte2.b7 || s0.k23)) && (v23 <=> (byte2.b7 && s0.v23)) ]
+  [ op.opXor => (k23 <=> s0.k23) && (v23 <=> (s0.k23 && (s0.v23 <=> !byte2.b7))) ]
+  [ op.opSub => (k23 <=> (s0.k23 && bk23)) && (v23 <=> (s0.k23 && bk23 && ((s0.v23 <=> byte2.b7) <=> bv23))) && (bk24 <=> ((s0.k23 && bk23) || (s0.k23 && !s0.v23 && byte2.b7) || (s0.k23 && s0.v23 && !byte2.b7))) && (bv24 <=> ((s0.k23 && !s0.v23 && byte2.b7) || (s0.k23 && bk23 && ((!s0.v23 && bv23) || (byte2.b7 && bv23))))) ]
+  [ op.opAnd => (k24 <=> (!byte3.b0 || s0.k24)) && (v24 <=> (byte3.b0 && s0.v24)) ]
+  [ op.opXor => (k24 <=> s0.k24) && (v24 <=> (s0.k24 && (s0.v24 <=> !byte3.b0))) ]
+  [ op.opSub => (k24 <=> (s0.k24 && bk24)) && (v24 <=> (s0.k24 && bk24 && ((s0.v24 <=> byte3.b0) <=> bv24))) && (bk25 <=> ((s0.k24 && bk24) || (s0.k24 && !s0.v24 && byte3.b0) || (s0.k24 && s0.v24 && !byte3.b0))) && (bv25 <=> ((s0.k24 && !s0.v24 && byte3.b0) || (s0.k24 && bk24 && ((!s0.v24 && bv24) || (byte3.b0 && bv24))))) ]
+  [ op.opAnd => (k25 <=> (!byte3.b1 || s0.k25)) && (v25 <=> (byte3.b1 && s0.v25)) ]
+  [ op.opXor => (k25 <=> s0.k25) && (v25 <=> (s0.k25 && (s0.v25 <=> !byte3.b1))) ]
+  [ op.opSub => (k25 <=> (s0.k25 && bk25)) && (v25 <=> (s0.k25 && bk25 && ((s0.v25 <=> byte3.b1) <=> bv25))) && (bk26 <=> ((s0.k25 && bk25) || (s0.k25 && !s0.v25 && byte3.b1) || (s0.k25 && s0.v25 && !byte3.b1))) && (bv26 <=> ((s0.k25 && !s0.v25 && byte3.b1) || (s0.k25 && bk25 && ((!s0.v25 && bv25) || (byte3.b1 && bv25))))) ]
+  [ op.opAnd => (k26 <=> (!byte3.b2 || s0.k26)) && (v26 <=> (byte3.b2 && s0.v26)) ]
+  [ op.opXor => (k26 <=> s0.k26) && (v26 <=> (s0.k26 && (s0.v26 <=> !byte3.b2))) ]
+  [ op.opSub => (k26 <=> (s0.k26 && bk26)) && (v26 <=> (s0.k26 && bk26 && ((s0.v26 <=> byte3.b2) <=> bv26))) && (bk27 <=> ((s0.k26 && bk26) || (s0.k26 && !s0.v26 && byte3.b2) || (s0.k26 && s0.v26 && !byte3.b2))) && (bv27 <=> ((s0.k26 && !s0.v26 && byte3.b2) || (s0.k26 && bk26 && ((!s0.v26 && bv26) || (byte3.b2 && bv26))))) ]
+  [ op.opAnd => (k27 <=> (!byte3.b3 || s0.k27)) && (v27 <=> (byte3.b3 && s0.v27)) ]
+  [ op.opXor => (k27 <=> s0.k27) && (v27 <=> (s0.k27 && (s0.v27 <=> !byte3.b3))) ]
+  [ op.opSub => (k27 <=> (s0.k27 && bk27)) && (v27 <=> (s0.k27 && bk27 && ((s0.v27 <=> byte3.b3) <=> bv27))) && (bk28 <=> ((s0.k27 && bk27) || (s0.k27 && !s0.v27 && byte3.b3) || (s0.k27 && s0.v27 && !byte3.b3))) && (bv28 <=> ((s0.k27 && !s0.v27 && byte3.b3) || (s0.k27 && bk27 && ((!s0.v27 && bv27) || (byte3.b3 && bv27))))) ]
+  [ op.opAnd => (k28 <=> (!byte3.b4 || s0.k28)) && (v28 <=> (byte3.b4 && s0.v28)) ]
+  [ op.opXor => (k28 <=> s0.k28) && (v28 <=> (s0.k28 && (s0.v28 <=> !byte3.b4))) ]
+  [ op.opSub => (k28 <=> (s0.k28 && bk28)) && (v28 <=> (s0.k28 && bk28 && ((s0.v28 <=> byte3.b4) <=> bv28))) && (bk29 <=> ((s0.k28 && bk28) || (s0.k28 && !s0.v28 && byte3.b4) || (s0.k28 && s0.v28 && !byte3.b4))) && (bv29 <=> ((s0.k28 && !s0.v28 && byte3.b4) || (s0.k28 && bk28 && ((!s0.v28 && bv28) || (byte3.b4 && bv28))))) ]
+  [ op.opAnd => (k29 <=> (!byte3.b5 || s0.k29)) && (v29 <=> (byte3.b5 && s0.v29)) ]
+  [ op.opXor => (k29 <=> s0.k29) && (v29 <=> (s0.k29 && (s0.v29 <=> !byte3.b5))) ]
+  [ op.opSub => (k29 <=> (s0.k29 && bk29)) && (v29 <=> (s0.k29 && bk29 && ((s0.v29 <=> byte3.b5) <=> bv29))) && (bk30 <=> ((s0.k29 && bk29) || (s0.k29 && !s0.v29 && byte3.b5) || (s0.k29 && s0.v29 && !byte3.b5))) && (bv30 <=> ((s0.k29 && !s0.v29 && byte3.b5) || (s0.k29 && bk29 && ((!s0.v29 && bv29) || (byte3.b5 && bv29))))) ]
+  [ op.opAnd => (k30 <=> (!byte3.b6 || s0.k30)) && (v30 <=> (byte3.b6 && s0.v30)) ]
+  [ op.opXor => (k30 <=> s0.k30) && (v30 <=> (s0.k30 && (s0.v30 <=> !byte3.b6))) ]
+  [ op.opSub => (k30 <=> (s0.k30 && bk30)) && (v30 <=> (s0.k30 && bk30 && ((s0.v30 <=> byte3.b6) <=> bv30))) && (bk31 <=> ((s0.k30 && bk30) || (s0.k30 && !s0.v30 && byte3.b6) || (s0.k30 && s0.v30 && !byte3.b6))) && (bv31 <=> ((s0.k30 && !s0.v30 && byte3.b6) || (s0.k30 && bk30 && ((!s0.v30 && bv30) || (byte3.b6 && bv30))))) ]
+  [ op.opAnd => (k31 <=> (!byte3.b7 || s0.k31)) && (v31 <=> (byte3.b7 && s0.v31)) ]
+  [ op.opXor => (k31 <=> s0.k31) && (v31 <=> (s0.k31 && (s0.v31 <=> !byte3.b7))) ]
+  [ op.opSub => (k31 <=> (s0.k31 && bk31)) && (v31 <=> (s0.k31 && bk31 && ((s0.v31 <=> byte3.b7) <=> bv31))) && (bk32 <=> ((s0.k31 && bk31) || (s0.k31 && !s0.v31 && byte3.b7) || (s0.k31 && s0.v31 && !byte3.b7))) && (bv32 <=> ((s0.k31 && !s0.v31 && byte3.b7) || (s0.k31 && bk31 && ((!s0.v31 && bv31) || (byte3.b7 && bv31))))) ]
+
+// Universal target requirement: all 32 bits known and equal to 0x00000000.
+[ s1.k0 && no s1.v0 ]
+[ s1.k1 && no s1.v1 ]
+[ s1.k2 && no s1.v2 ]
+[ s1.k3 && no s1.v3 ]
+[ s1.k4 && no s1.v4 ]
+[ s1.k5 && no s1.v5 ]
+[ s1.k6 && no s1.v6 ]
+[ s1.k7 && no s1.v7 ]
+[ s1.k8 && no s1.v8 ]
+[ s1.k9 && no s1.v9 ]
+[ s1.k10 && no s1.v10 ]
+[ s1.k11 && no s1.v11 ]
+[ s1.k12 && no s1.v12 ]
+[ s1.k13 && no s1.v13 ]
+[ s1.k14 && no s1.v14 ]
+[ s1.k15 && no s1.v15 ]
+[ s1.k16 && no s1.v16 ]
+[ s1.k17 && no s1.v17 ]
+[ s1.k18 && no s1.v18 ]
+[ s1.k19 && no s1.v19 ]
+[ s1.k20 && no s1.v20 ]
+[ s1.k21 && no s1.v21 ]
+[ s1.k22 && no s1.v22 ]
+[ s1.k23 && no s1.v23 ]
+[ s1.k24 && no s1.v24 ]
+[ s1.k25 && no s1.v25 ]
+[ s1.k26 && no s1.v26 ]
+[ s1.k27 && no s1.v27 ]
+[ s1.k28 && no s1.v28 ]
+[ s1.k29 && no s1.v29 ]
+[ s1.k30 && no s1.v30 ]
+[ s1.k31 && no s1.v31 ]

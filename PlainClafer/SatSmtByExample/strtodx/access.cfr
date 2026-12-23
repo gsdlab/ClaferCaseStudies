@@ -1,0 +1,12 @@
+//# OPTIONS --minint=0 --maxint=400
+// Isolates the clamped decimal exponent to first out-of-bounds powersOf10[i] read.
+// powersOf10[] retains indices 0..5; bits 6, 7 and 8 access missing entries.
+abstract PowerTableAccess
+  magnitude -> integer
+    [ this >= 0 && this <= 307 ]
+  invalidRead -> integer ?
+    [ this = (if (magnitude / 64) % 2 = 1 then 6
+        else (if (magnitude / 128) % 2 = 1 then 7 else 8)) ]
+  [ invalidRead <=> magnitude >= 64 ]
+
+access : PowerTableAccess

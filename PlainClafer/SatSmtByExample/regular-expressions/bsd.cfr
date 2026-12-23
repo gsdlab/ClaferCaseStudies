@@ -1,0 +1,6 @@
+// SSBE 6.2.2: (Net|Open|Free)BSD.
+xor flavour
+    net
+    open
+    free
+word -> string = (if flavour.net then "Net" else (if flavour.open then "Open" else "Free")) + "BSD"

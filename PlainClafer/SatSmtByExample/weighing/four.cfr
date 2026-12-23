@@ -1,0 +1,4 @@
+//# OPTIONS --import=three.cfr
+// The embedded Bachet example adds the 27-unit weight.
+w27 : Weight
+  [ mass = 27 ]

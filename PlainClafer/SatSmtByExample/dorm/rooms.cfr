@@ -1,0 +1,18 @@
+//# OPTIONS --import=structure.cfr
+// Preferences in the problem statement.
+[ s0.likes.dref = i2 ++ i7 ]
+[ s1.likes.dref = i0 ++ i6 ]
+[ s2.likes.dref = i1 ]
+[ s3.likes.dref = i0 ++ i6 ]
+[ s4.likes.dref = i0 ++ i3 ]
+[ s5.likes.dref = i3 ++ i5 ]
+[ s6.likes.dref = i2 ]
+[ s7.likes.dref = i0 ++ i1 ]
+[ s8.likes.dref = i6 ]
+[ s9.likes.dref = i2 ]
+[ s10.likes.dref = i0 ++ i7 ]
+[ s11.likes.dref = i3 ]
+[ s12.likes.dref = i1 ]
+[ s13.likes.dref = i0 ++ i6 ]
+[ s14.likes.dref = i1 ++ i6 ]
+[ no s15.likes ]

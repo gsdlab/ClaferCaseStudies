@@ -1,0 +1,144 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 12.2.4: 3-MOLS(3) is UNSAT (at most n-1 = 2 MOLS exist for order 3).
+MOLS3
+    a_0_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_0_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_0_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_1_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_1_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_1_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_2_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_2_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    a_2_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_0_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_0_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_0_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_1_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_1_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_1_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_2_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_2_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    b_2_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_0_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_0_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_0_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_1_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_1_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_1_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_2_0 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_2_1 -> integer
+        [ this >= 0 && this <= 2 ]
+    c_2_2 -> integer
+        [ this >= 0 && this <= 2 ]
+    ab_0_0 -> integer
+        [ this = a_0_0 * 3 + b_0_0 ]
+    ab_0_1 -> integer
+        [ this = a_0_1 * 3 + b_0_1 ]
+    ab_0_2 -> integer
+        [ this = a_0_2 * 3 + b_0_2 ]
+    ab_1_0 -> integer
+        [ this = a_1_0 * 3 + b_1_0 ]
+    ab_1_1 -> integer
+        [ this = a_1_1 * 3 + b_1_1 ]
+    ab_1_2 -> integer
+        [ this = a_1_2 * 3 + b_1_2 ]
+    ab_2_0 -> integer
+        [ this = a_2_0 * 3 + b_2_0 ]
+    ab_2_1 -> integer
+        [ this = a_2_1 * 3 + b_2_1 ]
+    ab_2_2 -> integer
+        [ this = a_2_2 * 3 + b_2_2 ]
+    ac_0_0 -> integer
+        [ this = a_0_0 * 3 + c_0_0 ]
+    ac_0_1 -> integer
+        [ this = a_0_1 * 3 + c_0_1 ]
+    ac_0_2 -> integer
+        [ this = a_0_2 * 3 + c_0_2 ]
+    ac_1_0 -> integer
+        [ this = a_1_0 * 3 + c_1_0 ]
+    ac_1_1 -> integer
+        [ this = a_1_1 * 3 + c_1_1 ]
+    ac_1_2 -> integer
+        [ this = a_1_2 * 3 + c_1_2 ]
+    ac_2_0 -> integer
+        [ this = a_2_0 * 3 + c_2_0 ]
+    ac_2_1 -> integer
+        [ this = a_2_1 * 3 + c_2_1 ]
+    ac_2_2 -> integer
+        [ this = a_2_2 * 3 + c_2_2 ]
+    bc_0_0 -> integer
+        [ this = b_0_0 * 3 + c_0_0 ]
+    bc_0_1 -> integer
+        [ this = b_0_1 * 3 + c_0_1 ]
+    bc_0_2 -> integer
+        [ this = b_0_2 * 3 + c_0_2 ]
+    bc_1_0 -> integer
+        [ this = b_1_0 * 3 + c_1_0 ]
+    bc_1_1 -> integer
+        [ this = b_1_1 * 3 + c_1_1 ]
+    bc_1_2 -> integer
+        [ this = b_1_2 * 3 + c_1_2 ]
+    bc_2_0 -> integer
+        [ this = b_2_0 * 3 + c_2_0 ]
+    bc_2_1 -> integer
+        [ this = b_2_1 * 3 + c_2_1 ]
+    bc_2_2 -> integer
+        [ this = b_2_2 * 3 + c_2_2 ]
+    [ #(a_0_0.dref ++ a_0_1.dref ++ a_0_2.dref) = 3 ]
+    [ #(a_1_0.dref ++ a_1_1.dref ++ a_1_2.dref) = 3 ]
+    [ #(a_2_0.dref ++ a_2_1.dref ++ a_2_2.dref) = 3 ]
+    [ #(a_0_0.dref ++ a_1_0.dref ++ a_2_0.dref) = 3 ]
+    [ #(a_0_1.dref ++ a_1_1.dref ++ a_2_1.dref) = 3 ]
+    [ #(a_0_2.dref ++ a_1_2.dref ++ a_2_2.dref) = 3 ]
+    [ #(b_0_0.dref ++ b_0_1.dref ++ b_0_2.dref) = 3 ]
+    [ #(b_1_0.dref ++ b_1_1.dref ++ b_1_2.dref) = 3 ]
+    [ #(b_2_0.dref ++ b_2_1.dref ++ b_2_2.dref) = 3 ]
+    [ #(b_0_0.dref ++ b_1_0.dref ++ b_2_0.dref) = 3 ]
+    [ #(b_0_1.dref ++ b_1_1.dref ++ b_2_1.dref) = 3 ]
+    [ #(b_0_2.dref ++ b_1_2.dref ++ b_2_2.dref) = 3 ]
+    [ #(c_0_0.dref ++ c_0_1.dref ++ c_0_2.dref) = 3 ]
+    [ #(c_1_0.dref ++ c_1_1.dref ++ c_1_2.dref) = 3 ]
+    [ #(c_2_0.dref ++ c_2_1.dref ++ c_2_2.dref) = 3 ]
+    [ #(c_0_0.dref ++ c_1_0.dref ++ c_2_0.dref) = 3 ]
+    [ #(c_0_1.dref ++ c_1_1.dref ++ c_2_1.dref) = 3 ]
+    [ #(c_0_2.dref ++ c_1_2.dref ++ c_2_2.dref) = 3 ]
+    [ #(ab_0_0.dref ++ ab_0_1.dref ++ ab_0_2.dref ++ ab_1_0.dref ++ ab_1_1.dref ++ ab_1_2.dref ++ ab_2_0.dref ++ ab_2_1.dref ++ ab_2_2.dref) = 9 ]
+    [ #(ac_0_0.dref ++ ac_0_1.dref ++ ac_0_2.dref ++ ac_1_0.dref ++ ac_1_1.dref ++ ac_1_2.dref ++ ac_2_0.dref ++ ac_2_1.dref ++ ac_2_2.dref) = 9 ]
+    [ #(bc_0_0.dref ++ bc_0_1.dref ++ bc_0_2.dref ++ bc_1_0.dref ++ bc_1_1.dref ++ bc_1_2.dref ++ bc_2_0.dref ++ bc_2_1.dref ++ bc_2_2.dref) = 9 ]
+    [ a_0_0 = 0 ]
+    [ a_0_0 = 0 ]
+    [ b_0_0 = 0 ]
+    [ c_0_0 = 0 ]
+    [ a_0_1 = 1 ]
+    [ a_1_0 = 1 ]
+    [ b_1_0 = 1 ]
+    [ c_1_0 = 1 ]
+    [ a_0_2 = 2 ]
+    [ a_2_0 = 2 ]
+    [ b_2_0 = 2 ]
+    [ c_2_0 = 2 ]

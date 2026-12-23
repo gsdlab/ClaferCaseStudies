@@ -1,0 +1,17 @@
+//# OPTIONS --import=states.cfr
+state0 : State
+    [ successor = state1 ]
+state1 : State
+    [ successor = state2 ]
+state2 : State
+    [ successor = state3 ]
+state3 : State
+    [ successor = state4 ]
+state4 : State
+    [ successor = state5 ]
+state5 : State
+    [ successor = state6 ]
+state6 : State
+    [ no successor ]
+[ state0.a = 8 && state0.b = 0 && state0.c = 0 ]
+[ state6.a = 4 && state6.b = 4 && state6.c = 0 ]

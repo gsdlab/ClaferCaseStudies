@@ -1,0 +1,15 @@
+// Ch16 §16.4.1/§16.6.2 64-bit unsigned div-by-mult (d=10, magic=0xcccccccccccccccd, shift=67, equiv)
+Problem
+    p30 -> integer = 1073741824
+    p60 -> integer = p30 * p30
+    p64 -> integer = 16 * p60
+    magic -> integer = 12 * p60 + 858993459 * p30 + 214748365
+    denom -> integer = 128 * p60
+    x -> integer
+    [ x >= 0 && x < p64 ]
+    q_div -> integer = x / 10
+    q_mul -> integer
+    r_mul -> integer
+    [ r_mul >= 0 && r_mul < denom ]
+    [ x * magic = q_mul * denom + r_mul ]
+    [ q_div != q_mul ]

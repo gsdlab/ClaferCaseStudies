@@ -1,0 +1,8 @@
+// Ch16 §16.4.1 source SMT bug: 64-bit bvmul shifted right by 64 always yields 0 != x / 10
+Problem
+    x -> integer
+    [ x >= 0 && x <= 100 ]
+    q_div -> integer = x / 10
+    q_trunc -> integer = 0
+    [ q_div != q_trunc ]
+    [ x = 10 ]

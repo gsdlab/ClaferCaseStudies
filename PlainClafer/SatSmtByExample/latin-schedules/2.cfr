@@ -1,0 +1,26 @@
+//# OPTIONS --minint=0 --maxint=16
+// Four days, four computers, one fixed compiler per computer.
+// Level denotes a parameter value, not a Boolean.
+enum Level = l0 | l1 | l2 | l3
+abstract Run
+  compiler -> Level
+  optimization -> Level
+  framework -> Level
+abstract Day
+  computer0 : Run
+    [ compiler = l0 ]
+  computer1 : Run
+    [ compiler = l1 ]
+  computer2 : Run
+    [ compiler = l2 ]
+  computer3 : Run
+    [ compiler = l3 ]
+  [ #(computer0.optimization.dref ++ computer1.optimization.dref ++ computer2.optimization.dref ++ computer3.optimization.dref) = 4 ]
+  [ #(computer0.framework.dref ++ computer1.framework.dref ++ computer2.framework.dref ++ computer3.framework.dref) = 4 ]
+day0 : Day
+day1 : Day
+day2 : Day
+day3 : Day
+[ all disj x; y : Run | x.compiler != y.compiler || x.optimization != y.optimization ]
+[ all disj x; y : Run | x.compiler != y.compiler || x.framework != y.framework ]
+[ all disj x; y : Run | x.optimization != y.optimization || x.framework != y.framework ]

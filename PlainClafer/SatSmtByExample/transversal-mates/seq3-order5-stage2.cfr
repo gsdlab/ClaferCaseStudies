@@ -1,0 +1,60 @@
+//# OPTIONS --minint=0 --maxint=10
+// SSBE 12.3: Sequential 3-MOLS(5) Stage 2: transversal cover of Z_5 first square.
+// Order 5, 15 candidate transversals; select 5 disjoint transversals covering all 25 cells.
+5..5 cover
+  // Columns: 0 1 2 3 4
+  t0
+  // Columns: 0 2 4 1 3
+  t1
+  // Columns: 0 3 1 4 2
+  t2
+  // Columns: 1 2 3 4 0
+  t3
+  // Columns: 1 3 0 2 4
+  t4
+  // Columns: 1 4 2 0 3
+  t5
+  // Columns: 2 0 3 1 4
+  t6
+  // Columns: 2 3 4 0 1
+  t7
+  // Columns: 2 4 1 3 0
+  t8
+  // Columns: 3 0 2 4 1
+  t9
+  // Columns: 3 1 4 2 0
+  t10
+  // Columns: 3 4 0 1 2
+  t11
+  // Columns: 4 0 1 2 3
+  t12
+  // Columns: 4 1 3 0 2
+  t13
+  // Columns: 4 2 0 3 1
+  t14
+
+[ one (cover.t0 ++ cover.t1 ++ cover.t2) ]
+[ one (cover.t3 ++ cover.t4 ++ cover.t5) ]
+[ one (cover.t6 ++ cover.t7 ++ cover.t8) ]
+[ one (cover.t9 ++ cover.t10 ++ cover.t11) ]
+[ one (cover.t12 ++ cover.t13 ++ cover.t14) ]
+[ one (cover.t6 ++ cover.t9 ++ cover.t12) ]
+[ one (cover.t0 ++ cover.t10 ++ cover.t13) ]
+[ one (cover.t1 ++ cover.t3 ++ cover.t14) ]
+[ one (cover.t2 ++ cover.t4 ++ cover.t7) ]
+[ one (cover.t5 ++ cover.t8 ++ cover.t11) ]
+[ one (cover.t4 ++ cover.t11 ++ cover.t14) ]
+[ one (cover.t2 ++ cover.t8 ++ cover.t12) ]
+[ one (cover.t0 ++ cover.t5 ++ cover.t9) ]
+[ one (cover.t3 ++ cover.t6 ++ cover.t13) ]
+[ one (cover.t1 ++ cover.t7 ++ cover.t10) ]
+[ one (cover.t5 ++ cover.t7 ++ cover.t13) ]
+[ one (cover.t1 ++ cover.t6 ++ cover.t11) ]
+[ one (cover.t4 ++ cover.t10 ++ cover.t12) ]
+[ one (cover.t0 ++ cover.t8 ++ cover.t14) ]
+[ one (cover.t2 ++ cover.t3 ++ cover.t9) ]
+[ one (cover.t3 ++ cover.t8 ++ cover.t10) ]
+[ one (cover.t7 ++ cover.t9 ++ cover.t14) ]
+[ one (cover.t2 ++ cover.t11 ++ cover.t13) ]
+[ one (cover.t1 ++ cover.t5 ++ cover.t12) ]
+[ one (cover.t0 ++ cover.t4 ++ cover.t6) ]
