@@ -157,22 +157,20 @@ def render_utf8(signed_ashr=True):
 
 
 def render_dfa(n_states, test_strings, accept_fn, split_accept=True):
-    """Prefix-trie DFA synthesis (§§15.3.1-15.3.2) with State object references."""
+    """Prefix-trie DFA synthesis (§§15.3.1-15.3.2) with shared BinaryDfaState references."""
     acc = f's{n_states - 1}' if split_accept else 's0'
     lines = [
-        'abstract State',
-        '  on0 -> State',
-        '  on1 -> State',
+        '//# OPTIONS --import=../../lib/graph.cfr',
     ]
     for i in range(n_states):
-        lines.append(f's{i} : State')
+        lines.append(f's{i} : BinaryDfaState')
     prefixes = {''}
     for s in test_strings:
         for k in range(1, len(s) + 1):
             prefixes.add(s[:k])
     for w in sorted(prefixes, key=lambda x: (len(x), x)):
         nm = 'at_e' if w == '' else f'at_{w}'
-        lines.append(f'{nm} -> State')
+        lines.append(f'{nm} -> BinaryDfaState')
         if w == '':
             lines.append(f'[ {nm} = s0 ]')
         else:
@@ -185,21 +183,17 @@ def render_dfa(n_states, test_strings, accept_fn, split_accept=True):
 
 
 def render_degree_unlabeled(seq):
-    """Unlabeled degree-class Vertex reference encoding (§15.4.1) enabling Z3 non-isomorphic enumeration."""
+    """Unlabeled degree-class UndirectedVertex reference encoding (§15.4.1) enabling Z3 non-isomorphic enumeration."""
     by_deg = {}
     for d in seq:
         by_deg[d] = by_deg.get(d, 0) + 1
     lines = [
-        f'//# OPTIONS --minint=0 --maxint={len(seq) + 2}',
-        'abstract Vertex',
-        '  adj -> Vertex *',
-        '  [ !(this in adj.dref) ]',
-        '  [ all u : adj.dref | this in u.adj.dref ]',
+        f'//# OPTIONS --minint=0 --maxint={len(seq) + 2} --import=../../lib/graph.cfr',
     ]
     for d in sorted(by_deg, reverse=True):
         cnt = by_deg[d]
         mult = '' if cnt == 1 else f' {cnt}'
-        lines.append(f'd{d} : Vertex{mult}')
+        lines.append(f'd{d} : UndirectedVertex{mult}')
         lines.append(f'  [ #adj = {d} ]')
     return '\n'.join(lines) + '\n'
 

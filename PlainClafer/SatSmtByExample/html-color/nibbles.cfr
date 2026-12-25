@@ -1,15 +1,9 @@
-//# OPTIONS --minint=0 --maxint=255
+//# OPTIONS --minint=0 --maxint=255 --import=../lib/domains.cfr
 // SSBE 18.2: source recognizes four names, then short hex, then full hex.
-abstract Byte -> integer
-  [ 0 <= this && this <= 255 ]
-  hi -> integer
-  lo -> integer
-  [ 0 <= hi && hi <= 15 && 0 <= lo && lo <= 15 ]
-  [ this.dref = 16 * hi + lo ]
 abstract Color
-  r : Byte
-  g : Byte
-  b : Byte
+  r : NibbleByte
+  g : NibbleByte
+  b : NibbleByte
   rRepeated ?
   [ rRepeated <=> (r.hi = r.lo) ]
   gRepeated ?

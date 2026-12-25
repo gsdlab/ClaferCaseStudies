@@ -1,138 +1,136 @@
-abstract State
-  on0 -> State
-  on1 -> State
-s0 : State
-s1 : State
-s2 : State
-at_e -> State
+//# OPTIONS --import=../../lib/graph.cfr
+s0 : BinaryDfaState
+s1 : BinaryDfaState
+s2 : BinaryDfaState
+at_e -> BinaryDfaState
 [ at_e = s0 ]
-at_0 -> State
+at_0 -> BinaryDfaState
 [ at_0 = at_e.on0 ]
-at_1 -> State
+at_1 -> BinaryDfaState
 [ at_1 = at_e.on1 ]
-at_10 -> State
+at_10 -> BinaryDfaState
 [ at_10 = at_1.on0 ]
-at_11 -> State
+at_11 -> BinaryDfaState
 [ at_11 = at_1.on1 ]
-at_100 -> State
+at_100 -> BinaryDfaState
 [ at_100 = at_10.on0 ]
-at_101 -> State
+at_101 -> BinaryDfaState
 [ at_101 = at_10.on1 ]
-at_110 -> State
+at_110 -> BinaryDfaState
 [ at_110 = at_11.on0 ]
-at_111 -> State
+at_111 -> BinaryDfaState
 [ at_111 = at_11.on1 ]
-at_1000 -> State
+at_1000 -> BinaryDfaState
 [ at_1000 = at_100.on0 ]
-at_1001 -> State
+at_1001 -> BinaryDfaState
 [ at_1001 = at_100.on1 ]
-at_1010 -> State
+at_1010 -> BinaryDfaState
 [ at_1010 = at_101.on0 ]
-at_1011 -> State
+at_1011 -> BinaryDfaState
 [ at_1011 = at_101.on1 ]
-at_1100 -> State
+at_1100 -> BinaryDfaState
 [ at_1100 = at_110.on0 ]
-at_1101 -> State
+at_1101 -> BinaryDfaState
 [ at_1101 = at_110.on1 ]
-at_1110 -> State
+at_1110 -> BinaryDfaState
 [ at_1110 = at_111.on0 ]
-at_1111 -> State
+at_1111 -> BinaryDfaState
 [ at_1111 = at_111.on1 ]
-at_10000 -> State
+at_10000 -> BinaryDfaState
 [ at_10000 = at_1000.on0 ]
-at_10001 -> State
+at_10001 -> BinaryDfaState
 [ at_10001 = at_1000.on1 ]
-at_10010 -> State
+at_10010 -> BinaryDfaState
 [ at_10010 = at_1001.on0 ]
-at_10011 -> State
+at_10011 -> BinaryDfaState
 [ at_10011 = at_1001.on1 ]
-at_10100 -> State
+at_10100 -> BinaryDfaState
 [ at_10100 = at_1010.on0 ]
-at_10101 -> State
+at_10101 -> BinaryDfaState
 [ at_10101 = at_1010.on1 ]
-at_10110 -> State
+at_10110 -> BinaryDfaState
 [ at_10110 = at_1011.on0 ]
-at_10111 -> State
+at_10111 -> BinaryDfaState
 [ at_10111 = at_1011.on1 ]
-at_11000 -> State
+at_11000 -> BinaryDfaState
 [ at_11000 = at_1100.on0 ]
-at_11001 -> State
+at_11001 -> BinaryDfaState
 [ at_11001 = at_1100.on1 ]
-at_11010 -> State
+at_11010 -> BinaryDfaState
 [ at_11010 = at_1101.on0 ]
-at_11011 -> State
+at_11011 -> BinaryDfaState
 [ at_11011 = at_1101.on1 ]
-at_11100 -> State
+at_11100 -> BinaryDfaState
 [ at_11100 = at_1110.on0 ]
-at_11101 -> State
+at_11101 -> BinaryDfaState
 [ at_11101 = at_1110.on1 ]
-at_11110 -> State
+at_11110 -> BinaryDfaState
 [ at_11110 = at_1111.on0 ]
-at_11111 -> State
+at_11111 -> BinaryDfaState
 [ at_11111 = at_1111.on1 ]
-at_100000 -> State
+at_100000 -> BinaryDfaState
 [ at_100000 = at_10000.on0 ]
-at_100001 -> State
+at_100001 -> BinaryDfaState
 [ at_100001 = at_10000.on1 ]
-at_100010 -> State
+at_100010 -> BinaryDfaState
 [ at_100010 = at_10001.on0 ]
-at_100011 -> State
+at_100011 -> BinaryDfaState
 [ at_100011 = at_10001.on1 ]
-at_100100 -> State
+at_100100 -> BinaryDfaState
 [ at_100100 = at_10010.on0 ]
-at_100101 -> State
+at_100101 -> BinaryDfaState
 [ at_100101 = at_10010.on1 ]
-at_100110 -> State
+at_100110 -> BinaryDfaState
 [ at_100110 = at_10011.on0 ]
-at_100111 -> State
+at_100111 -> BinaryDfaState
 [ at_100111 = at_10011.on1 ]
-at_101000 -> State
+at_101000 -> BinaryDfaState
 [ at_101000 = at_10100.on0 ]
-at_101001 -> State
+at_101001 -> BinaryDfaState
 [ at_101001 = at_10100.on1 ]
-at_101010 -> State
+at_101010 -> BinaryDfaState
 [ at_101010 = at_10101.on0 ]
-at_101011 -> State
+at_101011 -> BinaryDfaState
 [ at_101011 = at_10101.on1 ]
-at_101100 -> State
+at_101100 -> BinaryDfaState
 [ at_101100 = at_10110.on0 ]
-at_101101 -> State
+at_101101 -> BinaryDfaState
 [ at_101101 = at_10110.on1 ]
-at_101110 -> State
+at_101110 -> BinaryDfaState
 [ at_101110 = at_10111.on0 ]
-at_101111 -> State
+at_101111 -> BinaryDfaState
 [ at_101111 = at_10111.on1 ]
-at_110000 -> State
+at_110000 -> BinaryDfaState
 [ at_110000 = at_11000.on0 ]
-at_110001 -> State
+at_110001 -> BinaryDfaState
 [ at_110001 = at_11000.on1 ]
-at_110010 -> State
+at_110010 -> BinaryDfaState
 [ at_110010 = at_11001.on0 ]
-at_110011 -> State
+at_110011 -> BinaryDfaState
 [ at_110011 = at_11001.on1 ]
-at_110100 -> State
+at_110100 -> BinaryDfaState
 [ at_110100 = at_11010.on0 ]
-at_110101 -> State
+at_110101 -> BinaryDfaState
 [ at_110101 = at_11010.on1 ]
-at_110110 -> State
+at_110110 -> BinaryDfaState
 [ at_110110 = at_11011.on0 ]
-at_110111 -> State
+at_110111 -> BinaryDfaState
 [ at_110111 = at_11011.on1 ]
-at_111000 -> State
+at_111000 -> BinaryDfaState
 [ at_111000 = at_11100.on0 ]
-at_111001 -> State
+at_111001 -> BinaryDfaState
 [ at_111001 = at_11100.on1 ]
-at_111010 -> State
+at_111010 -> BinaryDfaState
 [ at_111010 = at_11101.on0 ]
-at_111011 -> State
+at_111011 -> BinaryDfaState
 [ at_111011 = at_11101.on1 ]
-at_111100 -> State
+at_111100 -> BinaryDfaState
 [ at_111100 = at_11110.on0 ]
-at_111101 -> State
+at_111101 -> BinaryDfaState
 [ at_111101 = at_11110.on1 ]
-at_111110 -> State
+at_111110 -> BinaryDfaState
 [ at_111110 = at_11111.on0 ]
-at_111111 -> State
+at_111111 -> BinaryDfaState
 [ at_111111 = at_11111.on1 ]
 [ at_0 = s2 ]
 [ at_1 != s2 ]

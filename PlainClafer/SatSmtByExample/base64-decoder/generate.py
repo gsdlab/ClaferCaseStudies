@@ -3,10 +3,9 @@ from pathlib import Path
 
 
 def common():
-    lines = ['//# OPTIONS --minint=0 --maxint=255',
+    lines = ['//# OPTIONS --minint=0 --maxint=255 --import=../lib/domains.cfr',
              '// A returned length of 16 requires exactly 22 alphabet bytes.',
              '// The source correspondence and ignored-bit proof are in README.md.',
-             'abstract Byte -> integer', '  [ 0 <= this && this <= 255 ]',
              'abstract Sextet -> integer', '  [ 0 <= this && this <= 63 ]',
              '  ascii : Byte',
              '  [ ascii = (if this.dref < 26 then this.dref + 65 else',

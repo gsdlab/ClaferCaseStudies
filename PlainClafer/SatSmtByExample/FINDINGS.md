@@ -35,9 +35,10 @@ the original book PDF and public source tree (`https://smt.st/current_tree/`):
 | `inconclusive` | **54** | Compile cleanly; exceed solver time/search limits even under high-resource `300s–900s` WSL runs (large Ch. 11/12 Latin/Golfer searches, 32-input integer sorting proofs, 10×10 PCB MaxSAT, and free 16-hex CRC-64) |
 | `blocked-implementation` | **0** | All 6 tool bugs discovered during the study are merged in Clafer `0.6.2` (`verif-add-overflow-mul` passes Z3 in `4.16s`, `queens-fundamental-12` passes Choco in `4.52s`) |
 
-**Artifact footprint**: `1,123` `.cfr` files, `178` `.py` files across `89` topic
-directories, plus **227/227** passing unit tests (strict JSON decoders, negative/mutation
-rejection, independent oracles, generator parity, and schema invariants).
+**Artifact footprint**: `1,127` `.cfr` files (including 3 shared library modules under
+[`lib/`](lib/README.md)), `179` `.py` files across `89` topic directories, plus
+**230/230** passing unit tests (strict JSON decoders, negative/mutation rejection,
+independent oracles, generator parity, library integrity, and schema invariants).
 
 ### Expressibility vs. Solving vs. Backend Portability (692 Registered Encodings)
 
@@ -163,7 +164,7 @@ without solving):
 | | Idiomatic Optional (`fm-p1-p7-opt.cfr`) | 28 | `0.62s` | `0.54s` | `0.54s` | unsup. | |
 | | Pure FM `mux` (`fm-xor-p1-p7.cfr`) | 42 | `0.55s` | `0.49s` | `0.53s` | `0.85s` | |
 | **Two-Bit Adder** (§2.3.2, 16 sols) | Flat Gates (`gates.cfr`) | 12 | `0.49s` | `0.44s` | `0.51s` | `0.69s` | `adder.cnf` (`0.11s`) |
-| | Modular `--import` (`lib-bits` + `modular-gates`) | 30 | `0.55s` | `0.50s` | `0.53s` | `0.78s` | |
+| | Modular `--import` (`lib/bits` + `modular-gates`) | 30 | `0.55s` | `0.50s` | `0.53s` | `0.78s` | |
 | | Integer Arithmetic (`integers.cfr`) | **7** | `0.47s` | `0.40s` | `0.51s` | `0.69s` | |
 | **Sudoku Inkala** (§8.1.1) | Idiomatic Symbolic (`symbolic-book.cfr`) | **35** | **`4.77s`** | `>30s` | `>30s` | `>30s` | `sudoku.py` (`0.47s`) |
 | | Fixed-coord Grid (`book.cfr`) | 63 | `0.64s` | `2.09s` | **`1.05s`** | `>30s` | |
@@ -371,11 +372,17 @@ rank concrete improvements into four tiers:
    Avoid dragging small intersection cardinalities into LIA when operands are bounded
    finite set references, or introduce SAT/PB-friendly indicator encodings for `A ** B`.
 
-### Tier 3 — Reusable Standard Library Modules (`--import`, No Syntax Changes)
-- Provide small official `--import` modules (`lib/bits.cfr`, `lib/grid.cfr`) ([chocosolver#195](https://github.com/gsdlab/chocosolver/issues/195)):
-  `HalfAdder`, `FullAdder`, `Mux2`, `Byte` work cleanly today (`two-bit-adder/lib-bits.cfr`),
-  and trying to build them exposed the exact wiring friction (binding each `a`, `b`,
-  `carryIn`, `sumOut` bit manually) that motivates Tier 4.
+### Tier 3 — Reusable Library Modules (`--import`, No Syntax Changes)
+- Incubated directly inside this case study under [`lib/`](lib/README.md) (`lib/bits.cfr`,
+  `lib/graph.cfr`, `lib/domains.cfr`) rather than bundled into `chocosolver`
+  ([chocosolver#195](https://github.com/gsdlab/chocosolver/issues/195) deferred until
+  broader cross-domain demand emerges and Tier 4 bitvectors/parameterization settle):
+  `HalfAdder`, `FullAdder`, `Mux2`, `RippleAdder4`, `UndirectedVertex`, `MatchedNode`,
+  `BinaryDfaState`, `Byte`, and `NibbleByte` are imported across 21 `.cfr` files in 7
+  topic directories (plus transitive imports). Building and using them confirmed that
+  plain relative `--import` works cleanly today (provided library headers omit
+  `--keep-unused` so Alloy prunes unused abstractions), while also highlighting the
+  exact manual bit-wiring and flat-namespace friction that motivates Tier 4.
 
 ### Tier 4 — Evidence-Backed Language Additions (Friction That Survived Refactoring)
 Three genuinely recurring modeling pains survived every attempt at idiomatic refactoring
@@ -405,8 +412,8 @@ across dozens of chapters:
 
 ## 7. Curated ~25-Model Idiomatic Showcase (Reader's Guide)
 
-The full 28-chapter study (`692` encodings, `1,123` `.cfr` files, independent oracles,
-generators, and 227 unit tests) lives here in
+The full 28-chapter study (`692` encodings, `1,127` `.cfr` files, shared `lib/` modules,
+independent oracles, generators, and 230 unit tests) lives here in
 **`gsdlab/ClaferCaseStudies/PlainClafer/SatSmtByExample`**.
 
 For readers who want a compact tour of Clafer's modeling idioms without wading through
@@ -418,7 +425,7 @@ optimization, exact reals/doubles, formal verification, and temporal lassos:
 | # | Showcase Model | SSBE § | LOC | Clafer Idiom Highlighted | Backends |
 | --- | --- | --- | ---: | --- | --- |
 | 1 | `school-equations/linear-real.cfr` | §2.2.1 | 7 | Exact `real` linear equations | Z3 |
-| 2 | `two-bit-adder/lib-bits.cfr` + `modular-gates.cfr` | §2.3.2 | 30 | `--import` reusable `abstract HalfAdder`/`FullAdder` | Choco, Z3, Alloy |
+| 2 | `lib/bits.cfr` + `two-bit-adder/modular-gates.cfr` | §2.3.2 | 30 | `--import` reusable `abstract HalfAdder`/`FullAdder` | Choco, Z3, Alloy |
 | 3 | `menu/book.cfr` | §3.2 | 16 | Bounded integer linear combinations (XKCD 287) | Choco, Z3 |
 | 4 | `subset-sum/selection.cfr` | §3.5 | 18 | Optional feature subset + `sum` aggregate | Choco, Z3, Alloy |
 | 5 | `reciprocals/property.cfr` | §3.6 | 10 | Exact rational property proof (`real`) | Z3 |

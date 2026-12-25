@@ -708,6 +708,33 @@ def _gen_ite_models() -> dict[str, str]:
         "  // !(!a || !b) ? g : (!a && !b) ? h : f\n"
         "  [ out2 <=> ((!(!a || !b) && g) || ((!a || !b) && (((!a && !b) && h) || (!(!a && !b) && f)))) ]\n"
     )
+    mux_equiv = (
+        "//# OPTIONS --import=../../lib/bits.cfr\n"
+        "// SSBE 4.9 (ITE_equiv.smt) modular companion: nested Mux2 equivalence (UNSAT).\n"
+        "opt inputs\n"
+        "  a\n"
+        "  b\n"
+        "  f\n"
+        "  g\n"
+        "  h\n"
+        "m1Inner : Mux2\n"
+        "  [ sel <=> !(inputs.a <=> inputs.b) ]\n"
+        "  [ d1 <=> inputs.f ]\n"
+        "  [ d0 <=> inputs.g ]\n"
+        "m1Outer : Mux2\n"
+        "  [ sel <=> !(inputs.a || inputs.b) ]\n"
+        "  [ d1 <=> inputs.h ]\n"
+        "  [ d0 <=> m1Inner.out ]\n"
+        "m2Inner : Mux2\n"
+        "  [ sel <=> (!inputs.a && !inputs.b) ]\n"
+        "  [ d1 <=> inputs.h ]\n"
+        "  [ d0 <=> inputs.f ]\n"
+        "m2Outer : Mux2\n"
+        "  [ sel <=> !(!inputs.a || !inputs.b) ]\n"
+        "  [ d1 <=> inputs.g ]\n"
+        "  [ d0 <=> m2Inner.out ]\n"
+        "[ m1Outer.out xor m2Outer.out ]\n"
+    )
     return {
         "ite/ite-consistency.cfr": "// SSBE 4.9 (ITE_equiv.smt): enumerate all 32 truth-table assignments.\n"
         + common
@@ -715,6 +742,7 @@ def _gen_ite_models() -> dict[str, str]:
         "ite/ite-equiv.cfr": "// SSBE 4.9 (ITE_equiv.smt): counterexample search out1 != out2 (UNSAT).\n"
         + common
         + "  [ out1 xor out2 ]\n",
+        "ite/ite-mux-equiv.cfr": mux_equiv,
     }
 
 

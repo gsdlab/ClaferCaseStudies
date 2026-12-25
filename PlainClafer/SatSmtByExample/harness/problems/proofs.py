@@ -259,6 +259,8 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
         require(len(sols) == 32 and len(got) == 32, f"ITE consistency expected 32 rows, got {len(sols)}")
         require(run(pdir / "ite/ite-equiv.cfr", "equiv", 1, True) == [],
                 "ITE equivalence found counterexample!")
+        require(run(pdir / "ite/ite-mux-equiv.cfr", "mux-equiv", 1, True) == [],
+                "ITE Mux2 equivalence found counterexample!")
 
     elif case == "proof-branchless-abs-32":
         c1 = run(pdir / "abs/abs32-consistency-neg42.cfr", "cons-neg42", 1, False)

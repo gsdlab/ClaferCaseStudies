@@ -6,7 +6,10 @@ across Choco, Z3, and Alloy. Each example documents its constraints, source
 correspondence, and correctness checks. See [FINDINGS.md](FINDINGS.md) for the
 full synthesis report, 15-family 3-way idiomatic vs. solver-tuned vs. native
 evaluation, profiled bottlenecks, merged upstream tool fixes, and prioritized
-Clafer roadmap (`gsdlab/chocosolver` issues `#187`–`#198`).
+Clafer roadmap (`gsdlab/chocosolver` issues `#187`–`#198`), and
+[`lib/README.md`](lib/README.md) for the shared `--import` library modules
+(`lib/bits.cfr`, `lib/graph.cfr`, `lib/domains.cfr`) reused across 7 topic
+directories.
 
 Book: [SAT/SMT by Example](https://smt.st/).
 Original programs: [source tree](https://smt.st/current_tree/).

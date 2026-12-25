@@ -3,14 +3,10 @@ from pathlib import Path
 
 
 def model(kind):
-    lines = ['//# OPTIONS --minint=0 --maxint=255',
+    byte_type = 'NibbleByte' if kind == 'nibbles' else 'Byte'
+    lines = ['//# OPTIONS --minint=0 --maxint=255 --import=../lib/domains.cfr',
              '// SSBE 18.2: source recognizes four names, then short hex, then full hex.',
-             'abstract Byte -> integer', '  [ 0 <= this && this <= 255 ]']
-    if kind == 'nibbles':
-        lines += ['  hi -> integer', '  lo -> integer',
-                  '  [ 0 <= hi && hi <= 15 && 0 <= lo && lo <= 15 ]',
-                  '  [ this.dref = 16 * hi + lo ]']
-    lines += ['abstract Color', '  r : Byte', '  g : Byte', '  b : Byte']
+             'abstract Color', f'  r : {byte_type}', f'  g : {byte_type}', f'  b : {byte_type}']
     for c in 'rgb':
         expression = f'{c}.hi = {c}.lo' if kind == 'nibbles' else f'{c} % 17 = 0'
         lines += [f'  {c}Repeated ?', f'  [ {c}Repeated <=> ({expression}) ]']

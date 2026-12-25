@@ -1,11 +1,7 @@
-//# OPTIONS --minint=0 --maxint=9
-abstract Vertex
-  adj -> Vertex *
-  [ !(this in adj.dref) ]
-  [ all u : adj.dref | this in u.adj.dref ]
-d3 : Vertex
+//# OPTIONS --minint=0 --maxint=9 --import=../../lib/graph.cfr
+d3 : UndirectedVertex
   [ #adj = 3 ]
-d2 : Vertex
+d2 : UndirectedVertex
   [ #adj = 2 ]
-d1 : Vertex 5
+d1 : UndirectedVertex 5
   [ #adj = 1 ]

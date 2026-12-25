@@ -13133,11 +13133,11 @@
         "https://smt.st/current_tree/solvers/MK85/adder/main.tex"
       ],
       "status": "checked",
-      "semantic_relation": "Faithful Tseitin gate-level 4-bit ripple-carry full adder (add_FA: xor1, sum, and1, and2, cout) solving a+b=4 (mod 16): complete enumeration recovers all 16 pairs and proves equivalence to modular (a+b)%16 over all 256 pairs UNSAT.",
+      "semantic_relation": "Faithful Tseitin gate-level 4-bit ripple-carry full adder (add_FA: xor1, sum, and1, and2, cout) solving a+b=4 (mod 16), plus modular `RippleAdder4` companion (`--import=../../lib/bits.cfr`): complete enumeration recovers all 16 pairs and proves equivalence to modular (a+b)%16 over all 256 pairs UNSAT.",
       "checks": {
-        "choco": "Passed complete Chapter 23 Toy Solvers workload on 0.6.2-dev+627ce7be (1.12s).",
-        "z3": "Passed complete Chapter 23 Toy Solvers workload on 0.6.2-dev+627ce7be (1.13s).",
-        "alloy": "Passed complete Chapter 23 Toy Solvers workload on 0.6.2-dev+627ce7be (2.05s)."
+        "choco": "Passed complete Chapter 23 Toy Solvers workload (Tseitin + equiv + `lib/bits.cfr` RippleAdder4 modular companion) on 0.6.2 (1.71s).",
+        "z3": "Passed complete Chapter 23 Toy Solvers workload (Tseitin + equiv + `lib/bits.cfr` RippleAdder4 modular companion) on 0.6.2 (1.79s).",
+        "alloy": "Passed complete Chapter 23 Toy Solvers workload (Tseitin + equiv + `lib/bits.cfr` RippleAdder4 modular companion) on 0.6.2 (3.05s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
     },
@@ -13507,11 +13507,11 @@
         "https://smt.st/current_tree/proofs/ITE_equiv.smt"
       ],
       "status": "checked",
-      "semantic_relation": "Complete 32-row truth-table enumeration and UNSAT counterexample proof of Kroening & Strichman Problem 2.3 nested-ITE equivalence.",
+      "semantic_relation": "Complete 32-row truth-table enumeration and UNSAT counterexample proof of Kroening & Strichman Problem 2.3 nested-ITE equivalence, including a modular `Mux2` companion (`--import=../../lib/bits.cfr`).",
       "checks": {
-        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.41s).",
-        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.09s).",
-        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.48s)."
+        "choco": "Passed complete Wave 1 workload (flat + `lib/bits.cfr` Mux2 companion) on 0.6.2 (1.53s).",
+        "z3": "Passed complete Wave 1 workload (flat + `lib/bits.cfr` Mux2 companion) on 0.6.2 (1.61s).",
+        "alloy": "Passed complete Wave 1 workload (flat + `lib/bits.cfr` Mux2 companion) on 0.6.2 (2.41s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
     },
@@ -18280,7 +18280,7 @@
       "sources": [
         "https://smt.st/current_tree/other/tiling/SAT/tiling.py"
       ],
-      "semantic_relation": "Idiomatic Clafer relational alternative to tiling-exact-cover-counts (36 LOC vs 95 LOC, -62%): expresses 4x4 domino tilings directly as a reciprocal grid matching (`partner.partner = this`) with zero placement variables.",
+      "semantic_relation": "Idiomatic Clafer relational alternative to tiling-exact-cover-counts (34 LOC vs 95 LOC, -64%): expresses 4x4 domino tilings directly as a reciprocal grid matching (`MatchedNode` via `--import=../lib/graph.cfr`) with zero placement variables.",
       "checks": {
         "choco": "Complete enumeration of all 36 exact 4x4 domino tilings via reciprocal neighbor matching (`partner.partner = this`, 0.54s).",
         "z3": "Complete enumeration of all 36 exact 4x4 domino tilings via reciprocal neighbor matching (`partner.partner = this`, 0.66s).",
@@ -18458,11 +18458,11 @@
         "https://smt.st/current_tree/basics/SAT/adder.cnf",
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
-      "semantic_relation": "Modular Clafer `--import=lib-bits.cfr` alternative to adder-gates: instantiates reusable abstract HalfAdder and FullAdder components with encapsulated gate invariants.",
+      "semantic_relation": "Modular Clafer `--import=../lib/bits.cfr` alternative to adder-gates: instantiates reusable abstract HalfAdder and FullAdder components from the shared case-study library with encapsulated gate invariants.",
       "checks": {
-        "choco": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.49s).",
-        "z3": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.55s).",
-        "alloy": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.81s)."
+        "choco": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=../lib/bits.cfr` (0.59s).",
+        "z3": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=../lib/bits.cfr` (0.58s).",
+        "alloy": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=../lib/bits.cfr` (0.98s)."
       }
     }
   ]

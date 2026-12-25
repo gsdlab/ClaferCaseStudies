@@ -246,10 +246,8 @@ def models() -> dict[str, str]:
     out["domino-4x4-one.cfr"] = "\n".join(one_lines) + "\n"
     # (b) Symmetric reciprocal matching on the 4x4 grid graph (ZERO placement variables!)
     match_lines = [
+        "//# OPTIONS --import=../lib/graph.cfr",
         "// SSBE 22.7.2 idiomatic Clafer: 4x4 domino tiling as a reciprocal neighbor matching (36 solutions).",
-        "abstract Cell",
-        "  partner -> Cell",
-        "  [ partner.partner = this ]",
     ]
     for r in range(4):
         for c in range(4):
@@ -258,7 +256,7 @@ def models() -> dict[str, str]:
                 for nr, nc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1))
                 if 0 <= nr < 4 and 0 <= nc < 4
             ]
-            match_lines.append(f"c{r}_{c} : Cell")
+            match_lines.append(f"c{r}_{c} : MatchedNode")
             match_lines.append(f"  [ partner in ({' ++ '.join(nbrs)}) ]")
     out["domino-4x4-matching.cfr"] = "\n".join(match_lines) + "\n"
     out["triomino-2x9.cfr"] = _exact_cover_cfr(

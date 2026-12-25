@@ -187,6 +187,14 @@ def _mk85_adder4(mode: str) -> str:
             "    sVal -> integer = (if sum0 then 1 else 0) + (if sum1 then 2 else 0) + (if sum2 then 4 else 0) + (if sum3 then 8 else 0)",
             "    [ sVal != (aVal + bVal) % 16 ]",
         ]
+    elif mode == "modular":
+        # Modular companion composed from shared lib/bits.cfr RippleAdder4 (same 16 solutions)
+        return (
+            "//# OPTIONS --import=../../lib/bits.cfr\n"
+            "// Ch23 §23.3.1 MK85 4-bit adder composed from shared lib/bits.cfr RippleAdder4.\n"
+            "adder : RippleAdder4\n"
+            "    [ !sum0 && !sum1 && sum2 && !sum3 ]\n"
+        )
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
@@ -417,6 +425,7 @@ def build_all() -> dict[Path, str]:
     # §23.3.1 MK85 4-bit adder
     add("mk85/adder4-bvadd4.cfr", _mk85_adder4("bvadd4"))
     add("mk85/adder4-equiv.cfr", _mk85_adder4("equiv"))
+    add("mk85/adder4-modular.cfr", _mk85_adder4("modular"))
 
     # §23.3.2 MK85 GCD optimization
     add("mk85/gcd-feasible.cfr", _mk85_gcd("feasible"))

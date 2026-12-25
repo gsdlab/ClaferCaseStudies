@@ -1,7 +1,5 @@
-//# OPTIONS --minint=0 --maxint=255
+//# OPTIONS --minint=0 --maxint=255 --import=../lib/domains.cfr
 // SSBE 18.2: source recognizes four names, then short hex, then full hex.
-abstract Byte -> integer
-  [ 0 <= this && this <= 255 ]
 abstract Color
   r : Byte
   g : Byte

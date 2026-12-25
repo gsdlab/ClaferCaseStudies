@@ -1,0 +1,4 @@
+//# OPTIONS --import=../../lib/bits.cfr
+// Ch23 §23.3.1 MK85 4-bit adder composed from shared lib/bits.cfr RippleAdder4.
+adder : RippleAdder4
+    [ !sum0 && !sum1 && sum2 && !sum3 ]

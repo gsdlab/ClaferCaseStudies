@@ -1,0 +1,25 @@
+//# OPTIONS --import=../../lib/bits.cfr
+// SSBE 4.9 (ITE_equiv.smt) modular companion: nested Mux2 equivalence (UNSAT).
+opt inputs
+  a
+  b
+  f
+  g
+  h
+m1Inner : Mux2
+  [ sel <=> !(inputs.a <=> inputs.b) ]
+  [ d1 <=> inputs.f ]
+  [ d0 <=> inputs.g ]
+m1Outer : Mux2
+  [ sel <=> !(inputs.a || inputs.b) ]
+  [ d1 <=> inputs.h ]
+  [ d0 <=> m1Inner.out ]
+m2Inner : Mux2
+  [ sel <=> (!inputs.a && !inputs.b) ]
+  [ d1 <=> inputs.h ]
+  [ d0 <=> inputs.f ]
+m2Outer : Mux2
+  [ sel <=> !(!inputs.a || !inputs.b) ]
+  [ d1 <=> inputs.g ]
+  [ d0 <=> m2Inner.out ]
+[ m1Outer.out xor m2Outer.out ]

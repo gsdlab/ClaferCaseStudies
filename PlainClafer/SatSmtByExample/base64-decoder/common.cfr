@@ -1,8 +1,6 @@
-//# OPTIONS --minint=0 --maxint=255
+//# OPTIONS --minint=0 --maxint=255 --import=../lib/domains.cfr
 // A returned length of 16 requires exactly 22 alphabet bytes.
 // The source correspondence and ignored-bit proof are in README.md.
-abstract Byte -> integer
-  [ 0 <= this && this <= 255 ]
 abstract Sextet -> integer
   [ 0 <= this && this <= 63 ]
   ascii : Byte

@@ -9,6 +9,7 @@ from harness.problems.solvers import (
     barrel_shifter_solutions,
     common_divisors,
     decode_adder4,
+    decode_adder4_modular,
     decode_barrel_shifter,
     decode_binsearch_temporal,
     decode_factor8,
@@ -36,7 +37,7 @@ def _inst(prob_elems):
 class ToySolversTest(unittest.TestCase):
     def test_generated_models_match_checked_in_files(self):
         files = build_all()
-        self.assertEqual(len(files), 20)
+        self.assertEqual(len(files), 21)
         for path, content in files.items():
             self.assertTrue(path.exists(), f"Missing generated file: {path}")
             self.assertEqual(path.read_text(), content, f"Stale generated file: {path}")
@@ -58,6 +59,8 @@ class ToySolversTest(unittest.TestCase):
             decode_factor8(_inst([_elem("a0"), _elem("b0")]), 221)
         with self.assertRaises(ValueError):
             decode_adder4(_inst([_elem("a0"), _elem("sum2")]))
+        with self.assertRaises(ValueError):
+            decode_adder4_modular({"elements": [_elem("adder", elements=[_elem("a0"), _elem("sum2")])]})
         with self.assertRaises(ValueError):
             decode_gcd(_inst([_elem("x", 1), _elem("y", 1), _elem("z", 1), _elem("gcd", 21)]))
         with self.assertRaises(ValueError):
