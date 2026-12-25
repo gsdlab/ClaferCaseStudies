@@ -1,0 +1,136 @@
+//# OPTIONS --minint=0 --maxint=127
+// SSBE 3.16: positions count from the least significant bit.
+// A finite successor chain supplies zero padding, not wraparound.
+abstract Position
+  bit ?
+  window -> integer
+  [ 0 <= window && window <= 63 ]
+  successor -> Position ?
+p0 : Position
+  [ successor = p1 ]
+p1 : Position
+  [ successor = p2 ]
+p2 : Position
+  [ successor = p3 ]
+p3 : Position
+  [ successor = p4 ]
+p4 : Position
+  [ successor = p5 ]
+p5 : Position
+  [ successor = p6 ]
+p6 : Position
+  [ successor = p7 ]
+p7 : Position
+  [ successor = p8 ]
+p8 : Position
+  [ successor = p9 ]
+p9 : Position
+  [ successor = p10 ]
+p10 : Position
+  [ successor = p11 ]
+p11 : Position
+  [ successor = p12 ]
+p12 : Position
+  [ successor = p13 ]
+p13 : Position
+  [ successor = p14 ]
+p14 : Position
+  [ successor = p15 ]
+p15 : Position
+  [ successor = p16 ]
+p16 : Position
+  [ successor = p17 ]
+p17 : Position
+  [ successor = p18 ]
+p18 : Position
+  [ successor = p19 ]
+p19 : Position
+  [ successor = p20 ]
+p20 : Position
+  [ successor = p21 ]
+p21 : Position
+  [ successor = p22 ]
+p22 : Position
+  [ successor = p23 ]
+p23 : Position
+  [ successor = p24 ]
+p24 : Position
+  [ successor = p25 ]
+p25 : Position
+  [ successor = p26 ]
+p26 : Position
+  [ successor = p27 ]
+p27 : Position
+  [ successor = p28 ]
+p28 : Position
+  [ successor = p29 ]
+p29 : Position
+  [ successor = p30 ]
+p30 : Position
+  [ successor = p31 ]
+p31 : Position
+  [ successor = p32 ]
+p32 : Position
+  [ successor = p33 ]
+p33 : Position
+  [ successor = p34 ]
+p34 : Position
+  [ successor = p35 ]
+p35 : Position
+  [ successor = p36 ]
+p36 : Position
+  [ successor = p37 ]
+p37 : Position
+  [ successor = p38 ]
+p38 : Position
+  [ successor = p39 ]
+p39 : Position
+  [ successor = p40 ]
+p40 : Position
+  [ successor = p41 ]
+p41 : Position
+  [ successor = p42 ]
+p42 : Position
+  [ successor = p43 ]
+p43 : Position
+  [ successor = p44 ]
+p44 : Position
+  [ successor = p45 ]
+p45 : Position
+  [ successor = p46 ]
+p46 : Position
+  [ successor = p47 ]
+p47 : Position
+  [ successor = p48 ]
+p48 : Position
+  [ successor = p49 ]
+p49 : Position
+  [ successor = p50 ]
+p50 : Position
+  [ successor = p51 ]
+p51 : Position
+  [ successor = p52 ]
+p52 : Position
+  [ successor = p53 ]
+p53 : Position
+  [ successor = p54 ]
+p54 : Position
+  [ successor = p55 ]
+p55 : Position
+  [ successor = p56 ]
+p56 : Position
+  [ successor = p57 ]
+p57 : Position
+  [ successor = p58 ]
+p58 : Position
+  [ successor = p59 ]
+p59 : Position
+  [ successor = p60 ]
+p60 : Position
+  [ successor = p61 ]
+p61 : Position
+  [ successor = p62 ]
+p62 : Position
+  [ successor = p63 ]
+p63 : Position
+  [ no successor ]

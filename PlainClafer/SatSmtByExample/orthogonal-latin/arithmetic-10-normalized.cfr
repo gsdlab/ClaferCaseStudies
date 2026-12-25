@@ -1,0 +1,12 @@
+//# OPTIONS --import=arithmetic-10.cfr
+// The source reduces the first square and fixes only the mate's first column.
+[ first.r0.c0 = 0 && first.r0.c0 = 0 && mate.r0.c0 = 0 ]
+[ first.r0.c1 = 1 && first.r1.c0 = 1 && mate.r1.c0 = 1 ]
+[ first.r0.c2 = 2 && first.r2.c0 = 2 && mate.r2.c0 = 2 ]
+[ first.r0.c3 = 3 && first.r3.c0 = 3 && mate.r3.c0 = 3 ]
+[ first.r0.c4 = 4 && first.r4.c0 = 4 && mate.r4.c0 = 4 ]
+[ first.r0.c5 = 5 && first.r5.c0 = 5 && mate.r5.c0 = 5 ]
+[ first.r0.c6 = 6 && first.r6.c0 = 6 && mate.r6.c0 = 6 ]
+[ first.r0.c7 = 7 && first.r7.c0 = 7 && mate.r7.c0 = 7 ]
+[ first.r0.c8 = 8 && first.r8.c0 = 8 && mate.r8.c0 = 8 ]
+[ first.r0.c9 = 9 && first.r9.c0 = 9 && mate.r9.c0 = 9 ]

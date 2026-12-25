@@ -1,0 +1,41 @@
+// SSBE 22.5.1 pure Clafer feature model: mux version features, zero integers, zero sentinels.
+System
+  mux libA
+    v1
+    v2
+    v3
+    v4
+    v5
+  mux libB
+    v1
+    v4
+    v5
+  mux libC
+    v10
+      [ libA.v1 || libA.v2 || libA.v3 ]
+    v11
+      [ libA.v3 || libA.v4 || libA.v5 ]
+    v14
+      [ libA.v5 ]
+  mux libD
+    v1
+    v2
+    v3
+    v4
+    v5
+    v6
+    v7
+    v8
+    v9
+    v10
+  mux programA
+    v1
+      [ libA.v2 && (libB.v4 || libB.v5) && libC.v10 ]
+    v2
+      [ libA.v3 && libB.v5 && libC.v11 ]
+  mux programB
+    v7
+      [ (libA.v2 || libA.v3 || libA.v4 || libA.v5) && (libC.v10 || libC.v11 || libC.v14) ]
+    v8
+      // libA has no version >= 6
+      [ 1 = 0 ]

@@ -1,0 +1,361 @@
+// SSBE 6.2.17 (CBMC stage 4.c vs libfsm config.c): bounded equivalence up to len 6.
+ConfigVerify
+    xor c0
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    xor c1
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    xor c2
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    xor c3
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    xor c4
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    xor c5
+        sp
+        tab
+        alpha
+        digit
+        eq
+        other
+        nul
+    [ c0.nul => c1.nul ]
+    [ c1.nul => c2.nul ]
+    [ c2.nul => c3.nul ]
+    [ c3.nul => c4.nul ]
+    [ c4.nul => c5.nul ]
+    xor fsm0
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm1
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm2
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm3
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm4
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm5
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    xor fsm6
+        s0
+        s1
+        s2
+        s3
+        s4
+        s5
+        dead
+    [ fsm0.s0 ]
+    [ (c0.nul && fsm0.s0) => fsm1.s0 ]
+    [ (c0.nul && fsm0.s1) => fsm1.s1 ]
+    [ (c0.nul && fsm0.s2) => fsm1.s2 ]
+    [ (c0.nul && fsm0.s3) => fsm1.s3 ]
+    [ (c0.nul && fsm0.s4) => fsm1.s4 ]
+    [ (c0.nul && fsm0.s5) => fsm1.s5 ]
+    [ (c0.nul && fsm0.dead) => fsm1.dead ]
+    [ (!c0.nul && fsm0.s0) => (((c0.sp || c0.tab) => fsm1.s0) && (c0.alpha => fsm1.s1) && ((!(c0.sp || c0.tab) && !c0.alpha) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.s1) => ((c0.alpha => fsm1.s1) && (c0.eq => fsm1.s2) && ((c0.sp || c0.tab) => fsm1.s3) && ((!c0.alpha && !c0.eq && !(c0.sp || c0.tab)) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.s2) => (((c0.sp || c0.tab) => fsm1.s2) && (c0.digit => fsm1.s4) && ((!(c0.sp || c0.tab) && !c0.digit) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.s3) => ((c0.eq => fsm1.s2) && ((c0.sp || c0.tab) => fsm1.s3) && ((!c0.eq && !(c0.sp || c0.tab)) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.s4) => ((c0.digit => fsm1.s4) && ((c0.sp || c0.tab) => fsm1.s5) && ((!c0.digit && !(c0.sp || c0.tab)) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.s5) => (((c0.sp || c0.tab) => fsm1.s5) && (!(c0.sp || c0.tab) => fsm1.dead)) ]
+    [ (!c0.nul && fsm0.dead) => fsm1.dead ]
+    [ (c1.nul && fsm1.s0) => fsm2.s0 ]
+    [ (c1.nul && fsm1.s1) => fsm2.s1 ]
+    [ (c1.nul && fsm1.s2) => fsm2.s2 ]
+    [ (c1.nul && fsm1.s3) => fsm2.s3 ]
+    [ (c1.nul && fsm1.s4) => fsm2.s4 ]
+    [ (c1.nul && fsm1.s5) => fsm2.s5 ]
+    [ (c1.nul && fsm1.dead) => fsm2.dead ]
+    [ (!c1.nul && fsm1.s0) => (((c1.sp || c1.tab) => fsm2.s0) && (c1.alpha => fsm2.s1) && ((!(c1.sp || c1.tab) && !c1.alpha) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.s1) => ((c1.alpha => fsm2.s1) && (c1.eq => fsm2.s2) && ((c1.sp || c1.tab) => fsm2.s3) && ((!c1.alpha && !c1.eq && !(c1.sp || c1.tab)) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.s2) => (((c1.sp || c1.tab) => fsm2.s2) && (c1.digit => fsm2.s4) && ((!(c1.sp || c1.tab) && !c1.digit) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.s3) => ((c1.eq => fsm2.s2) && ((c1.sp || c1.tab) => fsm2.s3) && ((!c1.eq && !(c1.sp || c1.tab)) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.s4) => ((c1.digit => fsm2.s4) && ((c1.sp || c1.tab) => fsm2.s5) && ((!c1.digit && !(c1.sp || c1.tab)) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.s5) => (((c1.sp || c1.tab) => fsm2.s5) && (!(c1.sp || c1.tab) => fsm2.dead)) ]
+    [ (!c1.nul && fsm1.dead) => fsm2.dead ]
+    [ (c2.nul && fsm2.s0) => fsm3.s0 ]
+    [ (c2.nul && fsm2.s1) => fsm3.s1 ]
+    [ (c2.nul && fsm2.s2) => fsm3.s2 ]
+    [ (c2.nul && fsm2.s3) => fsm3.s3 ]
+    [ (c2.nul && fsm2.s4) => fsm3.s4 ]
+    [ (c2.nul && fsm2.s5) => fsm3.s5 ]
+    [ (c2.nul && fsm2.dead) => fsm3.dead ]
+    [ (!c2.nul && fsm2.s0) => (((c2.sp || c2.tab) => fsm3.s0) && (c2.alpha => fsm3.s1) && ((!(c2.sp || c2.tab) && !c2.alpha) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.s1) => ((c2.alpha => fsm3.s1) && (c2.eq => fsm3.s2) && ((c2.sp || c2.tab) => fsm3.s3) && ((!c2.alpha && !c2.eq && !(c2.sp || c2.tab)) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.s2) => (((c2.sp || c2.tab) => fsm3.s2) && (c2.digit => fsm3.s4) && ((!(c2.sp || c2.tab) && !c2.digit) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.s3) => ((c2.eq => fsm3.s2) && ((c2.sp || c2.tab) => fsm3.s3) && ((!c2.eq && !(c2.sp || c2.tab)) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.s4) => ((c2.digit => fsm3.s4) && ((c2.sp || c2.tab) => fsm3.s5) && ((!c2.digit && !(c2.sp || c2.tab)) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.s5) => (((c2.sp || c2.tab) => fsm3.s5) && (!(c2.sp || c2.tab) => fsm3.dead)) ]
+    [ (!c2.nul && fsm2.dead) => fsm3.dead ]
+    [ (c3.nul && fsm3.s0) => fsm4.s0 ]
+    [ (c3.nul && fsm3.s1) => fsm4.s1 ]
+    [ (c3.nul && fsm3.s2) => fsm4.s2 ]
+    [ (c3.nul && fsm3.s3) => fsm4.s3 ]
+    [ (c3.nul && fsm3.s4) => fsm4.s4 ]
+    [ (c3.nul && fsm3.s5) => fsm4.s5 ]
+    [ (c3.nul && fsm3.dead) => fsm4.dead ]
+    [ (!c3.nul && fsm3.s0) => (((c3.sp || c3.tab) => fsm4.s0) && (c3.alpha => fsm4.s1) && ((!(c3.sp || c3.tab) && !c3.alpha) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.s1) => ((c3.alpha => fsm4.s1) && (c3.eq => fsm4.s2) && ((c3.sp || c3.tab) => fsm4.s3) && ((!c3.alpha && !c3.eq && !(c3.sp || c3.tab)) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.s2) => (((c3.sp || c3.tab) => fsm4.s2) && (c3.digit => fsm4.s4) && ((!(c3.sp || c3.tab) && !c3.digit) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.s3) => ((c3.eq => fsm4.s2) && ((c3.sp || c3.tab) => fsm4.s3) && ((!c3.eq && !(c3.sp || c3.tab)) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.s4) => ((c3.digit => fsm4.s4) && ((c3.sp || c3.tab) => fsm4.s5) && ((!c3.digit && !(c3.sp || c3.tab)) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.s5) => (((c3.sp || c3.tab) => fsm4.s5) && (!(c3.sp || c3.tab) => fsm4.dead)) ]
+    [ (!c3.nul && fsm3.dead) => fsm4.dead ]
+    [ (c4.nul && fsm4.s0) => fsm5.s0 ]
+    [ (c4.nul && fsm4.s1) => fsm5.s1 ]
+    [ (c4.nul && fsm4.s2) => fsm5.s2 ]
+    [ (c4.nul && fsm4.s3) => fsm5.s3 ]
+    [ (c4.nul && fsm4.s4) => fsm5.s4 ]
+    [ (c4.nul && fsm4.s5) => fsm5.s5 ]
+    [ (c4.nul && fsm4.dead) => fsm5.dead ]
+    [ (!c4.nul && fsm4.s0) => (((c4.sp || c4.tab) => fsm5.s0) && (c4.alpha => fsm5.s1) && ((!(c4.sp || c4.tab) && !c4.alpha) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.s1) => ((c4.alpha => fsm5.s1) && (c4.eq => fsm5.s2) && ((c4.sp || c4.tab) => fsm5.s3) && ((!c4.alpha && !c4.eq && !(c4.sp || c4.tab)) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.s2) => (((c4.sp || c4.tab) => fsm5.s2) && (c4.digit => fsm5.s4) && ((!(c4.sp || c4.tab) && !c4.digit) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.s3) => ((c4.eq => fsm5.s2) && ((c4.sp || c4.tab) => fsm5.s3) && ((!c4.eq && !(c4.sp || c4.tab)) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.s4) => ((c4.digit => fsm5.s4) && ((c4.sp || c4.tab) => fsm5.s5) && ((!c4.digit && !(c4.sp || c4.tab)) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.s5) => (((c4.sp || c4.tab) => fsm5.s5) && (!(c4.sp || c4.tab) => fsm5.dead)) ]
+    [ (!c4.nul && fsm4.dead) => fsm5.dead ]
+    [ (c5.nul && fsm5.s0) => fsm6.s0 ]
+    [ (c5.nul && fsm5.s1) => fsm6.s1 ]
+    [ (c5.nul && fsm5.s2) => fsm6.s2 ]
+    [ (c5.nul && fsm5.s3) => fsm6.s3 ]
+    [ (c5.nul && fsm5.s4) => fsm6.s4 ]
+    [ (c5.nul && fsm5.s5) => fsm6.s5 ]
+    [ (c5.nul && fsm5.dead) => fsm6.dead ]
+    [ (!c5.nul && fsm5.s0) => (((c5.sp || c5.tab) => fsm6.s0) && (c5.alpha => fsm6.s1) && ((!(c5.sp || c5.tab) && !c5.alpha) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.s1) => ((c5.alpha => fsm6.s1) && (c5.eq => fsm6.s2) && ((c5.sp || c5.tab) => fsm6.s3) && ((!c5.alpha && !c5.eq && !(c5.sp || c5.tab)) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.s2) => (((c5.sp || c5.tab) => fsm6.s2) && (c5.digit => fsm6.s4) && ((!(c5.sp || c5.tab) && !c5.digit) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.s3) => ((c5.eq => fsm6.s2) && ((c5.sp || c5.tab) => fsm6.s3) && ((!c5.eq && !(c5.sp || c5.tab)) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.s4) => ((c5.digit => fsm6.s4) && ((c5.sp || c5.tab) => fsm6.s5) && ((!c5.digit && !(c5.sp || c5.tab)) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.s5) => (((c5.sp || c5.tab) => fsm6.s5) && (!(c5.sp || c5.tab) => fsm6.dead)) ]
+    [ (!c5.nul && fsm5.dead) => fsm6.dead ]
+    xor nv0
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv1
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv2
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv3
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv4
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv5
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    xor nv6
+        p0
+        p1
+        p2
+        p3
+        p4
+        p5
+        rej
+        ok
+    [ nv0.p0 ]
+    [ (c0.nul && nv0.p0) => nv1.p0 ]
+    [ (c0.nul && nv0.p1) => nv1.p1 ]
+    [ (c0.nul && nv0.p2) => nv1.p2 ]
+    [ (c0.nul && nv0.p3) => nv1.p3 ]
+    [ (c0.nul && nv0.p4) => nv1.p4 ]
+    [ (c0.nul && nv0.p5) => nv1.p5 ]
+    [ (c0.nul && nv0.rej) => nv1.rej ]
+    [ (c0.nul && nv0.ok) => nv1.ok ]
+    [ (!c0.nul && nv0.p0) => (((c0.sp || c0.tab) => nv1.p0) && (c0.alpha => nv1.p1) && ((!(c0.sp || c0.tab) && !c0.alpha) => nv1.rej)) ]
+    [ (!c0.nul && nv0.p1) => ((c0.alpha => nv1.p1) && ((c0.sp || c0.tab) => nv1.p2) && (c0.eq => nv1.p3) && ((!c0.alpha && !(c0.sp || c0.tab) && !c0.eq) => nv1.rej)) ]
+    [ (!c0.nul && nv0.p2) => (((c0.sp || c0.tab) => nv1.p2) && (c0.eq => nv1.p3) && ((!(c0.sp || c0.tab) && !c0.eq) => nv1.rej)) ]
+    [ (!c0.nul && nv0.p3) => (((c0.sp || c0.tab) => nv1.p3) && (c0.digit => nv1.p4) && ((!(c0.sp || c0.tab) && !c0.digit) => nv1.rej)) ]
+    [ (!c0.nul && nv0.p4) => ((c0.digit => nv1.p4) && ((c0.sp || c0.tab) => nv1.p5) && ((!c0.digit && !(c0.sp || c0.tab)) => nv1.rej)) ]
+    [ (!c0.nul && nv0.p5) => (((c0.sp || c0.tab) => nv1.p5) && (!(c0.sp || c0.tab) => nv1.rej)) ]
+    [ (!c0.nul && nv0.rej) => nv1.rej ]
+    [ (!c0.nul && nv0.ok) => nv1.ok ]
+    [ (c1.nul && nv1.p0) => nv2.p0 ]
+    [ (c1.nul && nv1.p1) => nv2.p1 ]
+    [ (c1.nul && nv1.p2) => nv2.p2 ]
+    [ (c1.nul && nv1.p3) => nv2.p3 ]
+    [ (c1.nul && nv1.p4) => nv2.p4 ]
+    [ (c1.nul && nv1.p5) => nv2.p5 ]
+    [ (c1.nul && nv1.rej) => nv2.rej ]
+    [ (c1.nul && nv1.ok) => nv2.ok ]
+    [ (!c1.nul && nv1.p0) => (((c1.sp || c1.tab) => nv2.p0) && (c1.alpha => nv2.p1) && ((!(c1.sp || c1.tab) && !c1.alpha) => nv2.rej)) ]
+    [ (!c1.nul && nv1.p1) => ((c1.alpha => nv2.p1) && ((c1.sp || c1.tab) => nv2.p2) && (c1.eq => nv2.p3) && ((!c1.alpha && !(c1.sp || c1.tab) && !c1.eq) => nv2.rej)) ]
+    [ (!c1.nul && nv1.p2) => (((c1.sp || c1.tab) => nv2.p2) && (c1.eq => nv2.p3) && ((!(c1.sp || c1.tab) && !c1.eq) => nv2.rej)) ]
+    [ (!c1.nul && nv1.p3) => (((c1.sp || c1.tab) => nv2.p3) && (c1.digit => nv2.p4) && ((!(c1.sp || c1.tab) && !c1.digit) => nv2.rej)) ]
+    [ (!c1.nul && nv1.p4) => ((c1.digit => nv2.p4) && ((c1.sp || c1.tab) => nv2.p5) && ((!c1.digit && !(c1.sp || c1.tab)) => nv2.rej)) ]
+    [ (!c1.nul && nv1.p5) => (((c1.sp || c1.tab) => nv2.p5) && (!(c1.sp || c1.tab) => nv2.rej)) ]
+    [ (!c1.nul && nv1.rej) => nv2.rej ]
+    [ (!c1.nul && nv1.ok) => nv2.ok ]
+    [ (c2.nul && nv2.p0) => nv3.p0 ]
+    [ (c2.nul && nv2.p1) => nv3.p1 ]
+    [ (c2.nul && nv2.p2) => nv3.p2 ]
+    [ (c2.nul && nv2.p3) => nv3.p3 ]
+    [ (c2.nul && nv2.p4) => nv3.p4 ]
+    [ (c2.nul && nv2.p5) => nv3.p5 ]
+    [ (c2.nul && nv2.rej) => nv3.rej ]
+    [ (c2.nul && nv2.ok) => nv3.ok ]
+    [ (!c2.nul && nv2.p0) => (((c2.sp || c2.tab) => nv3.p0) && (c2.alpha => nv3.p1) && ((!(c2.sp || c2.tab) && !c2.alpha) => nv3.rej)) ]
+    [ (!c2.nul && nv2.p1) => ((c2.alpha => nv3.p1) && ((c2.sp || c2.tab) => nv3.p2) && (c2.eq => nv3.p3) && ((!c2.alpha && !(c2.sp || c2.tab) && !c2.eq) => nv3.rej)) ]
+    [ (!c2.nul && nv2.p2) => (((c2.sp || c2.tab) => nv3.p2) && (c2.eq => nv3.p3) && ((!(c2.sp || c2.tab) && !c2.eq) => nv3.rej)) ]
+    [ (!c2.nul && nv2.p3) => (((c2.sp || c2.tab) => nv3.p3) && (c2.digit => nv3.p4) && ((!(c2.sp || c2.tab) && !c2.digit) => nv3.rej)) ]
+    [ (!c2.nul && nv2.p4) => ((c2.digit => nv3.p4) && ((c2.sp || c2.tab) => nv3.p5) && ((!c2.digit && !(c2.sp || c2.tab)) => nv3.rej)) ]
+    [ (!c2.nul && nv2.p5) => (((c2.sp || c2.tab) => nv3.p5) && (!(c2.sp || c2.tab) => nv3.rej)) ]
+    [ (!c2.nul && nv2.rej) => nv3.rej ]
+    [ (!c2.nul && nv2.ok) => nv3.ok ]
+    [ (c3.nul && nv3.p0) => nv4.p0 ]
+    [ (c3.nul && nv3.p1) => nv4.p1 ]
+    [ (c3.nul && nv3.p2) => nv4.p2 ]
+    [ (c3.nul && nv3.p3) => nv4.p3 ]
+    [ (c3.nul && nv3.p4) => nv4.p4 ]
+    [ (c3.nul && nv3.p5) => nv4.p5 ]
+    [ (c3.nul && nv3.rej) => nv4.rej ]
+    [ (c3.nul && nv3.ok) => nv4.ok ]
+    [ (!c3.nul && nv3.p0) => (((c3.sp || c3.tab) => nv4.p0) && (c3.alpha => nv4.p1) && ((!(c3.sp || c3.tab) && !c3.alpha) => nv4.rej)) ]
+    [ (!c3.nul && nv3.p1) => ((c3.alpha => nv4.p1) && ((c3.sp || c3.tab) => nv4.p2) && (c3.eq => nv4.p3) && ((!c3.alpha && !(c3.sp || c3.tab) && !c3.eq) => nv4.rej)) ]
+    [ (!c3.nul && nv3.p2) => (((c3.sp || c3.tab) => nv4.p2) && (c3.eq => nv4.p3) && ((!(c3.sp || c3.tab) && !c3.eq) => nv4.rej)) ]
+    [ (!c3.nul && nv3.p3) => (((c3.sp || c3.tab) => nv4.p3) && (c3.digit => nv4.p4) && ((!(c3.sp || c3.tab) && !c3.digit) => nv4.rej)) ]
+    [ (!c3.nul && nv3.p4) => ((c3.digit => nv4.p4) && ((c3.sp || c3.tab) => nv4.p5) && ((!c3.digit && !(c3.sp || c3.tab)) => nv4.rej)) ]
+    [ (!c3.nul && nv3.p5) => (((c3.sp || c3.tab) => nv4.p5) && (!(c3.sp || c3.tab) => nv4.rej)) ]
+    [ (!c3.nul && nv3.rej) => nv4.rej ]
+    [ (!c3.nul && nv3.ok) => nv4.ok ]
+    [ (c4.nul && nv4.p0) => nv5.p0 ]
+    [ (c4.nul && nv4.p1) => nv5.p1 ]
+    [ (c4.nul && nv4.p2) => nv5.p2 ]
+    [ (c4.nul && nv4.p3) => nv5.p3 ]
+    [ (c4.nul && nv4.p4) => nv5.p4 ]
+    [ (c4.nul && nv4.p5) => nv5.p5 ]
+    [ (c4.nul && nv4.rej) => nv5.rej ]
+    [ (c4.nul && nv4.ok) => nv5.ok ]
+    [ (!c4.nul && nv4.p0) => (((c4.sp || c4.tab) => nv5.p0) && (c4.alpha => nv5.p1) && ((!(c4.sp || c4.tab) && !c4.alpha) => nv5.rej)) ]
+    [ (!c4.nul && nv4.p1) => ((c4.alpha => nv5.p1) && ((c4.sp || c4.tab) => nv5.p2) && (c4.eq => nv5.p3) && ((!c4.alpha && !(c4.sp || c4.tab) && !c4.eq) => nv5.rej)) ]
+    [ (!c4.nul && nv4.p2) => (((c4.sp || c4.tab) => nv5.p2) && (c4.eq => nv5.p3) && ((!(c4.sp || c4.tab) && !c4.eq) => nv5.rej)) ]
+    [ (!c4.nul && nv4.p3) => (((c4.sp || c4.tab) => nv5.p3) && (c4.digit => nv5.p4) && ((!(c4.sp || c4.tab) && !c4.digit) => nv5.rej)) ]
+    [ (!c4.nul && nv4.p4) => ((c4.digit => nv5.p4) && ((c4.sp || c4.tab) => nv5.p5) && ((!c4.digit && !(c4.sp || c4.tab)) => nv5.rej)) ]
+    [ (!c4.nul && nv4.p5) => (((c4.sp || c4.tab) => nv5.p5) && (!(c4.sp || c4.tab) => nv5.rej)) ]
+    [ (!c4.nul && nv4.rej) => nv5.rej ]
+    [ (!c4.nul && nv4.ok) => nv5.ok ]
+    [ (c5.nul && nv5.p0) => nv6.p0 ]
+    [ (c5.nul && nv5.p1) => nv6.p1 ]
+    [ (c5.nul && nv5.p2) => nv6.p2 ]
+    [ (c5.nul && nv5.p3) => nv6.p3 ]
+    [ (c5.nul && nv5.p4) => nv6.p4 ]
+    [ (c5.nul && nv5.p5) => nv6.p5 ]
+    [ (c5.nul && nv5.rej) => nv6.rej ]
+    [ (c5.nul && nv5.ok) => nv6.ok ]
+    [ (!c5.nul && nv5.p0) => (((c5.sp || c5.tab) => nv6.p0) && (c5.alpha => nv6.p1) && ((!(c5.sp || c5.tab) && !c5.alpha) => nv6.rej)) ]
+    [ (!c5.nul && nv5.p1) => ((c5.alpha => nv6.p1) && ((c5.sp || c5.tab) => nv6.p2) && (c5.eq => nv6.p3) && ((!c5.alpha && !(c5.sp || c5.tab) && !c5.eq) => nv6.rej)) ]
+    [ (!c5.nul && nv5.p2) => (((c5.sp || c5.tab) => nv6.p2) && (c5.eq => nv6.p3) && ((!(c5.sp || c5.tab) && !c5.eq) => nv6.rej)) ]
+    [ (!c5.nul && nv5.p3) => (((c5.sp || c5.tab) => nv6.p3) && (c5.digit => nv6.p4) && ((!(c5.sp || c5.tab) && !c5.digit) => nv6.rej)) ]
+    [ (!c5.nul && nv5.p4) => ((c5.digit => nv6.p4) && ((c5.sp || c5.tab) => nv6.p5) && ((!c5.digit && !(c5.sp || c5.tab)) => nv6.rej)) ]
+    [ (!c5.nul && nv5.p5) => (((c5.sp || c5.tab) => nv6.p5) && (!(c5.sp || c5.tab) => nv6.rej)) ]
+    [ (!c5.nul && nv5.rej) => nv6.rej ]
+    [ (!c5.nul && nv5.ok) => nv6.ok ]
+    fsmAcc ?
+    [ fsmAcc <=> (fsm6.s4 || fsm6.s5) ]
+    nvAcc ?
+    [ nvAcc <=> (nv6.p4 || nv6.p5 || nv6.ok) ]
+    [ fsmAcc <=> !nvAcc ]

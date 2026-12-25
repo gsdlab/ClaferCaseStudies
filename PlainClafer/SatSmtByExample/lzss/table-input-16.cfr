@@ -1,0 +1,5 @@
+//# OPTIONS --import=table-stream.cfr
+stream : EncodedStream
+  [ #byte = 16 ]
+  // The second source driver fixes input[11] to ASCII u.
+  [ all b : byte | b.position = 11 => b.value = 117 ]

@@ -1,0 +1,60 @@
+//# OPTIONS --maxint=31
+// Chapter 5.3.1: KMP 'eel' verification (naive, LEN=4, equiv)
+// Source: verif/KMP/files_1/kmp_eel2.c (exact alphabet bisimulation: e, l, other)
+Problem
+  xor s0
+    e
+    l
+    other
+  xor s1
+    e
+    l
+    other
+  xor s2
+    e
+    l
+    other
+  xor s3
+    e
+    l
+    other
+  bm0 ?
+  [ bm0 <=> (s0.e && s1.e && s2.l) ]
+  bm1 ?
+  [ bm1 <=> (s1.e && s2.e && s3.l) ]
+  bruteRet -> integer
+  [ bruteRet = (if bm0 then 0 else (if bm1 then 1 else 4)) ]
+  xor st0
+    q0
+    q1
+    q2
+  xor st1
+    q0
+    q1
+    q2
+  xor st2
+    q0
+    q1
+    q2
+  xor st3
+    q0
+    q1
+    q2
+  [ st0.q0 ]
+  dm0 ?
+  [ dm0 <=> (st0.q2 && s0.l) ]
+  [ st1.q1 <=> (st0.q0 && s0.e) ]
+  [ st1.q2 <=> (st0.q1 && s0.e) ]
+  dm1 ?
+  [ dm1 <=> (st1.q2 && s1.l) ]
+  [ st2.q1 <=> (st1.q0 && s1.e) ]
+  [ st2.q2 <=> (st1.q1 && s1.e) ]
+  dm2 ?
+  [ dm2 <=> (st2.q2 && s2.l) ]
+  [ st3.q1 <=> (st2.q0 && s2.e) ]
+  [ st3.q2 <=> (st2.q1 && s2.e) ]
+  dm3 ?
+  [ dm3 <=> (st3.q2 && s3.l) ]
+  dfaRet -> integer
+  [ dfaRet = (if dm2 then 0 else (if dm3 then 1 else 4)) ]
+  [ bruteRet != dfaRet ]

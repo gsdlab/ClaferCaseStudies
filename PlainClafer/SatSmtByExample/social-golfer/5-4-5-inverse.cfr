@@ -1,0 +1,79 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 11 solver-tuned Clafer: inverse Golfer -> group-index encoding (5 groups of 4, 5 weeks).
+// Replaces set intersections `#(S1 ** S2) <= 1` with integer group indices, turning Z3 >60s timeouts into ~1s.
+abstract Golfer
+  w0 -> integer
+    [ this >= 0 && this <= 4 ]
+  w1 -> integer
+    [ this >= 0 && this <= 4 ]
+  w2 -> integer
+    [ this >= 0 && this <= 4 ]
+  w3 -> integer
+    [ this >= 0 && this <= 4 ]
+  w4 -> integer
+    [ this >= 0 && this <= 4 ]
+
+p0 : Golfer
+p1 : Golfer
+p2 : Golfer
+p3 : Golfer
+p4 : Golfer
+p5 : Golfer
+p6 : Golfer
+p7 : Golfer
+p8 : Golfer
+p9 : Golfer
+p10 : Golfer
+p11 : Golfer
+p12 : Golfer
+p13 : Golfer
+p14 : Golfer
+p15 : Golfer
+p16 : Golfer
+p17 : Golfer
+p18 : Golfer
+p19 : Golfer
+
+// Week-0 symmetry breaking: fixed initial partition into 5 blocks of 4.
+[ p0.w0 = 0 && p1.w0 = 0 && p2.w0 = 0 && p3.w0 = 0 ]
+[ p4.w0 = 1 && p5.w0 = 1 && p6.w0 = 1 && p7.w0 = 1 ]
+[ p8.w0 = 2 && p9.w0 = 2 && p10.w0 = 2 && p11.w0 = 2 ]
+[ p12.w0 = 3 && p13.w0 = 3 && p14.w0 = 3 && p15.w0 = 3 ]
+[ p16.w0 = 4 && p17.w0 = 4 && p18.w0 = 4 && p19.w0 = 4 ]
+
+// Break week-k group label symmetry by pinning each week-0 block leader (p0, p4, p8, p12, p16)
+// to its own group in weeks 1..4 (valid for 5-4-5 since 20 - 5 = 15 >= 3 * 5).
+[ p0.w1 = 0 && p4.w1 = 1 && p8.w1 = 2 && p12.w1 = 3 && p16.w1 = 4 ]
+[ p0.w2 = 0 && p4.w2 = 1 && p8.w2 = 2 && p12.w2 = 3 && p16.w2 = 4 ]
+[ p0.w3 = 0 && p4.w3 = 1 && p8.w3 = 2 && p12.w3 = 3 && p16.w3 = 4 ]
+[ p0.w4 = 0 && p4.w4 = 1 && p8.w4 = 2 && p12.w4 = 3 && p16.w4 = 4 ]
+
+// Every pair of golfers plays together in at most one week.
+[ all disj a; b : Golfer |
+    (if a.w0 = b.w0 then 1 else 0)
+  + (if a.w1 = b.w1 then 1 else 0)
+  + (if a.w2 = b.w2 then 1 else 0)
+  + (if a.w3 = b.w3 then 1 else 0)
+  + (if a.w4 = b.w4 then 1 else 0) <= 1 ]
+
+// Exact group size 4 in every week 1..4 and group 0..4.
+[ (if p0.w1 = 0 then 1 else 0) + (if p1.w1 = 0 then 1 else 0) + (if p2.w1 = 0 then 1 else 0) + (if p3.w1 = 0 then 1 else 0) + (if p4.w1 = 0 then 1 else 0) + (if p5.w1 = 0 then 1 else 0) + (if p6.w1 = 0 then 1 else 0) + (if p7.w1 = 0 then 1 else 0) + (if p8.w1 = 0 then 1 else 0) + (if p9.w1 = 0 then 1 else 0) + (if p10.w1 = 0 then 1 else 0) + (if p11.w1 = 0 then 1 else 0) + (if p12.w1 = 0 then 1 else 0) + (if p13.w1 = 0 then 1 else 0) + (if p14.w1 = 0 then 1 else 0) + (if p15.w1 = 0 then 1 else 0) + (if p16.w1 = 0 then 1 else 0) + (if p17.w1 = 0 then 1 else 0) + (if p18.w1 = 0 then 1 else 0) + (if p19.w1 = 0 then 1 else 0) = 4 ]
+[ (if p0.w1 = 1 then 1 else 0) + (if p1.w1 = 1 then 1 else 0) + (if p2.w1 = 1 then 1 else 0) + (if p3.w1 = 1 then 1 else 0) + (if p4.w1 = 1 then 1 else 0) + (if p5.w1 = 1 then 1 else 0) + (if p6.w1 = 1 then 1 else 0) + (if p7.w1 = 1 then 1 else 0) + (if p8.w1 = 1 then 1 else 0) + (if p9.w1 = 1 then 1 else 0) + (if p10.w1 = 1 then 1 else 0) + (if p11.w1 = 1 then 1 else 0) + (if p12.w1 = 1 then 1 else 0) + (if p13.w1 = 1 then 1 else 0) + (if p14.w1 = 1 then 1 else 0) + (if p15.w1 = 1 then 1 else 0) + (if p16.w1 = 1 then 1 else 0) + (if p17.w1 = 1 then 1 else 0) + (if p18.w1 = 1 then 1 else 0) + (if p19.w1 = 1 then 1 else 0) = 4 ]
+[ (if p0.w1 = 2 then 1 else 0) + (if p1.w1 = 2 then 1 else 0) + (if p2.w1 = 2 then 1 else 0) + (if p3.w1 = 2 then 1 else 0) + (if p4.w1 = 2 then 1 else 0) + (if p5.w1 = 2 then 1 else 0) + (if p6.w1 = 2 then 1 else 0) + (if p7.w1 = 2 then 1 else 0) + (if p8.w1 = 2 then 1 else 0) + (if p9.w1 = 2 then 1 else 0) + (if p10.w1 = 2 then 1 else 0) + (if p11.w1 = 2 then 1 else 0) + (if p12.w1 = 2 then 1 else 0) + (if p13.w1 = 2 then 1 else 0) + (if p14.w1 = 2 then 1 else 0) + (if p15.w1 = 2 then 1 else 0) + (if p16.w1 = 2 then 1 else 0) + (if p17.w1 = 2 then 1 else 0) + (if p18.w1 = 2 then 1 else 0) + (if p19.w1 = 2 then 1 else 0) = 4 ]
+[ (if p0.w1 = 3 then 1 else 0) + (if p1.w1 = 3 then 1 else 0) + (if p2.w1 = 3 then 1 else 0) + (if p3.w1 = 3 then 1 else 0) + (if p4.w1 = 3 then 1 else 0) + (if p5.w1 = 3 then 1 else 0) + (if p6.w1 = 3 then 1 else 0) + (if p7.w1 = 3 then 1 else 0) + (if p8.w1 = 3 then 1 else 0) + (if p9.w1 = 3 then 1 else 0) + (if p10.w1 = 3 then 1 else 0) + (if p11.w1 = 3 then 1 else 0) + (if p12.w1 = 3 then 1 else 0) + (if p13.w1 = 3 then 1 else 0) + (if p14.w1 = 3 then 1 else 0) + (if p15.w1 = 3 then 1 else 0) + (if p16.w1 = 3 then 1 else 0) + (if p17.w1 = 3 then 1 else 0) + (if p18.w1 = 3 then 1 else 0) + (if p19.w1 = 3 then 1 else 0) = 4 ]
+[ (if p0.w1 = 4 then 1 else 0) + (if p1.w1 = 4 then 1 else 0) + (if p2.w1 = 4 then 1 else 0) + (if p3.w1 = 4 then 1 else 0) + (if p4.w1 = 4 then 1 else 0) + (if p5.w1 = 4 then 1 else 0) + (if p6.w1 = 4 then 1 else 0) + (if p7.w1 = 4 then 1 else 0) + (if p8.w1 = 4 then 1 else 0) + (if p9.w1 = 4 then 1 else 0) + (if p10.w1 = 4 then 1 else 0) + (if p11.w1 = 4 then 1 else 0) + (if p12.w1 = 4 then 1 else 0) + (if p13.w1 = 4 then 1 else 0) + (if p14.w1 = 4 then 1 else 0) + (if p15.w1 = 4 then 1 else 0) + (if p16.w1 = 4 then 1 else 0) + (if p17.w1 = 4 then 1 else 0) + (if p18.w1 = 4 then 1 else 0) + (if p19.w1 = 4 then 1 else 0) = 4 ]
+[ (if p0.w2 = 0 then 1 else 0) + (if p1.w2 = 0 then 1 else 0) + (if p2.w2 = 0 then 1 else 0) + (if p3.w2 = 0 then 1 else 0) + (if p4.w2 = 0 then 1 else 0) + (if p5.w2 = 0 then 1 else 0) + (if p6.w2 = 0 then 1 else 0) + (if p7.w2 = 0 then 1 else 0) + (if p8.w2 = 0 then 1 else 0) + (if p9.w2 = 0 then 1 else 0) + (if p10.w2 = 0 then 1 else 0) + (if p11.w2 = 0 then 1 else 0) + (if p12.w2 = 0 then 1 else 0) + (if p13.w2 = 0 then 1 else 0) + (if p14.w2 = 0 then 1 else 0) + (if p15.w2 = 0 then 1 else 0) + (if p16.w2 = 0 then 1 else 0) + (if p17.w2 = 0 then 1 else 0) + (if p18.w2 = 0 then 1 else 0) + (if p19.w2 = 0 then 1 else 0) = 4 ]
+[ (if p0.w2 = 1 then 1 else 0) + (if p1.w2 = 1 then 1 else 0) + (if p2.w2 = 1 then 1 else 0) + (if p3.w2 = 1 then 1 else 0) + (if p4.w2 = 1 then 1 else 0) + (if p5.w2 = 1 then 1 else 0) + (if p6.w2 = 1 then 1 else 0) + (if p7.w2 = 1 then 1 else 0) + (if p8.w2 = 1 then 1 else 0) + (if p9.w2 = 1 then 1 else 0) + (if p10.w2 = 1 then 1 else 0) + (if p11.w2 = 1 then 1 else 0) + (if p12.w2 = 1 then 1 else 0) + (if p13.w2 = 1 then 1 else 0) + (if p14.w2 = 1 then 1 else 0) + (if p15.w2 = 1 then 1 else 0) + (if p16.w2 = 1 then 1 else 0) + (if p17.w2 = 1 then 1 else 0) + (if p18.w2 = 1 then 1 else 0) + (if p19.w2 = 1 then 1 else 0) = 4 ]
+[ (if p0.w2 = 2 then 1 else 0) + (if p1.w2 = 2 then 1 else 0) + (if p2.w2 = 2 then 1 else 0) + (if p3.w2 = 2 then 1 else 0) + (if p4.w2 = 2 then 1 else 0) + (if p5.w2 = 2 then 1 else 0) + (if p6.w2 = 2 then 1 else 0) + (if p7.w2 = 2 then 1 else 0) + (if p8.w2 = 2 then 1 else 0) + (if p9.w2 = 2 then 1 else 0) + (if p10.w2 = 2 then 1 else 0) + (if p11.w2 = 2 then 1 else 0) + (if p12.w2 = 2 then 1 else 0) + (if p13.w2 = 2 then 1 else 0) + (if p14.w2 = 2 then 1 else 0) + (if p15.w2 = 2 then 1 else 0) + (if p16.w2 = 2 then 1 else 0) + (if p17.w2 = 2 then 1 else 0) + (if p18.w2 = 2 then 1 else 0) + (if p19.w2 = 2 then 1 else 0) = 4 ]
+[ (if p0.w2 = 3 then 1 else 0) + (if p1.w2 = 3 then 1 else 0) + (if p2.w2 = 3 then 1 else 0) + (if p3.w2 = 3 then 1 else 0) + (if p4.w2 = 3 then 1 else 0) + (if p5.w2 = 3 then 1 else 0) + (if p6.w2 = 3 then 1 else 0) + (if p7.w2 = 3 then 1 else 0) + (if p8.w2 = 3 then 1 else 0) + (if p9.w2 = 3 then 1 else 0) + (if p10.w2 = 3 then 1 else 0) + (if p11.w2 = 3 then 1 else 0) + (if p12.w2 = 3 then 1 else 0) + (if p13.w2 = 3 then 1 else 0) + (if p14.w2 = 3 then 1 else 0) + (if p15.w2 = 3 then 1 else 0) + (if p16.w2 = 3 then 1 else 0) + (if p17.w2 = 3 then 1 else 0) + (if p18.w2 = 3 then 1 else 0) + (if p19.w2 = 3 then 1 else 0) = 4 ]
+[ (if p0.w2 = 4 then 1 else 0) + (if p1.w2 = 4 then 1 else 0) + (if p2.w2 = 4 then 1 else 0) + (if p3.w2 = 4 then 1 else 0) + (if p4.w2 = 4 then 1 else 0) + (if p5.w2 = 4 then 1 else 0) + (if p6.w2 = 4 then 1 else 0) + (if p7.w2 = 4 then 1 else 0) + (if p8.w2 = 4 then 1 else 0) + (if p9.w2 = 4 then 1 else 0) + (if p10.w2 = 4 then 1 else 0) + (if p11.w2 = 4 then 1 else 0) + (if p12.w2 = 4 then 1 else 0) + (if p13.w2 = 4 then 1 else 0) + (if p14.w2 = 4 then 1 else 0) + (if p15.w2 = 4 then 1 else 0) + (if p16.w2 = 4 then 1 else 0) + (if p17.w2 = 4 then 1 else 0) + (if p18.w2 = 4 then 1 else 0) + (if p19.w2 = 4 then 1 else 0) = 4 ]
+[ (if p0.w3 = 0 then 1 else 0) + (if p1.w3 = 0 then 1 else 0) + (if p2.w3 = 0 then 1 else 0) + (if p3.w3 = 0 then 1 else 0) + (if p4.w3 = 0 then 1 else 0) + (if p5.w3 = 0 then 1 else 0) + (if p6.w3 = 0 then 1 else 0) + (if p7.w3 = 0 then 1 else 0) + (if p8.w3 = 0 then 1 else 0) + (if p9.w3 = 0 then 1 else 0) + (if p10.w3 = 0 then 1 else 0) + (if p11.w3 = 0 then 1 else 0) + (if p12.w3 = 0 then 1 else 0) + (if p13.w3 = 0 then 1 else 0) + (if p14.w3 = 0 then 1 else 0) + (if p15.w3 = 0 then 1 else 0) + (if p16.w3 = 0 then 1 else 0) + (if p17.w3 = 0 then 1 else 0) + (if p18.w3 = 0 then 1 else 0) + (if p19.w3 = 0 then 1 else 0) = 4 ]
+[ (if p0.w3 = 1 then 1 else 0) + (if p1.w3 = 1 then 1 else 0) + (if p2.w3 = 1 then 1 else 0) + (if p3.w3 = 1 then 1 else 0) + (if p4.w3 = 1 then 1 else 0) + (if p5.w3 = 1 then 1 else 0) + (if p6.w3 = 1 then 1 else 0) + (if p7.w3 = 1 then 1 else 0) + (if p8.w3 = 1 then 1 else 0) + (if p9.w3 = 1 then 1 else 0) + (if p10.w3 = 1 then 1 else 0) + (if p11.w3 = 1 then 1 else 0) + (if p12.w3 = 1 then 1 else 0) + (if p13.w3 = 1 then 1 else 0) + (if p14.w3 = 1 then 1 else 0) + (if p15.w3 = 1 then 1 else 0) + (if p16.w3 = 1 then 1 else 0) + (if p17.w3 = 1 then 1 else 0) + (if p18.w3 = 1 then 1 else 0) + (if p19.w3 = 1 then 1 else 0) = 4 ]
+[ (if p0.w3 = 2 then 1 else 0) + (if p1.w3 = 2 then 1 else 0) + (if p2.w3 = 2 then 1 else 0) + (if p3.w3 = 2 then 1 else 0) + (if p4.w3 = 2 then 1 else 0) + (if p5.w3 = 2 then 1 else 0) + (if p6.w3 = 2 then 1 else 0) + (if p7.w3 = 2 then 1 else 0) + (if p8.w3 = 2 then 1 else 0) + (if p9.w3 = 2 then 1 else 0) + (if p10.w3 = 2 then 1 else 0) + (if p11.w3 = 2 then 1 else 0) + (if p12.w3 = 2 then 1 else 0) + (if p13.w3 = 2 then 1 else 0) + (if p14.w3 = 2 then 1 else 0) + (if p15.w3 = 2 then 1 else 0) + (if p16.w3 = 2 then 1 else 0) + (if p17.w3 = 2 then 1 else 0) + (if p18.w3 = 2 then 1 else 0) + (if p19.w3 = 2 then 1 else 0) = 4 ]
+[ (if p0.w3 = 3 then 1 else 0) + (if p1.w3 = 3 then 1 else 0) + (if p2.w3 = 3 then 1 else 0) + (if p3.w3 = 3 then 1 else 0) + (if p4.w3 = 3 then 1 else 0) + (if p5.w3 = 3 then 1 else 0) + (if p6.w3 = 3 then 1 else 0) + (if p7.w3 = 3 then 1 else 0) + (if p8.w3 = 3 then 1 else 0) + (if p9.w3 = 3 then 1 else 0) + (if p10.w3 = 3 then 1 else 0) + (if p11.w3 = 3 then 1 else 0) + (if p12.w3 = 3 then 1 else 0) + (if p13.w3 = 3 then 1 else 0) + (if p14.w3 = 3 then 1 else 0) + (if p15.w3 = 3 then 1 else 0) + (if p16.w3 = 3 then 1 else 0) + (if p17.w3 = 3 then 1 else 0) + (if p18.w3 = 3 then 1 else 0) + (if p19.w3 = 3 then 1 else 0) = 4 ]
+[ (if p0.w3 = 4 then 1 else 0) + (if p1.w3 = 4 then 1 else 0) + (if p2.w3 = 4 then 1 else 0) + (if p3.w3 = 4 then 1 else 0) + (if p4.w3 = 4 then 1 else 0) + (if p5.w3 = 4 then 1 else 0) + (if p6.w3 = 4 then 1 else 0) + (if p7.w3 = 4 then 1 else 0) + (if p8.w3 = 4 then 1 else 0) + (if p9.w3 = 4 then 1 else 0) + (if p10.w3 = 4 then 1 else 0) + (if p11.w3 = 4 then 1 else 0) + (if p12.w3 = 4 then 1 else 0) + (if p13.w3 = 4 then 1 else 0) + (if p14.w3 = 4 then 1 else 0) + (if p15.w3 = 4 then 1 else 0) + (if p16.w3 = 4 then 1 else 0) + (if p17.w3 = 4 then 1 else 0) + (if p18.w3 = 4 then 1 else 0) + (if p19.w3 = 4 then 1 else 0) = 4 ]
+[ (if p0.w4 = 0 then 1 else 0) + (if p1.w4 = 0 then 1 else 0) + (if p2.w4 = 0 then 1 else 0) + (if p3.w4 = 0 then 1 else 0) + (if p4.w4 = 0 then 1 else 0) + (if p5.w4 = 0 then 1 else 0) + (if p6.w4 = 0 then 1 else 0) + (if p7.w4 = 0 then 1 else 0) + (if p8.w4 = 0 then 1 else 0) + (if p9.w4 = 0 then 1 else 0) + (if p10.w4 = 0 then 1 else 0) + (if p11.w4 = 0 then 1 else 0) + (if p12.w4 = 0 then 1 else 0) + (if p13.w4 = 0 then 1 else 0) + (if p14.w4 = 0 then 1 else 0) + (if p15.w4 = 0 then 1 else 0) + (if p16.w4 = 0 then 1 else 0) + (if p17.w4 = 0 then 1 else 0) + (if p18.w4 = 0 then 1 else 0) + (if p19.w4 = 0 then 1 else 0) = 4 ]
+[ (if p0.w4 = 1 then 1 else 0) + (if p1.w4 = 1 then 1 else 0) + (if p2.w4 = 1 then 1 else 0) + (if p3.w4 = 1 then 1 else 0) + (if p4.w4 = 1 then 1 else 0) + (if p5.w4 = 1 then 1 else 0) + (if p6.w4 = 1 then 1 else 0) + (if p7.w4 = 1 then 1 else 0) + (if p8.w4 = 1 then 1 else 0) + (if p9.w4 = 1 then 1 else 0) + (if p10.w4 = 1 then 1 else 0) + (if p11.w4 = 1 then 1 else 0) + (if p12.w4 = 1 then 1 else 0) + (if p13.w4 = 1 then 1 else 0) + (if p14.w4 = 1 then 1 else 0) + (if p15.w4 = 1 then 1 else 0) + (if p16.w4 = 1 then 1 else 0) + (if p17.w4 = 1 then 1 else 0) + (if p18.w4 = 1 then 1 else 0) + (if p19.w4 = 1 then 1 else 0) = 4 ]
+[ (if p0.w4 = 2 then 1 else 0) + (if p1.w4 = 2 then 1 else 0) + (if p2.w4 = 2 then 1 else 0) + (if p3.w4 = 2 then 1 else 0) + (if p4.w4 = 2 then 1 else 0) + (if p5.w4 = 2 then 1 else 0) + (if p6.w4 = 2 then 1 else 0) + (if p7.w4 = 2 then 1 else 0) + (if p8.w4 = 2 then 1 else 0) + (if p9.w4 = 2 then 1 else 0) + (if p10.w4 = 2 then 1 else 0) + (if p11.w4 = 2 then 1 else 0) + (if p12.w4 = 2 then 1 else 0) + (if p13.w4 = 2 then 1 else 0) + (if p14.w4 = 2 then 1 else 0) + (if p15.w4 = 2 then 1 else 0) + (if p16.w4 = 2 then 1 else 0) + (if p17.w4 = 2 then 1 else 0) + (if p18.w4 = 2 then 1 else 0) + (if p19.w4 = 2 then 1 else 0) = 4 ]
+[ (if p0.w4 = 3 then 1 else 0) + (if p1.w4 = 3 then 1 else 0) + (if p2.w4 = 3 then 1 else 0) + (if p3.w4 = 3 then 1 else 0) + (if p4.w4 = 3 then 1 else 0) + (if p5.w4 = 3 then 1 else 0) + (if p6.w4 = 3 then 1 else 0) + (if p7.w4 = 3 then 1 else 0) + (if p8.w4 = 3 then 1 else 0) + (if p9.w4 = 3 then 1 else 0) + (if p10.w4 = 3 then 1 else 0) + (if p11.w4 = 3 then 1 else 0) + (if p12.w4 = 3 then 1 else 0) + (if p13.w4 = 3 then 1 else 0) + (if p14.w4 = 3 then 1 else 0) + (if p15.w4 = 3 then 1 else 0) + (if p16.w4 = 3 then 1 else 0) + (if p17.w4 = 3 then 1 else 0) + (if p18.w4 = 3 then 1 else 0) + (if p19.w4 = 3 then 1 else 0) = 4 ]
+[ (if p0.w4 = 4 then 1 else 0) + (if p1.w4 = 4 then 1 else 0) + (if p2.w4 = 4 then 1 else 0) + (if p3.w4 = 4 then 1 else 0) + (if p4.w4 = 4 then 1 else 0) + (if p5.w4 = 4 then 1 else 0) + (if p6.w4 = 4 then 1 else 0) + (if p7.w4 = 4 then 1 else 0) + (if p8.w4 = 4 then 1 else 0) + (if p9.w4 = 4 then 1 else 0) + (if p10.w4 = 4 then 1 else 0) + (if p11.w4 = 4 then 1 else 0) + (if p12.w4 = 4 then 1 else 0) + (if p13.w4 = 4 then 1 else 0) + (if p14.w4 = 4 then 1 else 0) + (if p15.w4 = 4 then 1 else 0) + (if p16.w4 = 4 then 1 else 0) + (if p17.w4 = 4 then 1 else 0) + (if p18.w4 = 4 then 1 else 0) + (if p19.w4 = 4 then 1 else 0) = 4 ]

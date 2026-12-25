@@ -1,0 +1,349 @@
+// Ch16 §16.3 align2grain 16-bit equivalence over all power-of-2 grains (UNSAT)
+Problem
+    i0 ?
+    i1 ?
+    i2 ?
+    i3 ?
+    i4 ?
+    i5 ?
+    i6 ?
+    i7 ?
+    i8 ?
+    i9 ?
+    i10 ?
+    i11 ?
+    i12 ?
+    i13 ?
+    i14 ?
+    i15 ?
+    xor shift
+        k0
+        k1
+        k2
+        k3
+        k4
+        k5
+        k6
+        k7
+    g0 ?
+    m0 ?
+    g1 ?
+    m1 ?
+    g2 ?
+    m2 ?
+    g3 ?
+    m3 ?
+    g4 ?
+    m4 ?
+    g5 ?
+    m5 ?
+    g6 ?
+    m6 ?
+    g7 ?
+    m7 ?
+    g8 ?
+    m8 ?
+    g9 ?
+    m9 ?
+    g10 ?
+    m10 ?
+    g11 ?
+    m11 ?
+    g12 ?
+    m12 ?
+    g13 ?
+    m13 ?
+    g14 ?
+    m14 ?
+    g15 ?
+    m15 ?
+    sm_s0 ?
+    sm_c0 ?
+    sm_s1 ?
+    sm_c1 ?
+    sm_s2 ?
+    sm_c2 ?
+    sm_s3 ?
+    sm_c3 ?
+    sm_s4 ?
+    sm_c4 ?
+    sm_s5 ?
+    sm_c5 ?
+    sm_s6 ?
+    sm_c6 ?
+    sm_s7 ?
+    sm_c7 ?
+    sm_s8 ?
+    sm_c8 ?
+    sm_s9 ?
+    sm_c9 ?
+    sm_s10 ?
+    sm_c10 ?
+    sm_s11 ?
+    sm_c11 ?
+    sm_s12 ?
+    sm_c12 ?
+    sm_s13 ?
+    sm_c13 ?
+    sm_s14 ?
+    sm_c14 ?
+    sm_s15 ?
+    nm_0 ?
+    nm_1 ?
+    nm_2 ?
+    nm_3 ?
+    nm_4 ?
+    nm_5 ?
+    nm_6 ?
+    nm_7 ?
+    nm_8 ?
+    nm_9 ?
+    nm_10 ?
+    nm_11 ?
+    nm_12 ?
+    nm_13 ?
+    nm_14 ?
+    nm_15 ?
+    rs_0 ?
+    rs_1 ?
+    rs_2 ?
+    rs_3 ?
+    rs_4 ?
+    rs_5 ?
+    rs_6 ?
+    rs_7 ?
+    rs_8 ?
+    rs_9 ?
+    rs_10 ?
+    rs_11 ?
+    rs_12 ?
+    rs_13 ?
+    rs_14 ?
+    rs_15 ?
+    res0 ?
+    res1 ?
+    res2 ?
+    res3 ?
+    res4 ?
+    res5 ?
+    res6 ?
+    res7 ?
+    res8 ?
+    res9 ?
+    res10 ?
+    res11 ?
+    res12 ?
+    res13 ?
+    res14 ?
+    res15 ?
+    df_nb_0 ?
+    df_nb_1 ?
+    df_nb_2 ?
+    df_nb_3 ?
+    df_nb_4 ?
+    df_nb_5 ?
+    df_nb_6 ?
+    df_nb_7 ?
+    df_nb_8 ?
+    df_nb_9 ?
+    df_nb_10 ?
+    df_nb_11 ?
+    df_nb_12 ?
+    df_nb_13 ?
+    df_nb_14 ?
+    df_nb_15 ?
+    df_s_s0 ?
+    df_s_c0 ?
+    df_s_s1 ?
+    df_s_c1 ?
+    df_s_s2 ?
+    df_s_c2 ?
+    df_s_s3 ?
+    df_s_c3 ?
+    df_s_s4 ?
+    df_s_c4 ?
+    df_s_s5 ?
+    df_s_c5 ?
+    df_s_s6 ?
+    df_s_c6 ?
+    df_s_s7 ?
+    df_s_c7 ?
+    df_s_s8 ?
+    df_s_c8 ?
+    df_s_s9 ?
+    df_s_c9 ?
+    df_s_s10 ?
+    df_s_c10 ?
+    df_s_s11 ?
+    df_s_c11 ?
+    df_s_s12 ?
+    df_s_c12 ?
+    df_s_s13 ?
+    df_s_c13 ?
+    df_s_s14 ?
+    df_s_c14 ?
+    df_s_s15 ?
+    df_s_c15 ?
+    df_s_s16 ?
+    [ g0 <=> shift.k0 ]
+    [ m0 <=> (shift.k1 || shift.k2 || shift.k3 || shift.k4 || shift.k5 || shift.k6 || shift.k7) ]
+    [ g1 <=> shift.k1 ]
+    [ m1 <=> (shift.k2 || shift.k3 || shift.k4 || shift.k5 || shift.k6 || shift.k7) ]
+    [ g2 <=> shift.k2 ]
+    [ m2 <=> (shift.k3 || shift.k4 || shift.k5 || shift.k6 || shift.k7) ]
+    [ g3 <=> shift.k3 ]
+    [ m3 <=> (shift.k4 || shift.k5 || shift.k6 || shift.k7) ]
+    [ g4 <=> shift.k4 ]
+    [ m4 <=> (shift.k5 || shift.k6 || shift.k7) ]
+    [ g5 <=> shift.k5 ]
+    [ m5 <=> (shift.k6 || shift.k7) ]
+    [ g6 <=> shift.k6 ]
+    [ m6 <=> (shift.k7) ]
+    [ g7 <=> shift.k7 ]
+    [ !m7 ]
+    [ !g8 ]
+    [ !m8 ]
+    [ !g9 ]
+    [ !m9 ]
+    [ !g10 ]
+    [ !m10 ]
+    [ !g11 ]
+    [ !m11 ]
+    [ !g12 ]
+    [ !m12 ]
+    [ !g13 ]
+    [ !m13 ]
+    [ !g14 ]
+    [ !m14 ]
+    [ !g15 ]
+    [ !m15 ]
+    [ !(i7 && i8 && i9 && i10 && i11 && i12 && i13 && i14 && i15) ]
+    [ sm_s0 <=> (i0 <=> !m0) ]
+    [ sm_c0 <=> (i0 && m0) ]
+    [ sm_s1 <=> (i1 <=> (m1 <=> sm_c0)) ]
+    [ sm_c1 <=> ((i1 && m1) || (i1 && sm_c0) || (m1 && sm_c0)) ]
+    [ sm_s2 <=> (i2 <=> (m2 <=> sm_c1)) ]
+    [ sm_c2 <=> ((i2 && m2) || (i2 && sm_c1) || (m2 && sm_c1)) ]
+    [ sm_s3 <=> (i3 <=> (m3 <=> sm_c2)) ]
+    [ sm_c3 <=> ((i3 && m3) || (i3 && sm_c2) || (m3 && sm_c2)) ]
+    [ sm_s4 <=> (i4 <=> (m4 <=> sm_c3)) ]
+    [ sm_c4 <=> ((i4 && m4) || (i4 && sm_c3) || (m4 && sm_c3)) ]
+    [ sm_s5 <=> (i5 <=> (m5 <=> sm_c4)) ]
+    [ sm_c5 <=> ((i5 && m5) || (i5 && sm_c4) || (m5 && sm_c4)) ]
+    [ sm_s6 <=> (i6 <=> (m6 <=> sm_c5)) ]
+    [ sm_c6 <=> ((i6 && m6) || (i6 && sm_c5) || (m6 && sm_c5)) ]
+    [ sm_s7 <=> (i7 <=> (m7 <=> sm_c6)) ]
+    [ sm_c7 <=> ((i7 && m7) || (i7 && sm_c6) || (m7 && sm_c6)) ]
+    [ sm_s8 <=> (i8 <=> (m8 <=> sm_c7)) ]
+    [ sm_c8 <=> ((i8 && m8) || (i8 && sm_c7) || (m8 && sm_c7)) ]
+    [ sm_s9 <=> (i9 <=> (m9 <=> sm_c8)) ]
+    [ sm_c9 <=> ((i9 && m9) || (i9 && sm_c8) || (m9 && sm_c8)) ]
+    [ sm_s10 <=> (i10 <=> (m10 <=> sm_c9)) ]
+    [ sm_c10 <=> ((i10 && m10) || (i10 && sm_c9) || (m10 && sm_c9)) ]
+    [ sm_s11 <=> (i11 <=> (m11 <=> sm_c10)) ]
+    [ sm_c11 <=> ((i11 && m11) || (i11 && sm_c10) || (m11 && sm_c10)) ]
+    [ sm_s12 <=> (i12 <=> (m12 <=> sm_c11)) ]
+    [ sm_c12 <=> ((i12 && m12) || (i12 && sm_c11) || (m12 && sm_c11)) ]
+    [ sm_s13 <=> (i13 <=> (m13 <=> sm_c12)) ]
+    [ sm_c13 <=> ((i13 && m13) || (i13 && sm_c12) || (m13 && sm_c12)) ]
+    [ sm_s14 <=> (i14 <=> (m14 <=> sm_c13)) ]
+    [ sm_c14 <=> ((i14 && m14) || (i14 && sm_c13) || (m14 && sm_c13)) ]
+    [ sm_s15 <=> (i15 <=> (m15 <=> sm_c14)) ]
+    [ nm_0 <=> !m0 ]
+    [ nm_1 <=> !m1 ]
+    [ nm_2 <=> !m2 ]
+    [ nm_3 <=> !m3 ]
+    [ nm_4 <=> !m4 ]
+    [ nm_5 <=> !m5 ]
+    [ nm_6 <=> !m6 ]
+    [ nm_7 <=> !m7 ]
+    [ nm_8 <=> !m8 ]
+    [ nm_9 <=> !m9 ]
+    [ nm_10 <=> !m10 ]
+    [ nm_11 <=> !m11 ]
+    [ nm_12 <=> !m12 ]
+    [ nm_13 <=> !m13 ]
+    [ nm_14 <=> !m14 ]
+    [ nm_15 <=> !m15 ]
+    [ rs_0 <=> (sm_s0 && nm_0) ]
+    [ rs_1 <=> (sm_s1 && nm_1) ]
+    [ rs_2 <=> (sm_s2 && nm_2) ]
+    [ rs_3 <=> (sm_s3 && nm_3) ]
+    [ rs_4 <=> (sm_s4 && nm_4) ]
+    [ rs_5 <=> (sm_s5 && nm_5) ]
+    [ rs_6 <=> (sm_s6 && nm_6) ]
+    [ rs_7 <=> (sm_s7 && nm_7) ]
+    [ rs_8 <=> (sm_s8 && nm_8) ]
+    [ rs_9 <=> (sm_s9 && nm_9) ]
+    [ rs_10 <=> (sm_s10 && nm_10) ]
+    [ rs_11 <=> (sm_s11 && nm_11) ]
+    [ rs_12 <=> (sm_s12 && nm_12) ]
+    [ rs_13 <=> (sm_s13 && nm_13) ]
+    [ rs_14 <=> (sm_s14 && nm_14) ]
+    [ rs_15 <=> (sm_s15 && nm_15) ]
+    [ res0 <=> rs_0 ]
+    [ res1 <=> rs_1 ]
+    [ res2 <=> rs_2 ]
+    [ res3 <=> rs_3 ]
+    [ res4 <=> rs_4 ]
+    [ res5 <=> rs_5 ]
+    [ res6 <=> rs_6 ]
+    [ res7 <=> rs_7 ]
+    [ res8 <=> rs_8 ]
+    [ res9 <=> rs_9 ]
+    [ res10 <=> rs_10 ]
+    [ res11 <=> rs_11 ]
+    [ res12 <=> rs_12 ]
+    [ res13 <=> rs_13 ]
+    [ res14 <=> rs_14 ]
+    [ res15 <=> rs_15 ]
+    [ df_nb_0 <=> !i0 ]
+    [ df_nb_1 <=> !i1 ]
+    [ df_nb_2 <=> !i2 ]
+    [ df_nb_3 <=> !i3 ]
+    [ df_nb_4 <=> !i4 ]
+    [ df_nb_5 <=> !i5 ]
+    [ df_nb_6 <=> !i6 ]
+    [ df_nb_7 <=> !i7 ]
+    [ df_nb_8 <=> !i8 ]
+    [ df_nb_9 <=> !i9 ]
+    [ df_nb_10 <=> !i10 ]
+    [ df_nb_11 <=> !i11 ]
+    [ df_nb_12 <=> !i12 ]
+    [ df_nb_13 <=> !i13 ]
+    [ df_nb_14 <=> !i14 ]
+    [ df_nb_15 <=> !i15 ]
+    [ df_s_s0 <=> (rs_0 <=> df_nb_0) ]
+    [ df_s_c0 <=> (rs_0 || df_nb_0) ]
+    [ df_s_s1 <=> (rs_1 <=> (df_nb_1 <=> df_s_c0)) ]
+    [ df_s_c1 <=> ((rs_1 && df_nb_1) || (rs_1 && df_s_c0) || (df_nb_1 && df_s_c0)) ]
+    [ df_s_s2 <=> (rs_2 <=> (df_nb_2 <=> df_s_c1)) ]
+    [ df_s_c2 <=> ((rs_2 && df_nb_2) || (rs_2 && df_s_c1) || (df_nb_2 && df_s_c1)) ]
+    [ df_s_s3 <=> (rs_3 <=> (df_nb_3 <=> df_s_c2)) ]
+    [ df_s_c3 <=> ((rs_3 && df_nb_3) || (rs_3 && df_s_c2) || (df_nb_3 && df_s_c2)) ]
+    [ df_s_s4 <=> (rs_4 <=> (df_nb_4 <=> df_s_c3)) ]
+    [ df_s_c4 <=> ((rs_4 && df_nb_4) || (rs_4 && df_s_c3) || (df_nb_4 && df_s_c3)) ]
+    [ df_s_s5 <=> (rs_5 <=> (df_nb_5 <=> df_s_c4)) ]
+    [ df_s_c5 <=> ((rs_5 && df_nb_5) || (rs_5 && df_s_c4) || (df_nb_5 && df_s_c4)) ]
+    [ df_s_s6 <=> (rs_6 <=> (df_nb_6 <=> df_s_c5)) ]
+    [ df_s_c6 <=> ((rs_6 && df_nb_6) || (rs_6 && df_s_c5) || (df_nb_6 && df_s_c5)) ]
+    [ df_s_s7 <=> (rs_7 <=> (df_nb_7 <=> df_s_c6)) ]
+    [ df_s_c7 <=> ((rs_7 && df_nb_7) || (rs_7 && df_s_c6) || (df_nb_7 && df_s_c6)) ]
+    [ df_s_s8 <=> (rs_8 <=> (df_nb_8 <=> df_s_c7)) ]
+    [ df_s_c8 <=> ((rs_8 && df_nb_8) || (rs_8 && df_s_c7) || (df_nb_8 && df_s_c7)) ]
+    [ df_s_s9 <=> (rs_9 <=> (df_nb_9 <=> df_s_c8)) ]
+    [ df_s_c9 <=> ((rs_9 && df_nb_9) || (rs_9 && df_s_c8) || (df_nb_9 && df_s_c8)) ]
+    [ df_s_s10 <=> (rs_10 <=> (df_nb_10 <=> df_s_c9)) ]
+    [ df_s_c10 <=> ((rs_10 && df_nb_10) || (rs_10 && df_s_c9) || (df_nb_10 && df_s_c9)) ]
+    [ df_s_s11 <=> (rs_11 <=> (df_nb_11 <=> df_s_c10)) ]
+    [ df_s_c11 <=> ((rs_11 && df_nb_11) || (rs_11 && df_s_c10) || (df_nb_11 && df_s_c10)) ]
+    [ df_s_s12 <=> (rs_12 <=> (df_nb_12 <=> df_s_c11)) ]
+    [ df_s_c12 <=> ((rs_12 && df_nb_12) || (rs_12 && df_s_c11) || (df_nb_12 && df_s_c11)) ]
+    [ df_s_s13 <=> (rs_13 <=> (df_nb_13 <=> df_s_c12)) ]
+    [ df_s_c13 <=> ((rs_13 && df_nb_13) || (rs_13 && df_s_c12) || (df_nb_13 && df_s_c12)) ]
+    [ df_s_s14 <=> (rs_14 <=> (df_nb_14 <=> df_s_c13)) ]
+    [ df_s_c14 <=> ((rs_14 && df_nb_14) || (rs_14 && df_s_c13) || (df_nb_14 && df_s_c13)) ]
+    [ df_s_s15 <=> (rs_15 <=> (df_nb_15 <=> df_s_c14)) ]
+    [ df_s_c15 <=> ((rs_15 && df_nb_15) || (rs_15 && df_s_c14) || (df_nb_15 && df_s_c14)) ]
+    [ df_s_s16 <=> !df_s_c15 ]
+    [ (rs_0 && m0) || (rs_1 && m1) || (rs_2 && m2) || (rs_3 && m3) || (rs_4 && m4) || (rs_5 && m5) || (rs_6 && m6) || df_s_s16 || (df_s_s0 && !m0) || (df_s_s1 && !m1) || (df_s_s2 && !m2) || (df_s_s3 && !m3) || (df_s_s4 && !m4) || (df_s_s5 && !m5) || (df_s_s6 && !m6) || df_s_s7 || df_s_s8 || df_s_s9 || df_s_s10 || df_s_s11 || df_s_s12 || df_s_s13 || df_s_s14 || df_s_s15 ]

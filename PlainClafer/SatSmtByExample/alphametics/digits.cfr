@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=9
+// Shared digits; leading zeroes are permitted in the book's source.
+abstract Digit -> integer
+    [ this >= 0 && this <= 9 ]
+d : Digit
+e : Digit
+m : Digit
+n : Digit
+o : Digit
+r : Digit
+s : Digit
+y : Digit
+[ #Digit.dref = 8 ]

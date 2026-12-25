@@ -1,0 +1,3 @@
+//# OPTIONS --import=full-16-relax-base.cfr
+// Open-WBO MaxSAT: minimize dropped clauses (optimum = 1, satisfying 15/16 clauses).
+<< minimize #Drop >>

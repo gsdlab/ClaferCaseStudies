@@ -1,0 +1,40 @@
+//# OPTIONS --minint=0 --maxint=4
+// SSBE 11: 2 groups of 2 players for 3 weeks.
+abstract Golfer
+  rank -> integer
+p1 : Golfer
+  [ rank = 1 ]
+p2 : Golfer
+  [ rank = 2 ]
+p3 : Golfer
+  [ rank = 3 ]
+p4 : Golfer
+  [ rank = 4 ]
+
+abstract Group
+  s1 -> Golfer
+  s2 -> Golfer
+  members -> Golfer 2
+  [ members.dref = s1.dref ++ s2.dref ]
+  [ s1.rank < s2.rank ]
+
+abstract Week
+  index -> integer
+  g1 : Group
+  g2 : Group
+  [ no (g1.members.dref ** g2.members.dref) ]
+  [ g1.s1.rank < g2.s1.rank ]
+w1 : Week
+  [ index = 0 ]
+w2 : Week
+  [ index = 1 ]
+w3 : Week
+  [ index = 2 ]
+
+// Groups in different weeks share at most one golfer.
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g2.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g1.members.dref) <= 1 ]
+[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g2.members.dref) <= 1 ]
+// Native week ordering: second player of the group containing player 1.
+[ all a; b : Week | a.index < b.index => a.g1.s2.rank < b.g1.s2.rank ]

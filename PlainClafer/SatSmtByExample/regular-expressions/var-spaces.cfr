@@ -1,0 +1,5 @@
+//# OPTIONS --minint=0 --maxint=7
+// SSBE 6.2.13: var1 +var2 (bounded 1..6 spaces matching main.tex enum_strings.rkt).
+Spaces
+    count -> integer
+        [ this >= 1 && this <= 6 ]

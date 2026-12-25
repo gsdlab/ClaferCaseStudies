@@ -1,0 +1,3 @@
+//# OPTIONS --import=split-calendar.cfr
+conversion : Calendar
+  [ faulty ]

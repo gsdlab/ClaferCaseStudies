@@ -1,0 +1,7 @@
+//# OPTIONS --minint=0 --maxint=35
+// Distinct positive values fill their whole interval exactly when span = count.
+terms -> integer 1..5
+[ all t : terms | t.dref >= 1 && t.dref <= 15 ]
+[ all t : terms | t.dref <= 15 / #terms + #terms - 1 ]
+[ (max terms.dref) - (min terms.dref) + 1 = #terms ]
+[ sum terms.dref = 15 ]

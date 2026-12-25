@@ -1,0 +1,14 @@
+//# OPTIONS --minint=0 --maxint=1800
+// SSBE 14.5: one different task per worker, using the Python source costs.
+enum Task = task0 | task1 | task2
+abstract Worker
+    task -> Task
+    cost -> integer
+worker0 : Worker
+    [ cost = (if task = task0 then 250 else (if task = task1 then 400 else 350)) ]
+worker1 : Worker
+    [ cost = (if task = task0 then 400 else (if task = task1 then 600 else 350)) ]
+worker2 : Worker
+    [ cost = (if task = task0 then 200 else (if task = task1 then 400 else 250)) ]
+[ #Worker.task.dref = 3 ]
+total -> integer = sum Worker.cost

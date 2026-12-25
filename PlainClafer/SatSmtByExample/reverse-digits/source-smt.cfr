@@ -1,0 +1,5 @@
+//# OPTIONS --import=digits.cfr
+// Preserve the SMT listing's zero multiplier for b, including 8-bit wrapping.
+// This differs from the stated puzzle and Python listing.
+[ ((100*a + 0*b + c) % 256) % 4 = 0 ]
+[ ((100*c + 0*b + a) % 256) % 4 = 0 ]

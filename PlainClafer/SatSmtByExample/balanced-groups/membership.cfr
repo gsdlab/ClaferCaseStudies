@@ -1,0 +1,38 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 9.3: four balanced groups with incompatible pairs separated.
+abstract Person
+  abstract incompatible -> Person *
+p0 : Person
+  avoids : incompatible 3
+  [ avoids.dref = p7 ++ p8 ++ p9 ]
+p1 : Person
+p2 : Person
+  avoids : incompatible 1
+  [ avoids.dref = p9 ]
+p3 : Person
+p4 : Person
+p5 : Person
+p6 : Person
+p7 : Person
+p8 : Person
+p9 : Person
+  avoids : incompatible 1
+  [ avoids.dref = p14 ]
+p10 : Person
+  avoids : incompatible 1
+  [ avoids.dref = p1 ]
+p11 : Person
+  avoids : incompatible 4
+  [ avoids.dref = p15 ++ p1 ++ p2 ++ p9 ]
+p12 : Person
+p13 : Person
+p14 : Person
+p15 : Person
+
+abstract Group
+  members -> Person 4
+  [ no (members.dref ** members.dref.incompatible.dref) ]
+groups : Group 4
+
+// Sixteen membership references cover all sixteen people, so none repeat.
+[ groups.members.dref = Person ]

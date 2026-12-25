@@ -1,0 +1,60 @@
+//# OPTIONS --minint=0 --maxint=36900
+// SSBE 10.3: each VM uses one selected server, with separate RAM and storage limits.
+abstract Server
+  ram -> integer
+  storage -> integer
+  usedRam -> integer
+  usedStorage -> integer
+  [ usedRam <= ram && usedStorage <= storage ]
+abstract VM
+  ram -> integer
+  storage -> integer
+  host -> Server
+srv0 : Server ?
+  [ ram = 2 && storage = 100 ]
+srv1 : Server ?
+  [ ram = 4 && storage = 800 ]
+srv2 : Server ?
+  [ ram = 4 && storage = 1000 ]
+srv3 : Server ?
+  [ ram = 16 && storage = 8000 ]
+srv4 : Server ?
+  [ ram = 8 && storage = 3000 ]
+srv5 : Server ?
+  [ ram = 16 && storage = 6000 ]
+srv6 : Server ?
+  [ ram = 16 && storage = 4000 ]
+srv7 : Server ?
+  [ ram = 32 && storage = 2000 ]
+srv8 : Server ?
+  [ ram = 8 && storage = 1000 ]
+srv9 : Server ?
+  [ ram = 16 && storage = 10000 ]
+srv10 : Server ?
+  [ ram = 8 && storage = 1000 ]
+vm0 : VM
+  [ ram = 1 && storage = 100 ]
+vm1 : VM
+  [ ram = 16 && storage = 900 ]
+vm2 : VM
+  [ ram = 4 && storage = 710 ]
+vm3 : VM
+  [ ram = 2 && storage = 800 ]
+vm4 : VM
+  [ ram = 4 && storage = 7000 ]
+vm5 : VM
+  [ ram = 8 && storage = 4000 ]
+vm6 : VM
+  [ ram = 2 && storage = 800 ]
+vm7 : VM
+  [ ram = 4 && storage = 2500 ]
+vm8 : VM
+  [ ram = 16 && storage = 450 ]
+vm9 : VM
+  [ ram = 16 && storage = 3700 ]
+vm10 : VM
+  [ ram = 12 && storage = 1300 ]
+[ all server : Server | server.usedRam = (if vm0.host = server then vm0.ram else 0) + (if vm1.host = server then vm1.ram else 0) + (if vm2.host = server then vm2.ram else 0) + (if vm3.host = server then vm3.ram else 0) + (if vm4.host = server then vm4.ram else 0) + (if vm5.host = server then vm5.ram else 0) + (if vm6.host = server then vm6.ram else 0) + (if vm7.host = server then vm7.ram else 0) + (if vm8.host = server then vm8.ram else 0) + (if vm9.host = server then vm9.ram else 0) + (if vm10.host = server then vm10.ram else 0) ]
+[ all server : Server | server.usedStorage = (if vm0.host = server then vm0.storage else 0) + (if vm1.host = server then vm1.storage else 0) + (if vm2.host = server then vm2.storage else 0) + (if vm3.host = server then vm3.storage else 0) + (if vm4.host = server then vm4.storage else 0) + (if vm5.host = server then vm5.storage else 0) + (if vm6.host = server then vm6.storage else 0) + (if vm7.host = server then vm7.storage else 0) + (if vm8.host = server then vm8.storage else 0) + (if vm9.host = server then vm9.storage else 0) + (if vm10.host = server then vm10.storage else 0) ]
+totalRam -> integer = sum Server.ram
+totalStorage -> integer = sum Server.storage

@@ -1,0 +1,30 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 12.1: all symbols are 0..order-1; row and column labels remain fixed.
+abstract Cell -> integer
+  [ 0 <= this && this < 8 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  c3 : Cell
+  c4 : Cell
+  c5 : Cell
+  c6 : Cell
+  c7 : Cell
+  [ #(c0.dref ++ c1.dref ++ c2.dref ++ c3.dref ++ c4.dref ++ c5.dref ++ c6.dref ++ c7.dref) = 8 ]
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+r6 : Row
+r7 : Row
+[ #Row.c0.dref = 8 ]
+[ #Row.c1.dref = 8 ]
+[ #Row.c2.dref = 8 ]
+[ #Row.c3.dref = 8 ]
+[ #Row.c4.dref = 8 ]
+[ #Row.c5.dref = 8 ]
+[ #Row.c6.dref = 8 ]
+[ #Row.c7.dref = 8 ]

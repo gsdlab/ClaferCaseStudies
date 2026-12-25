@@ -1,0 +1,665 @@
+// SSBE 5.3.3 mutation check: corrupting T[2]=0 misses 'eeel' (SAT counterexample).
+KmpRestarts
+    xor h0
+        e
+        l
+        x
+    xor h1
+        e
+        l
+        x
+    xor h2
+        e
+        l
+        x
+    xor h3
+        e
+        l
+        x
+    xor h4
+        e
+        l
+        x
+    done_0 ?
+    found_0 ?
+    xor i_0
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_0
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_1 ?
+    found_1 ?
+    xor i_1
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_1
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_2 ?
+    found_2 ?
+    xor i_2
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_2
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_3 ?
+    found_3 ?
+    xor i_3
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_3
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_4 ?
+    found_4 ?
+    xor i_4
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_4
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_5 ?
+    found_5 ?
+    xor i_5
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_5
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_6 ?
+    found_6 ?
+    xor i_6
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_6
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_7 ?
+    found_7 ?
+    xor i_7
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_7
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_8 ?
+    found_8 ?
+    xor i_8
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_8
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_9 ?
+    found_9 ?
+    xor i_9
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_9
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_10 ?
+    found_10 ?
+    xor i_10
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_10
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_11 ?
+    found_11 ?
+    xor i_11
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_11
+        vn1
+        v0
+        v1
+        v2
+        v3
+    done_12 ?
+    found_12 ?
+    xor i_12
+        v0
+        v1
+        v2
+        v3
+        v4
+        v5
+    xor j_12
+        vn1
+        v0
+        v1
+        v2
+        v3
+    [ !done_0 && !found_0 && i_0.v0 && j_0.v0 ]
+    [ done_0 => (done_1 && (found_1 <=> found_0)) ]
+    [ (!done_0 && i_0.v5) => (done_1 && !found_1) ]
+    [ (!done_0 && i_0.v0 && j_0.vn1) => (!done_1 && !found_1 && i_1.v1 && j_1.v0) ]
+    [ (!done_0 && i_0.v0 && j_0.v0 && h0.e) => (!done_1 && !found_1 && i_1.v1 && j_1.v1) ]
+    [ (!done_0 && i_0.v0 && j_0.v0 && !h0.e) => (!done_1 && !found_1 && i_1.v0 && j_1.vn1) ]
+    [ (!done_0 && i_0.v0 && j_0.v1 && h0.e) => (!done_1 && !found_1 && i_1.v1 && j_1.v2) ]
+    [ (!done_0 && i_0.v0 && j_0.v1 && !h0.e) => (!done_1 && !found_1 && i_1.v0 && j_1.v0) ]
+    [ (!done_0 && i_0.v0 && j_0.v2 && h0.l) => (done_1 && found_1 && i_1.v1 && j_1.v3) ]
+    [ (!done_0 && i_0.v0 && j_0.v2 && !h0.l) => (!done_1 && !found_1 && i_1.v0 && j_1.v0) ]
+    [ (!done_0 && i_0.v1 && j_0.vn1) => (!done_1 && !found_1 && i_1.v2 && j_1.v0) ]
+    [ (!done_0 && i_0.v1 && j_0.v0 && h1.e) => (!done_1 && !found_1 && i_1.v2 && j_1.v1) ]
+    [ (!done_0 && i_0.v1 && j_0.v0 && !h1.e) => (!done_1 && !found_1 && i_1.v1 && j_1.vn1) ]
+    [ (!done_0 && i_0.v1 && j_0.v1 && h1.e) => (!done_1 && !found_1 && i_1.v2 && j_1.v2) ]
+    [ (!done_0 && i_0.v1 && j_0.v1 && !h1.e) => (!done_1 && !found_1 && i_1.v1 && j_1.v0) ]
+    [ (!done_0 && i_0.v1 && j_0.v2 && h1.l) => (done_1 && found_1 && i_1.v2 && j_1.v3) ]
+    [ (!done_0 && i_0.v1 && j_0.v2 && !h1.l) => (!done_1 && !found_1 && i_1.v1 && j_1.v0) ]
+    [ (!done_0 && i_0.v2 && j_0.vn1) => (!done_1 && !found_1 && i_1.v3 && j_1.v0) ]
+    [ (!done_0 && i_0.v2 && j_0.v0 && h2.e) => (!done_1 && !found_1 && i_1.v3 && j_1.v1) ]
+    [ (!done_0 && i_0.v2 && j_0.v0 && !h2.e) => (!done_1 && !found_1 && i_1.v2 && j_1.vn1) ]
+    [ (!done_0 && i_0.v2 && j_0.v1 && h2.e) => (!done_1 && !found_1 && i_1.v3 && j_1.v2) ]
+    [ (!done_0 && i_0.v2 && j_0.v1 && !h2.e) => (!done_1 && !found_1 && i_1.v2 && j_1.v0) ]
+    [ (!done_0 && i_0.v2 && j_0.v2 && h2.l) => (done_1 && found_1 && i_1.v3 && j_1.v3) ]
+    [ (!done_0 && i_0.v2 && j_0.v2 && !h2.l) => (!done_1 && !found_1 && i_1.v2 && j_1.v0) ]
+    [ (!done_0 && i_0.v3 && j_0.vn1) => (!done_1 && !found_1 && i_1.v4 && j_1.v0) ]
+    [ (!done_0 && i_0.v3 && j_0.v0 && h3.e) => (!done_1 && !found_1 && i_1.v4 && j_1.v1) ]
+    [ (!done_0 && i_0.v3 && j_0.v0 && !h3.e) => (!done_1 && !found_1 && i_1.v3 && j_1.vn1) ]
+    [ (!done_0 && i_0.v3 && j_0.v1 && h3.e) => (!done_1 && !found_1 && i_1.v4 && j_1.v2) ]
+    [ (!done_0 && i_0.v3 && j_0.v1 && !h3.e) => (!done_1 && !found_1 && i_1.v3 && j_1.v0) ]
+    [ (!done_0 && i_0.v3 && j_0.v2 && h3.l) => (done_1 && found_1 && i_1.v4 && j_1.v3) ]
+    [ (!done_0 && i_0.v3 && j_0.v2 && !h3.l) => (!done_1 && !found_1 && i_1.v3 && j_1.v0) ]
+    [ (!done_0 && i_0.v4 && j_0.vn1) => (!done_1 && !found_1 && i_1.v5 && j_1.v0) ]
+    [ (!done_0 && i_0.v4 && j_0.v0 && h4.e) => (!done_1 && !found_1 && i_1.v5 && j_1.v1) ]
+    [ (!done_0 && i_0.v4 && j_0.v0 && !h4.e) => (!done_1 && !found_1 && i_1.v4 && j_1.vn1) ]
+    [ (!done_0 && i_0.v4 && j_0.v1 && h4.e) => (!done_1 && !found_1 && i_1.v5 && j_1.v2) ]
+    [ (!done_0 && i_0.v4 && j_0.v1 && !h4.e) => (!done_1 && !found_1 && i_1.v4 && j_1.v0) ]
+    [ (!done_0 && i_0.v4 && j_0.v2 && h4.l) => (done_1 && found_1 && i_1.v5 && j_1.v3) ]
+    [ (!done_0 && i_0.v4 && j_0.v2 && !h4.l) => (!done_1 && !found_1 && i_1.v4 && j_1.v0) ]
+    [ done_1 => (done_2 && (found_2 <=> found_1)) ]
+    [ (!done_1 && i_1.v5) => (done_2 && !found_2) ]
+    [ (!done_1 && i_1.v0 && j_1.vn1) => (!done_2 && !found_2 && i_2.v1 && j_2.v0) ]
+    [ (!done_1 && i_1.v0 && j_1.v0 && h0.e) => (!done_2 && !found_2 && i_2.v1 && j_2.v1) ]
+    [ (!done_1 && i_1.v0 && j_1.v0 && !h0.e) => (!done_2 && !found_2 && i_2.v0 && j_2.vn1) ]
+    [ (!done_1 && i_1.v0 && j_1.v1 && h0.e) => (!done_2 && !found_2 && i_2.v1 && j_2.v2) ]
+    [ (!done_1 && i_1.v0 && j_1.v1 && !h0.e) => (!done_2 && !found_2 && i_2.v0 && j_2.v0) ]
+    [ (!done_1 && i_1.v0 && j_1.v2 && h0.l) => (done_2 && found_2 && i_2.v1 && j_2.v3) ]
+    [ (!done_1 && i_1.v0 && j_1.v2 && !h0.l) => (!done_2 && !found_2 && i_2.v0 && j_2.v0) ]
+    [ (!done_1 && i_1.v1 && j_1.vn1) => (!done_2 && !found_2 && i_2.v2 && j_2.v0) ]
+    [ (!done_1 && i_1.v1 && j_1.v0 && h1.e) => (!done_2 && !found_2 && i_2.v2 && j_2.v1) ]
+    [ (!done_1 && i_1.v1 && j_1.v0 && !h1.e) => (!done_2 && !found_2 && i_2.v1 && j_2.vn1) ]
+    [ (!done_1 && i_1.v1 && j_1.v1 && h1.e) => (!done_2 && !found_2 && i_2.v2 && j_2.v2) ]
+    [ (!done_1 && i_1.v1 && j_1.v1 && !h1.e) => (!done_2 && !found_2 && i_2.v1 && j_2.v0) ]
+    [ (!done_1 && i_1.v1 && j_1.v2 && h1.l) => (done_2 && found_2 && i_2.v2 && j_2.v3) ]
+    [ (!done_1 && i_1.v1 && j_1.v2 && !h1.l) => (!done_2 && !found_2 && i_2.v1 && j_2.v0) ]
+    [ (!done_1 && i_1.v2 && j_1.vn1) => (!done_2 && !found_2 && i_2.v3 && j_2.v0) ]
+    [ (!done_1 && i_1.v2 && j_1.v0 && h2.e) => (!done_2 && !found_2 && i_2.v3 && j_2.v1) ]
+    [ (!done_1 && i_1.v2 && j_1.v0 && !h2.e) => (!done_2 && !found_2 && i_2.v2 && j_2.vn1) ]
+    [ (!done_1 && i_1.v2 && j_1.v1 && h2.e) => (!done_2 && !found_2 && i_2.v3 && j_2.v2) ]
+    [ (!done_1 && i_1.v2 && j_1.v1 && !h2.e) => (!done_2 && !found_2 && i_2.v2 && j_2.v0) ]
+    [ (!done_1 && i_1.v2 && j_1.v2 && h2.l) => (done_2 && found_2 && i_2.v3 && j_2.v3) ]
+    [ (!done_1 && i_1.v2 && j_1.v2 && !h2.l) => (!done_2 && !found_2 && i_2.v2 && j_2.v0) ]
+    [ (!done_1 && i_1.v3 && j_1.vn1) => (!done_2 && !found_2 && i_2.v4 && j_2.v0) ]
+    [ (!done_1 && i_1.v3 && j_1.v0 && h3.e) => (!done_2 && !found_2 && i_2.v4 && j_2.v1) ]
+    [ (!done_1 && i_1.v3 && j_1.v0 && !h3.e) => (!done_2 && !found_2 && i_2.v3 && j_2.vn1) ]
+    [ (!done_1 && i_1.v3 && j_1.v1 && h3.e) => (!done_2 && !found_2 && i_2.v4 && j_2.v2) ]
+    [ (!done_1 && i_1.v3 && j_1.v1 && !h3.e) => (!done_2 && !found_2 && i_2.v3 && j_2.v0) ]
+    [ (!done_1 && i_1.v3 && j_1.v2 && h3.l) => (done_2 && found_2 && i_2.v4 && j_2.v3) ]
+    [ (!done_1 && i_1.v3 && j_1.v2 && !h3.l) => (!done_2 && !found_2 && i_2.v3 && j_2.v0) ]
+    [ (!done_1 && i_1.v4 && j_1.vn1) => (!done_2 && !found_2 && i_2.v5 && j_2.v0) ]
+    [ (!done_1 && i_1.v4 && j_1.v0 && h4.e) => (!done_2 && !found_2 && i_2.v5 && j_2.v1) ]
+    [ (!done_1 && i_1.v4 && j_1.v0 && !h4.e) => (!done_2 && !found_2 && i_2.v4 && j_2.vn1) ]
+    [ (!done_1 && i_1.v4 && j_1.v1 && h4.e) => (!done_2 && !found_2 && i_2.v5 && j_2.v2) ]
+    [ (!done_1 && i_1.v4 && j_1.v1 && !h4.e) => (!done_2 && !found_2 && i_2.v4 && j_2.v0) ]
+    [ (!done_1 && i_1.v4 && j_1.v2 && h4.l) => (done_2 && found_2 && i_2.v5 && j_2.v3) ]
+    [ (!done_1 && i_1.v4 && j_1.v2 && !h4.l) => (!done_2 && !found_2 && i_2.v4 && j_2.v0) ]
+    [ done_2 => (done_3 && (found_3 <=> found_2)) ]
+    [ (!done_2 && i_2.v5) => (done_3 && !found_3) ]
+    [ (!done_2 && i_2.v0 && j_2.vn1) => (!done_3 && !found_3 && i_3.v1 && j_3.v0) ]
+    [ (!done_2 && i_2.v0 && j_2.v0 && h0.e) => (!done_3 && !found_3 && i_3.v1 && j_3.v1) ]
+    [ (!done_2 && i_2.v0 && j_2.v0 && !h0.e) => (!done_3 && !found_3 && i_3.v0 && j_3.vn1) ]
+    [ (!done_2 && i_2.v0 && j_2.v1 && h0.e) => (!done_3 && !found_3 && i_3.v1 && j_3.v2) ]
+    [ (!done_2 && i_2.v0 && j_2.v1 && !h0.e) => (!done_3 && !found_3 && i_3.v0 && j_3.v0) ]
+    [ (!done_2 && i_2.v0 && j_2.v2 && h0.l) => (done_3 && found_3 && i_3.v1 && j_3.v3) ]
+    [ (!done_2 && i_2.v0 && j_2.v2 && !h0.l) => (!done_3 && !found_3 && i_3.v0 && j_3.v0) ]
+    [ (!done_2 && i_2.v1 && j_2.vn1) => (!done_3 && !found_3 && i_3.v2 && j_3.v0) ]
+    [ (!done_2 && i_2.v1 && j_2.v0 && h1.e) => (!done_3 && !found_3 && i_3.v2 && j_3.v1) ]
+    [ (!done_2 && i_2.v1 && j_2.v0 && !h1.e) => (!done_3 && !found_3 && i_3.v1 && j_3.vn1) ]
+    [ (!done_2 && i_2.v1 && j_2.v1 && h1.e) => (!done_3 && !found_3 && i_3.v2 && j_3.v2) ]
+    [ (!done_2 && i_2.v1 && j_2.v1 && !h1.e) => (!done_3 && !found_3 && i_3.v1 && j_3.v0) ]
+    [ (!done_2 && i_2.v1 && j_2.v2 && h1.l) => (done_3 && found_3 && i_3.v2 && j_3.v3) ]
+    [ (!done_2 && i_2.v1 && j_2.v2 && !h1.l) => (!done_3 && !found_3 && i_3.v1 && j_3.v0) ]
+    [ (!done_2 && i_2.v2 && j_2.vn1) => (!done_3 && !found_3 && i_3.v3 && j_3.v0) ]
+    [ (!done_2 && i_2.v2 && j_2.v0 && h2.e) => (!done_3 && !found_3 && i_3.v3 && j_3.v1) ]
+    [ (!done_2 && i_2.v2 && j_2.v0 && !h2.e) => (!done_3 && !found_3 && i_3.v2 && j_3.vn1) ]
+    [ (!done_2 && i_2.v2 && j_2.v1 && h2.e) => (!done_3 && !found_3 && i_3.v3 && j_3.v2) ]
+    [ (!done_2 && i_2.v2 && j_2.v1 && !h2.e) => (!done_3 && !found_3 && i_3.v2 && j_3.v0) ]
+    [ (!done_2 && i_2.v2 && j_2.v2 && h2.l) => (done_3 && found_3 && i_3.v3 && j_3.v3) ]
+    [ (!done_2 && i_2.v2 && j_2.v2 && !h2.l) => (!done_3 && !found_3 && i_3.v2 && j_3.v0) ]
+    [ (!done_2 && i_2.v3 && j_2.vn1) => (!done_3 && !found_3 && i_3.v4 && j_3.v0) ]
+    [ (!done_2 && i_2.v3 && j_2.v0 && h3.e) => (!done_3 && !found_3 && i_3.v4 && j_3.v1) ]
+    [ (!done_2 && i_2.v3 && j_2.v0 && !h3.e) => (!done_3 && !found_3 && i_3.v3 && j_3.vn1) ]
+    [ (!done_2 && i_2.v3 && j_2.v1 && h3.e) => (!done_3 && !found_3 && i_3.v4 && j_3.v2) ]
+    [ (!done_2 && i_2.v3 && j_2.v1 && !h3.e) => (!done_3 && !found_3 && i_3.v3 && j_3.v0) ]
+    [ (!done_2 && i_2.v3 && j_2.v2 && h3.l) => (done_3 && found_3 && i_3.v4 && j_3.v3) ]
+    [ (!done_2 && i_2.v3 && j_2.v2 && !h3.l) => (!done_3 && !found_3 && i_3.v3 && j_3.v0) ]
+    [ (!done_2 && i_2.v4 && j_2.vn1) => (!done_3 && !found_3 && i_3.v5 && j_3.v0) ]
+    [ (!done_2 && i_2.v4 && j_2.v0 && h4.e) => (!done_3 && !found_3 && i_3.v5 && j_3.v1) ]
+    [ (!done_2 && i_2.v4 && j_2.v0 && !h4.e) => (!done_3 && !found_3 && i_3.v4 && j_3.vn1) ]
+    [ (!done_2 && i_2.v4 && j_2.v1 && h4.e) => (!done_3 && !found_3 && i_3.v5 && j_3.v2) ]
+    [ (!done_2 && i_2.v4 && j_2.v1 && !h4.e) => (!done_3 && !found_3 && i_3.v4 && j_3.v0) ]
+    [ (!done_2 && i_2.v4 && j_2.v2 && h4.l) => (done_3 && found_3 && i_3.v5 && j_3.v3) ]
+    [ (!done_2 && i_2.v4 && j_2.v2 && !h4.l) => (!done_3 && !found_3 && i_3.v4 && j_3.v0) ]
+    [ done_3 => (done_4 && (found_4 <=> found_3)) ]
+    [ (!done_3 && i_3.v5) => (done_4 && !found_4) ]
+    [ (!done_3 && i_3.v0 && j_3.vn1) => (!done_4 && !found_4 && i_4.v1 && j_4.v0) ]
+    [ (!done_3 && i_3.v0 && j_3.v0 && h0.e) => (!done_4 && !found_4 && i_4.v1 && j_4.v1) ]
+    [ (!done_3 && i_3.v0 && j_3.v0 && !h0.e) => (!done_4 && !found_4 && i_4.v0 && j_4.vn1) ]
+    [ (!done_3 && i_3.v0 && j_3.v1 && h0.e) => (!done_4 && !found_4 && i_4.v1 && j_4.v2) ]
+    [ (!done_3 && i_3.v0 && j_3.v1 && !h0.e) => (!done_4 && !found_4 && i_4.v0 && j_4.v0) ]
+    [ (!done_3 && i_3.v0 && j_3.v2 && h0.l) => (done_4 && found_4 && i_4.v1 && j_4.v3) ]
+    [ (!done_3 && i_3.v0 && j_3.v2 && !h0.l) => (!done_4 && !found_4 && i_4.v0 && j_4.v0) ]
+    [ (!done_3 && i_3.v1 && j_3.vn1) => (!done_4 && !found_4 && i_4.v2 && j_4.v0) ]
+    [ (!done_3 && i_3.v1 && j_3.v0 && h1.e) => (!done_4 && !found_4 && i_4.v2 && j_4.v1) ]
+    [ (!done_3 && i_3.v1 && j_3.v0 && !h1.e) => (!done_4 && !found_4 && i_4.v1 && j_4.vn1) ]
+    [ (!done_3 && i_3.v1 && j_3.v1 && h1.e) => (!done_4 && !found_4 && i_4.v2 && j_4.v2) ]
+    [ (!done_3 && i_3.v1 && j_3.v1 && !h1.e) => (!done_4 && !found_4 && i_4.v1 && j_4.v0) ]
+    [ (!done_3 && i_3.v1 && j_3.v2 && h1.l) => (done_4 && found_4 && i_4.v2 && j_4.v3) ]
+    [ (!done_3 && i_3.v1 && j_3.v2 && !h1.l) => (!done_4 && !found_4 && i_4.v1 && j_4.v0) ]
+    [ (!done_3 && i_3.v2 && j_3.vn1) => (!done_4 && !found_4 && i_4.v3 && j_4.v0) ]
+    [ (!done_3 && i_3.v2 && j_3.v0 && h2.e) => (!done_4 && !found_4 && i_4.v3 && j_4.v1) ]
+    [ (!done_3 && i_3.v2 && j_3.v0 && !h2.e) => (!done_4 && !found_4 && i_4.v2 && j_4.vn1) ]
+    [ (!done_3 && i_3.v2 && j_3.v1 && h2.e) => (!done_4 && !found_4 && i_4.v3 && j_4.v2) ]
+    [ (!done_3 && i_3.v2 && j_3.v1 && !h2.e) => (!done_4 && !found_4 && i_4.v2 && j_4.v0) ]
+    [ (!done_3 && i_3.v2 && j_3.v2 && h2.l) => (done_4 && found_4 && i_4.v3 && j_4.v3) ]
+    [ (!done_3 && i_3.v2 && j_3.v2 && !h2.l) => (!done_4 && !found_4 && i_4.v2 && j_4.v0) ]
+    [ (!done_3 && i_3.v3 && j_3.vn1) => (!done_4 && !found_4 && i_4.v4 && j_4.v0) ]
+    [ (!done_3 && i_3.v3 && j_3.v0 && h3.e) => (!done_4 && !found_4 && i_4.v4 && j_4.v1) ]
+    [ (!done_3 && i_3.v3 && j_3.v0 && !h3.e) => (!done_4 && !found_4 && i_4.v3 && j_4.vn1) ]
+    [ (!done_3 && i_3.v3 && j_3.v1 && h3.e) => (!done_4 && !found_4 && i_4.v4 && j_4.v2) ]
+    [ (!done_3 && i_3.v3 && j_3.v1 && !h3.e) => (!done_4 && !found_4 && i_4.v3 && j_4.v0) ]
+    [ (!done_3 && i_3.v3 && j_3.v2 && h3.l) => (done_4 && found_4 && i_4.v4 && j_4.v3) ]
+    [ (!done_3 && i_3.v3 && j_3.v2 && !h3.l) => (!done_4 && !found_4 && i_4.v3 && j_4.v0) ]
+    [ (!done_3 && i_3.v4 && j_3.vn1) => (!done_4 && !found_4 && i_4.v5 && j_4.v0) ]
+    [ (!done_3 && i_3.v4 && j_3.v0 && h4.e) => (!done_4 && !found_4 && i_4.v5 && j_4.v1) ]
+    [ (!done_3 && i_3.v4 && j_3.v0 && !h4.e) => (!done_4 && !found_4 && i_4.v4 && j_4.vn1) ]
+    [ (!done_3 && i_3.v4 && j_3.v1 && h4.e) => (!done_4 && !found_4 && i_4.v5 && j_4.v2) ]
+    [ (!done_3 && i_3.v4 && j_3.v1 && !h4.e) => (!done_4 && !found_4 && i_4.v4 && j_4.v0) ]
+    [ (!done_3 && i_3.v4 && j_3.v2 && h4.l) => (done_4 && found_4 && i_4.v5 && j_4.v3) ]
+    [ (!done_3 && i_3.v4 && j_3.v2 && !h4.l) => (!done_4 && !found_4 && i_4.v4 && j_4.v0) ]
+    [ done_4 => (done_5 && (found_5 <=> found_4)) ]
+    [ (!done_4 && i_4.v5) => (done_5 && !found_5) ]
+    [ (!done_4 && i_4.v0 && j_4.vn1) => (!done_5 && !found_5 && i_5.v1 && j_5.v0) ]
+    [ (!done_4 && i_4.v0 && j_4.v0 && h0.e) => (!done_5 && !found_5 && i_5.v1 && j_5.v1) ]
+    [ (!done_4 && i_4.v0 && j_4.v0 && !h0.e) => (!done_5 && !found_5 && i_5.v0 && j_5.vn1) ]
+    [ (!done_4 && i_4.v0 && j_4.v1 && h0.e) => (!done_5 && !found_5 && i_5.v1 && j_5.v2) ]
+    [ (!done_4 && i_4.v0 && j_4.v1 && !h0.e) => (!done_5 && !found_5 && i_5.v0 && j_5.v0) ]
+    [ (!done_4 && i_4.v0 && j_4.v2 && h0.l) => (done_5 && found_5 && i_5.v1 && j_5.v3) ]
+    [ (!done_4 && i_4.v0 && j_4.v2 && !h0.l) => (!done_5 && !found_5 && i_5.v0 && j_5.v0) ]
+    [ (!done_4 && i_4.v1 && j_4.vn1) => (!done_5 && !found_5 && i_5.v2 && j_5.v0) ]
+    [ (!done_4 && i_4.v1 && j_4.v0 && h1.e) => (!done_5 && !found_5 && i_5.v2 && j_5.v1) ]
+    [ (!done_4 && i_4.v1 && j_4.v0 && !h1.e) => (!done_5 && !found_5 && i_5.v1 && j_5.vn1) ]
+    [ (!done_4 && i_4.v1 && j_4.v1 && h1.e) => (!done_5 && !found_5 && i_5.v2 && j_5.v2) ]
+    [ (!done_4 && i_4.v1 && j_4.v1 && !h1.e) => (!done_5 && !found_5 && i_5.v1 && j_5.v0) ]
+    [ (!done_4 && i_4.v1 && j_4.v2 && h1.l) => (done_5 && found_5 && i_5.v2 && j_5.v3) ]
+    [ (!done_4 && i_4.v1 && j_4.v2 && !h1.l) => (!done_5 && !found_5 && i_5.v1 && j_5.v0) ]
+    [ (!done_4 && i_4.v2 && j_4.vn1) => (!done_5 && !found_5 && i_5.v3 && j_5.v0) ]
+    [ (!done_4 && i_4.v2 && j_4.v0 && h2.e) => (!done_5 && !found_5 && i_5.v3 && j_5.v1) ]
+    [ (!done_4 && i_4.v2 && j_4.v0 && !h2.e) => (!done_5 && !found_5 && i_5.v2 && j_5.vn1) ]
+    [ (!done_4 && i_4.v2 && j_4.v1 && h2.e) => (!done_5 && !found_5 && i_5.v3 && j_5.v2) ]
+    [ (!done_4 && i_4.v2 && j_4.v1 && !h2.e) => (!done_5 && !found_5 && i_5.v2 && j_5.v0) ]
+    [ (!done_4 && i_4.v2 && j_4.v2 && h2.l) => (done_5 && found_5 && i_5.v3 && j_5.v3) ]
+    [ (!done_4 && i_4.v2 && j_4.v2 && !h2.l) => (!done_5 && !found_5 && i_5.v2 && j_5.v0) ]
+    [ (!done_4 && i_4.v3 && j_4.vn1) => (!done_5 && !found_5 && i_5.v4 && j_5.v0) ]
+    [ (!done_4 && i_4.v3 && j_4.v0 && h3.e) => (!done_5 && !found_5 && i_5.v4 && j_5.v1) ]
+    [ (!done_4 && i_4.v3 && j_4.v0 && !h3.e) => (!done_5 && !found_5 && i_5.v3 && j_5.vn1) ]
+    [ (!done_4 && i_4.v3 && j_4.v1 && h3.e) => (!done_5 && !found_5 && i_5.v4 && j_5.v2) ]
+    [ (!done_4 && i_4.v3 && j_4.v1 && !h3.e) => (!done_5 && !found_5 && i_5.v3 && j_5.v0) ]
+    [ (!done_4 && i_4.v3 && j_4.v2 && h3.l) => (done_5 && found_5 && i_5.v4 && j_5.v3) ]
+    [ (!done_4 && i_4.v3 && j_4.v2 && !h3.l) => (!done_5 && !found_5 && i_5.v3 && j_5.v0) ]
+    [ (!done_4 && i_4.v4 && j_4.vn1) => (!done_5 && !found_5 && i_5.v5 && j_5.v0) ]
+    [ (!done_4 && i_4.v4 && j_4.v0 && h4.e) => (!done_5 && !found_5 && i_5.v5 && j_5.v1) ]
+    [ (!done_4 && i_4.v4 && j_4.v0 && !h4.e) => (!done_5 && !found_5 && i_5.v4 && j_5.vn1) ]
+    [ (!done_4 && i_4.v4 && j_4.v1 && h4.e) => (!done_5 && !found_5 && i_5.v5 && j_5.v2) ]
+    [ (!done_4 && i_4.v4 && j_4.v1 && !h4.e) => (!done_5 && !found_5 && i_5.v4 && j_5.v0) ]
+    [ (!done_4 && i_4.v4 && j_4.v2 && h4.l) => (done_5 && found_5 && i_5.v5 && j_5.v3) ]
+    [ (!done_4 && i_4.v4 && j_4.v2 && !h4.l) => (!done_5 && !found_5 && i_5.v4 && j_5.v0) ]
+    [ done_5 => (done_6 && (found_6 <=> found_5)) ]
+    [ (!done_5 && i_5.v5) => (done_6 && !found_6) ]
+    [ (!done_5 && i_5.v0 && j_5.vn1) => (!done_6 && !found_6 && i_6.v1 && j_6.v0) ]
+    [ (!done_5 && i_5.v0 && j_5.v0 && h0.e) => (!done_6 && !found_6 && i_6.v1 && j_6.v1) ]
+    [ (!done_5 && i_5.v0 && j_5.v0 && !h0.e) => (!done_6 && !found_6 && i_6.v0 && j_6.vn1) ]
+    [ (!done_5 && i_5.v0 && j_5.v1 && h0.e) => (!done_6 && !found_6 && i_6.v1 && j_6.v2) ]
+    [ (!done_5 && i_5.v0 && j_5.v1 && !h0.e) => (!done_6 && !found_6 && i_6.v0 && j_6.v0) ]
+    [ (!done_5 && i_5.v0 && j_5.v2 && h0.l) => (done_6 && found_6 && i_6.v1 && j_6.v3) ]
+    [ (!done_5 && i_5.v0 && j_5.v2 && !h0.l) => (!done_6 && !found_6 && i_6.v0 && j_6.v0) ]
+    [ (!done_5 && i_5.v1 && j_5.vn1) => (!done_6 && !found_6 && i_6.v2 && j_6.v0) ]
+    [ (!done_5 && i_5.v1 && j_5.v0 && h1.e) => (!done_6 && !found_6 && i_6.v2 && j_6.v1) ]
+    [ (!done_5 && i_5.v1 && j_5.v0 && !h1.e) => (!done_6 && !found_6 && i_6.v1 && j_6.vn1) ]
+    [ (!done_5 && i_5.v1 && j_5.v1 && h1.e) => (!done_6 && !found_6 && i_6.v2 && j_6.v2) ]
+    [ (!done_5 && i_5.v1 && j_5.v1 && !h1.e) => (!done_6 && !found_6 && i_6.v1 && j_6.v0) ]
+    [ (!done_5 && i_5.v1 && j_5.v2 && h1.l) => (done_6 && found_6 && i_6.v2 && j_6.v3) ]
+    [ (!done_5 && i_5.v1 && j_5.v2 && !h1.l) => (!done_6 && !found_6 && i_6.v1 && j_6.v0) ]
+    [ (!done_5 && i_5.v2 && j_5.vn1) => (!done_6 && !found_6 && i_6.v3 && j_6.v0) ]
+    [ (!done_5 && i_5.v2 && j_5.v0 && h2.e) => (!done_6 && !found_6 && i_6.v3 && j_6.v1) ]
+    [ (!done_5 && i_5.v2 && j_5.v0 && !h2.e) => (!done_6 && !found_6 && i_6.v2 && j_6.vn1) ]
+    [ (!done_5 && i_5.v2 && j_5.v1 && h2.e) => (!done_6 && !found_6 && i_6.v3 && j_6.v2) ]
+    [ (!done_5 && i_5.v2 && j_5.v1 && !h2.e) => (!done_6 && !found_6 && i_6.v2 && j_6.v0) ]
+    [ (!done_5 && i_5.v2 && j_5.v2 && h2.l) => (done_6 && found_6 && i_6.v3 && j_6.v3) ]
+    [ (!done_5 && i_5.v2 && j_5.v2 && !h2.l) => (!done_6 && !found_6 && i_6.v2 && j_6.v0) ]
+    [ (!done_5 && i_5.v3 && j_5.vn1) => (!done_6 && !found_6 && i_6.v4 && j_6.v0) ]
+    [ (!done_5 && i_5.v3 && j_5.v0 && h3.e) => (!done_6 && !found_6 && i_6.v4 && j_6.v1) ]
+    [ (!done_5 && i_5.v3 && j_5.v0 && !h3.e) => (!done_6 && !found_6 && i_6.v3 && j_6.vn1) ]
+    [ (!done_5 && i_5.v3 && j_5.v1 && h3.e) => (!done_6 && !found_6 && i_6.v4 && j_6.v2) ]
+    [ (!done_5 && i_5.v3 && j_5.v1 && !h3.e) => (!done_6 && !found_6 && i_6.v3 && j_6.v0) ]
+    [ (!done_5 && i_5.v3 && j_5.v2 && h3.l) => (done_6 && found_6 && i_6.v4 && j_6.v3) ]
+    [ (!done_5 && i_5.v3 && j_5.v2 && !h3.l) => (!done_6 && !found_6 && i_6.v3 && j_6.v0) ]
+    [ (!done_5 && i_5.v4 && j_5.vn1) => (!done_6 && !found_6 && i_6.v5 && j_6.v0) ]
+    [ (!done_5 && i_5.v4 && j_5.v0 && h4.e) => (!done_6 && !found_6 && i_6.v5 && j_6.v1) ]
+    [ (!done_5 && i_5.v4 && j_5.v0 && !h4.e) => (!done_6 && !found_6 && i_6.v4 && j_6.vn1) ]
+    [ (!done_5 && i_5.v4 && j_5.v1 && h4.e) => (!done_6 && !found_6 && i_6.v5 && j_6.v2) ]
+    [ (!done_5 && i_5.v4 && j_5.v1 && !h4.e) => (!done_6 && !found_6 && i_6.v4 && j_6.v0) ]
+    [ (!done_5 && i_5.v4 && j_5.v2 && h4.l) => (done_6 && found_6 && i_6.v5 && j_6.v3) ]
+    [ (!done_5 && i_5.v4 && j_5.v2 && !h4.l) => (!done_6 && !found_6 && i_6.v4 && j_6.v0) ]
+    [ done_6 => (done_7 && (found_7 <=> found_6)) ]
+    [ (!done_6 && i_6.v5) => (done_7 && !found_7) ]
+    [ (!done_6 && i_6.v0 && j_6.vn1) => (!done_7 && !found_7 && i_7.v1 && j_7.v0) ]
+    [ (!done_6 && i_6.v0 && j_6.v0 && h0.e) => (!done_7 && !found_7 && i_7.v1 && j_7.v1) ]
+    [ (!done_6 && i_6.v0 && j_6.v0 && !h0.e) => (!done_7 && !found_7 && i_7.v0 && j_7.vn1) ]
+    [ (!done_6 && i_6.v0 && j_6.v1 && h0.e) => (!done_7 && !found_7 && i_7.v1 && j_7.v2) ]
+    [ (!done_6 && i_6.v0 && j_6.v1 && !h0.e) => (!done_7 && !found_7 && i_7.v0 && j_7.v0) ]
+    [ (!done_6 && i_6.v0 && j_6.v2 && h0.l) => (done_7 && found_7 && i_7.v1 && j_7.v3) ]
+    [ (!done_6 && i_6.v0 && j_6.v2 && !h0.l) => (!done_7 && !found_7 && i_7.v0 && j_7.v0) ]
+    [ (!done_6 && i_6.v1 && j_6.vn1) => (!done_7 && !found_7 && i_7.v2 && j_7.v0) ]
+    [ (!done_6 && i_6.v1 && j_6.v0 && h1.e) => (!done_7 && !found_7 && i_7.v2 && j_7.v1) ]
+    [ (!done_6 && i_6.v1 && j_6.v0 && !h1.e) => (!done_7 && !found_7 && i_7.v1 && j_7.vn1) ]
+    [ (!done_6 && i_6.v1 && j_6.v1 && h1.e) => (!done_7 && !found_7 && i_7.v2 && j_7.v2) ]
+    [ (!done_6 && i_6.v1 && j_6.v1 && !h1.e) => (!done_7 && !found_7 && i_7.v1 && j_7.v0) ]
+    [ (!done_6 && i_6.v1 && j_6.v2 && h1.l) => (done_7 && found_7 && i_7.v2 && j_7.v3) ]
+    [ (!done_6 && i_6.v1 && j_6.v2 && !h1.l) => (!done_7 && !found_7 && i_7.v1 && j_7.v0) ]
+    [ (!done_6 && i_6.v2 && j_6.vn1) => (!done_7 && !found_7 && i_7.v3 && j_7.v0) ]
+    [ (!done_6 && i_6.v2 && j_6.v0 && h2.e) => (!done_7 && !found_7 && i_7.v3 && j_7.v1) ]
+    [ (!done_6 && i_6.v2 && j_6.v0 && !h2.e) => (!done_7 && !found_7 && i_7.v2 && j_7.vn1) ]
+    [ (!done_6 && i_6.v2 && j_6.v1 && h2.e) => (!done_7 && !found_7 && i_7.v3 && j_7.v2) ]
+    [ (!done_6 && i_6.v2 && j_6.v1 && !h2.e) => (!done_7 && !found_7 && i_7.v2 && j_7.v0) ]
+    [ (!done_6 && i_6.v2 && j_6.v2 && h2.l) => (done_7 && found_7 && i_7.v3 && j_7.v3) ]
+    [ (!done_6 && i_6.v2 && j_6.v2 && !h2.l) => (!done_7 && !found_7 && i_7.v2 && j_7.v0) ]
+    [ (!done_6 && i_6.v3 && j_6.vn1) => (!done_7 && !found_7 && i_7.v4 && j_7.v0) ]
+    [ (!done_6 && i_6.v3 && j_6.v0 && h3.e) => (!done_7 && !found_7 && i_7.v4 && j_7.v1) ]
+    [ (!done_6 && i_6.v3 && j_6.v0 && !h3.e) => (!done_7 && !found_7 && i_7.v3 && j_7.vn1) ]
+    [ (!done_6 && i_6.v3 && j_6.v1 && h3.e) => (!done_7 && !found_7 && i_7.v4 && j_7.v2) ]
+    [ (!done_6 && i_6.v3 && j_6.v1 && !h3.e) => (!done_7 && !found_7 && i_7.v3 && j_7.v0) ]
+    [ (!done_6 && i_6.v3 && j_6.v2 && h3.l) => (done_7 && found_7 && i_7.v4 && j_7.v3) ]
+    [ (!done_6 && i_6.v3 && j_6.v2 && !h3.l) => (!done_7 && !found_7 && i_7.v3 && j_7.v0) ]
+    [ (!done_6 && i_6.v4 && j_6.vn1) => (!done_7 && !found_7 && i_7.v5 && j_7.v0) ]
+    [ (!done_6 && i_6.v4 && j_6.v0 && h4.e) => (!done_7 && !found_7 && i_7.v5 && j_7.v1) ]
+    [ (!done_6 && i_6.v4 && j_6.v0 && !h4.e) => (!done_7 && !found_7 && i_7.v4 && j_7.vn1) ]
+    [ (!done_6 && i_6.v4 && j_6.v1 && h4.e) => (!done_7 && !found_7 && i_7.v5 && j_7.v2) ]
+    [ (!done_6 && i_6.v4 && j_6.v1 && !h4.e) => (!done_7 && !found_7 && i_7.v4 && j_7.v0) ]
+    [ (!done_6 && i_6.v4 && j_6.v2 && h4.l) => (done_7 && found_7 && i_7.v5 && j_7.v3) ]
+    [ (!done_6 && i_6.v4 && j_6.v2 && !h4.l) => (!done_7 && !found_7 && i_7.v4 && j_7.v0) ]
+    [ done_7 => (done_8 && (found_8 <=> found_7)) ]
+    [ (!done_7 && i_7.v5) => (done_8 && !found_8) ]
+    [ (!done_7 && i_7.v0 && j_7.vn1) => (!done_8 && !found_8 && i_8.v1 && j_8.v0) ]
+    [ (!done_7 && i_7.v0 && j_7.v0 && h0.e) => (!done_8 && !found_8 && i_8.v1 && j_8.v1) ]
+    [ (!done_7 && i_7.v0 && j_7.v0 && !h0.e) => (!done_8 && !found_8 && i_8.v0 && j_8.vn1) ]
+    [ (!done_7 && i_7.v0 && j_7.v1 && h0.e) => (!done_8 && !found_8 && i_8.v1 && j_8.v2) ]
+    [ (!done_7 && i_7.v0 && j_7.v1 && !h0.e) => (!done_8 && !found_8 && i_8.v0 && j_8.v0) ]
+    [ (!done_7 && i_7.v0 && j_7.v2 && h0.l) => (done_8 && found_8 && i_8.v1 && j_8.v3) ]
+    [ (!done_7 && i_7.v0 && j_7.v2 && !h0.l) => (!done_8 && !found_8 && i_8.v0 && j_8.v0) ]
+    [ (!done_7 && i_7.v1 && j_7.vn1) => (!done_8 && !found_8 && i_8.v2 && j_8.v0) ]
+    [ (!done_7 && i_7.v1 && j_7.v0 && h1.e) => (!done_8 && !found_8 && i_8.v2 && j_8.v1) ]
+    [ (!done_7 && i_7.v1 && j_7.v0 && !h1.e) => (!done_8 && !found_8 && i_8.v1 && j_8.vn1) ]
+    [ (!done_7 && i_7.v1 && j_7.v1 && h1.e) => (!done_8 && !found_8 && i_8.v2 && j_8.v2) ]
+    [ (!done_7 && i_7.v1 && j_7.v1 && !h1.e) => (!done_8 && !found_8 && i_8.v1 && j_8.v0) ]
+    [ (!done_7 && i_7.v1 && j_7.v2 && h1.l) => (done_8 && found_8 && i_8.v2 && j_8.v3) ]
+    [ (!done_7 && i_7.v1 && j_7.v2 && !h1.l) => (!done_8 && !found_8 && i_8.v1 && j_8.v0) ]
+    [ (!done_7 && i_7.v2 && j_7.vn1) => (!done_8 && !found_8 && i_8.v3 && j_8.v0) ]
+    [ (!done_7 && i_7.v2 && j_7.v0 && h2.e) => (!done_8 && !found_8 && i_8.v3 && j_8.v1) ]
+    [ (!done_7 && i_7.v2 && j_7.v0 && !h2.e) => (!done_8 && !found_8 && i_8.v2 && j_8.vn1) ]
+    [ (!done_7 && i_7.v2 && j_7.v1 && h2.e) => (!done_8 && !found_8 && i_8.v3 && j_8.v2) ]
+    [ (!done_7 && i_7.v2 && j_7.v1 && !h2.e) => (!done_8 && !found_8 && i_8.v2 && j_8.v0) ]
+    [ (!done_7 && i_7.v2 && j_7.v2 && h2.l) => (done_8 && found_8 && i_8.v3 && j_8.v3) ]
+    [ (!done_7 && i_7.v2 && j_7.v2 && !h2.l) => (!done_8 && !found_8 && i_8.v2 && j_8.v0) ]
+    [ (!done_7 && i_7.v3 && j_7.vn1) => (!done_8 && !found_8 && i_8.v4 && j_8.v0) ]
+    [ (!done_7 && i_7.v3 && j_7.v0 && h3.e) => (!done_8 && !found_8 && i_8.v4 && j_8.v1) ]
+    [ (!done_7 && i_7.v3 && j_7.v0 && !h3.e) => (!done_8 && !found_8 && i_8.v3 && j_8.vn1) ]
+    [ (!done_7 && i_7.v3 && j_7.v1 && h3.e) => (!done_8 && !found_8 && i_8.v4 && j_8.v2) ]
+    [ (!done_7 && i_7.v3 && j_7.v1 && !h3.e) => (!done_8 && !found_8 && i_8.v3 && j_8.v0) ]
+    [ (!done_7 && i_7.v3 && j_7.v2 && h3.l) => (done_8 && found_8 && i_8.v4 && j_8.v3) ]
+    [ (!done_7 && i_7.v3 && j_7.v2 && !h3.l) => (!done_8 && !found_8 && i_8.v3 && j_8.v0) ]
+    [ (!done_7 && i_7.v4 && j_7.vn1) => (!done_8 && !found_8 && i_8.v5 && j_8.v0) ]
+    [ (!done_7 && i_7.v4 && j_7.v0 && h4.e) => (!done_8 && !found_8 && i_8.v5 && j_8.v1) ]
+    [ (!done_7 && i_7.v4 && j_7.v0 && !h4.e) => (!done_8 && !found_8 && i_8.v4 && j_8.vn1) ]
+    [ (!done_7 && i_7.v4 && j_7.v1 && h4.e) => (!done_8 && !found_8 && i_8.v5 && j_8.v2) ]
+    [ (!done_7 && i_7.v4 && j_7.v1 && !h4.e) => (!done_8 && !found_8 && i_8.v4 && j_8.v0) ]
+    [ (!done_7 && i_7.v4 && j_7.v2 && h4.l) => (done_8 && found_8 && i_8.v5 && j_8.v3) ]
+    [ (!done_7 && i_7.v4 && j_7.v2 && !h4.l) => (!done_8 && !found_8 && i_8.v4 && j_8.v0) ]
+    [ done_8 => (done_9 && (found_9 <=> found_8)) ]
+    [ (!done_8 && i_8.v5) => (done_9 && !found_9) ]
+    [ (!done_8 && i_8.v0 && j_8.vn1) => (!done_9 && !found_9 && i_9.v1 && j_9.v0) ]
+    [ (!done_8 && i_8.v0 && j_8.v0 && h0.e) => (!done_9 && !found_9 && i_9.v1 && j_9.v1) ]
+    [ (!done_8 && i_8.v0 && j_8.v0 && !h0.e) => (!done_9 && !found_9 && i_9.v0 && j_9.vn1) ]
+    [ (!done_8 && i_8.v0 && j_8.v1 && h0.e) => (!done_9 && !found_9 && i_9.v1 && j_9.v2) ]
+    [ (!done_8 && i_8.v0 && j_8.v1 && !h0.e) => (!done_9 && !found_9 && i_9.v0 && j_9.v0) ]
+    [ (!done_8 && i_8.v0 && j_8.v2 && h0.l) => (done_9 && found_9 && i_9.v1 && j_9.v3) ]
+    [ (!done_8 && i_8.v0 && j_8.v2 && !h0.l) => (!done_9 && !found_9 && i_9.v0 && j_9.v0) ]
+    [ (!done_8 && i_8.v1 && j_8.vn1) => (!done_9 && !found_9 && i_9.v2 && j_9.v0) ]
+    [ (!done_8 && i_8.v1 && j_8.v0 && h1.e) => (!done_9 && !found_9 && i_9.v2 && j_9.v1) ]
+    [ (!done_8 && i_8.v1 && j_8.v0 && !h1.e) => (!done_9 && !found_9 && i_9.v1 && j_9.vn1) ]
+    [ (!done_8 && i_8.v1 && j_8.v1 && h1.e) => (!done_9 && !found_9 && i_9.v2 && j_9.v2) ]
+    [ (!done_8 && i_8.v1 && j_8.v1 && !h1.e) => (!done_9 && !found_9 && i_9.v1 && j_9.v0) ]
+    [ (!done_8 && i_8.v1 && j_8.v2 && h1.l) => (done_9 && found_9 && i_9.v2 && j_9.v3) ]
+    [ (!done_8 && i_8.v1 && j_8.v2 && !h1.l) => (!done_9 && !found_9 && i_9.v1 && j_9.v0) ]
+    [ (!done_8 && i_8.v2 && j_8.vn1) => (!done_9 && !found_9 && i_9.v3 && j_9.v0) ]
+    [ (!done_8 && i_8.v2 && j_8.v0 && h2.e) => (!done_9 && !found_9 && i_9.v3 && j_9.v1) ]
+    [ (!done_8 && i_8.v2 && j_8.v0 && !h2.e) => (!done_9 && !found_9 && i_9.v2 && j_9.vn1) ]
+    [ (!done_8 && i_8.v2 && j_8.v1 && h2.e) => (!done_9 && !found_9 && i_9.v3 && j_9.v2) ]
+    [ (!done_8 && i_8.v2 && j_8.v1 && !h2.e) => (!done_9 && !found_9 && i_9.v2 && j_9.v0) ]
+    [ (!done_8 && i_8.v2 && j_8.v2 && h2.l) => (done_9 && found_9 && i_9.v3 && j_9.v3) ]
+    [ (!done_8 && i_8.v2 && j_8.v2 && !h2.l) => (!done_9 && !found_9 && i_9.v2 && j_9.v0) ]
+    [ (!done_8 && i_8.v3 && j_8.vn1) => (!done_9 && !found_9 && i_9.v4 && j_9.v0) ]
+    [ (!done_8 && i_8.v3 && j_8.v0 && h3.e) => (!done_9 && !found_9 && i_9.v4 && j_9.v1) ]
+    [ (!done_8 && i_8.v3 && j_8.v0 && !h3.e) => (!done_9 && !found_9 && i_9.v3 && j_9.vn1) ]
+    [ (!done_8 && i_8.v3 && j_8.v1 && h3.e) => (!done_9 && !found_9 && i_9.v4 && j_9.v2) ]
+    [ (!done_8 && i_8.v3 && j_8.v1 && !h3.e) => (!done_9 && !found_9 && i_9.v3 && j_9.v0) ]
+    [ (!done_8 && i_8.v3 && j_8.v2 && h3.l) => (done_9 && found_9 && i_9.v4 && j_9.v3) ]
+    [ (!done_8 && i_8.v3 && j_8.v2 && !h3.l) => (!done_9 && !found_9 && i_9.v3 && j_9.v0) ]
+    [ (!done_8 && i_8.v4 && j_8.vn1) => (!done_9 && !found_9 && i_9.v5 && j_9.v0) ]
+    [ (!done_8 && i_8.v4 && j_8.v0 && h4.e) => (!done_9 && !found_9 && i_9.v5 && j_9.v1) ]
+    [ (!done_8 && i_8.v4 && j_8.v0 && !h4.e) => (!done_9 && !found_9 && i_9.v4 && j_9.vn1) ]
+    [ (!done_8 && i_8.v4 && j_8.v1 && h4.e) => (!done_9 && !found_9 && i_9.v5 && j_9.v2) ]
+    [ (!done_8 && i_8.v4 && j_8.v1 && !h4.e) => (!done_9 && !found_9 && i_9.v4 && j_9.v0) ]
+    [ (!done_8 && i_8.v4 && j_8.v2 && h4.l) => (done_9 && found_9 && i_9.v5 && j_9.v3) ]
+    [ (!done_8 && i_8.v4 && j_8.v2 && !h4.l) => (!done_9 && !found_9 && i_9.v4 && j_9.v0) ]
+    [ done_9 => (done_10 && (found_10 <=> found_9)) ]
+    [ (!done_9 && i_9.v5) => (done_10 && !found_10) ]
+    [ (!done_9 && i_9.v0 && j_9.vn1) => (!done_10 && !found_10 && i_10.v1 && j_10.v0) ]
+    [ (!done_9 && i_9.v0 && j_9.v0 && h0.e) => (!done_10 && !found_10 && i_10.v1 && j_10.v1) ]
+    [ (!done_9 && i_9.v0 && j_9.v0 && !h0.e) => (!done_10 && !found_10 && i_10.v0 && j_10.vn1) ]
+    [ (!done_9 && i_9.v0 && j_9.v1 && h0.e) => (!done_10 && !found_10 && i_10.v1 && j_10.v2) ]
+    [ (!done_9 && i_9.v0 && j_9.v1 && !h0.e) => (!done_10 && !found_10 && i_10.v0 && j_10.v0) ]
+    [ (!done_9 && i_9.v0 && j_9.v2 && h0.l) => (done_10 && found_10 && i_10.v1 && j_10.v3) ]
+    [ (!done_9 && i_9.v0 && j_9.v2 && !h0.l) => (!done_10 && !found_10 && i_10.v0 && j_10.v0) ]
+    [ (!done_9 && i_9.v1 && j_9.vn1) => (!done_10 && !found_10 && i_10.v2 && j_10.v0) ]
+    [ (!done_9 && i_9.v1 && j_9.v0 && h1.e) => (!done_10 && !found_10 && i_10.v2 && j_10.v1) ]
+    [ (!done_9 && i_9.v1 && j_9.v0 && !h1.e) => (!done_10 && !found_10 && i_10.v1 && j_10.vn1) ]
+    [ (!done_9 && i_9.v1 && j_9.v1 && h1.e) => (!done_10 && !found_10 && i_10.v2 && j_10.v2) ]
+    [ (!done_9 && i_9.v1 && j_9.v1 && !h1.e) => (!done_10 && !found_10 && i_10.v1 && j_10.v0) ]
+    [ (!done_9 && i_9.v1 && j_9.v2 && h1.l) => (done_10 && found_10 && i_10.v2 && j_10.v3) ]
+    [ (!done_9 && i_9.v1 && j_9.v2 && !h1.l) => (!done_10 && !found_10 && i_10.v1 && j_10.v0) ]
+    [ (!done_9 && i_9.v2 && j_9.vn1) => (!done_10 && !found_10 && i_10.v3 && j_10.v0) ]
+    [ (!done_9 && i_9.v2 && j_9.v0 && h2.e) => (!done_10 && !found_10 && i_10.v3 && j_10.v1) ]
+    [ (!done_9 && i_9.v2 && j_9.v0 && !h2.e) => (!done_10 && !found_10 && i_10.v2 && j_10.vn1) ]
+    [ (!done_9 && i_9.v2 && j_9.v1 && h2.e) => (!done_10 && !found_10 && i_10.v3 && j_10.v2) ]
+    [ (!done_9 && i_9.v2 && j_9.v1 && !h2.e) => (!done_10 && !found_10 && i_10.v2 && j_10.v0) ]
+    [ (!done_9 && i_9.v2 && j_9.v2 && h2.l) => (done_10 && found_10 && i_10.v3 && j_10.v3) ]
+    [ (!done_9 && i_9.v2 && j_9.v2 && !h2.l) => (!done_10 && !found_10 && i_10.v2 && j_10.v0) ]
+    [ (!done_9 && i_9.v3 && j_9.vn1) => (!done_10 && !found_10 && i_10.v4 && j_10.v0) ]
+    [ (!done_9 && i_9.v3 && j_9.v0 && h3.e) => (!done_10 && !found_10 && i_10.v4 && j_10.v1) ]
+    [ (!done_9 && i_9.v3 && j_9.v0 && !h3.e) => (!done_10 && !found_10 && i_10.v3 && j_10.vn1) ]
+    [ (!done_9 && i_9.v3 && j_9.v1 && h3.e) => (!done_10 && !found_10 && i_10.v4 && j_10.v2) ]
+    [ (!done_9 && i_9.v3 && j_9.v1 && !h3.e) => (!done_10 && !found_10 && i_10.v3 && j_10.v0) ]
+    [ (!done_9 && i_9.v3 && j_9.v2 && h3.l) => (done_10 && found_10 && i_10.v4 && j_10.v3) ]
+    [ (!done_9 && i_9.v3 && j_9.v2 && !h3.l) => (!done_10 && !found_10 && i_10.v3 && j_10.v0) ]
+    [ (!done_9 && i_9.v4 && j_9.vn1) => (!done_10 && !found_10 && i_10.v5 && j_10.v0) ]
+    [ (!done_9 && i_9.v4 && j_9.v0 && h4.e) => (!done_10 && !found_10 && i_10.v5 && j_10.v1) ]
+    [ (!done_9 && i_9.v4 && j_9.v0 && !h4.e) => (!done_10 && !found_10 && i_10.v4 && j_10.vn1) ]
+    [ (!done_9 && i_9.v4 && j_9.v1 && h4.e) => (!done_10 && !found_10 && i_10.v5 && j_10.v2) ]
+    [ (!done_9 && i_9.v4 && j_9.v1 && !h4.e) => (!done_10 && !found_10 && i_10.v4 && j_10.v0) ]
+    [ (!done_9 && i_9.v4 && j_9.v2 && h4.l) => (done_10 && found_10 && i_10.v5 && j_10.v3) ]
+    [ (!done_9 && i_9.v4 && j_9.v2 && !h4.l) => (!done_10 && !found_10 && i_10.v4 && j_10.v0) ]
+    [ done_10 => (done_11 && (found_11 <=> found_10)) ]
+    [ (!done_10 && i_10.v5) => (done_11 && !found_11) ]
+    [ (!done_10 && i_10.v0 && j_10.vn1) => (!done_11 && !found_11 && i_11.v1 && j_11.v0) ]
+    [ (!done_10 && i_10.v0 && j_10.v0 && h0.e) => (!done_11 && !found_11 && i_11.v1 && j_11.v1) ]
+    [ (!done_10 && i_10.v0 && j_10.v0 && !h0.e) => (!done_11 && !found_11 && i_11.v0 && j_11.vn1) ]
+    [ (!done_10 && i_10.v0 && j_10.v1 && h0.e) => (!done_11 && !found_11 && i_11.v1 && j_11.v2) ]
+    [ (!done_10 && i_10.v0 && j_10.v1 && !h0.e) => (!done_11 && !found_11 && i_11.v0 && j_11.v0) ]
+    [ (!done_10 && i_10.v0 && j_10.v2 && h0.l) => (done_11 && found_11 && i_11.v1 && j_11.v3) ]
+    [ (!done_10 && i_10.v0 && j_10.v2 && !h0.l) => (!done_11 && !found_11 && i_11.v0 && j_11.v0) ]
+    [ (!done_10 && i_10.v1 && j_10.vn1) => (!done_11 && !found_11 && i_11.v2 && j_11.v0) ]
+    [ (!done_10 && i_10.v1 && j_10.v0 && h1.e) => (!done_11 && !found_11 && i_11.v2 && j_11.v1) ]
+    [ (!done_10 && i_10.v1 && j_10.v0 && !h1.e) => (!done_11 && !found_11 && i_11.v1 && j_11.vn1) ]
+    [ (!done_10 && i_10.v1 && j_10.v1 && h1.e) => (!done_11 && !found_11 && i_11.v2 && j_11.v2) ]
+    [ (!done_10 && i_10.v1 && j_10.v1 && !h1.e) => (!done_11 && !found_11 && i_11.v1 && j_11.v0) ]
+    [ (!done_10 && i_10.v1 && j_10.v2 && h1.l) => (done_11 && found_11 && i_11.v2 && j_11.v3) ]
+    [ (!done_10 && i_10.v1 && j_10.v2 && !h1.l) => (!done_11 && !found_11 && i_11.v1 && j_11.v0) ]
+    [ (!done_10 && i_10.v2 && j_10.vn1) => (!done_11 && !found_11 && i_11.v3 && j_11.v0) ]
+    [ (!done_10 && i_10.v2 && j_10.v0 && h2.e) => (!done_11 && !found_11 && i_11.v3 && j_11.v1) ]
+    [ (!done_10 && i_10.v2 && j_10.v0 && !h2.e) => (!done_11 && !found_11 && i_11.v2 && j_11.vn1) ]
+    [ (!done_10 && i_10.v2 && j_10.v1 && h2.e) => (!done_11 && !found_11 && i_11.v3 && j_11.v2) ]
+    [ (!done_10 && i_10.v2 && j_10.v1 && !h2.e) => (!done_11 && !found_11 && i_11.v2 && j_11.v0) ]
+    [ (!done_10 && i_10.v2 && j_10.v2 && h2.l) => (done_11 && found_11 && i_11.v3 && j_11.v3) ]
+    [ (!done_10 && i_10.v2 && j_10.v2 && !h2.l) => (!done_11 && !found_11 && i_11.v2 && j_11.v0) ]
+    [ (!done_10 && i_10.v3 && j_10.vn1) => (!done_11 && !found_11 && i_11.v4 && j_11.v0) ]
+    [ (!done_10 && i_10.v3 && j_10.v0 && h3.e) => (!done_11 && !found_11 && i_11.v4 && j_11.v1) ]
+    [ (!done_10 && i_10.v3 && j_10.v0 && !h3.e) => (!done_11 && !found_11 && i_11.v3 && j_11.vn1) ]
+    [ (!done_10 && i_10.v3 && j_10.v1 && h3.e) => (!done_11 && !found_11 && i_11.v4 && j_11.v2) ]
+    [ (!done_10 && i_10.v3 && j_10.v1 && !h3.e) => (!done_11 && !found_11 && i_11.v3 && j_11.v0) ]
+    [ (!done_10 && i_10.v3 && j_10.v2 && h3.l) => (done_11 && found_11 && i_11.v4 && j_11.v3) ]
+    [ (!done_10 && i_10.v3 && j_10.v2 && !h3.l) => (!done_11 && !found_11 && i_11.v3 && j_11.v0) ]
+    [ (!done_10 && i_10.v4 && j_10.vn1) => (!done_11 && !found_11 && i_11.v5 && j_11.v0) ]
+    [ (!done_10 && i_10.v4 && j_10.v0 && h4.e) => (!done_11 && !found_11 && i_11.v5 && j_11.v1) ]
+    [ (!done_10 && i_10.v4 && j_10.v0 && !h4.e) => (!done_11 && !found_11 && i_11.v4 && j_11.vn1) ]
+    [ (!done_10 && i_10.v4 && j_10.v1 && h4.e) => (!done_11 && !found_11 && i_11.v5 && j_11.v2) ]
+    [ (!done_10 && i_10.v4 && j_10.v1 && !h4.e) => (!done_11 && !found_11 && i_11.v4 && j_11.v0) ]
+    [ (!done_10 && i_10.v4 && j_10.v2 && h4.l) => (done_11 && found_11 && i_11.v5 && j_11.v3) ]
+    [ (!done_10 && i_10.v4 && j_10.v2 && !h4.l) => (!done_11 && !found_11 && i_11.v4 && j_11.v0) ]
+    [ done_11 => (done_12 && (found_12 <=> found_11)) ]
+    [ (!done_11 && i_11.v5) => (done_12 && !found_12) ]
+    [ (!done_11 && i_11.v0 && j_11.vn1) => (!done_12 && !found_12 && i_12.v1 && j_12.v0) ]
+    [ (!done_11 && i_11.v0 && j_11.v0 && h0.e) => (!done_12 && !found_12 && i_12.v1 && j_12.v1) ]
+    [ (!done_11 && i_11.v0 && j_11.v0 && !h0.e) => (!done_12 && !found_12 && i_12.v0 && j_12.vn1) ]
+    [ (!done_11 && i_11.v0 && j_11.v1 && h0.e) => (!done_12 && !found_12 && i_12.v1 && j_12.v2) ]
+    [ (!done_11 && i_11.v0 && j_11.v1 && !h0.e) => (!done_12 && !found_12 && i_12.v0 && j_12.v0) ]
+    [ (!done_11 && i_11.v0 && j_11.v2 && h0.l) => (done_12 && found_12 && i_12.v1 && j_12.v3) ]
+    [ (!done_11 && i_11.v0 && j_11.v2 && !h0.l) => (!done_12 && !found_12 && i_12.v0 && j_12.v0) ]
+    [ (!done_11 && i_11.v1 && j_11.vn1) => (!done_12 && !found_12 && i_12.v2 && j_12.v0) ]
+    [ (!done_11 && i_11.v1 && j_11.v0 && h1.e) => (!done_12 && !found_12 && i_12.v2 && j_12.v1) ]
+    [ (!done_11 && i_11.v1 && j_11.v0 && !h1.e) => (!done_12 && !found_12 && i_12.v1 && j_12.vn1) ]
+    [ (!done_11 && i_11.v1 && j_11.v1 && h1.e) => (!done_12 && !found_12 && i_12.v2 && j_12.v2) ]
+    [ (!done_11 && i_11.v1 && j_11.v1 && !h1.e) => (!done_12 && !found_12 && i_12.v1 && j_12.v0) ]
+    [ (!done_11 && i_11.v1 && j_11.v2 && h1.l) => (done_12 && found_12 && i_12.v2 && j_12.v3) ]
+    [ (!done_11 && i_11.v1 && j_11.v2 && !h1.l) => (!done_12 && !found_12 && i_12.v1 && j_12.v0) ]
+    [ (!done_11 && i_11.v2 && j_11.vn1) => (!done_12 && !found_12 && i_12.v3 && j_12.v0) ]
+    [ (!done_11 && i_11.v2 && j_11.v0 && h2.e) => (!done_12 && !found_12 && i_12.v3 && j_12.v1) ]
+    [ (!done_11 && i_11.v2 && j_11.v0 && !h2.e) => (!done_12 && !found_12 && i_12.v2 && j_12.vn1) ]
+    [ (!done_11 && i_11.v2 && j_11.v1 && h2.e) => (!done_12 && !found_12 && i_12.v3 && j_12.v2) ]
+    [ (!done_11 && i_11.v2 && j_11.v1 && !h2.e) => (!done_12 && !found_12 && i_12.v2 && j_12.v0) ]
+    [ (!done_11 && i_11.v2 && j_11.v2 && h2.l) => (done_12 && found_12 && i_12.v3 && j_12.v3) ]
+    [ (!done_11 && i_11.v2 && j_11.v2 && !h2.l) => (!done_12 && !found_12 && i_12.v2 && j_12.v0) ]
+    [ (!done_11 && i_11.v3 && j_11.vn1) => (!done_12 && !found_12 && i_12.v4 && j_12.v0) ]
+    [ (!done_11 && i_11.v3 && j_11.v0 && h3.e) => (!done_12 && !found_12 && i_12.v4 && j_12.v1) ]
+    [ (!done_11 && i_11.v3 && j_11.v0 && !h3.e) => (!done_12 && !found_12 && i_12.v3 && j_12.vn1) ]
+    [ (!done_11 && i_11.v3 && j_11.v1 && h3.e) => (!done_12 && !found_12 && i_12.v4 && j_12.v2) ]
+    [ (!done_11 && i_11.v3 && j_11.v1 && !h3.e) => (!done_12 && !found_12 && i_12.v3 && j_12.v0) ]
+    [ (!done_11 && i_11.v3 && j_11.v2 && h3.l) => (done_12 && found_12 && i_12.v4 && j_12.v3) ]
+    [ (!done_11 && i_11.v3 && j_11.v2 && !h3.l) => (!done_12 && !found_12 && i_12.v3 && j_12.v0) ]
+    [ (!done_11 && i_11.v4 && j_11.vn1) => (!done_12 && !found_12 && i_12.v5 && j_12.v0) ]
+    [ (!done_11 && i_11.v4 && j_11.v0 && h4.e) => (!done_12 && !found_12 && i_12.v5 && j_12.v1) ]
+    [ (!done_11 && i_11.v4 && j_11.v0 && !h4.e) => (!done_12 && !found_12 && i_12.v4 && j_12.vn1) ]
+    [ (!done_11 && i_11.v4 && j_11.v1 && h4.e) => (!done_12 && !found_12 && i_12.v5 && j_12.v2) ]
+    [ (!done_11 && i_11.v4 && j_11.v1 && !h4.e) => (!done_12 && !found_12 && i_12.v4 && j_12.v0) ]
+    [ (!done_11 && i_11.v4 && j_11.v2 && h4.l) => (done_12 && found_12 && i_12.v5 && j_12.v3) ]
+    [ (!done_11 && i_11.v4 && j_11.v2 && !h4.l) => (!done_12 && !found_12 && i_12.v4 && j_12.v0) ]
+    bruteFound ?
+    [ bruteFound <=> ((h0.e && h1.e && h2.l) || (h1.e && h2.e && h3.l) || (h2.e && h3.e && h4.l)) ]
+    [ (!done_12) || (found_12 <=> !bruteFound) ]

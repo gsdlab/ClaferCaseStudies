@@ -1,0 +1,79 @@
+//# OPTIONS --minint=0 --maxint=7
+// SSBE 8.2.1 (zebra/SMT/zebra.py): direct integer house numbers 1..5.
+
+Zebra
+    Yellow -> integer
+        [ this >= 1 && this <= 5 ]
+    Blue -> integer
+        [ this >= 1 && this <= 5 ]
+    Red -> integer
+        [ this >= 1 && this <= 5 ]
+    Ivory -> integer
+        [ this >= 1 && this <= 5 ]
+    Green -> integer
+        [ this >= 1 && this <= 5 ]
+    [ #(Yellow.dref ++ Blue.dref ++ Red.dref ++ Ivory.dref ++ Green.dref) = 5 ]
+
+    Norwegian -> integer
+        [ this >= 1 && this <= 5 ]
+    Ukrainian -> integer
+        [ this >= 1 && this <= 5 ]
+    Englishman -> integer
+        [ this >= 1 && this <= 5 ]
+    Spaniard -> integer
+        [ this >= 1 && this <= 5 ]
+    Japanese -> integer
+        [ this >= 1 && this <= 5 ]
+    [ #(Norwegian.dref ++ Ukrainian.dref ++ Englishman.dref ++ Spaniard.dref ++ Japanese.dref) = 5 ]
+
+    Water -> integer
+        [ this >= 1 && this <= 5 ]
+    Tea -> integer
+        [ this >= 1 && this <= 5 ]
+    Milk -> integer
+        [ this >= 1 && this <= 5 ]
+    OrangeJuice -> integer
+        [ this >= 1 && this <= 5 ]
+    Coffee -> integer
+        [ this >= 1 && this <= 5 ]
+    [ #(Water.dref ++ Tea.dref ++ Milk.dref ++ OrangeJuice.dref ++ Coffee.dref) = 5 ]
+
+    Kools -> integer
+        [ this >= 1 && this <= 5 ]
+    Chesterfield -> integer
+        [ this >= 1 && this <= 5 ]
+    OldGold -> integer
+        [ this >= 1 && this <= 5 ]
+    LuckyStrike -> integer
+        [ this >= 1 && this <= 5 ]
+    Parliament -> integer
+        [ this >= 1 && this <= 5 ]
+    [ #(Kools.dref ++ Chesterfield.dref ++ OldGold.dref ++ LuckyStrike.dref ++ Parliament.dref) = 5 ]
+
+    Fox -> integer
+        [ this >= 1 && this <= 5 ]
+    Horse -> integer
+        [ this >= 1 && this <= 5 ]
+    Snails -> integer
+        [ this >= 1 && this <= 5 ]
+    Dog -> integer
+        [ this >= 1 && this <= 5 ]
+    ZebraPet -> integer
+        [ this >= 1 && this <= 5 ]
+    [ #(Fox.dref ++ Horse.dref ++ Snails.dref ++ Dog.dref ++ ZebraPet.dref) = 5 ]
+
+    // Clues 2..15 verbatim from zebra.py
+    [ Englishman = Red ]
+    [ Spaniard = Dog ]
+    [ Coffee = Green ]
+    [ Ukrainian = Tea ]
+    [ Green = Ivory + 1 ]
+    [ OldGold = Snails ]
+    [ Kools = Yellow ]
+    [ Milk = 3 ]
+    [ Norwegian = 1 ]
+    [ Chesterfield = Fox + 1 || Chesterfield = Fox - 1 ]
+    [ Kools = Horse + 1 || Kools = Horse - 1 ]
+    [ LuckyStrike = OrangeJuice ]
+    [ Japanese = Parliament ]
+    [ Norwegian = Blue + 1 || Norwegian = Blue - 1 ]

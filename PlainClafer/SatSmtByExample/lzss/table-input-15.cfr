@@ -1,0 +1,3 @@
+//# OPTIONS --import=table-stream.cfr
+stream : EncodedStream
+  [ #byte = 15 ]

@@ -1,0 +1,33 @@
+// SSBE 18.7 (KLEE/strtodx.c): Direct IEEE 754 binary64 ('double') evaluation
+// of strtodx's powersOf10[0..5] scaling and main()'s int32 return range on Z3.
+
+case42
+  result -> double = 4.2e1 * 1.0e0
+  inInt32Range ?
+  [ inInt32Range <=> (result > -2.147483649e9 && result < 2.147483648e9) ]
+  [ result = 4.2e1 && inInt32Range ]
+
+caseNegFrac
+  result -> double = 0.0e0 - (3.9e1 / 1.0e1)
+  inInt32Range ?
+  [ inInt32Range <=> (result > -2.147483649e9 && result < 2.147483648e9) ]
+  [ result = -3.9e0 && inInt32Range ]
+
+caseOverflow
+  dblExp -> double = 1.0e2 * 1.0e8
+  result -> double = 1.0e0 * dblExp
+  int32OverflowUB ?
+  [ int32OverflowUB <=> (result <= -2.147483649e9 || result >= 2.147483648e9) ]
+  [ result = 1.0e10 && int32OverflowUB ]
+
+caseNonStdL
+  result -> double = 3.0e0 / 1.0e1
+  inInt32Range ?
+  [ inInt32Range <=> (result > -2.147483649e9 && result < 2.147483648e9) ]
+  [ result = 3.0e-1 && inInt32Range ]
+
+caseNonStdS
+  result -> double = 1.0e0 / 1.0e2
+  inInt32Range ?
+  [ inInt32Range <=> (result > -2.147483649e9 && result < 2.147483648e9) ]
+  [ result = 1.0e-2 && inInt32Range ]

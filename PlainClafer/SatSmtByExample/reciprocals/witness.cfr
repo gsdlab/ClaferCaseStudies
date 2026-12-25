@@ -1,0 +1,3 @@
+//# OPTIONS --import=positive.cfr
+// The book's witness; y must be exactly 1/3.
+[ x = 1 ]

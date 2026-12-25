@@ -1,0 +1,52 @@
+//# OPTIONS --minint=-5040 --maxint=5040
+// SSBE 8.18.mk85 (missing_MK85.py tree #1, exact integer arithmetic, target 13 -> 4 solutions).
+Expr7Z
+    xor op0
+        add
+        sub
+        mul
+    xor op1
+        add
+        sub
+        mul
+    xor op2
+        add
+        sub
+        mul
+    xor op3
+        add
+        sub
+        mul
+    xor op4
+        add
+        sub
+        mul
+    xor op5
+        add
+        sub
+        mul
+    v0 -> integer
+    v1 -> integer
+    v2 -> integer
+    v3 -> integer
+    v4 -> integer
+    v5 -> integer
+    [ op0.add => (v0 = 6 + 7) ]
+    [ op0.sub => (v0 = 6 - 7) ]
+    [ op0.mul => (v0 = 6 * 7) ]
+    [ op1.add => (v1 = 5 + v0) ]
+    [ op1.sub => (v1 = 5 - v0) ]
+    [ op1.mul => (v1 = 5 * v0) ]
+    [ op2.add => (v2 = 4 + v1) ]
+    [ op2.sub => (v2 = 4 - v1) ]
+    [ op2.mul => (v2 = 4 * v1) ]
+    [ op3.add => (v3 = 3 + v2) ]
+    [ op3.sub => (v3 = 3 - v2) ]
+    [ op3.mul => (v3 = 3 * v2) ]
+    [ op4.add => (v4 = 2 + v3) ]
+    [ op4.sub => (v4 = 2 - v3) ]
+    [ op4.mul => (v4 = 2 * v3) ]
+    [ op5.add => (v5 = 1 + v4) ]
+    [ op5.sub => (v5 = 1 - v4) ]
+    [ op5.mul => (v5 = 1 * v4) ]
+    [ v5 = 13 ]

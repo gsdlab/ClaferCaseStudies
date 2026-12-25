@@ -1,0 +1,775 @@
+//# OPTIONS --import=../../lib/graph.cfr
+s0 : BinaryDfaState
+s1 : BinaryDfaState
+s2 : BinaryDfaState
+s3 : BinaryDfaState
+at_e -> BinaryDfaState
+[ at_e = s0 ]
+at_0 -> BinaryDfaState
+[ at_0 = at_e.on0 ]
+at_1 -> BinaryDfaState
+[ at_1 = at_e.on1 ]
+at_10 -> BinaryDfaState
+[ at_10 = at_1.on0 ]
+at_11 -> BinaryDfaState
+[ at_11 = at_1.on1 ]
+at_100 -> BinaryDfaState
+[ at_100 = at_10.on0 ]
+at_101 -> BinaryDfaState
+[ at_101 = at_10.on1 ]
+at_110 -> BinaryDfaState
+[ at_110 = at_11.on0 ]
+at_111 -> BinaryDfaState
+[ at_111 = at_11.on1 ]
+at_1000 -> BinaryDfaState
+[ at_1000 = at_100.on0 ]
+at_1001 -> BinaryDfaState
+[ at_1001 = at_100.on1 ]
+at_1010 -> BinaryDfaState
+[ at_1010 = at_101.on0 ]
+at_1011 -> BinaryDfaState
+[ at_1011 = at_101.on1 ]
+at_1100 -> BinaryDfaState
+[ at_1100 = at_110.on0 ]
+at_1101 -> BinaryDfaState
+[ at_1101 = at_110.on1 ]
+at_1110 -> BinaryDfaState
+[ at_1110 = at_111.on0 ]
+at_1111 -> BinaryDfaState
+[ at_1111 = at_111.on1 ]
+at_10000 -> BinaryDfaState
+[ at_10000 = at_1000.on0 ]
+at_10001 -> BinaryDfaState
+[ at_10001 = at_1000.on1 ]
+at_10010 -> BinaryDfaState
+[ at_10010 = at_1001.on0 ]
+at_10011 -> BinaryDfaState
+[ at_10011 = at_1001.on1 ]
+at_10100 -> BinaryDfaState
+[ at_10100 = at_1010.on0 ]
+at_10101 -> BinaryDfaState
+[ at_10101 = at_1010.on1 ]
+at_10110 -> BinaryDfaState
+[ at_10110 = at_1011.on0 ]
+at_10111 -> BinaryDfaState
+[ at_10111 = at_1011.on1 ]
+at_11000 -> BinaryDfaState
+[ at_11000 = at_1100.on0 ]
+at_11001 -> BinaryDfaState
+[ at_11001 = at_1100.on1 ]
+at_11010 -> BinaryDfaState
+[ at_11010 = at_1101.on0 ]
+at_11011 -> BinaryDfaState
+[ at_11011 = at_1101.on1 ]
+at_11100 -> BinaryDfaState
+[ at_11100 = at_1110.on0 ]
+at_11101 -> BinaryDfaState
+[ at_11101 = at_1110.on1 ]
+at_11110 -> BinaryDfaState
+[ at_11110 = at_1111.on0 ]
+at_11111 -> BinaryDfaState
+[ at_11111 = at_1111.on1 ]
+at_100000 -> BinaryDfaState
+[ at_100000 = at_10000.on0 ]
+at_100001 -> BinaryDfaState
+[ at_100001 = at_10000.on1 ]
+at_100010 -> BinaryDfaState
+[ at_100010 = at_10001.on0 ]
+at_100011 -> BinaryDfaState
+[ at_100011 = at_10001.on1 ]
+at_100100 -> BinaryDfaState
+[ at_100100 = at_10010.on0 ]
+at_100101 -> BinaryDfaState
+[ at_100101 = at_10010.on1 ]
+at_100110 -> BinaryDfaState
+[ at_100110 = at_10011.on0 ]
+at_100111 -> BinaryDfaState
+[ at_100111 = at_10011.on1 ]
+at_101000 -> BinaryDfaState
+[ at_101000 = at_10100.on0 ]
+at_101001 -> BinaryDfaState
+[ at_101001 = at_10100.on1 ]
+at_101010 -> BinaryDfaState
+[ at_101010 = at_10101.on0 ]
+at_101011 -> BinaryDfaState
+[ at_101011 = at_10101.on1 ]
+at_101100 -> BinaryDfaState
+[ at_101100 = at_10110.on0 ]
+at_101101 -> BinaryDfaState
+[ at_101101 = at_10110.on1 ]
+at_101110 -> BinaryDfaState
+[ at_101110 = at_10111.on0 ]
+at_101111 -> BinaryDfaState
+[ at_101111 = at_10111.on1 ]
+at_110000 -> BinaryDfaState
+[ at_110000 = at_11000.on0 ]
+at_110001 -> BinaryDfaState
+[ at_110001 = at_11000.on1 ]
+at_110010 -> BinaryDfaState
+[ at_110010 = at_11001.on0 ]
+at_110011 -> BinaryDfaState
+[ at_110011 = at_11001.on1 ]
+at_110100 -> BinaryDfaState
+[ at_110100 = at_11010.on0 ]
+at_110101 -> BinaryDfaState
+[ at_110101 = at_11010.on1 ]
+at_110110 -> BinaryDfaState
+[ at_110110 = at_11011.on0 ]
+at_110111 -> BinaryDfaState
+[ at_110111 = at_11011.on1 ]
+at_111000 -> BinaryDfaState
+[ at_111000 = at_11100.on0 ]
+at_111001 -> BinaryDfaState
+[ at_111001 = at_11100.on1 ]
+at_111010 -> BinaryDfaState
+[ at_111010 = at_11101.on0 ]
+at_111011 -> BinaryDfaState
+[ at_111011 = at_11101.on1 ]
+at_111100 -> BinaryDfaState
+[ at_111100 = at_11110.on0 ]
+at_111101 -> BinaryDfaState
+[ at_111101 = at_11110.on1 ]
+at_111110 -> BinaryDfaState
+[ at_111110 = at_11111.on0 ]
+at_111111 -> BinaryDfaState
+[ at_111111 = at_11111.on1 ]
+at_1000000 -> BinaryDfaState
+[ at_1000000 = at_100000.on0 ]
+at_1000001 -> BinaryDfaState
+[ at_1000001 = at_100000.on1 ]
+at_1000010 -> BinaryDfaState
+[ at_1000010 = at_100001.on0 ]
+at_1000011 -> BinaryDfaState
+[ at_1000011 = at_100001.on1 ]
+at_1000100 -> BinaryDfaState
+[ at_1000100 = at_100010.on0 ]
+at_1000101 -> BinaryDfaState
+[ at_1000101 = at_100010.on1 ]
+at_1000110 -> BinaryDfaState
+[ at_1000110 = at_100011.on0 ]
+at_1000111 -> BinaryDfaState
+[ at_1000111 = at_100011.on1 ]
+at_1001000 -> BinaryDfaState
+[ at_1001000 = at_100100.on0 ]
+at_1001001 -> BinaryDfaState
+[ at_1001001 = at_100100.on1 ]
+at_1001010 -> BinaryDfaState
+[ at_1001010 = at_100101.on0 ]
+at_1001011 -> BinaryDfaState
+[ at_1001011 = at_100101.on1 ]
+at_1001100 -> BinaryDfaState
+[ at_1001100 = at_100110.on0 ]
+at_1001101 -> BinaryDfaState
+[ at_1001101 = at_100110.on1 ]
+at_1001110 -> BinaryDfaState
+[ at_1001110 = at_100111.on0 ]
+at_1001111 -> BinaryDfaState
+[ at_1001111 = at_100111.on1 ]
+at_1010000 -> BinaryDfaState
+[ at_1010000 = at_101000.on0 ]
+at_1010001 -> BinaryDfaState
+[ at_1010001 = at_101000.on1 ]
+at_1010010 -> BinaryDfaState
+[ at_1010010 = at_101001.on0 ]
+at_1010011 -> BinaryDfaState
+[ at_1010011 = at_101001.on1 ]
+at_1010100 -> BinaryDfaState
+[ at_1010100 = at_101010.on0 ]
+at_1010101 -> BinaryDfaState
+[ at_1010101 = at_101010.on1 ]
+at_1010110 -> BinaryDfaState
+[ at_1010110 = at_101011.on0 ]
+at_1010111 -> BinaryDfaState
+[ at_1010111 = at_101011.on1 ]
+at_1011000 -> BinaryDfaState
+[ at_1011000 = at_101100.on0 ]
+at_1011001 -> BinaryDfaState
+[ at_1011001 = at_101100.on1 ]
+at_1011010 -> BinaryDfaState
+[ at_1011010 = at_101101.on0 ]
+at_1011011 -> BinaryDfaState
+[ at_1011011 = at_101101.on1 ]
+at_1011100 -> BinaryDfaState
+[ at_1011100 = at_101110.on0 ]
+at_1011101 -> BinaryDfaState
+[ at_1011101 = at_101110.on1 ]
+at_1011110 -> BinaryDfaState
+[ at_1011110 = at_101111.on0 ]
+at_1011111 -> BinaryDfaState
+[ at_1011111 = at_101111.on1 ]
+at_1100000 -> BinaryDfaState
+[ at_1100000 = at_110000.on0 ]
+at_1100001 -> BinaryDfaState
+[ at_1100001 = at_110000.on1 ]
+at_1100010 -> BinaryDfaState
+[ at_1100010 = at_110001.on0 ]
+at_1100011 -> BinaryDfaState
+[ at_1100011 = at_110001.on1 ]
+at_1100100 -> BinaryDfaState
+[ at_1100100 = at_110010.on0 ]
+at_1100101 -> BinaryDfaState
+[ at_1100101 = at_110010.on1 ]
+at_1100110 -> BinaryDfaState
+[ at_1100110 = at_110011.on0 ]
+at_1100111 -> BinaryDfaState
+[ at_1100111 = at_110011.on1 ]
+at_1101000 -> BinaryDfaState
+[ at_1101000 = at_110100.on0 ]
+at_1101001 -> BinaryDfaState
+[ at_1101001 = at_110100.on1 ]
+at_1101010 -> BinaryDfaState
+[ at_1101010 = at_110101.on0 ]
+at_1101011 -> BinaryDfaState
+[ at_1101011 = at_110101.on1 ]
+at_1101100 -> BinaryDfaState
+[ at_1101100 = at_110110.on0 ]
+at_1101101 -> BinaryDfaState
+[ at_1101101 = at_110110.on1 ]
+at_1101110 -> BinaryDfaState
+[ at_1101110 = at_110111.on0 ]
+at_1101111 -> BinaryDfaState
+[ at_1101111 = at_110111.on1 ]
+at_1110000 -> BinaryDfaState
+[ at_1110000 = at_111000.on0 ]
+at_1110001 -> BinaryDfaState
+[ at_1110001 = at_111000.on1 ]
+at_1110010 -> BinaryDfaState
+[ at_1110010 = at_111001.on0 ]
+at_1110011 -> BinaryDfaState
+[ at_1110011 = at_111001.on1 ]
+at_1110100 -> BinaryDfaState
+[ at_1110100 = at_111010.on0 ]
+at_1110101 -> BinaryDfaState
+[ at_1110101 = at_111010.on1 ]
+at_1110110 -> BinaryDfaState
+[ at_1110110 = at_111011.on0 ]
+at_1110111 -> BinaryDfaState
+[ at_1110111 = at_111011.on1 ]
+at_1111000 -> BinaryDfaState
+[ at_1111000 = at_111100.on0 ]
+at_1111001 -> BinaryDfaState
+[ at_1111001 = at_111100.on1 ]
+at_1111010 -> BinaryDfaState
+[ at_1111010 = at_111101.on0 ]
+at_1111011 -> BinaryDfaState
+[ at_1111011 = at_111101.on1 ]
+at_1111100 -> BinaryDfaState
+[ at_1111100 = at_111110.on0 ]
+at_1111101 -> BinaryDfaState
+[ at_1111101 = at_111110.on1 ]
+at_1111110 -> BinaryDfaState
+[ at_1111110 = at_111111.on0 ]
+at_1111111 -> BinaryDfaState
+[ at_1111111 = at_111111.on1 ]
+at_10000000 -> BinaryDfaState
+[ at_10000000 = at_1000000.on0 ]
+at_10000001 -> BinaryDfaState
+[ at_10000001 = at_1000000.on1 ]
+at_10000010 -> BinaryDfaState
+[ at_10000010 = at_1000001.on0 ]
+at_10000011 -> BinaryDfaState
+[ at_10000011 = at_1000001.on1 ]
+at_10000100 -> BinaryDfaState
+[ at_10000100 = at_1000010.on0 ]
+at_10000101 -> BinaryDfaState
+[ at_10000101 = at_1000010.on1 ]
+at_10000110 -> BinaryDfaState
+[ at_10000110 = at_1000011.on0 ]
+at_10000111 -> BinaryDfaState
+[ at_10000111 = at_1000011.on1 ]
+at_10001000 -> BinaryDfaState
+[ at_10001000 = at_1000100.on0 ]
+at_10001001 -> BinaryDfaState
+[ at_10001001 = at_1000100.on1 ]
+at_10001010 -> BinaryDfaState
+[ at_10001010 = at_1000101.on0 ]
+at_10001011 -> BinaryDfaState
+[ at_10001011 = at_1000101.on1 ]
+at_10001100 -> BinaryDfaState
+[ at_10001100 = at_1000110.on0 ]
+at_10001101 -> BinaryDfaState
+[ at_10001101 = at_1000110.on1 ]
+at_10001110 -> BinaryDfaState
+[ at_10001110 = at_1000111.on0 ]
+at_10001111 -> BinaryDfaState
+[ at_10001111 = at_1000111.on1 ]
+at_10010000 -> BinaryDfaState
+[ at_10010000 = at_1001000.on0 ]
+at_10010001 -> BinaryDfaState
+[ at_10010001 = at_1001000.on1 ]
+at_10010010 -> BinaryDfaState
+[ at_10010010 = at_1001001.on0 ]
+at_10010011 -> BinaryDfaState
+[ at_10010011 = at_1001001.on1 ]
+at_10010100 -> BinaryDfaState
+[ at_10010100 = at_1001010.on0 ]
+at_10010101 -> BinaryDfaState
+[ at_10010101 = at_1001010.on1 ]
+at_10010110 -> BinaryDfaState
+[ at_10010110 = at_1001011.on0 ]
+at_10010111 -> BinaryDfaState
+[ at_10010111 = at_1001011.on1 ]
+at_10011000 -> BinaryDfaState
+[ at_10011000 = at_1001100.on0 ]
+at_10011001 -> BinaryDfaState
+[ at_10011001 = at_1001100.on1 ]
+at_10011010 -> BinaryDfaState
+[ at_10011010 = at_1001101.on0 ]
+at_10011011 -> BinaryDfaState
+[ at_10011011 = at_1001101.on1 ]
+at_10011100 -> BinaryDfaState
+[ at_10011100 = at_1001110.on0 ]
+at_10011101 -> BinaryDfaState
+[ at_10011101 = at_1001110.on1 ]
+at_10011110 -> BinaryDfaState
+[ at_10011110 = at_1001111.on0 ]
+at_10011111 -> BinaryDfaState
+[ at_10011111 = at_1001111.on1 ]
+at_10100000 -> BinaryDfaState
+[ at_10100000 = at_1010000.on0 ]
+at_10100001 -> BinaryDfaState
+[ at_10100001 = at_1010000.on1 ]
+at_10100010 -> BinaryDfaState
+[ at_10100010 = at_1010001.on0 ]
+at_10100011 -> BinaryDfaState
+[ at_10100011 = at_1010001.on1 ]
+at_10100100 -> BinaryDfaState
+[ at_10100100 = at_1010010.on0 ]
+at_10100101 -> BinaryDfaState
+[ at_10100101 = at_1010010.on1 ]
+at_10100110 -> BinaryDfaState
+[ at_10100110 = at_1010011.on0 ]
+at_10100111 -> BinaryDfaState
+[ at_10100111 = at_1010011.on1 ]
+at_10101000 -> BinaryDfaState
+[ at_10101000 = at_1010100.on0 ]
+at_10101001 -> BinaryDfaState
+[ at_10101001 = at_1010100.on1 ]
+at_10101010 -> BinaryDfaState
+[ at_10101010 = at_1010101.on0 ]
+at_10101011 -> BinaryDfaState
+[ at_10101011 = at_1010101.on1 ]
+at_10101100 -> BinaryDfaState
+[ at_10101100 = at_1010110.on0 ]
+at_10101101 -> BinaryDfaState
+[ at_10101101 = at_1010110.on1 ]
+at_10101110 -> BinaryDfaState
+[ at_10101110 = at_1010111.on0 ]
+at_10101111 -> BinaryDfaState
+[ at_10101111 = at_1010111.on1 ]
+at_10110000 -> BinaryDfaState
+[ at_10110000 = at_1011000.on0 ]
+at_10110001 -> BinaryDfaState
+[ at_10110001 = at_1011000.on1 ]
+at_10110010 -> BinaryDfaState
+[ at_10110010 = at_1011001.on0 ]
+at_10110011 -> BinaryDfaState
+[ at_10110011 = at_1011001.on1 ]
+at_10110100 -> BinaryDfaState
+[ at_10110100 = at_1011010.on0 ]
+at_10110101 -> BinaryDfaState
+[ at_10110101 = at_1011010.on1 ]
+at_10110110 -> BinaryDfaState
+[ at_10110110 = at_1011011.on0 ]
+at_10110111 -> BinaryDfaState
+[ at_10110111 = at_1011011.on1 ]
+at_10111000 -> BinaryDfaState
+[ at_10111000 = at_1011100.on0 ]
+at_10111001 -> BinaryDfaState
+[ at_10111001 = at_1011100.on1 ]
+at_10111010 -> BinaryDfaState
+[ at_10111010 = at_1011101.on0 ]
+at_10111011 -> BinaryDfaState
+[ at_10111011 = at_1011101.on1 ]
+at_10111100 -> BinaryDfaState
+[ at_10111100 = at_1011110.on0 ]
+at_10111101 -> BinaryDfaState
+[ at_10111101 = at_1011110.on1 ]
+at_10111110 -> BinaryDfaState
+[ at_10111110 = at_1011111.on0 ]
+at_10111111 -> BinaryDfaState
+[ at_10111111 = at_1011111.on1 ]
+at_11000000 -> BinaryDfaState
+[ at_11000000 = at_1100000.on0 ]
+at_11000001 -> BinaryDfaState
+[ at_11000001 = at_1100000.on1 ]
+at_11000010 -> BinaryDfaState
+[ at_11000010 = at_1100001.on0 ]
+at_11000011 -> BinaryDfaState
+[ at_11000011 = at_1100001.on1 ]
+at_11000100 -> BinaryDfaState
+[ at_11000100 = at_1100010.on0 ]
+at_11000101 -> BinaryDfaState
+[ at_11000101 = at_1100010.on1 ]
+at_11000110 -> BinaryDfaState
+[ at_11000110 = at_1100011.on0 ]
+at_11000111 -> BinaryDfaState
+[ at_11000111 = at_1100011.on1 ]
+at_11001000 -> BinaryDfaState
+[ at_11001000 = at_1100100.on0 ]
+at_11001001 -> BinaryDfaState
+[ at_11001001 = at_1100100.on1 ]
+at_11001010 -> BinaryDfaState
+[ at_11001010 = at_1100101.on0 ]
+at_11001011 -> BinaryDfaState
+[ at_11001011 = at_1100101.on1 ]
+at_11001100 -> BinaryDfaState
+[ at_11001100 = at_1100110.on0 ]
+at_11001101 -> BinaryDfaState
+[ at_11001101 = at_1100110.on1 ]
+at_11001110 -> BinaryDfaState
+[ at_11001110 = at_1100111.on0 ]
+at_11001111 -> BinaryDfaState
+[ at_11001111 = at_1100111.on1 ]
+at_11010000 -> BinaryDfaState
+[ at_11010000 = at_1101000.on0 ]
+at_11010001 -> BinaryDfaState
+[ at_11010001 = at_1101000.on1 ]
+at_11010010 -> BinaryDfaState
+[ at_11010010 = at_1101001.on0 ]
+at_11010011 -> BinaryDfaState
+[ at_11010011 = at_1101001.on1 ]
+at_11010100 -> BinaryDfaState
+[ at_11010100 = at_1101010.on0 ]
+at_11010101 -> BinaryDfaState
+[ at_11010101 = at_1101010.on1 ]
+at_11010110 -> BinaryDfaState
+[ at_11010110 = at_1101011.on0 ]
+at_11010111 -> BinaryDfaState
+[ at_11010111 = at_1101011.on1 ]
+at_11011000 -> BinaryDfaState
+[ at_11011000 = at_1101100.on0 ]
+at_11011001 -> BinaryDfaState
+[ at_11011001 = at_1101100.on1 ]
+at_11011010 -> BinaryDfaState
+[ at_11011010 = at_1101101.on0 ]
+at_11011011 -> BinaryDfaState
+[ at_11011011 = at_1101101.on1 ]
+at_11011100 -> BinaryDfaState
+[ at_11011100 = at_1101110.on0 ]
+at_11011101 -> BinaryDfaState
+[ at_11011101 = at_1101110.on1 ]
+at_11011110 -> BinaryDfaState
+[ at_11011110 = at_1101111.on0 ]
+at_11011111 -> BinaryDfaState
+[ at_11011111 = at_1101111.on1 ]
+at_11100000 -> BinaryDfaState
+[ at_11100000 = at_1110000.on0 ]
+at_11100001 -> BinaryDfaState
+[ at_11100001 = at_1110000.on1 ]
+at_11100010 -> BinaryDfaState
+[ at_11100010 = at_1110001.on0 ]
+at_11100011 -> BinaryDfaState
+[ at_11100011 = at_1110001.on1 ]
+at_11100100 -> BinaryDfaState
+[ at_11100100 = at_1110010.on0 ]
+at_11100101 -> BinaryDfaState
+[ at_11100101 = at_1110010.on1 ]
+at_11100110 -> BinaryDfaState
+[ at_11100110 = at_1110011.on0 ]
+at_11100111 -> BinaryDfaState
+[ at_11100111 = at_1110011.on1 ]
+at_11101000 -> BinaryDfaState
+[ at_11101000 = at_1110100.on0 ]
+at_11101001 -> BinaryDfaState
+[ at_11101001 = at_1110100.on1 ]
+at_11101010 -> BinaryDfaState
+[ at_11101010 = at_1110101.on0 ]
+at_11101011 -> BinaryDfaState
+[ at_11101011 = at_1110101.on1 ]
+at_11101100 -> BinaryDfaState
+[ at_11101100 = at_1110110.on0 ]
+at_11101101 -> BinaryDfaState
+[ at_11101101 = at_1110110.on1 ]
+at_11101110 -> BinaryDfaState
+[ at_11101110 = at_1110111.on0 ]
+at_11101111 -> BinaryDfaState
+[ at_11101111 = at_1110111.on1 ]
+at_11110000 -> BinaryDfaState
+[ at_11110000 = at_1111000.on0 ]
+at_11110001 -> BinaryDfaState
+[ at_11110001 = at_1111000.on1 ]
+at_11110010 -> BinaryDfaState
+[ at_11110010 = at_1111001.on0 ]
+at_11110011 -> BinaryDfaState
+[ at_11110011 = at_1111001.on1 ]
+at_11110100 -> BinaryDfaState
+[ at_11110100 = at_1111010.on0 ]
+at_11110101 -> BinaryDfaState
+[ at_11110101 = at_1111010.on1 ]
+at_11110110 -> BinaryDfaState
+[ at_11110110 = at_1111011.on0 ]
+at_11110111 -> BinaryDfaState
+[ at_11110111 = at_1111011.on1 ]
+at_11111000 -> BinaryDfaState
+[ at_11111000 = at_1111100.on0 ]
+at_11111001 -> BinaryDfaState
+[ at_11111001 = at_1111100.on1 ]
+at_11111010 -> BinaryDfaState
+[ at_11111010 = at_1111101.on0 ]
+at_11111011 -> BinaryDfaState
+[ at_11111011 = at_1111101.on1 ]
+at_11111100 -> BinaryDfaState
+[ at_11111100 = at_1111110.on0 ]
+at_11111101 -> BinaryDfaState
+[ at_11111101 = at_1111110.on1 ]
+at_11111110 -> BinaryDfaState
+[ at_11111110 = at_1111111.on0 ]
+at_11111111 -> BinaryDfaState
+[ at_11111111 = at_1111111.on1 ]
+[ at_0 != s3 ]
+[ at_1 != s3 ]
+[ at_10 != s3 ]
+[ at_11 != s3 ]
+[ at_100 != s3 ]
+[ at_101 != s3 ]
+[ at_110 != s3 ]
+[ at_111 != s3 ]
+[ at_1000 != s3 ]
+[ at_1001 = s3 ]
+[ at_1010 != s3 ]
+[ at_1011 != s3 ]
+[ at_1100 != s3 ]
+[ at_1101 != s3 ]
+[ at_1110 != s3 ]
+[ at_1111 != s3 ]
+[ at_10000 != s3 ]
+[ at_10001 = s3 ]
+[ at_10010 = s3 ]
+[ at_10011 = s3 ]
+[ at_10100 != s3 ]
+[ at_10101 != s3 ]
+[ at_10110 != s3 ]
+[ at_10111 != s3 ]
+[ at_11000 != s3 ]
+[ at_11001 = s3 ]
+[ at_11010 != s3 ]
+[ at_11011 != s3 ]
+[ at_11100 != s3 ]
+[ at_11101 != s3 ]
+[ at_11110 != s3 ]
+[ at_11111 != s3 ]
+[ at_100000 != s3 ]
+[ at_100001 = s3 ]
+[ at_100010 = s3 ]
+[ at_100011 = s3 ]
+[ at_100100 = s3 ]
+[ at_100101 = s3 ]
+[ at_100110 = s3 ]
+[ at_100111 = s3 ]
+[ at_101000 != s3 ]
+[ at_101001 = s3 ]
+[ at_101010 != s3 ]
+[ at_101011 != s3 ]
+[ at_101100 != s3 ]
+[ at_101101 != s3 ]
+[ at_101110 != s3 ]
+[ at_101111 != s3 ]
+[ at_110000 != s3 ]
+[ at_110001 = s3 ]
+[ at_110010 = s3 ]
+[ at_110011 = s3 ]
+[ at_110100 != s3 ]
+[ at_110101 != s3 ]
+[ at_110110 != s3 ]
+[ at_110111 != s3 ]
+[ at_111000 != s3 ]
+[ at_111001 = s3 ]
+[ at_111010 != s3 ]
+[ at_111011 != s3 ]
+[ at_111100 != s3 ]
+[ at_111101 != s3 ]
+[ at_111110 != s3 ]
+[ at_111111 != s3 ]
+[ at_1000000 != s3 ]
+[ at_1000001 = s3 ]
+[ at_1000010 = s3 ]
+[ at_1000011 = s3 ]
+[ at_1000100 = s3 ]
+[ at_1000101 = s3 ]
+[ at_1000110 = s3 ]
+[ at_1000111 = s3 ]
+[ at_1001000 = s3 ]
+[ at_1001001 = s3 ]
+[ at_1001010 = s3 ]
+[ at_1001011 = s3 ]
+[ at_1001100 = s3 ]
+[ at_1001101 = s3 ]
+[ at_1001110 = s3 ]
+[ at_1001111 = s3 ]
+[ at_1010000 != s3 ]
+[ at_1010001 = s3 ]
+[ at_1010010 = s3 ]
+[ at_1010011 = s3 ]
+[ at_1010100 != s3 ]
+[ at_1010101 != s3 ]
+[ at_1010110 != s3 ]
+[ at_1010111 != s3 ]
+[ at_1011000 != s3 ]
+[ at_1011001 = s3 ]
+[ at_1011010 != s3 ]
+[ at_1011011 != s3 ]
+[ at_1011100 != s3 ]
+[ at_1011101 != s3 ]
+[ at_1011110 != s3 ]
+[ at_1011111 != s3 ]
+[ at_1100000 != s3 ]
+[ at_1100001 = s3 ]
+[ at_1100010 = s3 ]
+[ at_1100011 = s3 ]
+[ at_1100100 = s3 ]
+[ at_1100101 = s3 ]
+[ at_1100110 = s3 ]
+[ at_1100111 = s3 ]
+[ at_1101000 != s3 ]
+[ at_1101001 = s3 ]
+[ at_1101010 != s3 ]
+[ at_1101011 != s3 ]
+[ at_1101100 != s3 ]
+[ at_1101101 != s3 ]
+[ at_1101110 != s3 ]
+[ at_1101111 != s3 ]
+[ at_1110000 != s3 ]
+[ at_1110001 = s3 ]
+[ at_1110010 = s3 ]
+[ at_1110011 = s3 ]
+[ at_1110100 != s3 ]
+[ at_1110101 != s3 ]
+[ at_1110110 != s3 ]
+[ at_1110111 != s3 ]
+[ at_1111000 != s3 ]
+[ at_1111001 = s3 ]
+[ at_1111010 != s3 ]
+[ at_1111011 != s3 ]
+[ at_1111100 != s3 ]
+[ at_1111101 != s3 ]
+[ at_1111110 != s3 ]
+[ at_1111111 != s3 ]
+[ at_10000000 != s3 ]
+[ at_10000001 = s3 ]
+[ at_10000010 = s3 ]
+[ at_10000011 = s3 ]
+[ at_10000100 = s3 ]
+[ at_10000101 = s3 ]
+[ at_10000110 = s3 ]
+[ at_10000111 = s3 ]
+[ at_10001000 = s3 ]
+[ at_10001001 = s3 ]
+[ at_10001010 = s3 ]
+[ at_10001011 = s3 ]
+[ at_10001100 = s3 ]
+[ at_10001101 = s3 ]
+[ at_10001110 = s3 ]
+[ at_10001111 = s3 ]
+[ at_10010000 = s3 ]
+[ at_10010001 = s3 ]
+[ at_10010010 = s3 ]
+[ at_10010011 = s3 ]
+[ at_10010100 = s3 ]
+[ at_10010101 = s3 ]
+[ at_10010110 = s3 ]
+[ at_10010111 = s3 ]
+[ at_10011000 = s3 ]
+[ at_10011001 = s3 ]
+[ at_10011010 = s3 ]
+[ at_10011011 = s3 ]
+[ at_10011100 = s3 ]
+[ at_10011101 = s3 ]
+[ at_10011110 = s3 ]
+[ at_10011111 = s3 ]
+[ at_10100000 != s3 ]
+[ at_10100001 = s3 ]
+[ at_10100010 = s3 ]
+[ at_10100011 = s3 ]
+[ at_10100100 = s3 ]
+[ at_10100101 = s3 ]
+[ at_10100110 = s3 ]
+[ at_10100111 = s3 ]
+[ at_10101000 != s3 ]
+[ at_10101001 = s3 ]
+[ at_10101010 != s3 ]
+[ at_10101011 != s3 ]
+[ at_10101100 != s3 ]
+[ at_10101101 != s3 ]
+[ at_10101110 != s3 ]
+[ at_10101111 != s3 ]
+[ at_10110000 != s3 ]
+[ at_10110001 = s3 ]
+[ at_10110010 = s3 ]
+[ at_10110011 = s3 ]
+[ at_10110100 != s3 ]
+[ at_10110101 != s3 ]
+[ at_10110110 != s3 ]
+[ at_10110111 != s3 ]
+[ at_10111000 != s3 ]
+[ at_10111001 = s3 ]
+[ at_10111010 != s3 ]
+[ at_10111011 != s3 ]
+[ at_10111100 != s3 ]
+[ at_10111101 != s3 ]
+[ at_10111110 != s3 ]
+[ at_10111111 != s3 ]
+[ at_11000000 != s3 ]
+[ at_11000001 = s3 ]
+[ at_11000010 = s3 ]
+[ at_11000011 = s3 ]
+[ at_11000100 = s3 ]
+[ at_11000101 = s3 ]
+[ at_11000110 = s3 ]
+[ at_11000111 = s3 ]
+[ at_11001000 = s3 ]
+[ at_11001001 = s3 ]
+[ at_11001010 = s3 ]
+[ at_11001011 = s3 ]
+[ at_11001100 = s3 ]
+[ at_11001101 = s3 ]
+[ at_11001110 = s3 ]
+[ at_11001111 = s3 ]
+[ at_11010000 != s3 ]
+[ at_11010001 = s3 ]
+[ at_11010010 = s3 ]
+[ at_11010011 = s3 ]
+[ at_11010100 != s3 ]
+[ at_11010101 != s3 ]
+[ at_11010110 != s3 ]
+[ at_11010111 != s3 ]
+[ at_11011000 != s3 ]
+[ at_11011001 = s3 ]
+[ at_11011010 != s3 ]
+[ at_11011011 != s3 ]
+[ at_11011100 != s3 ]
+[ at_11011101 != s3 ]
+[ at_11011110 != s3 ]
+[ at_11011111 != s3 ]
+[ at_11100000 != s3 ]
+[ at_11100001 = s3 ]
+[ at_11100010 = s3 ]
+[ at_11100011 = s3 ]
+[ at_11100100 = s3 ]
+[ at_11100101 = s3 ]
+[ at_11100110 = s3 ]
+[ at_11100111 = s3 ]
+[ at_11101000 != s3 ]
+[ at_11101001 = s3 ]
+[ at_11101010 != s3 ]
+[ at_11101011 != s3 ]
+[ at_11101100 != s3 ]
+[ at_11101101 != s3 ]
+[ at_11101110 != s3 ]
+[ at_11101111 != s3 ]
+[ at_11110000 != s3 ]
+[ at_11110001 = s3 ]
+[ at_11110010 = s3 ]
+[ at_11110011 = s3 ]
+[ at_11110100 != s3 ]
+[ at_11110101 != s3 ]
+[ at_11110110 != s3 ]
+[ at_11110111 != s3 ]
+[ at_11111000 != s3 ]
+[ at_11111001 = s3 ]
+[ at_11111010 != s3 ]
+[ at_11111011 != s3 ]
+[ at_11111100 != s3 ]
+[ at_11111101 != s3 ]
+[ at_11111110 != s3 ]
+[ at_11111111 != s3 ]

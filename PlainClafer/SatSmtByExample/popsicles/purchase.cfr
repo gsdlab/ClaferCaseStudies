@@ -1,0 +1,11 @@
+//# OPTIONS --minint=0 --maxint=64
+// SSBE 10.1: preserve the native source's exact spending of $8.
+singles -> integer
+    [ this >= 0 && this <= 8 ]
+triples -> integer
+    [ this >= 0 && this <= 4 ]
+quintuples -> integer
+    [ this >= 0 && this <= 2 ]
+cost -> integer = singles + (2 * triples) + (3 * quintuples)
+total -> integer = singles + (3 * triples) + (5 * quintuples)
+[ cost = 8 ]

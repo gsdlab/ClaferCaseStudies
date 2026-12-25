@@ -1,0 +1,134 @@
+//# OPTIONS --minint=0 --maxint=32
+// SSBE 14.3: every signal is represented by optional-feature presence.
+abstract opt Trial
+  x1
+  x2
+  y1
+  y2
+  y3
+  z1
+  z2
+  z3
+  z4
+  z5
+  a2
+  a3
+  b1
+  b2
+  b3
+  c1
+  c2
+  p
+  q
+  s
+  [ z1 <=> (y1 && x1) ]
+  [ b1 <=> (y1 && x2) ]
+  [ a2 <=> (x1 && y2) ]
+  [ b2 <=> (y2 && x2) ]
+  [ a3 <=> (x1 && y3) ]
+  [ b3 <=> (y3 && x2) ]
+  [ p <=> (a3 && b2) ]
+  [ s <=> (a3 xor b2) ]
+  [ c1 <=> (a2 && b1) ]
+  [ z2 <=> (a2 xor b1) ]
+  [ q <=> (s && c1) ]
+  [ z3 <=> (s xor c1) ]
+  [ c2 <=> (p || q) ]
+  [ z5 <=> (b3 && c2) ]
+  [ z4 <=> (b3 xor c2) ]
+
+t0 : Trial ?
+  [ !x1 && !x2 && !y1 && !y2 && !y3 ]
+
+t1 : Trial ?
+  [ x1 && !x2 && !y1 && !y2 && !y3 ]
+
+t2 : Trial ?
+  [ !x1 && x2 && !y1 && !y2 && !y3 ]
+
+t3 : Trial ?
+  [ x1 && x2 && !y1 && !y2 && !y3 ]
+
+t4 : Trial ?
+  [ !x1 && !x2 && y1 && !y2 && !y3 ]
+
+t5 : Trial ?
+  [ x1 && !x2 && y1 && !y2 && !y3 ]
+
+t6 : Trial ?
+  [ !x1 && x2 && y1 && !y2 && !y3 ]
+
+t7 : Trial ?
+  [ x1 && x2 && y1 && !y2 && !y3 ]
+
+t8 : Trial ?
+  [ !x1 && !x2 && !y1 && y2 && !y3 ]
+
+t9 : Trial ?
+  [ x1 && !x2 && !y1 && y2 && !y3 ]
+
+t10 : Trial ?
+  [ !x1 && x2 && !y1 && y2 && !y3 ]
+
+t11 : Trial ?
+  [ x1 && x2 && !y1 && y2 && !y3 ]
+
+t12 : Trial ?
+  [ !x1 && !x2 && y1 && y2 && !y3 ]
+
+t13 : Trial ?
+  [ x1 && !x2 && y1 && y2 && !y3 ]
+
+t14 : Trial ?
+  [ !x1 && x2 && y1 && y2 && !y3 ]
+
+t15 : Trial ?
+  [ x1 && x2 && y1 && y2 && !y3 ]
+
+t16 : Trial ?
+  [ !x1 && !x2 && !y1 && !y2 && y3 ]
+
+t17 : Trial ?
+  [ x1 && !x2 && !y1 && !y2 && y3 ]
+
+t18 : Trial ?
+  [ !x1 && x2 && !y1 && !y2 && y3 ]
+
+t19 : Trial ?
+  [ x1 && x2 && !y1 && !y2 && y3 ]
+
+t20 : Trial ?
+  [ !x1 && !x2 && y1 && !y2 && y3 ]
+
+t21 : Trial ?
+  [ x1 && !x2 && y1 && !y2 && y3 ]
+
+t22 : Trial ?
+  [ !x1 && x2 && y1 && !y2 && y3 ]
+
+t23 : Trial ?
+  [ x1 && x2 && y1 && !y2 && y3 ]
+
+t24 : Trial ?
+  [ !x1 && !x2 && !y1 && y2 && y3 ]
+
+t25 : Trial ?
+  [ x1 && !x2 && !y1 && y2 && y3 ]
+
+t26 : Trial ?
+  [ !x1 && x2 && !y1 && y2 && y3 ]
+
+t27 : Trial ?
+  [ x1 && x2 && !y1 && y2 && y3 ]
+
+t28 : Trial ?
+  [ !x1 && !x2 && y1 && y2 && y3 ]
+
+t29 : Trial ?
+  [ x1 && !x2 && y1 && y2 && y3 ]
+
+t30 : Trial ?
+  [ !x1 && x2 && y1 && y2 && y3 ]
+
+t31 : Trial ?
+  [ x1 && x2 && y1 && y2 && y3 ]

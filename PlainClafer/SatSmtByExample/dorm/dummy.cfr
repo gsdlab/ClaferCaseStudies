@@ -1,0 +1,3 @@
+//# OPTIONS --import=rooms.cfr
+// Direct preferences, retaining the source dummy: one of 16 students is omitted.
+[ s15 ]

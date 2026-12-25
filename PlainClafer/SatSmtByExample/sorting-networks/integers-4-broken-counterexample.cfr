@@ -1,0 +1,7 @@
+//# OPTIONS --import=integers-4-broken.cfr --minint=-2 --maxint=2
+// The omitted comparator must have observable counterexamples.
+[ inputs.x0 >= -2 && inputs.x0 <= 2 ]
+[ inputs.x1 >= -2 && inputs.x1 <= 2 ]
+[ inputs.x2 >= -2 && inputs.x2 <= 2 ]
+[ inputs.x3 >= -2 && inputs.x3 <= 2 ]
+[ (outputs.x0 > outputs.x1) || (outputs.x1 > outputs.x2) || (outputs.x2 > outputs.x3) ]

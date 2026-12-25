@@ -1,0 +1,50 @@
+// SSBE 14.3.fanout: symbolic proof that fanout branch (s->q stuck at 1) cannot change
+// any primary output (z1..z5) for any of the 32 input vectors (UNSAT).
+opt Witness
+  x1
+  x2
+  y1
+  y2
+  y3
+  z1
+  b1
+  a2
+  b2
+  a3
+  b3
+  p
+  s
+  c1
+  z2
+  q_good
+  z3
+  c2_good
+  z5_good
+  z4_good
+  q_fault
+  c2_fault
+  z5_fault
+  z4_fault
+  [ z1 <=> (y1 && x1) ]
+  [ b1 <=> (y1 && x2) ]
+  [ a2 <=> (x1 && y2) ]
+  [ b2 <=> (y2 && x2) ]
+  [ a3 <=> (x1 && y3) ]
+  [ b3 <=> (y3 && x2) ]
+  [ p  <=> (a3 && b2) ]
+  [ s  <=> (a3 xor b2) ]
+  [ c1 <=> (a2 && b1) ]
+  [ z2 <=> (a2 xor b1) ]
+  [ z3 <=> (s xor c1) ]
+  // Good circuit: q_good = s && c1
+  [ q_good   <=> (s && c1) ]
+  [ c2_good  <=> (p || q_good) ]
+  [ z5_good  <=> (b3 && c2_good) ]
+  [ z4_good  <=> (b3 xor c2_good) ]
+  // Faulty circuit (s->q stuck at 1): q_fault = 1 && c1 = c1
+  [ q_fault  <=> c1 ]
+  [ c2_fault <=> (p || q_fault) ]
+  [ z5_fault <=> (b3 && c2_fault) ]
+  [ z4_fault <=> (b3 xor c2_fault) ]
+  // Try to observe any difference on primary outputs z4 or z5:
+  [ (z4_good xor z4_fault) || (z5_good xor z5_fault) ]

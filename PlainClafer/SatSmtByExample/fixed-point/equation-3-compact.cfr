@@ -1,0 +1,4 @@
+//# OPTIONS --import=word.cfr
+// Derived full-word classifier; compare with the original relation.
+x : Word
+[ (x.whole.dref < 128 && x.whole.dref % 3 = 0) || (x.whole.dref < 128 && x.whole.dref % 3 = 1 && x.fraction.dref <= 2) || (x.whole.dref > 128 && x.whole.dref % 3 = 1) || (x.whole.dref > 128 && x.whole.dref % 3 = 0 && x.fraction.dref >= 254) || (x.whole.dref > 128 && x.whole.dref % 3 = 2 && x.fraction.dref = 0) ]

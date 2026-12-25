@@ -1,0 +1,8 @@
+// Ch17 §17.1.5 OpenWatcom LCG bit-31 unobservability over all 2^32 seeds (UNSAT)
+Problem
+    x -> integer
+    [ x >= 0 && x < 2147483648 ]
+    x_hi -> integer = x + 2147483648
+    s_lo -> integer = (x * 1103515245 + 12345) % 2147483648
+    s_hi -> integer = (x_hi * 1103515245 + 12345) % 2147483648
+    [ s_lo != s_hi ]

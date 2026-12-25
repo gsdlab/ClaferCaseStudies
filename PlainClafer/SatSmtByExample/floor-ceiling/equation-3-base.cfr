@@ -1,0 +1,7 @@
+//# OPTIONS --import=rounded.cfr
+// SSBE 4.14, exercise 2: exact real arithmetic, including negative x.
+x -> real
+lowerArgument : Rounded
+current : Rounded
+[ 3 * lowerArgument.value.dref = x.dref - 1 ]
+[ 3 * current.value.dref = x.dref ]

@@ -1,0 +1,14 @@
+//# OPTIONS --import=references-type-12.cfr
+// The source reduces the first square and fixes only the mate's first column.
+[ r0.c0.dref.first.dref = s0 && r0.c0.dref.first.dref = s0 && r0.c0.dref.second.dref = s0 ]
+[ r0.c1.dref.first.dref = s1 && r1.c0.dref.first.dref = s1 && r1.c0.dref.second.dref = s1 ]
+[ r0.c2.dref.first.dref = s2 && r2.c0.dref.first.dref = s2 && r2.c0.dref.second.dref = s2 ]
+[ r0.c3.dref.first.dref = s3 && r3.c0.dref.first.dref = s3 && r3.c0.dref.second.dref = s3 ]
+[ r0.c4.dref.first.dref = s4 && r4.c0.dref.first.dref = s4 && r4.c0.dref.second.dref = s4 ]
+[ r0.c5.dref.first.dref = s5 && r5.c0.dref.first.dref = s5 && r5.c0.dref.second.dref = s5 ]
+[ r0.c6.dref.first.dref = s6 && r6.c0.dref.first.dref = s6 && r6.c0.dref.second.dref = s6 ]
+[ r0.c7.dref.first.dref = s7 && r7.c0.dref.first.dref = s7 && r7.c0.dref.second.dref = s7 ]
+[ r0.c8.dref.first.dref = s8 && r8.c0.dref.first.dref = s8 && r8.c0.dref.second.dref = s8 ]
+[ r0.c9.dref.first.dref = s9 && r9.c0.dref.first.dref = s9 && r9.c0.dref.second.dref = s9 ]
+[ r0.c10.dref.first.dref = s10 && r10.c0.dref.first.dref = s10 && r10.c0.dref.second.dref = s10 ]
+[ r0.c11.dref.first.dref = s11 && r11.c0.dref.first.dref = s11 && r11.c0.dref.second.dref = s11 ]

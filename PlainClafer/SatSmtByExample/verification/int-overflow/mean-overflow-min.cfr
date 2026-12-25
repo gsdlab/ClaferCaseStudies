@@ -1,0 +1,26 @@
+// Chapter 5.1.2: 32-bit signed arithmetic mean (a+b)/2 overflow (min-positive)
+// Source: verif/int_over/main.tex
+Problem
+  a32 -> integer
+  b32 -> integer
+  sum32 -> integer
+  sum64 -> integer
+  wrap -> integer
+  out32 -> integer
+  rem32 -> integer
+  out64 -> integer
+  rem64 -> integer
+  [ a32 >= -2147483648 && a32 <= 2147483647 ]
+  [ b32 >= -2147483648 && b32 <= 2147483647 ]
+  [ sum64 = a32 + b32 ]
+  [ wrap >= -1 && wrap <= 1 ]
+  [ sum32 = (if wrap = 1 then sum64 - 4294967296 else (if wrap = -1 then sum64 + 4294967296 else sum64)) ]
+  [ sum32 >= -2147483648 && sum32 <= 2147483647 ]
+  // C/Z3 signed division truncating toward zero (written without constant multiply for 0.6.2-dev compatibility)
+  [ sum32 = out32 + out32 + rem32 ]
+  [ (sum32 >= 0 => (rem32 = 0 || rem32 = 1)) && (sum32 < 0 => (rem32 = 0 || rem32 = -1)) ]
+  [ sum64 = out64 + out64 + rem64 ]
+  [ (sum64 >= 0 => (rem64 = 0 || rem64 = 1)) && (sum64 < 0 => (rem64 = 0 || rem64 = -1)) ]
+  [ a32 >= 0 && b32 >= 0 && out32 != out64 ]
+
+<< minimize Problem.a32 >>

@@ -1,0 +1,20 @@
+//# OPTIONS --import=../lib/bits.cfr
+// SSBE 2.3.2 idiomatic modular Clafer: two-bit adder composed from shared lib/bits.cfr HalfAdder/FullAdder components.
+abstract Word
+  low ?
+  high ?
+
+left : Word
+right : Word
+result : Word
+
+bit0 : HalfAdder
+  [ a <=> left.low ]
+  [ b <=> right.low ]
+  [ result.low <=> sumOut ]
+
+bit1 : FullAdder
+  [ a <=> left.high ]
+  [ b <=> right.high ]
+  [ carryIn <=> bit0.carryOut ]
+  [ result.high <=> sumOut ]

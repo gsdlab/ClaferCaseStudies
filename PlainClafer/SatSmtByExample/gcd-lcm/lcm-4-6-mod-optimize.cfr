@@ -1,0 +1,7 @@
+//# OPTIONS --minint=0 --maxint=60
+// SSBE 14.4.2 alternative: divisibility via modulo.
+Problem
+  lcm -> integer
+  [ lcm >= 1 && lcm <= 60 ]
+  [ lcm % 4 = 0 && lcm % 6 = 0 ]
+<< minimize Problem.lcm >>

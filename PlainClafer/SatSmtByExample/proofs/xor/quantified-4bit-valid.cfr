@@ -1,0 +1,6 @@
+//# OPTIONS --import=quantified-nibbles.cfr
+// Universal quantifier (forall a, b in 0..15): (a + b - 2*(a & b)) mod 16 = a ^ b (SAT).
+proved
+  k -> integer
+  [ k = 2 ]
+  [ all a; b : Nibble | ((a.val + b.val - k * ((a.b0 * b.b0) + 2 * (a.b1 * b.b1) + 4 * (a.b2 * b.b2) + 8 * (a.b3 * b.b3))) % 16) = ((a.b0 + b.b0 - 2 * a.b0 * b.b0) + 2 * (a.b1 + b.b1 - 2 * a.b1 * b.b1) + 4 * (a.b2 + b.b2 - 2 * a.b2 * b.b2) + 8 * (a.b3 + b.b3 - 2 * a.b3 * b.b3)) ]

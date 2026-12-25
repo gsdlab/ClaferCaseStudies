@@ -1,0 +1,347 @@
+//# OPTIONS --minint=0 --maxint=144
+// Every cell chooses an ordered pair; all pair objects must be used.
+enum Symbol = s0 | s1 | s2 | s3 | s4 | s5 | s6 | s7 | s8 | s9 | s10 | s11
+abstract Pair
+  first -> Symbol
+  second -> Symbol
+p0_0 : Pair
+  [ first.dref = s0 && second.dref = s0 ]
+p0_1 : Pair
+  [ first.dref = s0 && second.dref = s1 ]
+p0_2 : Pair
+  [ first.dref = s0 && second.dref = s2 ]
+p0_3 : Pair
+  [ first.dref = s0 && second.dref = s3 ]
+p0_4 : Pair
+  [ first.dref = s0 && second.dref = s4 ]
+p0_5 : Pair
+  [ first.dref = s0 && second.dref = s5 ]
+p0_6 : Pair
+  [ first.dref = s0 && second.dref = s6 ]
+p0_7 : Pair
+  [ first.dref = s0 && second.dref = s7 ]
+p0_8 : Pair
+  [ first.dref = s0 && second.dref = s8 ]
+p0_9 : Pair
+  [ first.dref = s0 && second.dref = s9 ]
+p0_10 : Pair
+  [ first.dref = s0 && second.dref = s10 ]
+p0_11 : Pair
+  [ first.dref = s0 && second.dref = s11 ]
+p1_0 : Pair
+  [ first.dref = s1 && second.dref = s0 ]
+p1_1 : Pair
+  [ first.dref = s1 && second.dref = s1 ]
+p1_2 : Pair
+  [ first.dref = s1 && second.dref = s2 ]
+p1_3 : Pair
+  [ first.dref = s1 && second.dref = s3 ]
+p1_4 : Pair
+  [ first.dref = s1 && second.dref = s4 ]
+p1_5 : Pair
+  [ first.dref = s1 && second.dref = s5 ]
+p1_6 : Pair
+  [ first.dref = s1 && second.dref = s6 ]
+p1_7 : Pair
+  [ first.dref = s1 && second.dref = s7 ]
+p1_8 : Pair
+  [ first.dref = s1 && second.dref = s8 ]
+p1_9 : Pair
+  [ first.dref = s1 && second.dref = s9 ]
+p1_10 : Pair
+  [ first.dref = s1 && second.dref = s10 ]
+p1_11 : Pair
+  [ first.dref = s1 && second.dref = s11 ]
+p2_0 : Pair
+  [ first.dref = s2 && second.dref = s0 ]
+p2_1 : Pair
+  [ first.dref = s2 && second.dref = s1 ]
+p2_2 : Pair
+  [ first.dref = s2 && second.dref = s2 ]
+p2_3 : Pair
+  [ first.dref = s2 && second.dref = s3 ]
+p2_4 : Pair
+  [ first.dref = s2 && second.dref = s4 ]
+p2_5 : Pair
+  [ first.dref = s2 && second.dref = s5 ]
+p2_6 : Pair
+  [ first.dref = s2 && second.dref = s6 ]
+p2_7 : Pair
+  [ first.dref = s2 && second.dref = s7 ]
+p2_8 : Pair
+  [ first.dref = s2 && second.dref = s8 ]
+p2_9 : Pair
+  [ first.dref = s2 && second.dref = s9 ]
+p2_10 : Pair
+  [ first.dref = s2 && second.dref = s10 ]
+p2_11 : Pair
+  [ first.dref = s2 && second.dref = s11 ]
+p3_0 : Pair
+  [ first.dref = s3 && second.dref = s0 ]
+p3_1 : Pair
+  [ first.dref = s3 && second.dref = s1 ]
+p3_2 : Pair
+  [ first.dref = s3 && second.dref = s2 ]
+p3_3 : Pair
+  [ first.dref = s3 && second.dref = s3 ]
+p3_4 : Pair
+  [ first.dref = s3 && second.dref = s4 ]
+p3_5 : Pair
+  [ first.dref = s3 && second.dref = s5 ]
+p3_6 : Pair
+  [ first.dref = s3 && second.dref = s6 ]
+p3_7 : Pair
+  [ first.dref = s3 && second.dref = s7 ]
+p3_8 : Pair
+  [ first.dref = s3 && second.dref = s8 ]
+p3_9 : Pair
+  [ first.dref = s3 && second.dref = s9 ]
+p3_10 : Pair
+  [ first.dref = s3 && second.dref = s10 ]
+p3_11 : Pair
+  [ first.dref = s3 && second.dref = s11 ]
+p4_0 : Pair
+  [ first.dref = s4 && second.dref = s0 ]
+p4_1 : Pair
+  [ first.dref = s4 && second.dref = s1 ]
+p4_2 : Pair
+  [ first.dref = s4 && second.dref = s2 ]
+p4_3 : Pair
+  [ first.dref = s4 && second.dref = s3 ]
+p4_4 : Pair
+  [ first.dref = s4 && second.dref = s4 ]
+p4_5 : Pair
+  [ first.dref = s4 && second.dref = s5 ]
+p4_6 : Pair
+  [ first.dref = s4 && second.dref = s6 ]
+p4_7 : Pair
+  [ first.dref = s4 && second.dref = s7 ]
+p4_8 : Pair
+  [ first.dref = s4 && second.dref = s8 ]
+p4_9 : Pair
+  [ first.dref = s4 && second.dref = s9 ]
+p4_10 : Pair
+  [ first.dref = s4 && second.dref = s10 ]
+p4_11 : Pair
+  [ first.dref = s4 && second.dref = s11 ]
+p5_0 : Pair
+  [ first.dref = s5 && second.dref = s0 ]
+p5_1 : Pair
+  [ first.dref = s5 && second.dref = s1 ]
+p5_2 : Pair
+  [ first.dref = s5 && second.dref = s2 ]
+p5_3 : Pair
+  [ first.dref = s5 && second.dref = s3 ]
+p5_4 : Pair
+  [ first.dref = s5 && second.dref = s4 ]
+p5_5 : Pair
+  [ first.dref = s5 && second.dref = s5 ]
+p5_6 : Pair
+  [ first.dref = s5 && second.dref = s6 ]
+p5_7 : Pair
+  [ first.dref = s5 && second.dref = s7 ]
+p5_8 : Pair
+  [ first.dref = s5 && second.dref = s8 ]
+p5_9 : Pair
+  [ first.dref = s5 && second.dref = s9 ]
+p5_10 : Pair
+  [ first.dref = s5 && second.dref = s10 ]
+p5_11 : Pair
+  [ first.dref = s5 && second.dref = s11 ]
+p6_0 : Pair
+  [ first.dref = s6 && second.dref = s0 ]
+p6_1 : Pair
+  [ first.dref = s6 && second.dref = s1 ]
+p6_2 : Pair
+  [ first.dref = s6 && second.dref = s2 ]
+p6_3 : Pair
+  [ first.dref = s6 && second.dref = s3 ]
+p6_4 : Pair
+  [ first.dref = s6 && second.dref = s4 ]
+p6_5 : Pair
+  [ first.dref = s6 && second.dref = s5 ]
+p6_6 : Pair
+  [ first.dref = s6 && second.dref = s6 ]
+p6_7 : Pair
+  [ first.dref = s6 && second.dref = s7 ]
+p6_8 : Pair
+  [ first.dref = s6 && second.dref = s8 ]
+p6_9 : Pair
+  [ first.dref = s6 && second.dref = s9 ]
+p6_10 : Pair
+  [ first.dref = s6 && second.dref = s10 ]
+p6_11 : Pair
+  [ first.dref = s6 && second.dref = s11 ]
+p7_0 : Pair
+  [ first.dref = s7 && second.dref = s0 ]
+p7_1 : Pair
+  [ first.dref = s7 && second.dref = s1 ]
+p7_2 : Pair
+  [ first.dref = s7 && second.dref = s2 ]
+p7_3 : Pair
+  [ first.dref = s7 && second.dref = s3 ]
+p7_4 : Pair
+  [ first.dref = s7 && second.dref = s4 ]
+p7_5 : Pair
+  [ first.dref = s7 && second.dref = s5 ]
+p7_6 : Pair
+  [ first.dref = s7 && second.dref = s6 ]
+p7_7 : Pair
+  [ first.dref = s7 && second.dref = s7 ]
+p7_8 : Pair
+  [ first.dref = s7 && second.dref = s8 ]
+p7_9 : Pair
+  [ first.dref = s7 && second.dref = s9 ]
+p7_10 : Pair
+  [ first.dref = s7 && second.dref = s10 ]
+p7_11 : Pair
+  [ first.dref = s7 && second.dref = s11 ]
+p8_0 : Pair
+  [ first.dref = s8 && second.dref = s0 ]
+p8_1 : Pair
+  [ first.dref = s8 && second.dref = s1 ]
+p8_2 : Pair
+  [ first.dref = s8 && second.dref = s2 ]
+p8_3 : Pair
+  [ first.dref = s8 && second.dref = s3 ]
+p8_4 : Pair
+  [ first.dref = s8 && second.dref = s4 ]
+p8_5 : Pair
+  [ first.dref = s8 && second.dref = s5 ]
+p8_6 : Pair
+  [ first.dref = s8 && second.dref = s6 ]
+p8_7 : Pair
+  [ first.dref = s8 && second.dref = s7 ]
+p8_8 : Pair
+  [ first.dref = s8 && second.dref = s8 ]
+p8_9 : Pair
+  [ first.dref = s8 && second.dref = s9 ]
+p8_10 : Pair
+  [ first.dref = s8 && second.dref = s10 ]
+p8_11 : Pair
+  [ first.dref = s8 && second.dref = s11 ]
+p9_0 : Pair
+  [ first.dref = s9 && second.dref = s0 ]
+p9_1 : Pair
+  [ first.dref = s9 && second.dref = s1 ]
+p9_2 : Pair
+  [ first.dref = s9 && second.dref = s2 ]
+p9_3 : Pair
+  [ first.dref = s9 && second.dref = s3 ]
+p9_4 : Pair
+  [ first.dref = s9 && second.dref = s4 ]
+p9_5 : Pair
+  [ first.dref = s9 && second.dref = s5 ]
+p9_6 : Pair
+  [ first.dref = s9 && second.dref = s6 ]
+p9_7 : Pair
+  [ first.dref = s9 && second.dref = s7 ]
+p9_8 : Pair
+  [ first.dref = s9 && second.dref = s8 ]
+p9_9 : Pair
+  [ first.dref = s9 && second.dref = s9 ]
+p9_10 : Pair
+  [ first.dref = s9 && second.dref = s10 ]
+p9_11 : Pair
+  [ first.dref = s9 && second.dref = s11 ]
+p10_0 : Pair
+  [ first.dref = s10 && second.dref = s0 ]
+p10_1 : Pair
+  [ first.dref = s10 && second.dref = s1 ]
+p10_2 : Pair
+  [ first.dref = s10 && second.dref = s2 ]
+p10_3 : Pair
+  [ first.dref = s10 && second.dref = s3 ]
+p10_4 : Pair
+  [ first.dref = s10 && second.dref = s4 ]
+p10_5 : Pair
+  [ first.dref = s10 && second.dref = s5 ]
+p10_6 : Pair
+  [ first.dref = s10 && second.dref = s6 ]
+p10_7 : Pair
+  [ first.dref = s10 && second.dref = s7 ]
+p10_8 : Pair
+  [ first.dref = s10 && second.dref = s8 ]
+p10_9 : Pair
+  [ first.dref = s10 && second.dref = s9 ]
+p10_10 : Pair
+  [ first.dref = s10 && second.dref = s10 ]
+p10_11 : Pair
+  [ first.dref = s10 && second.dref = s11 ]
+p11_0 : Pair
+  [ first.dref = s11 && second.dref = s0 ]
+p11_1 : Pair
+  [ first.dref = s11 && second.dref = s1 ]
+p11_2 : Pair
+  [ first.dref = s11 && second.dref = s2 ]
+p11_3 : Pair
+  [ first.dref = s11 && second.dref = s3 ]
+p11_4 : Pair
+  [ first.dref = s11 && second.dref = s4 ]
+p11_5 : Pair
+  [ first.dref = s11 && second.dref = s5 ]
+p11_6 : Pair
+  [ first.dref = s11 && second.dref = s6 ]
+p11_7 : Pair
+  [ first.dref = s11 && second.dref = s7 ]
+p11_8 : Pair
+  [ first.dref = s11 && second.dref = s8 ]
+p11_9 : Pair
+  [ first.dref = s11 && second.dref = s9 ]
+p11_10 : Pair
+  [ first.dref = s11 && second.dref = s10 ]
+p11_11 : Pair
+  [ first.dref = s11 && second.dref = s11 ]
+abstract Cell -> Pair
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  c3 : Cell
+  c4 : Cell
+  c5 : Cell
+  c6 : Cell
+  c7 : Cell
+  c8 : Cell
+  c9 : Cell
+  c10 : Cell
+  c11 : Cell
+  [ #(c0.dref.first.dref ++ c1.dref.first.dref ++ c2.dref.first.dref ++ c3.dref.first.dref ++ c4.dref.first.dref ++ c5.dref.first.dref ++ c6.dref.first.dref ++ c7.dref.first.dref ++ c8.dref.first.dref ++ c9.dref.first.dref ++ c10.dref.first.dref ++ c11.dref.first.dref) = 12 ]
+  [ #(c0.dref.second.dref ++ c1.dref.second.dref ++ c2.dref.second.dref ++ c3.dref.second.dref ++ c4.dref.second.dref ++ c5.dref.second.dref ++ c6.dref.second.dref ++ c7.dref.second.dref ++ c8.dref.second.dref ++ c9.dref.second.dref ++ c10.dref.second.dref ++ c11.dref.second.dref) = 12 ]
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+r6 : Row
+r7 : Row
+r8 : Row
+r9 : Row
+r10 : Row
+r11 : Row
+[ #(r0.c0.dref.first.dref ++ r1.c0.dref.first.dref ++ r2.c0.dref.first.dref ++ r3.c0.dref.first.dref ++ r4.c0.dref.first.dref ++ r5.c0.dref.first.dref ++ r6.c0.dref.first.dref ++ r7.c0.dref.first.dref ++ r8.c0.dref.first.dref ++ r9.c0.dref.first.dref ++ r10.c0.dref.first.dref ++ r11.c0.dref.first.dref) = 12 ]
+[ #(r0.c0.dref.second.dref ++ r1.c0.dref.second.dref ++ r2.c0.dref.second.dref ++ r3.c0.dref.second.dref ++ r4.c0.dref.second.dref ++ r5.c0.dref.second.dref ++ r6.c0.dref.second.dref ++ r7.c0.dref.second.dref ++ r8.c0.dref.second.dref ++ r9.c0.dref.second.dref ++ r10.c0.dref.second.dref ++ r11.c0.dref.second.dref) = 12 ]
+[ #(r0.c1.dref.first.dref ++ r1.c1.dref.first.dref ++ r2.c1.dref.first.dref ++ r3.c1.dref.first.dref ++ r4.c1.dref.first.dref ++ r5.c1.dref.first.dref ++ r6.c1.dref.first.dref ++ r7.c1.dref.first.dref ++ r8.c1.dref.first.dref ++ r9.c1.dref.first.dref ++ r10.c1.dref.first.dref ++ r11.c1.dref.first.dref) = 12 ]
+[ #(r0.c1.dref.second.dref ++ r1.c1.dref.second.dref ++ r2.c1.dref.second.dref ++ r3.c1.dref.second.dref ++ r4.c1.dref.second.dref ++ r5.c1.dref.second.dref ++ r6.c1.dref.second.dref ++ r7.c1.dref.second.dref ++ r8.c1.dref.second.dref ++ r9.c1.dref.second.dref ++ r10.c1.dref.second.dref ++ r11.c1.dref.second.dref) = 12 ]
+[ #(r0.c2.dref.first.dref ++ r1.c2.dref.first.dref ++ r2.c2.dref.first.dref ++ r3.c2.dref.first.dref ++ r4.c2.dref.first.dref ++ r5.c2.dref.first.dref ++ r6.c2.dref.first.dref ++ r7.c2.dref.first.dref ++ r8.c2.dref.first.dref ++ r9.c2.dref.first.dref ++ r10.c2.dref.first.dref ++ r11.c2.dref.first.dref) = 12 ]
+[ #(r0.c2.dref.second.dref ++ r1.c2.dref.second.dref ++ r2.c2.dref.second.dref ++ r3.c2.dref.second.dref ++ r4.c2.dref.second.dref ++ r5.c2.dref.second.dref ++ r6.c2.dref.second.dref ++ r7.c2.dref.second.dref ++ r8.c2.dref.second.dref ++ r9.c2.dref.second.dref ++ r10.c2.dref.second.dref ++ r11.c2.dref.second.dref) = 12 ]
+[ #(r0.c3.dref.first.dref ++ r1.c3.dref.first.dref ++ r2.c3.dref.first.dref ++ r3.c3.dref.first.dref ++ r4.c3.dref.first.dref ++ r5.c3.dref.first.dref ++ r6.c3.dref.first.dref ++ r7.c3.dref.first.dref ++ r8.c3.dref.first.dref ++ r9.c3.dref.first.dref ++ r10.c3.dref.first.dref ++ r11.c3.dref.first.dref) = 12 ]
+[ #(r0.c3.dref.second.dref ++ r1.c3.dref.second.dref ++ r2.c3.dref.second.dref ++ r3.c3.dref.second.dref ++ r4.c3.dref.second.dref ++ r5.c3.dref.second.dref ++ r6.c3.dref.second.dref ++ r7.c3.dref.second.dref ++ r8.c3.dref.second.dref ++ r9.c3.dref.second.dref ++ r10.c3.dref.second.dref ++ r11.c3.dref.second.dref) = 12 ]
+[ #(r0.c4.dref.first.dref ++ r1.c4.dref.first.dref ++ r2.c4.dref.first.dref ++ r3.c4.dref.first.dref ++ r4.c4.dref.first.dref ++ r5.c4.dref.first.dref ++ r6.c4.dref.first.dref ++ r7.c4.dref.first.dref ++ r8.c4.dref.first.dref ++ r9.c4.dref.first.dref ++ r10.c4.dref.first.dref ++ r11.c4.dref.first.dref) = 12 ]
+[ #(r0.c4.dref.second.dref ++ r1.c4.dref.second.dref ++ r2.c4.dref.second.dref ++ r3.c4.dref.second.dref ++ r4.c4.dref.second.dref ++ r5.c4.dref.second.dref ++ r6.c4.dref.second.dref ++ r7.c4.dref.second.dref ++ r8.c4.dref.second.dref ++ r9.c4.dref.second.dref ++ r10.c4.dref.second.dref ++ r11.c4.dref.second.dref) = 12 ]
+[ #(r0.c5.dref.first.dref ++ r1.c5.dref.first.dref ++ r2.c5.dref.first.dref ++ r3.c5.dref.first.dref ++ r4.c5.dref.first.dref ++ r5.c5.dref.first.dref ++ r6.c5.dref.first.dref ++ r7.c5.dref.first.dref ++ r8.c5.dref.first.dref ++ r9.c5.dref.first.dref ++ r10.c5.dref.first.dref ++ r11.c5.dref.first.dref) = 12 ]
+[ #(r0.c5.dref.second.dref ++ r1.c5.dref.second.dref ++ r2.c5.dref.second.dref ++ r3.c5.dref.second.dref ++ r4.c5.dref.second.dref ++ r5.c5.dref.second.dref ++ r6.c5.dref.second.dref ++ r7.c5.dref.second.dref ++ r8.c5.dref.second.dref ++ r9.c5.dref.second.dref ++ r10.c5.dref.second.dref ++ r11.c5.dref.second.dref) = 12 ]
+[ #(r0.c6.dref.first.dref ++ r1.c6.dref.first.dref ++ r2.c6.dref.first.dref ++ r3.c6.dref.first.dref ++ r4.c6.dref.first.dref ++ r5.c6.dref.first.dref ++ r6.c6.dref.first.dref ++ r7.c6.dref.first.dref ++ r8.c6.dref.first.dref ++ r9.c6.dref.first.dref ++ r10.c6.dref.first.dref ++ r11.c6.dref.first.dref) = 12 ]
+[ #(r0.c6.dref.second.dref ++ r1.c6.dref.second.dref ++ r2.c6.dref.second.dref ++ r3.c6.dref.second.dref ++ r4.c6.dref.second.dref ++ r5.c6.dref.second.dref ++ r6.c6.dref.second.dref ++ r7.c6.dref.second.dref ++ r8.c6.dref.second.dref ++ r9.c6.dref.second.dref ++ r10.c6.dref.second.dref ++ r11.c6.dref.second.dref) = 12 ]
+[ #(r0.c7.dref.first.dref ++ r1.c7.dref.first.dref ++ r2.c7.dref.first.dref ++ r3.c7.dref.first.dref ++ r4.c7.dref.first.dref ++ r5.c7.dref.first.dref ++ r6.c7.dref.first.dref ++ r7.c7.dref.first.dref ++ r8.c7.dref.first.dref ++ r9.c7.dref.first.dref ++ r10.c7.dref.first.dref ++ r11.c7.dref.first.dref) = 12 ]
+[ #(r0.c7.dref.second.dref ++ r1.c7.dref.second.dref ++ r2.c7.dref.second.dref ++ r3.c7.dref.second.dref ++ r4.c7.dref.second.dref ++ r5.c7.dref.second.dref ++ r6.c7.dref.second.dref ++ r7.c7.dref.second.dref ++ r8.c7.dref.second.dref ++ r9.c7.dref.second.dref ++ r10.c7.dref.second.dref ++ r11.c7.dref.second.dref) = 12 ]
+[ #(r0.c8.dref.first.dref ++ r1.c8.dref.first.dref ++ r2.c8.dref.first.dref ++ r3.c8.dref.first.dref ++ r4.c8.dref.first.dref ++ r5.c8.dref.first.dref ++ r6.c8.dref.first.dref ++ r7.c8.dref.first.dref ++ r8.c8.dref.first.dref ++ r9.c8.dref.first.dref ++ r10.c8.dref.first.dref ++ r11.c8.dref.first.dref) = 12 ]
+[ #(r0.c8.dref.second.dref ++ r1.c8.dref.second.dref ++ r2.c8.dref.second.dref ++ r3.c8.dref.second.dref ++ r4.c8.dref.second.dref ++ r5.c8.dref.second.dref ++ r6.c8.dref.second.dref ++ r7.c8.dref.second.dref ++ r8.c8.dref.second.dref ++ r9.c8.dref.second.dref ++ r10.c8.dref.second.dref ++ r11.c8.dref.second.dref) = 12 ]
+[ #(r0.c9.dref.first.dref ++ r1.c9.dref.first.dref ++ r2.c9.dref.first.dref ++ r3.c9.dref.first.dref ++ r4.c9.dref.first.dref ++ r5.c9.dref.first.dref ++ r6.c9.dref.first.dref ++ r7.c9.dref.first.dref ++ r8.c9.dref.first.dref ++ r9.c9.dref.first.dref ++ r10.c9.dref.first.dref ++ r11.c9.dref.first.dref) = 12 ]
+[ #(r0.c9.dref.second.dref ++ r1.c9.dref.second.dref ++ r2.c9.dref.second.dref ++ r3.c9.dref.second.dref ++ r4.c9.dref.second.dref ++ r5.c9.dref.second.dref ++ r6.c9.dref.second.dref ++ r7.c9.dref.second.dref ++ r8.c9.dref.second.dref ++ r9.c9.dref.second.dref ++ r10.c9.dref.second.dref ++ r11.c9.dref.second.dref) = 12 ]
+[ #(r0.c10.dref.first.dref ++ r1.c10.dref.first.dref ++ r2.c10.dref.first.dref ++ r3.c10.dref.first.dref ++ r4.c10.dref.first.dref ++ r5.c10.dref.first.dref ++ r6.c10.dref.first.dref ++ r7.c10.dref.first.dref ++ r8.c10.dref.first.dref ++ r9.c10.dref.first.dref ++ r10.c10.dref.first.dref ++ r11.c10.dref.first.dref) = 12 ]
+[ #(r0.c10.dref.second.dref ++ r1.c10.dref.second.dref ++ r2.c10.dref.second.dref ++ r3.c10.dref.second.dref ++ r4.c10.dref.second.dref ++ r5.c10.dref.second.dref ++ r6.c10.dref.second.dref ++ r7.c10.dref.second.dref ++ r8.c10.dref.second.dref ++ r9.c10.dref.second.dref ++ r10.c10.dref.second.dref ++ r11.c10.dref.second.dref) = 12 ]
+[ #(r0.c11.dref.first.dref ++ r1.c11.dref.first.dref ++ r2.c11.dref.first.dref ++ r3.c11.dref.first.dref ++ r4.c11.dref.first.dref ++ r5.c11.dref.first.dref ++ r6.c11.dref.first.dref ++ r7.c11.dref.first.dref ++ r8.c11.dref.first.dref ++ r9.c11.dref.first.dref ++ r10.c11.dref.first.dref ++ r11.c11.dref.first.dref) = 12 ]
+[ #(r0.c11.dref.second.dref ++ r1.c11.dref.second.dref ++ r2.c11.dref.second.dref ++ r3.c11.dref.second.dref ++ r4.c11.dref.second.dref ++ r5.c11.dref.second.dref ++ r6.c11.dref.second.dref ++ r7.c11.dref.second.dref ++ r8.c11.dref.second.dref ++ r9.c11.dref.second.dref ++ r10.c11.dref.second.dref ++ r11.c11.dref.second.dref) = 12 ]
+[ #Cell.dref = 144 ]

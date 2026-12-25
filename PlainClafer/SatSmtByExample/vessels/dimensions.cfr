@@ -1,0 +1,14 @@
+//# OPTIONS --minint=0 --maxint=42000
+// SSBE 14.9: unsigned no-overflow products, integer dimensions, pi approximated by 3.
+radius -> integer
+height -> integer
+[ radius >= 1 && radius <= 59 ]
+[ height >= 1 && height <= 3500 ]
+radiusSquared -> integer = radius * radius
+baseArea -> integer = 3 * radiusSquared
+circumference -> integer = 6 * radius
+// This derived bound prevents modular volume multiplication from admitting spurious dimensions.
+[ height <= 10500 / baseArea ]
+volume -> integer = baseArea * height
+[ volume >= 10000 && volume <= 10500 ]
+wallArea -> integer = circumference * height

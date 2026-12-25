@@ -1,0 +1,2 @@
+//# OPTIONS --import=allocation.cfr
+[ registerCount = 12 ]

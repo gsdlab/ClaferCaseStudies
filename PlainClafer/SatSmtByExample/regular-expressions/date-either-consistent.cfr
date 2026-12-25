@@ -1,0 +1,33 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 6.2.12 Clafer refinement: consistent dashes (dash1 <=> dash2).
+Date
+    dayTens -> integer
+        [ this >= 0 && this <= 3 ]
+    dayOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    xor month
+        jan
+        feb
+        mar
+        apr
+        may
+        jun
+        jul
+        aug
+        sep
+        oct
+        nov
+        dec
+    xor century
+        c19
+        c20
+    yearTens -> integer
+        [ this >= 0 && this <= 9 ]
+    yearOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    dash1 ?
+    dash2 ?
+    [ dash1 <=> dash2 ]
+    xor order
+        dmy
+        ymd

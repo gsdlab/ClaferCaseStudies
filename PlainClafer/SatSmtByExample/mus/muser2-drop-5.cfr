@@ -1,0 +1,2 @@
+//# OPTIONS --import=muser2-relax-base.cfr
+[ #Drop = 1 && some Assign.d5 ]

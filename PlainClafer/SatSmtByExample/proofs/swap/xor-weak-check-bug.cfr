@@ -1,0 +1,356 @@
+// SSBE 4.4 discrepancy: xor_swap_Z3_check.py checks only (init_X^init_Y == X^Y),
+// which a broken no-op swap (xout=x1, yout=y1) passes whenever x1 != y1 (SAT).
+opt proof
+  x1_0
+  x1_1
+  x1_2
+  x1_3
+  x1_4
+  x1_5
+  x1_6
+  x1_7
+  x1_8
+  x1_9
+  x1_10
+  x1_11
+  x1_12
+  x1_13
+  x1_14
+  x1_15
+  x1_16
+  x1_17
+  x1_18
+  x1_19
+  x1_20
+  x1_21
+  x1_22
+  x1_23
+  x1_24
+  x1_25
+  x1_26
+  x1_27
+  x1_28
+  x1_29
+  x1_30
+  x1_31
+  y1_0
+  y1_1
+  y1_2
+  y1_3
+  y1_4
+  y1_5
+  y1_6
+  y1_7
+  y1_8
+  y1_9
+  y1_10
+  y1_11
+  y1_12
+  y1_13
+  y1_14
+  y1_15
+  y1_16
+  y1_17
+  y1_18
+  y1_19
+  y1_20
+  y1_21
+  y1_22
+  y1_23
+  y1_24
+  y1_25
+  y1_26
+  y1_27
+  y1_28
+  y1_29
+  y1_30
+  y1_31
+  xout_0
+  xout_1
+  xout_2
+  xout_3
+  xout_4
+  xout_5
+  xout_6
+  xout_7
+  xout_8
+  xout_9
+  xout_10
+  xout_11
+  xout_12
+  xout_13
+  xout_14
+  xout_15
+  xout_16
+  xout_17
+  xout_18
+  xout_19
+  xout_20
+  xout_21
+  xout_22
+  xout_23
+  xout_24
+  xout_25
+  xout_26
+  xout_27
+  xout_28
+  xout_29
+  xout_30
+  xout_31
+  yout_0
+  yout_1
+  yout_2
+  yout_3
+  yout_4
+  yout_5
+  yout_6
+  yout_7
+  yout_8
+  yout_9
+  yout_10
+  yout_11
+  yout_12
+  yout_13
+  yout_14
+  yout_15
+  yout_16
+  yout_17
+  yout_18
+  yout_19
+  yout_20
+  yout_21
+  yout_22
+  yout_23
+  yout_24
+  yout_25
+  yout_26
+  yout_27
+  yout_28
+  yout_29
+  yout_30
+  yout_31
+  t1
+  t2
+  t3
+  t4
+  t5
+  t6
+  t7
+  t8
+  t9
+  t10
+  t11
+  t12
+  t13
+  t14
+  t15
+  t16
+  t17
+  t18
+  t19
+  t20
+  t21
+  t22
+  t23
+  t24
+  t25
+  t26
+  t27
+  t28
+  t29
+  t30
+  t31
+  t32
+  t33
+  t34
+  t35
+  t36
+  t37
+  t38
+  t39
+  t40
+  t41
+  t42
+  t43
+  t44
+  t45
+  t46
+  t47
+  t48
+  t49
+  t50
+  t51
+  t52
+  t53
+  t54
+  t55
+  t56
+  t57
+  t58
+  t59
+  t60
+  t61
+  t62
+  t63
+  t64
+  [ xout_0 <=> x1_0 ]
+  [ xout_1 <=> x1_1 ]
+  [ xout_2 <=> x1_2 ]
+  [ xout_3 <=> x1_3 ]
+  [ xout_4 <=> x1_4 ]
+  [ xout_5 <=> x1_5 ]
+  [ xout_6 <=> x1_6 ]
+  [ xout_7 <=> x1_7 ]
+  [ xout_8 <=> x1_8 ]
+  [ xout_9 <=> x1_9 ]
+  [ xout_10 <=> x1_10 ]
+  [ xout_11 <=> x1_11 ]
+  [ xout_12 <=> x1_12 ]
+  [ xout_13 <=> x1_13 ]
+  [ xout_14 <=> x1_14 ]
+  [ xout_15 <=> x1_15 ]
+  [ xout_16 <=> x1_16 ]
+  [ xout_17 <=> x1_17 ]
+  [ xout_18 <=> x1_18 ]
+  [ xout_19 <=> x1_19 ]
+  [ xout_20 <=> x1_20 ]
+  [ xout_21 <=> x1_21 ]
+  [ xout_22 <=> x1_22 ]
+  [ xout_23 <=> x1_23 ]
+  [ xout_24 <=> x1_24 ]
+  [ xout_25 <=> x1_25 ]
+  [ xout_26 <=> x1_26 ]
+  [ xout_27 <=> x1_27 ]
+  [ xout_28 <=> x1_28 ]
+  [ xout_29 <=> x1_29 ]
+  [ xout_30 <=> x1_30 ]
+  [ xout_31 <=> x1_31 ]
+  [ yout_0 <=> y1_0 ]
+  [ yout_1 <=> y1_1 ]
+  [ yout_2 <=> y1_2 ]
+  [ yout_3 <=> y1_3 ]
+  [ yout_4 <=> y1_4 ]
+  [ yout_5 <=> y1_5 ]
+  [ yout_6 <=> y1_6 ]
+  [ yout_7 <=> y1_7 ]
+  [ yout_8 <=> y1_8 ]
+  [ yout_9 <=> y1_9 ]
+  [ yout_10 <=> y1_10 ]
+  [ yout_11 <=> y1_11 ]
+  [ yout_12 <=> y1_12 ]
+  [ yout_13 <=> y1_13 ]
+  [ yout_14 <=> y1_14 ]
+  [ yout_15 <=> y1_15 ]
+  [ yout_16 <=> y1_16 ]
+  [ yout_17 <=> y1_17 ]
+  [ yout_18 <=> y1_18 ]
+  [ yout_19 <=> y1_19 ]
+  [ yout_20 <=> y1_20 ]
+  [ yout_21 <=> y1_21 ]
+  [ yout_22 <=> y1_22 ]
+  [ yout_23 <=> y1_23 ]
+  [ yout_24 <=> y1_24 ]
+  [ yout_25 <=> y1_25 ]
+  [ yout_26 <=> y1_26 ]
+  [ yout_27 <=> y1_27 ]
+  [ yout_28 <=> y1_28 ]
+  [ yout_29 <=> y1_29 ]
+  [ yout_30 <=> y1_30 ]
+  [ yout_31 <=> y1_31 ]
+  [ t1 <=> (x1_0 xor y1_0) ]
+  [ t2 <=> (x1_1 xor y1_1) ]
+  [ t3 <=> (x1_2 xor y1_2) ]
+  [ t4 <=> (x1_3 xor y1_3) ]
+  [ t5 <=> (x1_4 xor y1_4) ]
+  [ t6 <=> (x1_5 xor y1_5) ]
+  [ t7 <=> (x1_6 xor y1_6) ]
+  [ t8 <=> (x1_7 xor y1_7) ]
+  [ t9 <=> (x1_8 xor y1_8) ]
+  [ t10 <=> (x1_9 xor y1_9) ]
+  [ t11 <=> (x1_10 xor y1_10) ]
+  [ t12 <=> (x1_11 xor y1_11) ]
+  [ t13 <=> (x1_12 xor y1_12) ]
+  [ t14 <=> (x1_13 xor y1_13) ]
+  [ t15 <=> (x1_14 xor y1_14) ]
+  [ t16 <=> (x1_15 xor y1_15) ]
+  [ t17 <=> (x1_16 xor y1_16) ]
+  [ t18 <=> (x1_17 xor y1_17) ]
+  [ t19 <=> (x1_18 xor y1_18) ]
+  [ t20 <=> (x1_19 xor y1_19) ]
+  [ t21 <=> (x1_20 xor y1_20) ]
+  [ t22 <=> (x1_21 xor y1_21) ]
+  [ t23 <=> (x1_22 xor y1_22) ]
+  [ t24 <=> (x1_23 xor y1_23) ]
+  [ t25 <=> (x1_24 xor y1_24) ]
+  [ t26 <=> (x1_25 xor y1_25) ]
+  [ t27 <=> (x1_26 xor y1_26) ]
+  [ t28 <=> (x1_27 xor y1_27) ]
+  [ t29 <=> (x1_28 xor y1_28) ]
+  [ t30 <=> (x1_29 xor y1_29) ]
+  [ t31 <=> (x1_30 xor y1_30) ]
+  [ t32 <=> (x1_31 xor y1_31) ]
+  [ t33 <=> (xout_0 xor yout_0) ]
+  [ t34 <=> (xout_1 xor yout_1) ]
+  [ t35 <=> (xout_2 xor yout_2) ]
+  [ t36 <=> (xout_3 xor yout_3) ]
+  [ t37 <=> (xout_4 xor yout_4) ]
+  [ t38 <=> (xout_5 xor yout_5) ]
+  [ t39 <=> (xout_6 xor yout_6) ]
+  [ t40 <=> (xout_7 xor yout_7) ]
+  [ t41 <=> (xout_8 xor yout_8) ]
+  [ t42 <=> (xout_9 xor yout_9) ]
+  [ t43 <=> (xout_10 xor yout_10) ]
+  [ t44 <=> (xout_11 xor yout_11) ]
+  [ t45 <=> (xout_12 xor yout_12) ]
+  [ t46 <=> (xout_13 xor yout_13) ]
+  [ t47 <=> (xout_14 xor yout_14) ]
+  [ t48 <=> (xout_15 xor yout_15) ]
+  [ t49 <=> (xout_16 xor yout_16) ]
+  [ t50 <=> (xout_17 xor yout_17) ]
+  [ t51 <=> (xout_18 xor yout_18) ]
+  [ t52 <=> (xout_19 xor yout_19) ]
+  [ t53 <=> (xout_20 xor yout_20) ]
+  [ t54 <=> (xout_21 xor yout_21) ]
+  [ t55 <=> (xout_22 xor yout_22) ]
+  [ t56 <=> (xout_23 xor yout_23) ]
+  [ t57 <=> (xout_24 xor yout_24) ]
+  [ t58 <=> (xout_25 xor yout_25) ]
+  [ t59 <=> (xout_26 xor yout_26) ]
+  [ t60 <=> (xout_27 xor yout_27) ]
+  [ t61 <=> (xout_28 xor yout_28) ]
+  [ t62 <=> (xout_29 xor yout_29) ]
+  [ t63 <=> (xout_30 xor yout_30) ]
+  [ t64 <=> (xout_31 xor yout_31) ]
+  [ t1 <=> t33 ]
+  [ t2 <=> t34 ]
+  [ t3 <=> t35 ]
+  [ t4 <=> t36 ]
+  [ t5 <=> t37 ]
+  [ t6 <=> t38 ]
+  [ t7 <=> t39 ]
+  [ t8 <=> t40 ]
+  [ t9 <=> t41 ]
+  [ t10 <=> t42 ]
+  [ t11 <=> t43 ]
+  [ t12 <=> t44 ]
+  [ t13 <=> t45 ]
+  [ t14 <=> t46 ]
+  [ t15 <=> t47 ]
+  [ t16 <=> t48 ]
+  [ t17 <=> t49 ]
+  [ t18 <=> t50 ]
+  [ t19 <=> t51 ]
+  [ t20 <=> t52 ]
+  [ t21 <=> t53 ]
+  [ t22 <=> t54 ]
+  [ t23 <=> t55 ]
+  [ t24 <=> t56 ]
+  [ t25 <=> t57 ]
+  [ t26 <=> t58 ]
+  [ t27 <=> t59 ]
+  [ t28 <=> t60 ]
+  [ t29 <=> t61 ]
+  [ t30 <=> t62 ]
+  [ t31 <=> t63 ]
+  [ t32 <=> t64 ]
+  [ (xout_0 xor y1_0) || (xout_1 xor y1_1) || (xout_2 xor y1_2) || (xout_3 xor y1_3) || (xout_4 xor y1_4) || (xout_5 xor y1_5) || (xout_6 xor y1_6) || (xout_7 xor y1_7) || (xout_8 xor y1_8) || (xout_9 xor y1_9) || (xout_10 xor y1_10) || (xout_11 xor y1_11) || (xout_12 xor y1_12) || (xout_13 xor y1_13) || (xout_14 xor y1_14) || (xout_15 xor y1_15) || (xout_16 xor y1_16) || (xout_17 xor y1_17) || (xout_18 xor y1_18) || (xout_19 xor y1_19) || (xout_20 xor y1_20) || (xout_21 xor y1_21) || (xout_22 xor y1_22) || (xout_23 xor y1_23) || (xout_24 xor y1_24) || (xout_25 xor y1_25) || (xout_26 xor y1_26) || (xout_27 xor y1_27) || (xout_28 xor y1_28) || (xout_29 xor y1_29) || (xout_30 xor y1_30) || (xout_31 xor y1_31) || (yout_0 xor x1_0) || (yout_1 xor x1_1) || (yout_2 xor x1_2) || (yout_3 xor x1_3) || (yout_4 xor x1_4) || (yout_5 xor x1_5) || (yout_6 xor x1_6) || (yout_7 xor x1_7) || (yout_8 xor x1_8) || (yout_9 xor x1_9) || (yout_10 xor x1_10) || (yout_11 xor x1_11) || (yout_12 xor x1_12) || (yout_13 xor x1_13) || (yout_14 xor x1_14) || (yout_15 xor x1_15) || (yout_16 xor x1_16) || (yout_17 xor x1_17) || (yout_18 xor x1_18) || (yout_19 xor x1_19) || (yout_20 xor x1_20) || (yout_21 xor x1_21) || (yout_22 xor x1_22) || (yout_23 xor x1_23) || (yout_24 xor x1_24) || (yout_25 xor x1_25) || (yout_26 xor x1_26) || (yout_27 xor x1_27) || (yout_28 xor x1_28) || (yout_29 xor x1_29) || (yout_30 xor x1_30) || (yout_31 xor x1_31) ]

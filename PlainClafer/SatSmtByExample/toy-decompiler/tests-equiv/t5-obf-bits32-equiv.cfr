@@ -1,0 +1,727 @@
+// Ch16 §16.6.2 t5_obf.s full 32-bit wrapping two's-complement equivalence (UNSAT)
+Problem
+    x0 ?
+    x1 ?
+    x2 ?
+    x3 ?
+    x4 ?
+    x5 ?
+    x6 ?
+    x7 ?
+    x8 ?
+    x9 ?
+    x10 ?
+    x11 ?
+    x12 ?
+    x13 ?
+    x14 ?
+    x15 ?
+    x16 ?
+    x17 ?
+    x18 ?
+    x19 ?
+    x20 ?
+    x21 ?
+    x22 ?
+    x23 ?
+    x24 ?
+    x25 ?
+    x26 ?
+    x27 ?
+    x28 ?
+    x29 ?
+    x30 ?
+    x31 ?
+    rbx_n_0 ?
+    rbx_n_1 ?
+    rbx_n_2 ?
+    rbx_n_3 ?
+    rbx_n_4 ?
+    rbx_n_5 ?
+    rbx_n_6 ?
+    rbx_n_7 ?
+    rbx_n_8 ?
+    rbx_n_9 ?
+    rbx_n_10 ?
+    rbx_n_11 ?
+    rbx_n_12 ?
+    rbx_n_13 ?
+    rbx_n_14 ?
+    rbx_n_15 ?
+    rbx_n_16 ?
+    rbx_n_17 ?
+    rbx_n_18 ?
+    rbx_n_19 ?
+    rbx_n_20 ?
+    rbx_n_21 ?
+    rbx_n_22 ?
+    rbx_n_23 ?
+    rbx_n_24 ?
+    rbx_n_25 ?
+    rbx_n_26 ?
+    rbx_n_27 ?
+    rbx_n_28 ?
+    rbx_n_29 ?
+    rbx_n_30 ?
+    rbx_n_31 ?
+    rbx_a_s0 ?
+    rbx_a_s1 ?
+    rbx_a_c1 ?
+    rbx_a_s2 ?
+    rbx_a_c2 ?
+    rbx_a_s3 ?
+    rbx_a_c3 ?
+    rbx_a_s4 ?
+    rbx_a_c4 ?
+    rbx_a_s5 ?
+    rbx_a_c5 ?
+    rbx_a_s6 ?
+    rbx_a_c6 ?
+    rbx_a_s7 ?
+    rbx_a_c7 ?
+    rbx_a_s8 ?
+    rbx_a_c8 ?
+    rbx_a_s9 ?
+    rbx_a_c9 ?
+    rbx_a_s10 ?
+    rbx_a_c10 ?
+    rbx_a_s11 ?
+    rbx_a_c11 ?
+    rbx_a_s12 ?
+    rbx_a_c12 ?
+    rbx_a_s13 ?
+    rbx_a_c13 ?
+    rbx_a_s14 ?
+    rbx_a_c14 ?
+    rbx_a_s15 ?
+    rbx_a_c15 ?
+    rbx_a_s16 ?
+    rbx_a_c16 ?
+    rbx_a_s17 ?
+    rbx_a_c17 ?
+    rbx_a_s18 ?
+    rbx_a_c18 ?
+    rbx_a_s19 ?
+    rbx_a_c19 ?
+    rbx_a_s20 ?
+    rbx_a_c20 ?
+    rbx_a_s21 ?
+    rbx_a_c21 ?
+    rbx_a_s22 ?
+    rbx_a_c22 ?
+    rbx_a_s23 ?
+    rbx_a_c23 ?
+    rbx_a_s24 ?
+    rbx_a_c24 ?
+    rbx_a_s25 ?
+    rbx_a_c25 ?
+    rbx_a_s26 ?
+    rbx_a_c26 ?
+    rbx_a_s27 ?
+    rbx_a_c27 ?
+    rbx_a_s28 ?
+    rbx_a_c28 ?
+    rbx_a_s29 ?
+    rbx_a_c29 ?
+    rbx_a_s30 ?
+    rbx_a_c30 ?
+    rbx_a_s31 ?
+    rcx_s_s0 ?
+    rcx_s_s1 ?
+    rcx_s_c1 ?
+    rcx_s_s2 ?
+    rcx_s_c2 ?
+    rcx_s_s3 ?
+    rcx_s_c3 ?
+    rcx_s_s4 ?
+    rcx_s_c4 ?
+    rcx_s_s5 ?
+    rcx_s_c5 ?
+    rcx_s_s6 ?
+    rcx_s_c6 ?
+    rcx_s_s7 ?
+    rcx_s_c7 ?
+    rcx_s_s8 ?
+    rcx_s_c8 ?
+    rcx_s_s9 ?
+    rcx_s_c9 ?
+    rcx_s_s10 ?
+    rcx_s_c10 ?
+    rcx_s_s11 ?
+    rcx_s_c11 ?
+    rcx_s_s12 ?
+    rcx_s_c12 ?
+    rcx_s_s13 ?
+    rcx_s_c13 ?
+    rcx_s_s14 ?
+    rcx_s_c14 ?
+    rcx_s_s15 ?
+    rcx_s_c15 ?
+    rcx_s_s16 ?
+    rcx_s_c16 ?
+    rcx_s_s17 ?
+    rcx_s_c17 ?
+    rcx_s_s18 ?
+    rcx_s_c18 ?
+    rcx_s_s19 ?
+    rcx_s_c19 ?
+    rcx_s_s20 ?
+    rcx_s_c20 ?
+    rcx_s_s21 ?
+    rcx_s_c21 ?
+    rcx_s_s22 ?
+    rcx_s_c22 ?
+    rcx_s_s23 ?
+    rcx_s_c23 ?
+    rcx_s_s24 ?
+    rcx_s_c24 ?
+    rcx_s_s25 ?
+    rcx_s_c25 ?
+    rcx_s_s26 ?
+    rcx_s_c26 ?
+    rcx_s_s27 ?
+    rcx_s_c27 ?
+    rcx_s_s28 ?
+    rcx_s_c28 ?
+    rcx_s_s29 ?
+    rcx_s_c29 ?
+    rcx_s_s30 ?
+    rcx_s_c30 ?
+    rcx_s_s31 ?
+    t1_nb_0 ?
+    t1_nb_1 ?
+    t1_nb_2 ?
+    t1_nb_3 ?
+    t1_nb_4 ?
+    t1_nb_5 ?
+    t1_nb_6 ?
+    t1_nb_7 ?
+    t1_nb_8 ?
+    t1_nb_9 ?
+    t1_nb_10 ?
+    t1_nb_11 ?
+    t1_nb_12 ?
+    t1_nb_13 ?
+    t1_nb_14 ?
+    t1_nb_15 ?
+    t1_nb_16 ?
+    t1_nb_17 ?
+    t1_nb_18 ?
+    t1_nb_19 ?
+    t1_nb_20 ?
+    t1_nb_21 ?
+    t1_nb_22 ?
+    t1_nb_23 ?
+    t1_nb_24 ?
+    t1_nb_25 ?
+    t1_nb_26 ?
+    t1_nb_27 ?
+    t1_nb_28 ?
+    t1_nb_29 ?
+    t1_nb_30 ?
+    t1_nb_31 ?
+    t1_s_s0 ?
+    t1_s_c0 ?
+    t1_s_s1 ?
+    t1_s_c1 ?
+    t1_s_s2 ?
+    t1_s_c2 ?
+    t1_s_s3 ?
+    t1_s_c3 ?
+    t1_s_s4 ?
+    t1_s_c4 ?
+    t1_s_s5 ?
+    t1_s_c5 ?
+    t1_s_s6 ?
+    t1_s_c6 ?
+    t1_s_s7 ?
+    t1_s_c7 ?
+    t1_s_s8 ?
+    t1_s_c8 ?
+    t1_s_s9 ?
+    t1_s_c9 ?
+    t1_s_s10 ?
+    t1_s_c10 ?
+    t1_s_s11 ?
+    t1_s_c11 ?
+    t1_s_s12 ?
+    t1_s_c12 ?
+    t1_s_s13 ?
+    t1_s_c13 ?
+    t1_s_s14 ?
+    t1_s_c14 ?
+    t1_s_s15 ?
+    t1_s_c15 ?
+    t1_s_s16 ?
+    t1_s_c16 ?
+    t1_s_s17 ?
+    t1_s_c17 ?
+    t1_s_s18 ?
+    t1_s_c18 ?
+    t1_s_s19 ?
+    t1_s_c19 ?
+    t1_s_s20 ?
+    t1_s_c20 ?
+    t1_s_s21 ?
+    t1_s_c21 ?
+    t1_s_s22 ?
+    t1_s_c22 ?
+    t1_s_s23 ?
+    t1_s_c23 ?
+    t1_s_s24 ?
+    t1_s_c24 ?
+    t1_s_s25 ?
+    t1_s_c25 ?
+    t1_s_s26 ?
+    t1_s_c26 ?
+    t1_s_s27 ?
+    t1_s_c27 ?
+    t1_s_s28 ?
+    t1_s_c28 ?
+    t1_s_s29 ?
+    t1_s_c29 ?
+    t1_s_s30 ?
+    t1_s_c30 ?
+    t1_s_s31 ?
+    rax_nb_0 ?
+    rax_nb_1 ?
+    rax_nb_2 ?
+    rax_nb_3 ?
+    rax_nb_4 ?
+    rax_nb_5 ?
+    rax_nb_6 ?
+    rax_nb_7 ?
+    rax_nb_8 ?
+    rax_nb_9 ?
+    rax_nb_10 ?
+    rax_nb_11 ?
+    rax_nb_12 ?
+    rax_nb_13 ?
+    rax_nb_14 ?
+    rax_nb_15 ?
+    rax_nb_16 ?
+    rax_nb_17 ?
+    rax_nb_18 ?
+    rax_nb_19 ?
+    rax_nb_20 ?
+    rax_nb_21 ?
+    rax_nb_22 ?
+    rax_nb_23 ?
+    rax_nb_24 ?
+    rax_nb_25 ?
+    rax_nb_26 ?
+    rax_nb_27 ?
+    rax_nb_28 ?
+    rax_nb_29 ?
+    rax_nb_30 ?
+    rax_nb_31 ?
+    rax_s_s0 ?
+    rax_s_c0 ?
+    rax_s_s1 ?
+    rax_s_c1 ?
+    rax_s_s2 ?
+    rax_s_c2 ?
+    rax_s_s3 ?
+    rax_s_c3 ?
+    rax_s_s4 ?
+    rax_s_c4 ?
+    rax_s_s5 ?
+    rax_s_c5 ?
+    rax_s_s6 ?
+    rax_s_c6 ?
+    rax_s_s7 ?
+    rax_s_c7 ?
+    rax_s_s8 ?
+    rax_s_c8 ?
+    rax_s_s9 ?
+    rax_s_c9 ?
+    rax_s_s10 ?
+    rax_s_c10 ?
+    rax_s_s11 ?
+    rax_s_c11 ?
+    rax_s_s12 ?
+    rax_s_c12 ?
+    rax_s_s13 ?
+    rax_s_c13 ?
+    rax_s_s14 ?
+    rax_s_c14 ?
+    rax_s_s15 ?
+    rax_s_c15 ?
+    rax_s_s16 ?
+    rax_s_c16 ?
+    rax_s_s17 ?
+    rax_s_c17 ?
+    rax_s_s18 ?
+    rax_s_c18 ?
+    rax_s_s19 ?
+    rax_s_c19 ?
+    rax_s_s20 ?
+    rax_s_c20 ?
+    rax_s_s21 ?
+    rax_s_c21 ?
+    rax_s_s22 ?
+    rax_s_c22 ?
+    rax_s_s23 ?
+    rax_s_c23 ?
+    rax_s_s24 ?
+    rax_s_c24 ?
+    rax_s_s25 ?
+    rax_s_c25 ?
+    rax_s_s26 ?
+    rax_s_c26 ?
+    rax_s_s27 ?
+    rax_s_c27 ?
+    rax_s_s28 ?
+    rax_s_c28 ?
+    rax_s_s29 ?
+    rax_s_c29 ?
+    rax_s_s30 ?
+    rax_s_c30 ?
+    rax_s_s31 ?
+    [ rbx_n_0 <=> !x0 ]
+    [ rbx_n_1 <=> !x1 ]
+    [ rbx_n_2 <=> !x2 ]
+    [ rbx_n_3 <=> !x3 ]
+    [ rbx_n_4 <=> !x4 ]
+    [ rbx_n_5 <=> !x5 ]
+    [ rbx_n_6 <=> !x6 ]
+    [ rbx_n_7 <=> !x7 ]
+    [ rbx_n_8 <=> !x8 ]
+    [ rbx_n_9 <=> !x9 ]
+    [ rbx_n_10 <=> !x10 ]
+    [ rbx_n_11 <=> !x11 ]
+    [ rbx_n_12 <=> !x12 ]
+    [ rbx_n_13 <=> !x13 ]
+    [ rbx_n_14 <=> !x14 ]
+    [ rbx_n_15 <=> !x15 ]
+    [ rbx_n_16 <=> !x16 ]
+    [ rbx_n_17 <=> !x17 ]
+    [ rbx_n_18 <=> !x18 ]
+    [ rbx_n_19 <=> !x19 ]
+    [ rbx_n_20 <=> !x20 ]
+    [ rbx_n_21 <=> !x21 ]
+    [ rbx_n_22 <=> !x22 ]
+    [ rbx_n_23 <=> !x23 ]
+    [ rbx_n_24 <=> !x24 ]
+    [ rbx_n_25 <=> !x25 ]
+    [ rbx_n_26 <=> !x26 ]
+    [ rbx_n_27 <=> !x27 ]
+    [ rbx_n_28 <=> !x28 ]
+    [ rbx_n_29 <=> !x29 ]
+    [ rbx_n_30 <=> !x30 ]
+    [ rbx_n_31 <=> !x31 ]
+    [ rbx_a_s0 <=> !rbx_n_0 ]
+    [ rbx_a_s1 <=> (rbx_n_1 <=> !rbx_n_0) ]
+    [ rbx_a_c1 <=> (rbx_n_1 && rbx_n_0) ]
+    [ rbx_a_s2 <=> (rbx_n_2 <=> !rbx_a_c1) ]
+    [ rbx_a_c2 <=> (rbx_n_2 && rbx_a_c1) ]
+    [ rbx_a_s3 <=> (rbx_n_3 <=> !rbx_a_c2) ]
+    [ rbx_a_c3 <=> (rbx_n_3 && rbx_a_c2) ]
+    [ rbx_a_s4 <=> (rbx_n_4 <=> !rbx_a_c3) ]
+    [ rbx_a_c4 <=> (rbx_n_4 && rbx_a_c3) ]
+    [ rbx_a_s5 <=> (rbx_n_5 <=> !rbx_a_c4) ]
+    [ rbx_a_c5 <=> (rbx_n_5 && rbx_a_c4) ]
+    [ rbx_a_s6 <=> (rbx_n_6 <=> !rbx_a_c5) ]
+    [ rbx_a_c6 <=> (rbx_n_6 && rbx_a_c5) ]
+    [ rbx_a_s7 <=> (rbx_n_7 <=> !rbx_a_c6) ]
+    [ rbx_a_c7 <=> (rbx_n_7 && rbx_a_c6) ]
+    [ rbx_a_s8 <=> (rbx_n_8 <=> !rbx_a_c7) ]
+    [ rbx_a_c8 <=> (rbx_n_8 && rbx_a_c7) ]
+    [ rbx_a_s9 <=> (rbx_n_9 <=> !rbx_a_c8) ]
+    [ rbx_a_c9 <=> (rbx_n_9 && rbx_a_c8) ]
+    [ rbx_a_s10 <=> (rbx_n_10 <=> !rbx_a_c9) ]
+    [ rbx_a_c10 <=> (rbx_n_10 && rbx_a_c9) ]
+    [ rbx_a_s11 <=> (rbx_n_11 <=> !rbx_a_c10) ]
+    [ rbx_a_c11 <=> (rbx_n_11 && rbx_a_c10) ]
+    [ rbx_a_s12 <=> (rbx_n_12 <=> !rbx_a_c11) ]
+    [ rbx_a_c12 <=> (rbx_n_12 && rbx_a_c11) ]
+    [ rbx_a_s13 <=> (rbx_n_13 <=> !rbx_a_c12) ]
+    [ rbx_a_c13 <=> (rbx_n_13 && rbx_a_c12) ]
+    [ rbx_a_s14 <=> (rbx_n_14 <=> !rbx_a_c13) ]
+    [ rbx_a_c14 <=> (rbx_n_14 && rbx_a_c13) ]
+    [ rbx_a_s15 <=> (rbx_n_15 <=> !rbx_a_c14) ]
+    [ rbx_a_c15 <=> (rbx_n_15 && rbx_a_c14) ]
+    [ rbx_a_s16 <=> (rbx_n_16 <=> !rbx_a_c15) ]
+    [ rbx_a_c16 <=> (rbx_n_16 && rbx_a_c15) ]
+    [ rbx_a_s17 <=> (rbx_n_17 <=> !rbx_a_c16) ]
+    [ rbx_a_c17 <=> (rbx_n_17 && rbx_a_c16) ]
+    [ rbx_a_s18 <=> (rbx_n_18 <=> !rbx_a_c17) ]
+    [ rbx_a_c18 <=> (rbx_n_18 && rbx_a_c17) ]
+    [ rbx_a_s19 <=> (rbx_n_19 <=> !rbx_a_c18) ]
+    [ rbx_a_c19 <=> (rbx_n_19 && rbx_a_c18) ]
+    [ rbx_a_s20 <=> (rbx_n_20 <=> !rbx_a_c19) ]
+    [ rbx_a_c20 <=> (rbx_n_20 && rbx_a_c19) ]
+    [ rbx_a_s21 <=> (rbx_n_21 <=> !rbx_a_c20) ]
+    [ rbx_a_c21 <=> (rbx_n_21 && rbx_a_c20) ]
+    [ rbx_a_s22 <=> (rbx_n_22 <=> !rbx_a_c21) ]
+    [ rbx_a_c22 <=> (rbx_n_22 && rbx_a_c21) ]
+    [ rbx_a_s23 <=> (rbx_n_23 <=> !rbx_a_c22) ]
+    [ rbx_a_c23 <=> (rbx_n_23 && rbx_a_c22) ]
+    [ rbx_a_s24 <=> (rbx_n_24 <=> !rbx_a_c23) ]
+    [ rbx_a_c24 <=> (rbx_n_24 && rbx_a_c23) ]
+    [ rbx_a_s25 <=> (rbx_n_25 <=> !rbx_a_c24) ]
+    [ rbx_a_c25 <=> (rbx_n_25 && rbx_a_c24) ]
+    [ rbx_a_s26 <=> (rbx_n_26 <=> !rbx_a_c25) ]
+    [ rbx_a_c26 <=> (rbx_n_26 && rbx_a_c25) ]
+    [ rbx_a_s27 <=> (rbx_n_27 <=> !rbx_a_c26) ]
+    [ rbx_a_c27 <=> (rbx_n_27 && rbx_a_c26) ]
+    [ rbx_a_s28 <=> (rbx_n_28 <=> !rbx_a_c27) ]
+    [ rbx_a_c28 <=> (rbx_n_28 && rbx_a_c27) ]
+    [ rbx_a_s29 <=> (rbx_n_29 <=> !rbx_a_c28) ]
+    [ rbx_a_c29 <=> (rbx_n_29 && rbx_a_c28) ]
+    [ rbx_a_s30 <=> (rbx_n_30 <=> !rbx_a_c29) ]
+    [ rbx_a_c30 <=> (rbx_n_30 && rbx_a_c29) ]
+    [ rbx_a_s31 <=> (rbx_n_31 <=> !rbx_a_c30) ]
+    [ rcx_s_s0 <=> !rbx_a_s0 ]
+    [ rcx_s_s1 <=> (rbx_a_s1 <=> !rbx_a_s0) ]
+    [ rcx_s_c1 <=> (rbx_a_s1 && rbx_a_s0) ]
+    [ rcx_s_s2 <=> (rbx_a_s2 <=> rcx_s_c1) ]
+    [ rcx_s_c2 <=> (rbx_a_s2 || rcx_s_c1) ]
+    [ rcx_s_s3 <=> (rbx_a_s3 <=> rcx_s_c2) ]
+    [ rcx_s_c3 <=> (rbx_a_s3 || rcx_s_c2) ]
+    [ rcx_s_s4 <=> (rbx_a_s4 <=> rcx_s_c3) ]
+    [ rcx_s_c4 <=> (rbx_a_s4 || rcx_s_c3) ]
+    [ rcx_s_s5 <=> (rbx_a_s5 <=> rcx_s_c4) ]
+    [ rcx_s_c5 <=> (rbx_a_s5 || rcx_s_c4) ]
+    [ rcx_s_s6 <=> (rbx_a_s6 <=> rcx_s_c5) ]
+    [ rcx_s_c6 <=> (rbx_a_s6 || rcx_s_c5) ]
+    [ rcx_s_s7 <=> (rbx_a_s7 <=> rcx_s_c6) ]
+    [ rcx_s_c7 <=> (rbx_a_s7 || rcx_s_c6) ]
+    [ rcx_s_s8 <=> (rbx_a_s8 <=> rcx_s_c7) ]
+    [ rcx_s_c8 <=> (rbx_a_s8 || rcx_s_c7) ]
+    [ rcx_s_s9 <=> (rbx_a_s9 <=> rcx_s_c8) ]
+    [ rcx_s_c9 <=> (rbx_a_s9 || rcx_s_c8) ]
+    [ rcx_s_s10 <=> (rbx_a_s10 <=> rcx_s_c9) ]
+    [ rcx_s_c10 <=> (rbx_a_s10 || rcx_s_c9) ]
+    [ rcx_s_s11 <=> (rbx_a_s11 <=> rcx_s_c10) ]
+    [ rcx_s_c11 <=> (rbx_a_s11 || rcx_s_c10) ]
+    [ rcx_s_s12 <=> (rbx_a_s12 <=> rcx_s_c11) ]
+    [ rcx_s_c12 <=> (rbx_a_s12 || rcx_s_c11) ]
+    [ rcx_s_s13 <=> (rbx_a_s13 <=> rcx_s_c12) ]
+    [ rcx_s_c13 <=> (rbx_a_s13 || rcx_s_c12) ]
+    [ rcx_s_s14 <=> (rbx_a_s14 <=> rcx_s_c13) ]
+    [ rcx_s_c14 <=> (rbx_a_s14 || rcx_s_c13) ]
+    [ rcx_s_s15 <=> (rbx_a_s15 <=> rcx_s_c14) ]
+    [ rcx_s_c15 <=> (rbx_a_s15 || rcx_s_c14) ]
+    [ rcx_s_s16 <=> (rbx_a_s16 <=> rcx_s_c15) ]
+    [ rcx_s_c16 <=> (rbx_a_s16 || rcx_s_c15) ]
+    [ rcx_s_s17 <=> (rbx_a_s17 <=> rcx_s_c16) ]
+    [ rcx_s_c17 <=> (rbx_a_s17 || rcx_s_c16) ]
+    [ rcx_s_s18 <=> (rbx_a_s18 <=> rcx_s_c17) ]
+    [ rcx_s_c18 <=> (rbx_a_s18 || rcx_s_c17) ]
+    [ rcx_s_s19 <=> (rbx_a_s19 <=> rcx_s_c18) ]
+    [ rcx_s_c19 <=> (rbx_a_s19 || rcx_s_c18) ]
+    [ rcx_s_s20 <=> (rbx_a_s20 <=> rcx_s_c19) ]
+    [ rcx_s_c20 <=> (rbx_a_s20 || rcx_s_c19) ]
+    [ rcx_s_s21 <=> (rbx_a_s21 <=> rcx_s_c20) ]
+    [ rcx_s_c21 <=> (rbx_a_s21 || rcx_s_c20) ]
+    [ rcx_s_s22 <=> (rbx_a_s22 <=> rcx_s_c21) ]
+    [ rcx_s_c22 <=> (rbx_a_s22 || rcx_s_c21) ]
+    [ rcx_s_s23 <=> (rbx_a_s23 <=> rcx_s_c22) ]
+    [ rcx_s_c23 <=> (rbx_a_s23 || rcx_s_c22) ]
+    [ rcx_s_s24 <=> (rbx_a_s24 <=> rcx_s_c23) ]
+    [ rcx_s_c24 <=> (rbx_a_s24 || rcx_s_c23) ]
+    [ rcx_s_s25 <=> (rbx_a_s25 <=> rcx_s_c24) ]
+    [ rcx_s_c25 <=> (rbx_a_s25 || rcx_s_c24) ]
+    [ rcx_s_s26 <=> (rbx_a_s26 <=> rcx_s_c25) ]
+    [ rcx_s_c26 <=> (rbx_a_s26 || rcx_s_c25) ]
+    [ rcx_s_s27 <=> (rbx_a_s27 <=> rcx_s_c26) ]
+    [ rcx_s_c27 <=> (rbx_a_s27 || rcx_s_c26) ]
+    [ rcx_s_s28 <=> (rbx_a_s28 <=> rcx_s_c27) ]
+    [ rcx_s_c28 <=> (rbx_a_s28 || rcx_s_c27) ]
+    [ rcx_s_s29 <=> (rbx_a_s29 <=> rcx_s_c28) ]
+    [ rcx_s_c29 <=> (rbx_a_s29 || rcx_s_c28) ]
+    [ rcx_s_s30 <=> (rbx_a_s30 <=> rcx_s_c29) ]
+    [ rcx_s_c30 <=> (rbx_a_s30 || rcx_s_c29) ]
+    [ rcx_s_s31 <=> (rbx_a_s31 <=> rcx_s_c30) ]
+    [ t1_nb_0 <=> !rbx_a_s0 ]
+    [ t1_nb_1 <=> !rbx_a_s1 ]
+    [ t1_nb_2 <=> !rbx_a_s2 ]
+    [ t1_nb_3 <=> !rbx_a_s3 ]
+    [ t1_nb_4 <=> !rbx_a_s4 ]
+    [ t1_nb_5 <=> !rbx_a_s5 ]
+    [ t1_nb_6 <=> !rbx_a_s6 ]
+    [ t1_nb_7 <=> !rbx_a_s7 ]
+    [ t1_nb_8 <=> !rbx_a_s8 ]
+    [ t1_nb_9 <=> !rbx_a_s9 ]
+    [ t1_nb_10 <=> !rbx_a_s10 ]
+    [ t1_nb_11 <=> !rbx_a_s11 ]
+    [ t1_nb_12 <=> !rbx_a_s12 ]
+    [ t1_nb_13 <=> !rbx_a_s13 ]
+    [ t1_nb_14 <=> !rbx_a_s14 ]
+    [ t1_nb_15 <=> !rbx_a_s15 ]
+    [ t1_nb_16 <=> !rbx_a_s16 ]
+    [ t1_nb_17 <=> !rbx_a_s17 ]
+    [ t1_nb_18 <=> !rbx_a_s18 ]
+    [ t1_nb_19 <=> !rbx_a_s19 ]
+    [ t1_nb_20 <=> !rbx_a_s20 ]
+    [ t1_nb_21 <=> !rbx_a_s21 ]
+    [ t1_nb_22 <=> !rbx_a_s22 ]
+    [ t1_nb_23 <=> !rbx_a_s23 ]
+    [ t1_nb_24 <=> !rbx_a_s24 ]
+    [ t1_nb_25 <=> !rbx_a_s25 ]
+    [ t1_nb_26 <=> !rbx_a_s26 ]
+    [ t1_nb_27 <=> !rbx_a_s27 ]
+    [ t1_nb_28 <=> !rbx_a_s28 ]
+    [ t1_nb_29 <=> !rbx_a_s29 ]
+    [ t1_nb_30 <=> !rbx_a_s30 ]
+    [ t1_nb_31 <=> !rbx_a_s31 ]
+    [ t1_s_s0 <=> (rcx_s_s0 <=> t1_nb_0) ]
+    [ t1_s_c0 <=> (rcx_s_s0 || t1_nb_0) ]
+    [ t1_s_s1 <=> (rcx_s_s1 <=> (t1_nb_1 <=> t1_s_c0)) ]
+    [ t1_s_c1 <=> ((rcx_s_s1 && t1_nb_1) || (rcx_s_s1 && t1_s_c0) || (t1_nb_1 && t1_s_c0)) ]
+    [ t1_s_s2 <=> (rcx_s_s2 <=> (t1_nb_2 <=> t1_s_c1)) ]
+    [ t1_s_c2 <=> ((rcx_s_s2 && t1_nb_2) || (rcx_s_s2 && t1_s_c1) || (t1_nb_2 && t1_s_c1)) ]
+    [ t1_s_s3 <=> (rcx_s_s3 <=> (t1_nb_3 <=> t1_s_c2)) ]
+    [ t1_s_c3 <=> ((rcx_s_s3 && t1_nb_3) || (rcx_s_s3 && t1_s_c2) || (t1_nb_3 && t1_s_c2)) ]
+    [ t1_s_s4 <=> (rcx_s_s4 <=> (t1_nb_4 <=> t1_s_c3)) ]
+    [ t1_s_c4 <=> ((rcx_s_s4 && t1_nb_4) || (rcx_s_s4 && t1_s_c3) || (t1_nb_4 && t1_s_c3)) ]
+    [ t1_s_s5 <=> (rcx_s_s5 <=> (t1_nb_5 <=> t1_s_c4)) ]
+    [ t1_s_c5 <=> ((rcx_s_s5 && t1_nb_5) || (rcx_s_s5 && t1_s_c4) || (t1_nb_5 && t1_s_c4)) ]
+    [ t1_s_s6 <=> (rcx_s_s6 <=> (t1_nb_6 <=> t1_s_c5)) ]
+    [ t1_s_c6 <=> ((rcx_s_s6 && t1_nb_6) || (rcx_s_s6 && t1_s_c5) || (t1_nb_6 && t1_s_c5)) ]
+    [ t1_s_s7 <=> (rcx_s_s7 <=> (t1_nb_7 <=> t1_s_c6)) ]
+    [ t1_s_c7 <=> ((rcx_s_s7 && t1_nb_7) || (rcx_s_s7 && t1_s_c6) || (t1_nb_7 && t1_s_c6)) ]
+    [ t1_s_s8 <=> (rcx_s_s8 <=> (t1_nb_8 <=> t1_s_c7)) ]
+    [ t1_s_c8 <=> ((rcx_s_s8 && t1_nb_8) || (rcx_s_s8 && t1_s_c7) || (t1_nb_8 && t1_s_c7)) ]
+    [ t1_s_s9 <=> (rcx_s_s9 <=> (t1_nb_9 <=> t1_s_c8)) ]
+    [ t1_s_c9 <=> ((rcx_s_s9 && t1_nb_9) || (rcx_s_s9 && t1_s_c8) || (t1_nb_9 && t1_s_c8)) ]
+    [ t1_s_s10 <=> (rcx_s_s10 <=> (t1_nb_10 <=> t1_s_c9)) ]
+    [ t1_s_c10 <=> ((rcx_s_s10 && t1_nb_10) || (rcx_s_s10 && t1_s_c9) || (t1_nb_10 && t1_s_c9)) ]
+    [ t1_s_s11 <=> (rcx_s_s11 <=> (t1_nb_11 <=> t1_s_c10)) ]
+    [ t1_s_c11 <=> ((rcx_s_s11 && t1_nb_11) || (rcx_s_s11 && t1_s_c10) || (t1_nb_11 && t1_s_c10)) ]
+    [ t1_s_s12 <=> (rcx_s_s12 <=> (t1_nb_12 <=> t1_s_c11)) ]
+    [ t1_s_c12 <=> ((rcx_s_s12 && t1_nb_12) || (rcx_s_s12 && t1_s_c11) || (t1_nb_12 && t1_s_c11)) ]
+    [ t1_s_s13 <=> (rcx_s_s13 <=> (t1_nb_13 <=> t1_s_c12)) ]
+    [ t1_s_c13 <=> ((rcx_s_s13 && t1_nb_13) || (rcx_s_s13 && t1_s_c12) || (t1_nb_13 && t1_s_c12)) ]
+    [ t1_s_s14 <=> (rcx_s_s14 <=> (t1_nb_14 <=> t1_s_c13)) ]
+    [ t1_s_c14 <=> ((rcx_s_s14 && t1_nb_14) || (rcx_s_s14 && t1_s_c13) || (t1_nb_14 && t1_s_c13)) ]
+    [ t1_s_s15 <=> (rcx_s_s15 <=> (t1_nb_15 <=> t1_s_c14)) ]
+    [ t1_s_c15 <=> ((rcx_s_s15 && t1_nb_15) || (rcx_s_s15 && t1_s_c14) || (t1_nb_15 && t1_s_c14)) ]
+    [ t1_s_s16 <=> (rcx_s_s16 <=> (t1_nb_16 <=> t1_s_c15)) ]
+    [ t1_s_c16 <=> ((rcx_s_s16 && t1_nb_16) || (rcx_s_s16 && t1_s_c15) || (t1_nb_16 && t1_s_c15)) ]
+    [ t1_s_s17 <=> (rcx_s_s17 <=> (t1_nb_17 <=> t1_s_c16)) ]
+    [ t1_s_c17 <=> ((rcx_s_s17 && t1_nb_17) || (rcx_s_s17 && t1_s_c16) || (t1_nb_17 && t1_s_c16)) ]
+    [ t1_s_s18 <=> (rcx_s_s18 <=> (t1_nb_18 <=> t1_s_c17)) ]
+    [ t1_s_c18 <=> ((rcx_s_s18 && t1_nb_18) || (rcx_s_s18 && t1_s_c17) || (t1_nb_18 && t1_s_c17)) ]
+    [ t1_s_s19 <=> (rcx_s_s19 <=> (t1_nb_19 <=> t1_s_c18)) ]
+    [ t1_s_c19 <=> ((rcx_s_s19 && t1_nb_19) || (rcx_s_s19 && t1_s_c18) || (t1_nb_19 && t1_s_c18)) ]
+    [ t1_s_s20 <=> (rcx_s_s20 <=> (t1_nb_20 <=> t1_s_c19)) ]
+    [ t1_s_c20 <=> ((rcx_s_s20 && t1_nb_20) || (rcx_s_s20 && t1_s_c19) || (t1_nb_20 && t1_s_c19)) ]
+    [ t1_s_s21 <=> (rcx_s_s21 <=> (t1_nb_21 <=> t1_s_c20)) ]
+    [ t1_s_c21 <=> ((rcx_s_s21 && t1_nb_21) || (rcx_s_s21 && t1_s_c20) || (t1_nb_21 && t1_s_c20)) ]
+    [ t1_s_s22 <=> (rcx_s_s22 <=> (t1_nb_22 <=> t1_s_c21)) ]
+    [ t1_s_c22 <=> ((rcx_s_s22 && t1_nb_22) || (rcx_s_s22 && t1_s_c21) || (t1_nb_22 && t1_s_c21)) ]
+    [ t1_s_s23 <=> (rcx_s_s23 <=> (t1_nb_23 <=> t1_s_c22)) ]
+    [ t1_s_c23 <=> ((rcx_s_s23 && t1_nb_23) || (rcx_s_s23 && t1_s_c22) || (t1_nb_23 && t1_s_c22)) ]
+    [ t1_s_s24 <=> (rcx_s_s24 <=> (t1_nb_24 <=> t1_s_c23)) ]
+    [ t1_s_c24 <=> ((rcx_s_s24 && t1_nb_24) || (rcx_s_s24 && t1_s_c23) || (t1_nb_24 && t1_s_c23)) ]
+    [ t1_s_s25 <=> (rcx_s_s25 <=> (t1_nb_25 <=> t1_s_c24)) ]
+    [ t1_s_c25 <=> ((rcx_s_s25 && t1_nb_25) || (rcx_s_s25 && t1_s_c24) || (t1_nb_25 && t1_s_c24)) ]
+    [ t1_s_s26 <=> (rcx_s_s26 <=> (t1_nb_26 <=> t1_s_c25)) ]
+    [ t1_s_c26 <=> ((rcx_s_s26 && t1_nb_26) || (rcx_s_s26 && t1_s_c25) || (t1_nb_26 && t1_s_c25)) ]
+    [ t1_s_s27 <=> (rcx_s_s27 <=> (t1_nb_27 <=> t1_s_c26)) ]
+    [ t1_s_c27 <=> ((rcx_s_s27 && t1_nb_27) || (rcx_s_s27 && t1_s_c26) || (t1_nb_27 && t1_s_c26)) ]
+    [ t1_s_s28 <=> (rcx_s_s28 <=> (t1_nb_28 <=> t1_s_c27)) ]
+    [ t1_s_c28 <=> ((rcx_s_s28 && t1_nb_28) || (rcx_s_s28 && t1_s_c27) || (t1_nb_28 && t1_s_c27)) ]
+    [ t1_s_s29 <=> (rcx_s_s29 <=> (t1_nb_29 <=> t1_s_c28)) ]
+    [ t1_s_c29 <=> ((rcx_s_s29 && t1_nb_29) || (rcx_s_s29 && t1_s_c28) || (t1_nb_29 && t1_s_c28)) ]
+    [ t1_s_s30 <=> (rcx_s_s30 <=> (t1_nb_30 <=> t1_s_c29)) ]
+    [ t1_s_c30 <=> ((rcx_s_s30 && t1_nb_30) || (rcx_s_s30 && t1_s_c29) || (t1_nb_30 && t1_s_c29)) ]
+    [ t1_s_s31 <=> (rcx_s_s31 <=> (t1_nb_31 <=> t1_s_c30)) ]
+    [ rax_nb_0 <=> !rcx_s_s0 ]
+    [ rax_nb_1 <=> !rcx_s_s1 ]
+    [ rax_nb_2 <=> !rcx_s_s2 ]
+    [ rax_nb_3 <=> !rcx_s_s3 ]
+    [ rax_nb_4 <=> !rcx_s_s4 ]
+    [ rax_nb_5 <=> !rcx_s_s5 ]
+    [ rax_nb_6 <=> !rcx_s_s6 ]
+    [ rax_nb_7 <=> !rcx_s_s7 ]
+    [ rax_nb_8 <=> !rcx_s_s8 ]
+    [ rax_nb_9 <=> !rcx_s_s9 ]
+    [ rax_nb_10 <=> !rcx_s_s10 ]
+    [ rax_nb_11 <=> !rcx_s_s11 ]
+    [ rax_nb_12 <=> !rcx_s_s12 ]
+    [ rax_nb_13 <=> !rcx_s_s13 ]
+    [ rax_nb_14 <=> !rcx_s_s14 ]
+    [ rax_nb_15 <=> !rcx_s_s15 ]
+    [ rax_nb_16 <=> !rcx_s_s16 ]
+    [ rax_nb_17 <=> !rcx_s_s17 ]
+    [ rax_nb_18 <=> !rcx_s_s18 ]
+    [ rax_nb_19 <=> !rcx_s_s19 ]
+    [ rax_nb_20 <=> !rcx_s_s20 ]
+    [ rax_nb_21 <=> !rcx_s_s21 ]
+    [ rax_nb_22 <=> !rcx_s_s22 ]
+    [ rax_nb_23 <=> !rcx_s_s23 ]
+    [ rax_nb_24 <=> !rcx_s_s24 ]
+    [ rax_nb_25 <=> !rcx_s_s25 ]
+    [ rax_nb_26 <=> !rcx_s_s26 ]
+    [ rax_nb_27 <=> !rcx_s_s27 ]
+    [ rax_nb_28 <=> !rcx_s_s28 ]
+    [ rax_nb_29 <=> !rcx_s_s29 ]
+    [ rax_nb_30 <=> !rcx_s_s30 ]
+    [ rax_nb_31 <=> !rcx_s_s31 ]
+    [ rax_s_s0 <=> (t1_s_s0 <=> rax_nb_0) ]
+    [ rax_s_c0 <=> (t1_s_s0 || rax_nb_0) ]
+    [ rax_s_s1 <=> (t1_s_s1 <=> (rax_nb_1 <=> rax_s_c0)) ]
+    [ rax_s_c1 <=> ((t1_s_s1 && rax_nb_1) || (t1_s_s1 && rax_s_c0) || (rax_nb_1 && rax_s_c0)) ]
+    [ rax_s_s2 <=> (t1_s_s2 <=> (rax_nb_2 <=> rax_s_c1)) ]
+    [ rax_s_c2 <=> ((t1_s_s2 && rax_nb_2) || (t1_s_s2 && rax_s_c1) || (rax_nb_2 && rax_s_c1)) ]
+    [ rax_s_s3 <=> (t1_s_s3 <=> (rax_nb_3 <=> rax_s_c2)) ]
+    [ rax_s_c3 <=> ((t1_s_s3 && rax_nb_3) || (t1_s_s3 && rax_s_c2) || (rax_nb_3 && rax_s_c2)) ]
+    [ rax_s_s4 <=> (t1_s_s4 <=> (rax_nb_4 <=> rax_s_c3)) ]
+    [ rax_s_c4 <=> ((t1_s_s4 && rax_nb_4) || (t1_s_s4 && rax_s_c3) || (rax_nb_4 && rax_s_c3)) ]
+    [ rax_s_s5 <=> (t1_s_s5 <=> (rax_nb_5 <=> rax_s_c4)) ]
+    [ rax_s_c5 <=> ((t1_s_s5 && rax_nb_5) || (t1_s_s5 && rax_s_c4) || (rax_nb_5 && rax_s_c4)) ]
+    [ rax_s_s6 <=> (t1_s_s6 <=> (rax_nb_6 <=> rax_s_c5)) ]
+    [ rax_s_c6 <=> ((t1_s_s6 && rax_nb_6) || (t1_s_s6 && rax_s_c5) || (rax_nb_6 && rax_s_c5)) ]
+    [ rax_s_s7 <=> (t1_s_s7 <=> (rax_nb_7 <=> rax_s_c6)) ]
+    [ rax_s_c7 <=> ((t1_s_s7 && rax_nb_7) || (t1_s_s7 && rax_s_c6) || (rax_nb_7 && rax_s_c6)) ]
+    [ rax_s_s8 <=> (t1_s_s8 <=> (rax_nb_8 <=> rax_s_c7)) ]
+    [ rax_s_c8 <=> ((t1_s_s8 && rax_nb_8) || (t1_s_s8 && rax_s_c7) || (rax_nb_8 && rax_s_c7)) ]
+    [ rax_s_s9 <=> (t1_s_s9 <=> (rax_nb_9 <=> rax_s_c8)) ]
+    [ rax_s_c9 <=> ((t1_s_s9 && rax_nb_9) || (t1_s_s9 && rax_s_c8) || (rax_nb_9 && rax_s_c8)) ]
+    [ rax_s_s10 <=> (t1_s_s10 <=> (rax_nb_10 <=> rax_s_c9)) ]
+    [ rax_s_c10 <=> ((t1_s_s10 && rax_nb_10) || (t1_s_s10 && rax_s_c9) || (rax_nb_10 && rax_s_c9)) ]
+    [ rax_s_s11 <=> (t1_s_s11 <=> (rax_nb_11 <=> rax_s_c10)) ]
+    [ rax_s_c11 <=> ((t1_s_s11 && rax_nb_11) || (t1_s_s11 && rax_s_c10) || (rax_nb_11 && rax_s_c10)) ]
+    [ rax_s_s12 <=> (t1_s_s12 <=> (rax_nb_12 <=> rax_s_c11)) ]
+    [ rax_s_c12 <=> ((t1_s_s12 && rax_nb_12) || (t1_s_s12 && rax_s_c11) || (rax_nb_12 && rax_s_c11)) ]
+    [ rax_s_s13 <=> (t1_s_s13 <=> (rax_nb_13 <=> rax_s_c12)) ]
+    [ rax_s_c13 <=> ((t1_s_s13 && rax_nb_13) || (t1_s_s13 && rax_s_c12) || (rax_nb_13 && rax_s_c12)) ]
+    [ rax_s_s14 <=> (t1_s_s14 <=> (rax_nb_14 <=> rax_s_c13)) ]
+    [ rax_s_c14 <=> ((t1_s_s14 && rax_nb_14) || (t1_s_s14 && rax_s_c13) || (rax_nb_14 && rax_s_c13)) ]
+    [ rax_s_s15 <=> (t1_s_s15 <=> (rax_nb_15 <=> rax_s_c14)) ]
+    [ rax_s_c15 <=> ((t1_s_s15 && rax_nb_15) || (t1_s_s15 && rax_s_c14) || (rax_nb_15 && rax_s_c14)) ]
+    [ rax_s_s16 <=> (t1_s_s16 <=> (rax_nb_16 <=> rax_s_c15)) ]
+    [ rax_s_c16 <=> ((t1_s_s16 && rax_nb_16) || (t1_s_s16 && rax_s_c15) || (rax_nb_16 && rax_s_c15)) ]
+    [ rax_s_s17 <=> (t1_s_s17 <=> (rax_nb_17 <=> rax_s_c16)) ]
+    [ rax_s_c17 <=> ((t1_s_s17 && rax_nb_17) || (t1_s_s17 && rax_s_c16) || (rax_nb_17 && rax_s_c16)) ]
+    [ rax_s_s18 <=> (t1_s_s18 <=> (rax_nb_18 <=> rax_s_c17)) ]
+    [ rax_s_c18 <=> ((t1_s_s18 && rax_nb_18) || (t1_s_s18 && rax_s_c17) || (rax_nb_18 && rax_s_c17)) ]
+    [ rax_s_s19 <=> (t1_s_s19 <=> (rax_nb_19 <=> rax_s_c18)) ]
+    [ rax_s_c19 <=> ((t1_s_s19 && rax_nb_19) || (t1_s_s19 && rax_s_c18) || (rax_nb_19 && rax_s_c18)) ]
+    [ rax_s_s20 <=> (t1_s_s20 <=> (rax_nb_20 <=> rax_s_c19)) ]
+    [ rax_s_c20 <=> ((t1_s_s20 && rax_nb_20) || (t1_s_s20 && rax_s_c19) || (rax_nb_20 && rax_s_c19)) ]
+    [ rax_s_s21 <=> (t1_s_s21 <=> (rax_nb_21 <=> rax_s_c20)) ]
+    [ rax_s_c21 <=> ((t1_s_s21 && rax_nb_21) || (t1_s_s21 && rax_s_c20) || (rax_nb_21 && rax_s_c20)) ]
+    [ rax_s_s22 <=> (t1_s_s22 <=> (rax_nb_22 <=> rax_s_c21)) ]
+    [ rax_s_c22 <=> ((t1_s_s22 && rax_nb_22) || (t1_s_s22 && rax_s_c21) || (rax_nb_22 && rax_s_c21)) ]
+    [ rax_s_s23 <=> (t1_s_s23 <=> (rax_nb_23 <=> rax_s_c22)) ]
+    [ rax_s_c23 <=> ((t1_s_s23 && rax_nb_23) || (t1_s_s23 && rax_s_c22) || (rax_nb_23 && rax_s_c22)) ]
+    [ rax_s_s24 <=> (t1_s_s24 <=> (rax_nb_24 <=> rax_s_c23)) ]
+    [ rax_s_c24 <=> ((t1_s_s24 && rax_nb_24) || (t1_s_s24 && rax_s_c23) || (rax_nb_24 && rax_s_c23)) ]
+    [ rax_s_s25 <=> (t1_s_s25 <=> (rax_nb_25 <=> rax_s_c24)) ]
+    [ rax_s_c25 <=> ((t1_s_s25 && rax_nb_25) || (t1_s_s25 && rax_s_c24) || (rax_nb_25 && rax_s_c24)) ]
+    [ rax_s_s26 <=> (t1_s_s26 <=> (rax_nb_26 <=> rax_s_c25)) ]
+    [ rax_s_c26 <=> ((t1_s_s26 && rax_nb_26) || (t1_s_s26 && rax_s_c25) || (rax_nb_26 && rax_s_c25)) ]
+    [ rax_s_s27 <=> (t1_s_s27 <=> (rax_nb_27 <=> rax_s_c26)) ]
+    [ rax_s_c27 <=> ((t1_s_s27 && rax_nb_27) || (t1_s_s27 && rax_s_c26) || (rax_nb_27 && rax_s_c26)) ]
+    [ rax_s_s28 <=> (t1_s_s28 <=> (rax_nb_28 <=> rax_s_c27)) ]
+    [ rax_s_c28 <=> ((t1_s_s28 && rax_nb_28) || (t1_s_s28 && rax_s_c27) || (rax_nb_28 && rax_s_c27)) ]
+    [ rax_s_s29 <=> (t1_s_s29 <=> (rax_nb_29 <=> rax_s_c28)) ]
+    [ rax_s_c29 <=> ((t1_s_s29 && rax_nb_29) || (t1_s_s29 && rax_s_c28) || (rax_nb_29 && rax_s_c28)) ]
+    [ rax_s_s30 <=> (t1_s_s30 <=> (rax_nb_30 <=> rax_s_c29)) ]
+    [ rax_s_c30 <=> ((t1_s_s30 && rax_nb_30) || (t1_s_s30 && rax_s_c29) || (rax_nb_30 && rax_s_c29)) ]
+    [ rax_s_s31 <=> (t1_s_s31 <=> (rax_nb_31 <=> rax_s_c30)) ]
+    [ !(rax_s_s0 <=> x0) || !(rax_s_s1 <=> x1) || !(rax_s_s2 <=> x2) || !(rax_s_s3 <=> x3) || !(rax_s_s4 <=> x4) || !(rax_s_s5 <=> x5) || !(rax_s_s6 <=> x6) || !(rax_s_s7 <=> x7) || !(rax_s_s8 <=> x8) || !(rax_s_s9 <=> x9) || !(rax_s_s10 <=> x10) || !(rax_s_s11 <=> x11) || !(rax_s_s12 <=> x12) || !(rax_s_s13 <=> x13) || !(rax_s_s14 <=> x14) || !(rax_s_s15 <=> x15) || !(rax_s_s16 <=> x16) || !(rax_s_s17 <=> x17) || !(rax_s_s18 <=> x18) || !(rax_s_s19 <=> x19) || !(rax_s_s20 <=> x20) || !(rax_s_s21 <=> x21) || !(rax_s_s22 <=> x22) || !(rax_s_s23 <=> x23) || !(rax_s_s24 <=> x24) || !(rax_s_s25 <=> x25) || !(rax_s_s26 <=> x26) || !(rax_s_s27 <=> x27) || !(rax_s_s28 <=> x28) || !(rax_s_s29 <=> x29) || !(rax_s_s30 <=> x30) || !(rax_s_s31 <=> x31) ]

@@ -1,0 +1,27 @@
+//# OPTIONS --minint=0 --maxint=40
+// SSBE 22.5.1 idiomatic Clafer feature model: optional packages eliminate the 999-sentinel bug.
+// Dependencies live inside each optional package so absent packages never require `some self` guards.
+abstract Package
+  ver -> integer
+abstract InstalledLib : Package
+abstract Program : Package
+System
+  libA : InstalledLib ?
+    [ ver >= 1 && ver <= 5 ]
+  libB : InstalledLib ?
+    [ ver = 1 || ver = 4 || ver = 5 ]
+  libC : InstalledLib ?
+    [ ver = 10 || ver = 11 || ver = 14 ]
+    [ ver = 10 => (some libA && libA.ver >= 1 && libA.ver <= 3) ]
+    [ ver = 11 => (some libA && libA.ver >= 3) ]
+    [ ver = 14 => (some libA && libA.ver >= 5) ]
+  libD : InstalledLib ?
+    [ ver >= 1 && ver <= 10 ]
+  programA : Program ?
+    [ ver = 1 || ver = 2 ]
+    [ ver = 1 => (some libA && libA.ver = 2 && some libB && (libB.ver = 4 || libB.ver = 5) && some libC && libC.ver = 10) ]
+    [ ver = 2 => (some libA && libA.ver = 3 && some libB && libB.ver = 5 && some libC && libC.ver = 11) ]
+  programB : Program ?
+    [ ver = 7 || ver = 8 ]
+    [ ver = 7 => (some libA && libA.ver >= 2 && some libC && libC.ver >= 10) ]
+    [ ver = 8 => (some libA && libA.ver >= 6 && some libC && libC.ver >= 11) ]

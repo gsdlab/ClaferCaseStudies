@@ -1,0 +1,10 @@
+//# OPTIONS --import=common.cfr
+input : Encoded
+  s0 : Byte
+  s1 : Byte
+  s2 : Byte
+  s3 : Byte
+  s4 : Byte
+  s5 : Byte
+  s6 : Byte
+  s7 : Byte

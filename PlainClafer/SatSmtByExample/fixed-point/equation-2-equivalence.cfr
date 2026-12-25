@@ -1,0 +1,2 @@
+//# OPTIONS --import=equation-2-base.cfr
+[ !((leftDivision.output.ceilingWhole.dref = rightDivision.output.whole.dref) <=> ((x.whole.dref != 128 && x.whole.dref % 2 = 0) || (x.whole.dref < 128 && x.whole.dref % 2 = 1 && x.fraction.dref <= 1) || (x.whole.dref > 128 && x.whole.dref % 2 = 1 && (x.fraction.dref = 0 || x.fraction.dref = 255)))) ]

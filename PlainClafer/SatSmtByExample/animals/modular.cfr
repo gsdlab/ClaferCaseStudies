@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=131072
+// SSBE 3.4: preserve all unsigned 16-bit assignments of animals.smt.
+abstract Weight -> integer
+    [ this >= 0 && this <= 65535 ]
+dog : Weight
+cat : Weight
+rabbit : Weight
+[ (rabbit + cat) % 65536 = 10 ]
+[ (dog + rabbit) % 65536 = 20 ]
+[ (dog + cat) % 65536 = 24 ]

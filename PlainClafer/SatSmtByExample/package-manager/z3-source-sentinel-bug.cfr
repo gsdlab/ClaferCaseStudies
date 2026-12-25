@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=1000
+// SSBE 22.5.1 sentinel subtlety: in dependency.py, 'not installed' = 999 satisfies `>= 6`.
+// With programB = 8 alone (without programA pinning libA), libA = 999 spuriously satisfies
+// `libA >= 6 && libC >= 11` even though libA only has versions 1..5!
+Install
+  libA -> integer
+  libC -> integer
+  programB -> integer
+  [ (libA >= 1 && libA <= 5) || libA = 999 ]
+  [ libC = 10 || libC = 11 || libC = 14 || libC = 999 ]
+  [ programB = 8 ]
+  [ programB = 8 => (libA >= 6 && libC >= 11) ]
+  [ libA = 999 && libC = 999 ]

@@ -1,0 +1,40 @@
+//# OPTIONS --minint=0 --maxint=64
+// SSBE 4.1.2: explicit universal quantifier over 4-bit unsigned words.
+abstract Nibble
+  val -> integer
+  b0 -> integer
+  b1 -> integer
+  b2 -> integer
+  b3 -> integer
+n0 : Nibble
+  [ val = 0 && b0 = 0 && b1 = 0 && b2 = 0 && b3 = 0 ]
+n1 : Nibble
+  [ val = 1 && b0 = 1 && b1 = 0 && b2 = 0 && b3 = 0 ]
+n2 : Nibble
+  [ val = 2 && b0 = 0 && b1 = 1 && b2 = 0 && b3 = 0 ]
+n3 : Nibble
+  [ val = 3 && b0 = 1 && b1 = 1 && b2 = 0 && b3 = 0 ]
+n4 : Nibble
+  [ val = 4 && b0 = 0 && b1 = 0 && b2 = 1 && b3 = 0 ]
+n5 : Nibble
+  [ val = 5 && b0 = 1 && b1 = 0 && b2 = 1 && b3 = 0 ]
+n6 : Nibble
+  [ val = 6 && b0 = 0 && b1 = 1 && b2 = 1 && b3 = 0 ]
+n7 : Nibble
+  [ val = 7 && b0 = 1 && b1 = 1 && b2 = 1 && b3 = 0 ]
+n8 : Nibble
+  [ val = 8 && b0 = 0 && b1 = 0 && b2 = 0 && b3 = 1 ]
+n9 : Nibble
+  [ val = 9 && b0 = 1 && b1 = 0 && b2 = 0 && b3 = 1 ]
+n10 : Nibble
+  [ val = 10 && b0 = 0 && b1 = 1 && b2 = 0 && b3 = 1 ]
+n11 : Nibble
+  [ val = 11 && b0 = 1 && b1 = 1 && b2 = 0 && b3 = 1 ]
+n12 : Nibble
+  [ val = 12 && b0 = 0 && b1 = 0 && b2 = 1 && b3 = 1 ]
+n13 : Nibble
+  [ val = 13 && b0 = 1 && b1 = 0 && b2 = 1 && b3 = 1 ]
+n14 : Nibble
+  [ val = 14 && b0 = 0 && b1 = 1 && b2 = 1 && b3 = 1 ]
+n15 : Nibble
+  [ val = 15 && b0 = 1 && b1 = 1 && b2 = 1 && b3 = 1 ]

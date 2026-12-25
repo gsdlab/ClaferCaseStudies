@@ -1,0 +1,21 @@
+// Chapter 5.1.1: 32-bit signed addition overflow (consistency, mul=False)
+// Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)
+Problem
+  a32 -> integer
+  b32 -> integer
+  out32 -> integer
+  out64 -> integer
+  wrap -> integer
+  [ a32 >= -2147483648 && a32 <= 2147483647 ]
+  [ b32 >= -2147483648 && b32 <= 2147483647 ]
+  [ out64 = a32 + b32 ]
+  [ wrap >= -1 && wrap <= 1 ]
+  [ out32 = (if wrap = 1 then out64 - 4294967296 else (if wrap = -1 then out64 + 4294967296 else out64)) ]
+  [ out32 >= -2147483648 && out32 <= 2147483647 ]
+  overflow ?
+  [ overflow <=> (out32 != out64) ]
+  llvmAbort ?
+  [ llvmAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 >= a32)) ]
+  bookAbort ?
+  [ bookAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 > a32)) ]
+  [ a32 = 1 && b32 = 2147483647 ]

@@ -1,0 +1,7 @@
+// SSBE 2.2.1: preserve the original exact-real domain.
+x -> real
+y -> real
+z -> real
+[ 3*x + 2*y - z = 1 ]
+[ 2*x - 2*y + 4*z = -2 ]
+[ -x + 0.5*y - z = 0 ]

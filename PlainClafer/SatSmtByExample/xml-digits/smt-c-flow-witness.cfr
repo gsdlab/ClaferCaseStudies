@@ -1,0 +1,2 @@
+//# OPTIONS --import=smt-c-base.cfr
+[ f1_c.high = 0 && f1_c.low = 0 && flowDiff ]

@@ -1,0 +1,2 @@
+//# OPTIONS --import=dimensions.cfr
+surface -> integer = wallArea + 1 * baseArea

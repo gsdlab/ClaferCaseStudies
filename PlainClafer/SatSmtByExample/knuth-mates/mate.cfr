@@ -1,0 +1,46 @@
+//# OPTIONS --minint=0 --maxint=10
+// The unknown mate is Latin and its first column is ascending.
+abstract Cell -> integer
+  [ 0 <= this && this < 10 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  c3 : Cell
+  c4 : Cell
+  c5 : Cell
+  c6 : Cell
+  c7 : Cell
+  c8 : Cell
+  c9 : Cell
+  [ #(c0.dref ++ c1.dref ++ c2.dref ++ c3.dref ++ c4.dref ++ c5.dref ++ c6.dref ++ c7.dref ++ c8.dref ++ c9.dref) = 10 ]
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+r6 : Row
+r7 : Row
+r8 : Row
+r9 : Row
+[ #Row.c0.dref = 10 ]
+[ #Row.c1.dref = 10 ]
+[ #Row.c2.dref = 10 ]
+[ #Row.c3.dref = 10 ]
+[ #Row.c4.dref = 10 ]
+[ #Row.c5.dref = 10 ]
+[ #Row.c6.dref = 10 ]
+[ #Row.c7.dref = 10 ]
+[ #Row.c8.dref = 10 ]
+[ #Row.c9.dref = 10 ]
+[ r0.c0 = 0 ]
+[ r1.c0 = 1 ]
+[ r2.c0 = 2 ]
+[ r3.c0 = 3 ]
+[ r4.c0 = 4 ]
+[ r5.c0 = 5 ]
+[ r6.c0 = 6 ]
+[ r7.c0 = 7 ]
+[ r8.c0 = 8 ]
+[ r9.c0 = 9 ]

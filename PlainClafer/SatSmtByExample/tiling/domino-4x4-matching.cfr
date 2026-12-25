@@ -1,0 +1,34 @@
+//# OPTIONS --import=../lib/graph.cfr
+// SSBE 22.7.2 idiomatic Clafer: 4x4 domino tiling as a reciprocal neighbor matching (36 solutions).
+c0_0 : MatchedNode
+  [ partner in (c1_0 ++ c0_1) ]
+c0_1 : MatchedNode
+  [ partner in (c1_1 ++ c0_0 ++ c0_2) ]
+c0_2 : MatchedNode
+  [ partner in (c1_2 ++ c0_1 ++ c0_3) ]
+c0_3 : MatchedNode
+  [ partner in (c1_3 ++ c0_2) ]
+c1_0 : MatchedNode
+  [ partner in (c0_0 ++ c2_0 ++ c1_1) ]
+c1_1 : MatchedNode
+  [ partner in (c0_1 ++ c2_1 ++ c1_0 ++ c1_2) ]
+c1_2 : MatchedNode
+  [ partner in (c0_2 ++ c2_2 ++ c1_1 ++ c1_3) ]
+c1_3 : MatchedNode
+  [ partner in (c0_3 ++ c2_3 ++ c1_2) ]
+c2_0 : MatchedNode
+  [ partner in (c1_0 ++ c3_0 ++ c2_1) ]
+c2_1 : MatchedNode
+  [ partner in (c1_1 ++ c3_1 ++ c2_0 ++ c2_2) ]
+c2_2 : MatchedNode
+  [ partner in (c1_2 ++ c3_2 ++ c2_1 ++ c2_3) ]
+c2_3 : MatchedNode
+  [ partner in (c1_3 ++ c3_3 ++ c2_2) ]
+c3_0 : MatchedNode
+  [ partner in (c2_0 ++ c3_1) ]
+c3_1 : MatchedNode
+  [ partner in (c2_1 ++ c3_0 ++ c3_2) ]
+c3_2 : MatchedNode
+  [ partner in (c2_2 ++ c3_1 ++ c3_3) ]
+c3_3 : MatchedNode
+  [ partner in (c2_3 ++ c3_2) ]

@@ -1,0 +1,2 @@
+//# OPTIONS --import=observable.cfr
+[ #Trial = 3 ]

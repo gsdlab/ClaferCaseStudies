@@ -1,0 +1,3 @@
+//# OPTIONS --import=circular-diag-base.cfr
+// Drop exactly one cell to restore satisfiability: must drop either C0 or C1.
+[ #DropCell = 1 ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=memory-errors.cfr
+// Negative check: all-literal 15-byte stream emits at most 13 bytes (<23), so no fault is possible.
+[ run.srclen = 15 && run.b0.val = 255 && run.blk1FlagVal = 255 && run.firstFault != 0 ]

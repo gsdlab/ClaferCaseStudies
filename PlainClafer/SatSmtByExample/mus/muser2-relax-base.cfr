@@ -1,0 +1,27 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 22.1.1: relaxable 8-clause MUSer2 subformula to prove irreducible minimality.
+abstract Drop
+opt Assign
+  t
+  u
+  v
+  w
+  x
+  y
+  z
+  d2 : Drop ?
+  [ (no d2) => (!u || !z) ]
+  d4 : Drop ?
+  [ (no d4) => (u || z) ]
+  d5 : Drop ?
+  [ (no d5) => (!y || z) ]
+  d6 : Drop ?
+  [ (no d6) => (t || !x) ]
+  d9 : Drop ?
+  [ (no d9) => (!t || !z) ]
+  d10 : Drop ?
+  [ (no d10) => (!v || y) ]
+  d14 : Drop ?
+  [ (no d14) => (u || x) ]
+  d15 : Drop ?
+  [ (no d15) => (!u || v) ]

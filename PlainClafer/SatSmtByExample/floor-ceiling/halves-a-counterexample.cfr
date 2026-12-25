@@ -1,0 +1,2 @@
+//# OPTIONS --import=halves.cfr
+[ half.ceilingValue.dref != upperArgument.floorValue.dref ]

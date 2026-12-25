@@ -1,0 +1,18 @@
+//# OPTIONS --import=integers-8.cfr
+// Reduction is an explicit restriction, not part of the unrestricted problem.
+[ r0.c0 = 0 ]
+[ r0.c0 = 0 ]
+[ r0.c1 = 1 ]
+[ r1.c0 = 1 ]
+[ r0.c2 = 2 ]
+[ r2.c0 = 2 ]
+[ r0.c3 = 3 ]
+[ r3.c0 = 3 ]
+[ r0.c4 = 4 ]
+[ r4.c0 = 4 ]
+[ r0.c5 = 5 ]
+[ r5.c0 = 5 ]
+[ r0.c6 = 6 ]
+[ r6.c0 = 6 ]
+[ r0.c7 = 7 ]
+[ r7.c0 = 7 ]

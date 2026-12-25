@@ -1,0 +1,10 @@
+// Chapter 5.1.4: 32-bit signed abs() / K&R itoa() (z3-counterexample)
+// Source: verif/int_over/main.tex & itoa_KR.c
+Problem
+  a32 -> integer
+  out32 -> integer
+  out64 -> integer
+  [ a32 >= -2147483648 && a32 <= 2147483647 ]
+  [ out64 = (if a32 < 0 then -a32 else a32) ]
+  [ out32 = (if a32 = -2147483648 then -2147483648 else out64) ]
+  [ out32 != out64 ]

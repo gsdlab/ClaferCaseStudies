@@ -1,0 +1,19 @@
+// Ch17 §17.1.6 TGIF Example 2 lets_party() 3-path constraints (path-fridayearly)
+Problem
+    ts -> integer
+    dayno -> integer
+    wday -> integer
+    hour -> integer
+    xor path
+        notFriday
+        fridayEarly
+        partyTime
+    [ ts >= 0 && ts <= 4294967295 ]
+    [ dayno = ts / 86400 ]
+    [ wday = (dayno + 4) % 7 ]
+    [ hour = (ts % 86400) / 3600 ]
+    [ path.notFriday <=> (wday != 5) ]
+    [ path.fridayEarly <=> (wday = 5 && (hour < 18 || hour > 23)) ]
+    [ path.partyTime <=> (wday = 5 && hour >= 18 && hour <= 23) ]
+    [ path.fridayEarly ]
+    [ ts = 86400 ]

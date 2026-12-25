@@ -1,0 +1,46 @@
+//# OPTIONS --import=months.cfr --maxint=50000
+// The timestamp is dayNumber * 86400 + hour * 3600 + minute * 60 + second.
+// Splitting it avoids a 32-bit unsigned value in a signed integer attribute.
+abstract Calendar
+  dayNumber -> integer
+    [ this >= 0 && this <= 49710 ]
+  hour -> integer
+    [ this >= 0 && this <= 23 ]
+  minute -> integer
+    [ this >= 0 && this <= 59 ]
+  second -> integer
+    [ this >= 0 && this <= 59 ]
+  // UINT32_MAX is 2106-02-07 06:28:15 UTC.
+  [ dayNumber = 49710 => (hour < 6 || (hour = 6 && (minute < 28 || (minute = 28 && second <= 15)))) ]
+
+  year -> integer
+    [ this >= 1970 && this <= 2106 ]
+  leap ?
+  [ leap <=> (year % 4 = 0 && (year % 100 != 0 || year % 400 = 0)) ]
+  yearStart -> integer
+  // Leap days before January 1 of this year, relative to January 1, 1970.
+  [ yearStart = 365 * (year - 1970) + ((year - 1) / 4 - 492) - ((year - 1) / 100 - 19) + ((year - 1) / 400 - 4) ]
+  dayOfYear -> integer
+    [ this >= 0 && this < (if parent.leap then 366 else 365) ]
+  [ dayNumber = yearStart + dayOfYear ]
+  weekday -> integer
+  [ weekday = (dayNumber + 4) % 7 ]
+
+  // The source variant chooses the argument passed to LEAPYEAR in the month loop.
+  monthYear -> integer
+    [ this >= 70 && this <= 2106 ]
+  monthLeap ?
+  [ monthLeap <=> (monthYear % 4 = 0 && (monthYear % 100 != 0 || monthYear % 400 = 0)) ]
+  xor outcome
+    invalidMonth
+      // Stop at the first out-of-range table read; no result after undefined C behavior.
+      [ dayOfYear >= (if monthLeap then 366 else 365) ]
+    date
+      month -> Month
+      day -> integer
+      start -> integer
+      length -> integer
+      [ start = month.start + (if monthLeap && month.afterFebruary then 1 else 0) ]
+      [ length = month.length + (if monthLeap && month.february then 1 else 0) ]
+      [ day = dayOfYear - start + 1 ]
+      [ day >= 1 && day <= length ]

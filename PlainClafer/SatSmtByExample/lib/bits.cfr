@@ -1,0 +1,62 @@
+// Reusable combinational Boolean logic building blocks for SatSmtByExample.
+// Intentionally omits --keep-unused so importing models let Alloy prune unused
+// abstract clafers (pass -k on the CLI when compiling this file standalone).
+
+abstract HalfAdder
+  a ?
+  b ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> (a xor b) ]
+  [ carryOut <=> (a && b) ]
+
+abstract FullAdder
+  a ?
+  b ?
+  carryIn ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> ((a xor b) xor carryIn) ]
+  [ carryOut <=> ((a && b) || (carryIn && (a xor b))) ]
+
+abstract Mux2
+  sel ?
+  d0 ?
+  d1 ?
+  out ?
+  [ out <=> ((sel && d1) || (!sel && d0)) ]
+
+abstract RippleAdder4
+  a0 ?
+  a1 ?
+  a2 ?
+  a3 ?
+  b0 ?
+  b1 ?
+  b2 ?
+  b3 ?
+  s0 : HalfAdder
+    [ a <=> parent.a0 ]
+    [ b <=> parent.b0 ]
+  s1 : FullAdder
+    [ a <=> parent.a1 ]
+    [ b <=> parent.b1 ]
+    [ carryIn <=> parent.s0.carryOut ]
+  s2 : FullAdder
+    [ a <=> parent.a2 ]
+    [ b <=> parent.b2 ]
+    [ carryIn <=> parent.s1.carryOut ]
+  s3 : FullAdder
+    [ a <=> parent.a3 ]
+    [ b <=> parent.b3 ]
+    [ carryIn <=> parent.s2.carryOut ]
+  sum0 ?
+  sum1 ?
+  sum2 ?
+  sum3 ?
+  carryOut ?
+  [ sum0 <=> s0.sumOut ]
+  [ sum1 <=> s1.sumOut ]
+  [ sum2 <=> s2.sumOut ]
+  [ sum3 <=> s3.sumOut ]
+  [ carryOut <=> s3.carryOut ]

@@ -1,0 +1,93 @@
+//# OPTIONS --minint=0 --maxint=6
+// SSBE 12.1: all symbols are 0..order-1; row and column labels remain fixed.
+abstract Row
+  xor c0
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  xor c1
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  xor c2
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  xor c3
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  xor c4
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  xor c5
+    v0
+    v1
+    v2
+    v3
+    v4
+    v5
+  [ one (c0.v0 ++ c1.v0 ++ c2.v0 ++ c3.v0 ++ c4.v0 ++ c5.v0) ]
+  [ one (c0.v1 ++ c1.v1 ++ c2.v1 ++ c3.v1 ++ c4.v1 ++ c5.v1) ]
+  [ one (c0.v2 ++ c1.v2 ++ c2.v2 ++ c3.v2 ++ c4.v2 ++ c5.v2) ]
+  [ one (c0.v3 ++ c1.v3 ++ c2.v3 ++ c3.v3 ++ c4.v3 ++ c5.v3) ]
+  [ one (c0.v4 ++ c1.v4 ++ c2.v4 ++ c3.v4 ++ c4.v4 ++ c5.v4) ]
+  [ one (c0.v5 ++ c1.v5 ++ c2.v5 ++ c3.v5 ++ c4.v5 ++ c5.v5) ]
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+[ one Row.c0.v0 ]
+[ one Row.c0.v1 ]
+[ one Row.c0.v2 ]
+[ one Row.c0.v3 ]
+[ one Row.c0.v4 ]
+[ one Row.c0.v5 ]
+[ one Row.c1.v0 ]
+[ one Row.c1.v1 ]
+[ one Row.c1.v2 ]
+[ one Row.c1.v3 ]
+[ one Row.c1.v4 ]
+[ one Row.c1.v5 ]
+[ one Row.c2.v0 ]
+[ one Row.c2.v1 ]
+[ one Row.c2.v2 ]
+[ one Row.c2.v3 ]
+[ one Row.c2.v4 ]
+[ one Row.c2.v5 ]
+[ one Row.c3.v0 ]
+[ one Row.c3.v1 ]
+[ one Row.c3.v2 ]
+[ one Row.c3.v3 ]
+[ one Row.c3.v4 ]
+[ one Row.c3.v5 ]
+[ one Row.c4.v0 ]
+[ one Row.c4.v1 ]
+[ one Row.c4.v2 ]
+[ one Row.c4.v3 ]
+[ one Row.c4.v4 ]
+[ one Row.c4.v5 ]
+[ one Row.c5.v0 ]
+[ one Row.c5.v1 ]
+[ one Row.c5.v2 ]
+[ one Row.c5.v3 ]
+[ one Row.c5.v4 ]
+[ one Row.c5.v5 ]

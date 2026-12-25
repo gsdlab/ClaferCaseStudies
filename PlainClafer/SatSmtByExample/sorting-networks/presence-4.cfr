@@ -1,0 +1,31 @@
+// SSBE 4.8: ascending compare-and-swap; repeated inputs are allowed.
+// Every input is unconstrained; each comparator defines both outputs.
+abstract Wires
+  x0 ?
+  x1 ?
+  x2 ?
+  x3 ?
+abstract Comparator
+  low ?
+  high ?
+inputs : Wires
+gate0 : Comparator
+  [ low <=> (inputs.x0 && inputs.x2) ]
+  [ high <=> (inputs.x0 || inputs.x2) ]
+gate1 : Comparator
+  [ low <=> (inputs.x1 && inputs.x3) ]
+  [ high <=> (inputs.x1 || inputs.x3) ]
+gate2 : Comparator
+  [ low <=> (gate0.low && gate1.low) ]
+  [ high <=> (gate0.low || gate1.low) ]
+gate3 : Comparator
+  [ low <=> (gate0.high && gate1.high) ]
+  [ high <=> (gate0.high || gate1.high) ]
+gate4 : Comparator
+  [ low <=> (gate2.high && gate3.low) ]
+  [ high <=> (gate2.high || gate3.low) ]
+outputs : Wires
+  [ x0 <=> gate2.low ]
+  [ x1 <=> gate4.low ]
+  [ x2 <=> gate4.high ]
+  [ x3 <=> gate3.high ]

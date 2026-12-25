@@ -1,0 +1,2 @@
+//# OPTIONS --import=lcm-4-6-base.cfr
+[ Problem.lcm < 12 ]

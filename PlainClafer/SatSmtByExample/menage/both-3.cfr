@@ -1,0 +1,4 @@
+//# OPTIONS --import=3.cfr
+// When present, swap the sexes of both rows in the decoded seating.
+// This permits either sex in the first labeled seat, as in the book's doubled count.
+womanFirst ?

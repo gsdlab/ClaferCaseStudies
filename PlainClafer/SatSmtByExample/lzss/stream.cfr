@@ -1,0 +1,94 @@
+//# OPTIONS --import=target.cfr
+abstract BitWeight
+  position -> integer
+    [ this >= 0 && this < 8 ]
+  value -> integer
+  [ value = (if position = 0 then 1 else (if position = 1 then 2 else (if position = 2 then 4 else (if position = 3 then 8 else (if position = 4 then 16 else (if position = 5 then 32 else (if position = 6 then 64 else 128))))))) ]
+
+// Fully initialized, in-bounds driver executions producing the entire target.
+// The ring address is represented by a high nibble and a low byte.
+abstract EncodedStream
+  byte 14..16
+    position -> integer
+      [ this >= 0 && this < #parent.parent.byte ]
+    value -> integer
+      [ this >= 0 && this <= 255 ]
+  [ all disj a; b : byte | a.position != b.position ]
+
+  token 1..14
+    index -> integer
+      [ this >= 0 && this < #parent.parent.token ]
+    inPosition -> integer
+      [ this >= 0 && this < #parent.parent.byte ]
+    outPosition -> integer
+      [ this >= 0 && this < 23 ]
+    outputLength -> integer
+      [ this >= 1 && this <= 18 ]
+    consumed -> integer
+    flagPosition -> integer
+      [ this >= 0 && this < #parent.parent.byte ]
+    bit : BitWeight
+      [ position = parent.index % 8 ]
+    flag -> byte
+      [ this.position = parent.flagPosition ]
+    data -> byte
+      [ this.position = parent.inPosition + (if parent.index % 8 = 0 then 1 else 0) ]
+    [ outPosition + outputLength <= 23 ]
+    [ consumed = (if kind.literal then 1 else 2) + (if index % 8 = 0 then 1 else 0) ]
+    [ index = 0 => (inPosition = 0 && outPosition = 0 && flagPosition = 0) ]
+    predecessor -> token ?
+      [ this.index = parent.index - 1 ]
+      [ parent.inPosition = this.inPosition + this.consumed ]
+      [ parent.outPosition = this.outPosition + this.outputLength ]
+      [ parent.flagPosition = (if parent.index % 8 = 0 then parent.inPosition else this.flagPosition) ]
+    [ predecessor <=> index > 0 ]
+    xor kind
+      literal
+        [ outputLength = 1 ]
+        [ (flag.value / bit.value) % 2 = 1 ]
+        [ all c : TargetByte | c.position = outPosition => c.value = data.value ]
+      copy
+        second -> byte
+          [ this.position = parent.parent.parent.data.position + 1 ]
+        high -> integer
+        low -> integer
+        [ high = second.value / 16 && low = data.value ]
+        [ outputLength = second.value % 16 + 3 ]
+        [ (flag.value / bit.value) % 2 = 0 ]
+        // A copied byte reads the most recent write to its ring slot. There
+        // are only 23 writes, so each slot is written at most once. Reads
+        // from not-yet-written slots 0..4077 yield spaces; the last 18 slots
+        // start uninitialized and are unavailable until written.
+        [ all c : TargetByte | (c.position >= outPosition && c.position < outPosition + outputLength) =>
+          ((some p : TargetByte | p.position < c.position &&
+             p.ringHigh = (high + (low + c.position - outPosition) / 256) % 16 &&
+             p.ringLow = (low + c.position - outPosition) % 256 && p.value = c.value)
+           ||
+           (((high + (low + c.position - outPosition) / 256) % 16 < 15 ||
+             (low + c.position - outPosition) % 256 < 238) && c.value = 32 &&
+            (no p : TargetByte | p.position < c.position &&
+             p.ringHigh = (high + (low + c.position - outPosition) / 256) % 16 &&
+             p.ringLow = (low + c.position - outPosition) % 256))) ]
+  [ all disj a; b : token | a.index != b.index ]
+
+  last -> token
+    [ this.index = #parent.token - 1 ]
+    [ this.outPosition + this.outputLength = 23 ]
+  endCursor -> integer
+  [ endCursor = last.inPosition + last.consumed ]
+  nextBit : BitWeight
+    [ position = #parent.token % 8 ]
+  // Preserve the original decoder's short reads at the end of the input.
+  xor tail
+    exhausted
+      [ endCursor = #byte ]
+    finalFlag
+      [ #token % 8 = 0 && endCursor + 1 = #byte ]
+    partialCopy
+      [ #token % 8 != 0 && endCursor + 1 = #byte ]
+      [ (last.flag.value / nextBit.value) % 2 = 0 ]
+    finalFlagAndPartialCopy
+      [ #token % 8 = 0 && endCursor + 2 = #byte ]
+      trailingFlag -> byte
+        [ this.position = endCursor ]
+        [ this.value % 2 = 0 ]

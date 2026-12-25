@@ -1,0 +1,7 @@
+//# OPTIONS --minint=0 --maxint=10 --import=../../lib/graph.cfr
+d3 : UndirectedVertex
+  [ #adj = 3 ]
+d2 : UndirectedVertex 4
+  [ #adj = 2 ]
+d1 : UndirectedVertex 3
+  [ #adj = 1 ]

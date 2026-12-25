@@ -1,0 +1,10 @@
+//# OPTIONS --import=cube-4.cfr
+// Reduction is an explicit restriction, not part of the unrestricted problem.
+[ r0.c0.v0 ]
+[ r0.c0.v0 ]
+[ r0.c1.v1 ]
+[ r1.c0.v1 ]
+[ r0.c2.v2 ]
+[ r2.c0.v2 ]
+[ r0.c3.v3 ]
+[ r3.c0.v3 ]

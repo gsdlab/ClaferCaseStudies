@@ -1,0 +1,2 @@
+//# OPTIONS --import=day.cfr
+[ conversion.hour = 22 && conversion.minute = 22 && conversion.second = 22 ]

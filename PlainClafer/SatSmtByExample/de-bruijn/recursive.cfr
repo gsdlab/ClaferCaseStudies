@@ -1,0 +1,5 @@
+//# OPTIONS --import=recursive-base.cfr
+// The original arithmetic shift is nonnegative because its sign bit is zero.
+[ no p63.bit ]
+// There are 64 windows, so this requires every value 0..63 exactly once.
+[ #Position.window.dref = 64 ]

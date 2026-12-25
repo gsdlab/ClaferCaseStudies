@@ -1,0 +1,354 @@
+//# OPTIONS --minint=0 --maxint=255
+// SSBE 4.15: literal original SMT point equations; every Bool uses presence.
+// In f2, continuation retains the source equation even after return false.
+f1_c
+  high -> integer
+  low -> integer
+  [ 0 <= high && high <= 255 && 0 <= low && low <= 255 ]
+f2_c
+  high -> integer
+  low -> integer
+  [ 0 <= high && high <= 255 && 0 <= low && low <= 255 ]
+f1_p1_1 ?
+f1_c1 ?
+f1_p1_2 ?
+f1_p1_3 ?
+[ f1_p1_1 ]
+[ f1_c1 <=> ((f1_c.high.dref > 0 || (f1_c.high.dref = 0 && f1_c.low.dref >= 48)) && (f1_c.high.dref < 0 || (f1_c.high.dref = 0 && f1_c.low.dref <= 57))) ]
+[ f1_p1_2 <=> (f1_p1_1 && f1_c1) ]
+[ f1_p1_3 <=> (f1_p1_1 && !f1_p1_2) ]
+f1_p2_1 ?
+f1_c2 ?
+f1_p2_2 ?
+f1_p2_3 ?
+[ f1_p2_1 <=> f1_p1_3 ]
+[ f1_c2 <=> ((f1_c.high.dref > 6 || (f1_c.high.dref = 6 && f1_c.low.dref >= 96)) && (f1_c.high.dref < 6 || (f1_c.high.dref = 6 && f1_c.low.dref <= 105))) ]
+[ f1_p2_2 <=> (f1_p2_1 && f1_c2) ]
+[ f1_p2_3 <=> (f1_p2_1 && !f1_p2_2) ]
+f1_p3_1 ?
+f1_c3 ?
+f1_p3_2 ?
+f1_p3_3 ?
+[ f1_p3_1 <=> f1_p2_3 ]
+[ f1_c3 <=> ((f1_c.high.dref > 6 || (f1_c.high.dref = 6 && f1_c.low.dref >= 240)) && (f1_c.high.dref < 6 || (f1_c.high.dref = 6 && f1_c.low.dref <= 249))) ]
+[ f1_p3_2 <=> (f1_p3_1 && f1_c3) ]
+[ f1_p3_3 <=> (f1_p3_1 && !f1_p3_2) ]
+f1_p4_1 ?
+f1_c4 ?
+f1_p4_2 ?
+f1_p4_3 ?
+[ f1_p4_1 <=> f1_p3_3 ]
+[ f1_c4 <=> ((f1_c.high.dref > 9 || (f1_c.high.dref = 9 && f1_c.low.dref >= 102)) && (f1_c.high.dref < 9 || (f1_c.high.dref = 9 && f1_c.low.dref <= 111))) ]
+[ f1_p4_2 <=> (f1_p4_1 && f1_c4) ]
+[ f1_p4_3 <=> (f1_p4_1 && !f1_p4_2) ]
+f1_p5_1 ?
+f1_c5 ?
+f1_p5_2 ?
+f1_p5_3 ?
+[ f1_p5_1 <=> f1_p4_3 ]
+[ f1_c5 <=> ((f1_c.high.dref > 9 || (f1_c.high.dref = 9 && f1_c.low.dref >= 230)) && (f1_c.high.dref < 9 || (f1_c.high.dref = 9 && f1_c.low.dref <= 239))) ]
+[ f1_p5_2 <=> (f1_p5_1 && f1_c5) ]
+[ f1_p5_3 <=> (f1_p5_1 && !f1_p5_2) ]
+f1_p6_1 ?
+f1_c6 ?
+f1_p6_2 ?
+f1_p6_3 ?
+[ f1_p6_1 <=> f1_p5_3 ]
+[ f1_c6 <=> ((f1_c.high.dref > 10 || (f1_c.high.dref = 10 && f1_c.low.dref >= 102)) && (f1_c.high.dref < 10 || (f1_c.high.dref = 10 && f1_c.low.dref <= 111))) ]
+[ f1_p6_2 <=> (f1_p6_1 && f1_c6) ]
+[ f1_p6_3 <=> (f1_p6_1 && !f1_p6_2) ]
+f1_p7_1 ?
+f1_c7 ?
+f1_p7_2 ?
+f1_p7_3 ?
+[ f1_p7_1 <=> f1_p6_3 ]
+[ f1_c7 <=> ((f1_c.high.dref > 10 || (f1_c.high.dref = 10 && f1_c.low.dref >= 230)) && (f1_c.high.dref < 10 || (f1_c.high.dref = 10 && f1_c.low.dref <= 239))) ]
+[ f1_p7_2 <=> (f1_p7_1 && f1_c7) ]
+[ f1_p7_3 <=> (f1_p7_1 && !f1_p7_2) ]
+f1_p8_1 ?
+f1_c8 ?
+f1_p8_2 ?
+f1_p8_3 ?
+[ f1_p8_1 <=> f1_p7_3 ]
+[ f1_c8 <=> ((f1_c.high.dref > 11 || (f1_c.high.dref = 11 && f1_c.low.dref >= 102)) && (f1_c.high.dref < 11 || (f1_c.high.dref = 11 && f1_c.low.dref <= 111))) ]
+[ f1_p8_2 <=> (f1_p8_1 && f1_c8) ]
+[ f1_p8_3 <=> (f1_p8_1 && !f1_p8_2) ]
+f1_p9_1 ?
+f1_c9 ?
+f1_p9_2 ?
+f1_p9_3 ?
+[ f1_p9_1 <=> f1_p8_3 ]
+[ f1_c9 <=> ((f1_c.high.dref > 11 || (f1_c.high.dref = 11 && f1_c.low.dref >= 231)) && (f1_c.high.dref < 11 || (f1_c.high.dref = 11 && f1_c.low.dref <= 239))) ]
+[ f1_p9_2 <=> (f1_p9_1 && f1_c9) ]
+[ f1_p9_3 <=> (f1_p9_1 && !f1_p9_2) ]
+f1_p10_1 ?
+f1_c10 ?
+f1_p10_2 ?
+f1_p10_3 ?
+[ f1_p10_1 <=> f1_p9_3 ]
+[ f1_c10 <=> ((f1_c.high.dref > 12 || (f1_c.high.dref = 12 && f1_c.low.dref >= 102)) && (f1_c.high.dref < 12 || (f1_c.high.dref = 12 && f1_c.low.dref <= 111))) ]
+[ f1_p10_2 <=> (f1_p10_1 && f1_c10) ]
+[ f1_p10_3 <=> (f1_p10_1 && !f1_p10_2) ]
+f1_p11_1 ?
+f1_c11 ?
+f1_p11_2 ?
+f1_p11_3 ?
+[ f1_p11_1 <=> f1_p10_3 ]
+[ f1_c11 <=> ((f1_c.high.dref > 12 || (f1_c.high.dref = 12 && f1_c.low.dref >= 230)) && (f1_c.high.dref < 12 || (f1_c.high.dref = 12 && f1_c.low.dref <= 239))) ]
+[ f1_p11_2 <=> (f1_p11_1 && f1_c11) ]
+[ f1_p11_3 <=> (f1_p11_1 && !f1_p11_2) ]
+f1_p12_1 ?
+f1_c12 ?
+f1_p12_2 ?
+f1_p12_3 ?
+[ f1_p12_1 <=> f1_p11_3 ]
+[ f1_c12 <=> ((f1_c.high.dref > 13 || (f1_c.high.dref = 13 && f1_c.low.dref >= 102)) && (f1_c.high.dref < 13 || (f1_c.high.dref = 13 && f1_c.low.dref <= 111))) ]
+[ f1_p12_2 <=> (f1_p12_1 && f1_c12) ]
+[ f1_p12_3 <=> (f1_p12_1 && !f1_p12_2) ]
+f1_p13_1 ?
+f1_c13 ?
+f1_p13_2 ?
+f1_p13_3 ?
+[ f1_p13_1 <=> f1_p12_3 ]
+[ f1_c13 <=> ((f1_c.high.dref > 14 || (f1_c.high.dref = 14 && f1_c.low.dref >= 80)) && (f1_c.high.dref < 14 || (f1_c.high.dref = 14 && f1_c.low.dref <= 89))) ]
+[ f1_p13_2 <=> (f1_p13_1 && f1_c13) ]
+[ f1_p13_3 <=> (f1_p13_1 && !f1_p13_2) ]
+f1_p14_1 ?
+f1_c14 ?
+f1_p14_2 ?
+f1_p14_3 ?
+[ f1_p14_1 <=> f1_p13_3 ]
+[ f1_c14 <=> ((f1_c.high.dref > 14 || (f1_c.high.dref = 14 && f1_c.low.dref >= 209)) && (f1_c.high.dref < 14 || (f1_c.high.dref = 14 && f1_c.low.dref <= 217))) ]
+[ f1_p14_2 <=> (f1_p14_1 && f1_c14) ]
+[ f1_p14_3 <=> (f1_p14_1 && !f1_p14_2) ]
+f1_p15_1 ?
+f1_c15 ?
+f1_p15_2 ?
+f1_p15_3 ?
+[ f1_p15_1 <=> f1_p14_3 ]
+[ f1_c15 <=> ((f1_c.high.dref > 15 || (f1_c.high.dref = 15 && f1_c.low.dref >= 32)) && (f1_c.high.dref < 15 || (f1_c.high.dref = 15 && f1_c.low.dref <= 41))) ]
+[ f1_p15_2 <=> (f1_p15_1 && f1_c15) ]
+[ f1_p15_3 <=> (f1_p15_1 && !f1_p15_2) ]
+f1_p16 ?
+[ f1_p16 <=> f1_p15_3 ]
+f1_returns_false ?
+[ f1_returns_false <=> f1_p16 ]
+f1_returns_true ?
+[ f1_returns_true <=> (f1_p1_2 || f1_p2_2 || f1_p3_2 || f1_p4_2 || f1_p5_2 || f1_p6_2 || f1_p7_2 || f1_p8_2 || f1_p9_2 || f1_p10_2 || f1_p11_2 || f1_p12_2 || f1_p13_2 || f1_p14_2 || f1_p15_2) ]
+f2_p1_1 ?
+f2_c1_1 ?
+f2_p1_2 ?
+f2_p1_3 ?
+f2_c1_2 ?
+f2_p1_4 ?
+f2_p1_5 ?
+[ f2_p1_1 ]
+[ f2_c1_1 <=> (f2_c.high.dref < 0 || (f2_c.high.dref = 0 && f2_c.low.dref < 48)) ]
+[ f2_p1_2 <=> (f2_p1_1 && f2_c1_1) ]
+[ f2_p1_3 <=> (f2_p1_1 && !f2_p1_2) ]
+[ f2_c1_2 <=> (f2_c.high.dref < 0 || (f2_c.high.dref = 0 && f2_c.low.dref <= 57)) ]
+[ f2_p1_4 <=> (f2_p1_3 && f2_c1_2) ]
+[ f2_p1_5 <=> (f2_p1_1 && !f2_p1_4) ]
+f2_p2_1 ?
+f2_c2_1 ?
+f2_p2_2 ?
+f2_p2_3 ?
+f2_c2_2 ?
+f2_p2_4 ?
+f2_p2_5 ?
+[ f2_p2_1 <=> f2_p1_5 ]
+[ f2_c2_1 <=> (f2_c.high.dref < 6 || (f2_c.high.dref = 6 && f2_c.low.dref < 96)) ]
+[ f2_p2_2 <=> (f2_p2_1 && f2_c2_1) ]
+[ f2_p2_3 <=> (f2_p2_1 && !f2_p2_2) ]
+[ f2_c2_2 <=> (f2_c.high.dref < 6 || (f2_c.high.dref = 6 && f2_c.low.dref <= 105)) ]
+[ f2_p2_4 <=> (f2_p2_3 && f2_c2_2) ]
+[ f2_p2_5 <=> (f2_p2_1 && !f2_p2_4) ]
+f2_p3_1 ?
+f2_c3_1 ?
+f2_p3_2 ?
+f2_p3_3 ?
+f2_c3_2 ?
+f2_p3_4 ?
+f2_p3_5 ?
+[ f2_p3_1 <=> f2_p2_5 ]
+[ f2_c3_1 <=> (f2_c.high.dref < 6 || (f2_c.high.dref = 6 && f2_c.low.dref < 240)) ]
+[ f2_p3_2 <=> (f2_p3_1 && f2_c3_1) ]
+[ f2_p3_3 <=> (f2_p3_1 && !f2_p3_2) ]
+[ f2_c3_2 <=> (f2_c.high.dref < 6 || (f2_c.high.dref = 6 && f2_c.low.dref <= 249)) ]
+[ f2_p3_4 <=> (f2_p3_3 && f2_c3_2) ]
+[ f2_p3_5 <=> (f2_p3_1 && !f2_p3_4) ]
+f2_p4_1 ?
+f2_c4_1 ?
+f2_p4_2 ?
+f2_p4_3 ?
+f2_c4_2 ?
+f2_p4_4 ?
+f2_p4_5 ?
+[ f2_p4_1 <=> f2_p3_5 ]
+[ f2_c4_1 <=> (f2_c.high.dref < 9 || (f2_c.high.dref = 9 && f2_c.low.dref < 102)) ]
+[ f2_p4_2 <=> (f2_p4_1 && f2_c4_1) ]
+[ f2_p4_3 <=> (f2_p4_1 && !f2_p4_2) ]
+[ f2_c4_2 <=> (f2_c.high.dref < 9 || (f2_c.high.dref = 9 && f2_c.low.dref <= 111)) ]
+[ f2_p4_4 <=> (f2_p4_3 && f2_c4_2) ]
+[ f2_p4_5 <=> (f2_p4_1 && !f2_p4_4) ]
+f2_p5_1 ?
+f2_c5_1 ?
+f2_p5_2 ?
+f2_p5_3 ?
+f2_c5_2 ?
+f2_p5_4 ?
+f2_p5_5 ?
+[ f2_p5_1 <=> f2_p4_5 ]
+[ f2_c5_1 <=> (f2_c.high.dref < 9 || (f2_c.high.dref = 9 && f2_c.low.dref < 230)) ]
+[ f2_p5_2 <=> (f2_p5_1 && f2_c5_1) ]
+[ f2_p5_3 <=> (f2_p5_1 && !f2_p5_2) ]
+[ f2_c5_2 <=> (f2_c.high.dref < 9 || (f2_c.high.dref = 9 && f2_c.low.dref <= 239)) ]
+[ f2_p5_4 <=> (f2_p5_3 && f2_c5_2) ]
+[ f2_p5_5 <=> (f2_p5_1 && !f2_p5_4) ]
+f2_p6_1 ?
+f2_c6_1 ?
+f2_p6_2 ?
+f2_p6_3 ?
+f2_c6_2 ?
+f2_p6_4 ?
+f2_p6_5 ?
+[ f2_p6_1 <=> f2_p5_5 ]
+[ f2_c6_1 <=> (f2_c.high.dref < 10 || (f2_c.high.dref = 10 && f2_c.low.dref < 102)) ]
+[ f2_p6_2 <=> (f2_p6_1 && f2_c6_1) ]
+[ f2_p6_3 <=> (f2_p6_1 && !f2_p6_2) ]
+[ f2_c6_2 <=> (f2_c.high.dref < 10 || (f2_c.high.dref = 10 && f2_c.low.dref <= 111)) ]
+[ f2_p6_4 <=> (f2_p6_3 && f2_c6_2) ]
+[ f2_p6_5 <=> (f2_p6_1 && !f2_p6_4) ]
+f2_p7_1 ?
+f2_c7_1 ?
+f2_p7_2 ?
+f2_p7_3 ?
+f2_c7_2 ?
+f2_p7_4 ?
+f2_p7_5 ?
+[ f2_p7_1 <=> f2_p6_5 ]
+[ f2_c7_1 <=> (f2_c.high.dref < 10 || (f2_c.high.dref = 10 && f2_c.low.dref < 230)) ]
+[ f2_p7_2 <=> (f2_p7_1 && f2_c7_1) ]
+[ f2_p7_3 <=> (f2_p7_1 && !f2_p7_2) ]
+[ f2_c7_2 <=> (f2_c.high.dref < 10 || (f2_c.high.dref = 10 && f2_c.low.dref <= 239)) ]
+[ f2_p7_4 <=> (f2_p7_3 && f2_c7_2) ]
+[ f2_p7_5 <=> (f2_p7_1 && !f2_p7_4) ]
+f2_p8_1 ?
+f2_c8_1 ?
+f2_p8_2 ?
+f2_p8_3 ?
+f2_c8_2 ?
+f2_p8_4 ?
+f2_p8_5 ?
+[ f2_p8_1 <=> f2_p7_5 ]
+[ f2_c8_1 <=> (f2_c.high.dref < 11 || (f2_c.high.dref = 11 && f2_c.low.dref < 102)) ]
+[ f2_p8_2 <=> (f2_p8_1 && f2_c8_1) ]
+[ f2_p8_3 <=> (f2_p8_1 && !f2_p8_2) ]
+[ f2_c8_2 <=> (f2_c.high.dref < 11 || (f2_c.high.dref = 11 && f2_c.low.dref <= 111)) ]
+[ f2_p8_4 <=> (f2_p8_3 && f2_c8_2) ]
+[ f2_p8_5 <=> (f2_p8_1 && !f2_p8_4) ]
+f2_p9_1 ?
+f2_c9_1 ?
+f2_p9_2 ?
+f2_p9_3 ?
+f2_c9_2 ?
+f2_p9_4 ?
+f2_p9_5 ?
+[ f2_p9_1 <=> f2_p8_5 ]
+[ f2_c9_1 <=> (f2_c.high.dref < 11 || (f2_c.high.dref = 11 && f2_c.low.dref < 231)) ]
+[ f2_p9_2 <=> (f2_p9_1 && f2_c9_1) ]
+[ f2_p9_3 <=> (f2_p9_1 && !f2_p9_2) ]
+[ f2_c9_2 <=> (f2_c.high.dref < 11 || (f2_c.high.dref = 11 && f2_c.low.dref <= 239)) ]
+[ f2_p9_4 <=> (f2_p9_3 && f2_c9_2) ]
+[ f2_p9_5 <=> (f2_p9_1 && !f2_p9_4) ]
+f2_p10_1 ?
+f2_c10_1 ?
+f2_p10_2 ?
+f2_p10_3 ?
+f2_c10_2 ?
+f2_p10_4 ?
+f2_p10_5 ?
+[ f2_p10_1 <=> f2_p9_5 ]
+[ f2_c10_1 <=> (f2_c.high.dref < 12 || (f2_c.high.dref = 12 && f2_c.low.dref < 102)) ]
+[ f2_p10_2 <=> (f2_p10_1 && f2_c10_1) ]
+[ f2_p10_3 <=> (f2_p10_1 && !f2_p10_2) ]
+[ f2_c10_2 <=> (f2_c.high.dref < 12 || (f2_c.high.dref = 12 && f2_c.low.dref <= 111)) ]
+[ f2_p10_4 <=> (f2_p10_3 && f2_c10_2) ]
+[ f2_p10_5 <=> (f2_p10_1 && !f2_p10_4) ]
+f2_p11_1 ?
+f2_c11_1 ?
+f2_p11_2 ?
+f2_p11_3 ?
+f2_c11_2 ?
+f2_p11_4 ?
+f2_p11_5 ?
+[ f2_p11_1 <=> f2_p10_5 ]
+[ f2_c11_1 <=> (f2_c.high.dref < 12 || (f2_c.high.dref = 12 && f2_c.low.dref < 230)) ]
+[ f2_p11_2 <=> (f2_p11_1 && f2_c11_1) ]
+[ f2_p11_3 <=> (f2_p11_1 && !f2_p11_2) ]
+[ f2_c11_2 <=> (f2_c.high.dref < 12 || (f2_c.high.dref = 12 && f2_c.low.dref <= 239)) ]
+[ f2_p11_4 <=> (f2_p11_3 && f2_c11_2) ]
+[ f2_p11_5 <=> (f2_p11_1 && !f2_p11_4) ]
+f2_p12_1 ?
+f2_c12_1 ?
+f2_p12_2 ?
+f2_p12_3 ?
+f2_c12_2 ?
+f2_p12_4 ?
+f2_p12_5 ?
+[ f2_p12_1 <=> f2_p11_5 ]
+[ f2_c12_1 <=> (f2_c.high.dref < 13 || (f2_c.high.dref = 13 && f2_c.low.dref < 102)) ]
+[ f2_p12_2 <=> (f2_p12_1 && f2_c12_1) ]
+[ f2_p12_3 <=> (f2_p12_1 && !f2_p12_2) ]
+[ f2_c12_2 <=> (f2_c.high.dref < 13 || (f2_c.high.dref = 13 && f2_c.low.dref <= 111)) ]
+[ f2_p12_4 <=> (f2_p12_3 && f2_c12_2) ]
+[ f2_p12_5 <=> (f2_p12_1 && !f2_p12_4) ]
+f2_p13_1 ?
+f2_c13_1 ?
+f2_p13_2 ?
+f2_p13_3 ?
+f2_c13_2 ?
+f2_p13_4 ?
+f2_p13_5 ?
+[ f2_p13_1 <=> f2_p12_5 ]
+[ f2_c13_1 <=> (f2_c.high.dref < 14 || (f2_c.high.dref = 14 && f2_c.low.dref < 80)) ]
+[ f2_p13_2 <=> (f2_p13_1 && f2_c13_1) ]
+[ f2_p13_3 <=> (f2_p13_1 && !f2_p13_2) ]
+[ f2_c13_2 <=> (f2_c.high.dref < 14 || (f2_c.high.dref = 14 && f2_c.low.dref <= 89)) ]
+[ f2_p13_4 <=> (f2_p13_3 && f2_c13_2) ]
+[ f2_p13_5 <=> (f2_p13_1 && !f2_p13_4) ]
+f2_p14_1 ?
+f2_c14_1 ?
+f2_p14_2 ?
+f2_p14_3 ?
+f2_c14_2 ?
+f2_p14_4 ?
+f2_p14_5 ?
+[ f2_p14_1 <=> f2_p13_5 ]
+[ f2_c14_1 <=> (f2_c.high.dref < 14 || (f2_c.high.dref = 14 && f2_c.low.dref < 208)) ]
+[ f2_p14_2 <=> (f2_p14_1 && f2_c14_1) ]
+[ f2_p14_3 <=> (f2_p14_1 && !f2_p14_2) ]
+[ f2_c14_2 <=> (f2_c.high.dref < 14 || (f2_c.high.dref = 14 && f2_c.low.dref <= 217)) ]
+[ f2_p14_4 <=> (f2_p14_3 && f2_c14_2) ]
+[ f2_p14_5 <=> (f2_p14_1 && !f2_p14_4) ]
+f2_p15_1 ?
+f2_c15_1 ?
+f2_p15_2 ?
+f2_p15_3 ?
+f2_c15_2 ?
+f2_p15_4 ?
+f2_p15_5 ?
+[ f2_p15_1 <=> f2_p14_5 ]
+[ f2_c15_1 <=> (f2_c.high.dref < 15 || (f2_c.high.dref = 15 && f2_c.low.dref < 32)) ]
+[ f2_p15_2 <=> (f2_p15_1 && f2_c15_1) ]
+[ f2_p15_3 <=> (f2_p15_1 && !f2_p15_2) ]
+[ f2_c15_2 <=> (f2_c.high.dref < 15 || (f2_c.high.dref = 15 && f2_c.low.dref <= 41)) ]
+[ f2_p15_4 <=> (f2_p15_3 && f2_c15_2) ]
+[ f2_p15_5 <=> (f2_p15_1 && !f2_p15_4) ]
+f2_p16 ?
+[ f2_p16 <=> f2_p15_5 ]
+f2_returns_false ?
+[ f2_returns_false <=> f2_p16 ]
+f2_returns_true ?
+[ f2_returns_true <=> (f2_p1_4 || f2_p2_4 || f2_p3_4 || f2_p4_4 || f2_p5_4 || f2_p6_4 || f2_p7_4 || f2_p8_4 || f2_p9_4 || f2_p10_4 || f2_p11_4 || f2_p12_4 || f2_p13_4 || f2_p14_4 || f2_p15_4) ]
+[ f1_c.high.dref = f2_c.high.dref && f1_c.low.dref = f2_c.low.dref ]

@@ -1,0 +1,38 @@
+//# OPTIONS --minint=0 --maxint=20
+xor tick
+  initial t0 --> t1
+  t1 --> t2
+  t2 --> t0
+final tape
+  c0 ?
+  c1 ?
+  c2 ?
+  c3 ?
+  c4 ?
+  c5 ?
+  c6 ?
+  c7 ?
+  c8 ?
+  c9 ?
+  c10 ?
+  c11 ?
+  c12 ?
+  c13 ?
+  c14 ?
+[ tape.c0 || tape.c1 || tape.c2 || tape.c3 || tape.c4 || tape.c5 || tape.c6 || tape.c7 || tape.c8 || tape.c9 || tape.c10 || tape.c11 || tape.c12 || tape.c13 || tape.c14 ]
+[ !(tape.c0 && tape.c1 && tape.c2 && tape.c3 && tape.c4 && tape.c5 && tape.c6 && tape.c7 && tape.c8 && tape.c9 && tape.c10 && tape.c11 && tape.c12 && tape.c13 && tape.c14) ]
+[ X tape.c0 <=> ((no tape.c14 && no tape.c0 && tape.c1) || (no tape.c14 && tape.c0 && no tape.c1) || (no tape.c14 && tape.c0 && tape.c1) || (tape.c14 && no tape.c0 && tape.c1) || (tape.c14 && tape.c0 && no tape.c1)) ]
+[ X tape.c1 <=> ((no tape.c0 && no tape.c1 && tape.c2) || (no tape.c0 && tape.c1 && no tape.c2) || (no tape.c0 && tape.c1 && tape.c2) || (tape.c0 && no tape.c1 && tape.c2) || (tape.c0 && tape.c1 && no tape.c2)) ]
+[ X tape.c2 <=> ((no tape.c1 && no tape.c2 && tape.c3) || (no tape.c1 && tape.c2 && no tape.c3) || (no tape.c1 && tape.c2 && tape.c3) || (tape.c1 && no tape.c2 && tape.c3) || (tape.c1 && tape.c2 && no tape.c3)) ]
+[ X tape.c3 <=> ((no tape.c2 && no tape.c3 && tape.c4) || (no tape.c2 && tape.c3 && no tape.c4) || (no tape.c2 && tape.c3 && tape.c4) || (tape.c2 && no tape.c3 && tape.c4) || (tape.c2 && tape.c3 && no tape.c4)) ]
+[ X tape.c4 <=> ((no tape.c3 && no tape.c4 && tape.c5) || (no tape.c3 && tape.c4 && no tape.c5) || (no tape.c3 && tape.c4 && tape.c5) || (tape.c3 && no tape.c4 && tape.c5) || (tape.c3 && tape.c4 && no tape.c5)) ]
+[ X tape.c5 <=> ((no tape.c4 && no tape.c5 && tape.c6) || (no tape.c4 && tape.c5 && no tape.c6) || (no tape.c4 && tape.c5 && tape.c6) || (tape.c4 && no tape.c5 && tape.c6) || (tape.c4 && tape.c5 && no tape.c6)) ]
+[ X tape.c6 <=> ((no tape.c5 && no tape.c6 && tape.c7) || (no tape.c5 && tape.c6 && no tape.c7) || (no tape.c5 && tape.c6 && tape.c7) || (tape.c5 && no tape.c6 && tape.c7) || (tape.c5 && tape.c6 && no tape.c7)) ]
+[ X tape.c7 <=> ((no tape.c6 && no tape.c7 && tape.c8) || (no tape.c6 && tape.c7 && no tape.c8) || (no tape.c6 && tape.c7 && tape.c8) || (tape.c6 && no tape.c7 && tape.c8) || (tape.c6 && tape.c7 && no tape.c8)) ]
+[ X tape.c8 <=> ((no tape.c7 && no tape.c8 && tape.c9) || (no tape.c7 && tape.c8 && no tape.c9) || (no tape.c7 && tape.c8 && tape.c9) || (tape.c7 && no tape.c8 && tape.c9) || (tape.c7 && tape.c8 && no tape.c9)) ]
+[ X tape.c9 <=> ((no tape.c8 && no tape.c9 && tape.c10) || (no tape.c8 && tape.c9 && no tape.c10) || (no tape.c8 && tape.c9 && tape.c10) || (tape.c8 && no tape.c9 && tape.c10) || (tape.c8 && tape.c9 && no tape.c10)) ]
+[ X tape.c10 <=> ((no tape.c9 && no tape.c10 && tape.c11) || (no tape.c9 && tape.c10 && no tape.c11) || (no tape.c9 && tape.c10 && tape.c11) || (tape.c9 && no tape.c10 && tape.c11) || (tape.c9 && tape.c10 && no tape.c11)) ]
+[ X tape.c11 <=> ((no tape.c10 && no tape.c11 && tape.c12) || (no tape.c10 && tape.c11 && no tape.c12) || (no tape.c10 && tape.c11 && tape.c12) || (tape.c10 && no tape.c11 && tape.c12) || (tape.c10 && tape.c11 && no tape.c12)) ]
+[ X tape.c12 <=> ((no tape.c11 && no tape.c12 && tape.c13) || (no tape.c11 && tape.c12 && no tape.c13) || (no tape.c11 && tape.c12 && tape.c13) || (tape.c11 && no tape.c12 && tape.c13) || (tape.c11 && tape.c12 && no tape.c13)) ]
+[ X tape.c13 <=> ((no tape.c12 && no tape.c13 && tape.c14) || (no tape.c12 && tape.c13 && no tape.c14) || (no tape.c12 && tape.c13 && tape.c14) || (tape.c12 && no tape.c13 && tape.c14) || (tape.c12 && tape.c13 && no tape.c14)) ]
+[ X tape.c14 <=> ((no tape.c13 && no tape.c14 && tape.c0) || (no tape.c13 && tape.c14 && no tape.c0) || (no tape.c13 && tape.c14 && tape.c0) || (tape.c13 && no tape.c14 && tape.c0) || (tape.c13 && tape.c14 && no tape.c0)) ]

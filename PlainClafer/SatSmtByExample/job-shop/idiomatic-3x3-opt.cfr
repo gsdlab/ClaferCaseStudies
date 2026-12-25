@@ -1,0 +1,35 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 22.8.2 idiomatic Clafer: abstract Machine/Op + single quantified non-overlap (3x3 MaxSMT).
+abstract Machine
+m0 : Machine
+m1 : Machine
+m2 : Machine
+Schedule
+  makespan -> integer
+    [ this >= 1 && this <= 20 ]
+abstract Op
+  machine -> Machine
+  start -> integer
+  duration -> integer
+  [ start >= 0 && start + duration <= Schedule.makespan ]
+Job0
+  s0 : Op
+    [ machine = m0 && duration = 3 ]
+  s1 : Op
+    [ machine = m1 && duration = 2 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m2 && duration = 2 && start >= s1.start + s1.duration ]
+Job1
+  s0 : Op
+    [ machine = m0 && duration = 2 ]
+  s1 : Op
+    [ machine = m2 && duration = 1 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m1 && duration = 4 && start >= s1.start + s1.duration ]
+Job2
+  s0 : Op
+    [ machine = m1 && duration = 4 ]
+  s1 : Op
+    [ machine = m2 && duration = 3 && start >= s0.start + s0.duration ]
+[ all disj a; b : Op | a.machine = b.machine => (a.start >= b.start + b.duration || b.start >= a.start + a.duration) ]
+<< minimize Schedule.makespan >>

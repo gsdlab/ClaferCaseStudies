@@ -1,0 +1,7 @@
+// Exact mathematical floor and ceiling, with no fixed-point approximation.
+abstract Rounded
+  value -> real
+  floorValue -> integer
+  ceilingValue -> integer
+  [ floorValue.dref <= value.dref && value.dref < floorValue.dref + 1 ]
+  [ ceilingValue.dref - 1 < value.dref && value.dref <= ceilingValue.dref ]

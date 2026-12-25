@@ -1,0 +1,58 @@
+//# OPTIONS --minint=0 --maxint=3312
+// SSBE 10.2: all files, storage0 required, minimum selected storages.
+abstract Storage
+    capacity -> integer
+    used -> integer
+abstract File
+    size -> integer
+    location -> Storage
+disk0 : Storage
+    [ capacity = 700 ]
+disk1 : Storage ?
+    [ capacity = 30 ]
+disk2 : Storage ?
+    [ capacity = 100 ]
+disk3 : Storage ?
+    [ capacity = 800 ]
+disk4 : Storage ?
+    [ capacity = 100 ]
+disk5 : Storage ?
+    [ capacity = 800 ]
+disk6 : Storage ?
+    [ capacity = 300 ]
+disk7 : Storage ?
+    [ capacity = 150 ]
+disk8 : Storage ?
+    [ capacity = 60 ]
+disk9 : Storage ?
+    [ capacity = 500 ]
+disk10 : Storage ?
+    [ capacity = 1000 ]
+file0 : File
+    [ size = 18 ]
+file1 : File
+    [ size = 57 ]
+file2 : File
+    [ size = 291 ]
+file3 : File
+    [ size = 184 ]
+file4 : File
+    [ size = 167 ]
+file5 : File
+    [ size = 496 ]
+file6 : File
+    [ size = 45 ]
+file7 : File
+    [ size = 368 ]
+file8 : File
+    [ size = 144 ]
+file9 : File
+    [ size = 428 ]
+file10 : File
+    [ size = 15 ]
+file11 : File
+    [ size = 100 ]
+file12 : File
+    [ size = 999 ]
+[ all disk : Storage | disk.used = (if file0.location = disk then file0.size else 0) + (if file1.location = disk then file1.size else 0) + (if file2.location = disk then file2.size else 0) + (if file3.location = disk then file3.size else 0) + (if file4.location = disk then file4.size else 0) + (if file5.location = disk then file5.size else 0) + (if file6.location = disk then file6.size else 0) + (if file7.location = disk then file7.size else 0) + (if file8.location = disk then file8.size else 0) + (if file9.location = disk then file9.size else 0) + (if file10.location = disk then file10.size else 0) + (if file11.location = disk then file11.size else 0) + (if file12.location = disk then file12.size else 0) ]
+[ all disk : Storage | disk.used <= disk.capacity ]

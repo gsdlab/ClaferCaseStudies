@@ -1,0 +1,12 @@
+// SSBE 3.7 (Z3Py 32-bit listing): (0x1234567 * 3) * m == 0x1234567 (mod 2^32).
+// Because 0x1234567 is odd, the solution is unique: m = 0xAAAAAAAB = 43690 * 65536 + 43691.
+Problem
+  mHi -> integer
+  mLo -> integer
+  q -> integer
+  p30 -> integer
+  [ p30 = 1073741824 ]
+  [ mHi >= 0 && mHi < 65536 ]
+  [ mLo >= 0 && mLo < 65536 ]
+  [ q >= 0 ]
+  [ 57266229 * (mHi * 65536 + mLo) = 4 * p30 * q + 19088743 ]

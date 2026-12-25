@@ -1,0 +1,2 @@
+//# OPTIONS --import=feasible.cfr
+<< minimize total >>

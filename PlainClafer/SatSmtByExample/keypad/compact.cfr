@@ -1,0 +1,16 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 8.16: equivalent geometry with only coordinates and digits stored.
+// Four-digit rotations are derived expressions, not integer references.
+abstract Corner
+  row -> integer
+    [ this >= 0 && this <= 2 ]
+  col -> integer
+    [ this >= 0 && this <= 2 ]
+  digit -> integer = 7 - 3 * row + col
+lt : Corner
+rt : Corner
+br : Corner
+bl : Corner
+[ lt.row = rt.row && bl.row = br.row ]
+[ lt.col = bl.col && rt.col = br.col ]
+[ lt.row <= br.row && lt.col <= br.col ]

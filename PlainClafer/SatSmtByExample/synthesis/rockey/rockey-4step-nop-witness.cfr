@@ -1,0 +1,429 @@
+// SSBE 15.2.2 (synth/pgm/rockey): Validate book's 4-step program with trailing NOP (A=A|A).
+// 4-register 16-bit virtual CPU, 4 step(s), 5 exact I/O pairs from main.tex.
+// Operations: 0=MULT, 1=MINUS, 2=PLUS, 3=XOR, 4=OR, 5=AND; Registers: 0=A, 1=B, 2=C, 3=D.
+
+abstract Instruction
+  dst -> integer
+    [ this >= 0 && this <= 3 ]
+  op -> integer
+    [ this >= 0 && this <= 5 ]
+  src1 -> integer
+    [ this >= 0 && this <= 3 ]
+  useConst ?
+  src2 -> integer
+    [ this >= 0 && this <= 3 ]
+  constVal -> integer
+    [ this >= 0 && this <= 63 ]
+
+program
+  i0 : Instruction
+    [ no useConst ]
+    [ dst = 1 && op = 3 && src1 = 0 && no useConst && src2 = 3 && constVal = 0 ]
+  i1 : Instruction
+    [ dst = 2 && op = 0 && src1 = 3 && no useConst && src2 = 3 && constVal = 0 ]
+  i2 : Instruction
+    [ dst = 3 && op = 0 && src1 = 0 && no useConst && src2 = 2 && constVal = 0 ]
+  i3 : Instruction
+    [ no useConst ]
+    [ dst = 0 && op = 4 && src1 = 0 && no useConst && src2 = 0 && constVal = 0 ]
+
+abstract EvalStep
+  inA -> integer
+  inB -> integer
+  inC -> integer
+  inD -> integer
+  arg1 -> integer
+    [ this >= 0 && this <= 65535 ]
+  arg2 -> integer
+    [ this >= 0 && this <= 65535 ]
+  res -> integer
+    [ this >= 0 && this <= 65535 ]
+  outA -> integer
+  outB -> integer
+  outC -> integer
+  outD -> integer
+  // Bitwise decomposition for XOR/OR/AND (only constrained when op >= 3)
+  a0 ?
+  b0 ?
+  r0 ?
+  a1 ?
+  b1 ?
+  r1 ?
+  a2 ?
+  b2 ?
+  r2 ?
+  a3 ?
+  b3 ?
+  r3 ?
+  a4 ?
+  b4 ?
+  r4 ?
+  a5 ?
+  b5 ?
+  r5 ?
+  a6 ?
+  b6 ?
+  r6 ?
+  a7 ?
+  b7 ?
+  r7 ?
+  a8 ?
+  b8 ?
+  r8 ?
+  a9 ?
+  b9 ?
+  r9 ?
+  a10 ?
+  b10 ?
+  r10 ?
+  a11 ?
+  b11 ?
+  r11 ?
+  a12 ?
+  b12 ?
+  r12 ?
+  a13 ?
+  b13 ?
+  r13 ?
+  a14 ?
+  b14 ?
+  r14 ?
+  a15 ?
+  b15 ?
+  r15 ?
+
+trace0
+  t0 : EvalStep
+    [ inA = 8803 && inB = 59946 && inC = 36002 && inD = 44743 ]
+    [ arg1 = (if program.i0.src1 = 0 then inA else (if program.i0.src1 = 1 then inB else (if program.i0.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i0.useConst then program.i0.constVal else (if program.i0.src2 = 0 then inA else (if program.i0.src2 = 1 then inB else (if program.i0.src2 = 2 then inC else inD)))) ]
+    [ program.i0.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i0.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i0.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i0.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i0.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i0.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i0.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i0.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i0.dst = 0 then res else inA) ]
+    [ outB = (if program.i0.dst = 1 then res else inB) ]
+    [ outC = (if program.i0.dst = 2 then res else inC) ]
+    [ outD = (if program.i0.dst = 3 then res else inD) ]
+  t1 : EvalStep
+    [ inA = trace0.t0.outA && inB = trace0.t0.outB && inC = trace0.t0.outC && inD = trace0.t0.outD ]
+    [ arg1 = (if program.i1.src1 = 0 then inA else (if program.i1.src1 = 1 then inB else (if program.i1.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i1.useConst then program.i1.constVal else (if program.i1.src2 = 0 then inA else (if program.i1.src2 = 1 then inB else (if program.i1.src2 = 2 then inC else inD)))) ]
+    [ program.i1.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i1.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i1.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i1.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i1.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i1.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i1.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i1.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i1.dst = 0 then res else inA) ]
+    [ outB = (if program.i1.dst = 1 then res else inB) ]
+    [ outC = (if program.i1.dst = 2 then res else inC) ]
+    [ outD = (if program.i1.dst = 3 then res else inD) ]
+  t2 : EvalStep
+    [ inA = trace0.t1.outA && inB = trace0.t1.outB && inC = trace0.t1.outC && inD = trace0.t1.outD ]
+    [ arg1 = (if program.i2.src1 = 0 then inA else (if program.i2.src1 = 1 then inB else (if program.i2.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i2.useConst then program.i2.constVal else (if program.i2.src2 = 0 then inA else (if program.i2.src2 = 1 then inB else (if program.i2.src2 = 2 then inC else inD)))) ]
+    [ program.i2.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i2.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i2.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i2.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i2.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i2.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i2.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i2.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i2.dst = 0 then res else inA) ]
+    [ outB = (if program.i2.dst = 1 then res else inB) ]
+    [ outC = (if program.i2.dst = 2 then res else inC) ]
+    [ outD = (if program.i2.dst = 3 then res else inD) ]
+  t3 : EvalStep
+    [ inA = trace0.t2.outA && inB = trace0.t2.outB && inC = trace0.t2.outC && inD = trace0.t2.outD ]
+    [ arg1 = (if program.i3.src1 = 0 then inA else (if program.i3.src1 = 1 then inB else (if program.i3.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i3.useConst then program.i3.constVal else (if program.i3.src2 = 0 then inA else (if program.i3.src2 = 1 then inB else (if program.i3.src2 = 2 then inC else inD)))) ]
+    [ program.i3.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i3.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i3.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i3.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i3.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i3.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i3.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i3.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i3.dst = 0 then res else inA) ]
+    [ outB = (if program.i3.dst = 1 then res else inB) ]
+    [ outC = (if program.i3.dst = 2 then res else inC) ]
+    [ outD = (if program.i3.dst = 3 then res else inD) ]
+  [ t3.outA = 8803 && t3.outB = 36004 && t3.outC = 7857 && t3.outD = 24691 ]
+
+trace1
+  t0 : EvalStep
+    [ inA = 5814 && inB = 55512 && inC = 52155 && inD = 55813 ]
+    [ arg1 = (if program.i0.src1 = 0 then inA else (if program.i0.src1 = 1 then inB else (if program.i0.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i0.useConst then program.i0.constVal else (if program.i0.src2 = 0 then inA else (if program.i0.src2 = 1 then inB else (if program.i0.src2 = 2 then inC else inD)))) ]
+    [ program.i0.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i0.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i0.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i0.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i0.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i0.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i0.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i0.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i0.dst = 0 then res else inA) ]
+    [ outB = (if program.i0.dst = 1 then res else inB) ]
+    [ outC = (if program.i0.dst = 2 then res else inC) ]
+    [ outD = (if program.i0.dst = 3 then res else inD) ]
+  t1 : EvalStep
+    [ inA = trace1.t0.outA && inB = trace1.t0.outB && inC = trace1.t0.outC && inD = trace1.t0.outD ]
+    [ arg1 = (if program.i1.src1 = 0 then inA else (if program.i1.src1 = 1 then inB else (if program.i1.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i1.useConst then program.i1.constVal else (if program.i1.src2 = 0 then inA else (if program.i1.src2 = 1 then inB else (if program.i1.src2 = 2 then inC else inD)))) ]
+    [ program.i1.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i1.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i1.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i1.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i1.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i1.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i1.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i1.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i1.dst = 0 then res else inA) ]
+    [ outB = (if program.i1.dst = 1 then res else inB) ]
+    [ outC = (if program.i1.dst = 2 then res else inC) ]
+    [ outD = (if program.i1.dst = 3 then res else inD) ]
+  t2 : EvalStep
+    [ inA = trace1.t1.outA && inB = trace1.t1.outB && inC = trace1.t1.outC && inD = trace1.t1.outD ]
+    [ arg1 = (if program.i2.src1 = 0 then inA else (if program.i2.src1 = 1 then inB else (if program.i2.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i2.useConst then program.i2.constVal else (if program.i2.src2 = 0 then inA else (if program.i2.src2 = 1 then inB else (if program.i2.src2 = 2 then inC else inD)))) ]
+    [ program.i2.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i2.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i2.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i2.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i2.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i2.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i2.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i2.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i2.dst = 0 then res else inA) ]
+    [ outB = (if program.i2.dst = 1 then res else inB) ]
+    [ outC = (if program.i2.dst = 2 then res else inC) ]
+    [ outD = (if program.i2.dst = 3 then res else inD) ]
+  t3 : EvalStep
+    [ inA = trace1.t2.outA && inB = trace1.t2.outB && inC = trace1.t2.outC && inD = trace1.t2.outD ]
+    [ arg1 = (if program.i3.src1 = 0 then inA else (if program.i3.src1 = 1 then inB else (if program.i3.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i3.useConst then program.i3.constVal else (if program.i3.src2 = 0 then inA else (if program.i3.src2 = 1 then inB else (if program.i3.src2 = 2 then inC else inD)))) ]
+    [ program.i3.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i3.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i3.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i3.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i3.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i3.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i3.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i3.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i3.dst = 0 then res else inA) ]
+    [ outB = (if program.i3.dst = 1 then res else inB) ]
+    [ outC = (if program.i3.dst = 2 then res else inC) ]
+    [ outD = (if program.i3.dst = 3 then res else inD) ]
+  [ t3.outA = 5814 && t3.outB = 52403 && t3.outC = 33817 && t3.outD = 4038 ]
+
+trace2
+  t0 : EvalStep
+    [ inA = 25206 && inB = 2097 && inC = 55906 && inD = 22705 ]
+    [ arg1 = (if program.i0.src1 = 0 then inA else (if program.i0.src1 = 1 then inB else (if program.i0.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i0.useConst then program.i0.constVal else (if program.i0.src2 = 0 then inA else (if program.i0.src2 = 1 then inB else (if program.i0.src2 = 2 then inC else inD)))) ]
+    [ program.i0.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i0.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i0.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i0.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i0.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i0.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i0.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i0.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i0.dst = 0 then res else inA) ]
+    [ outB = (if program.i0.dst = 1 then res else inB) ]
+    [ outC = (if program.i0.dst = 2 then res else inC) ]
+    [ outD = (if program.i0.dst = 3 then res else inD) ]
+  t1 : EvalStep
+    [ inA = trace2.t0.outA && inB = trace2.t0.outB && inC = trace2.t0.outC && inD = trace2.t0.outD ]
+    [ arg1 = (if program.i1.src1 = 0 then inA else (if program.i1.src1 = 1 then inB else (if program.i1.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i1.useConst then program.i1.constVal else (if program.i1.src2 = 0 then inA else (if program.i1.src2 = 1 then inB else (if program.i1.src2 = 2 then inC else inD)))) ]
+    [ program.i1.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i1.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i1.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i1.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i1.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i1.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i1.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i1.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i1.dst = 0 then res else inA) ]
+    [ outB = (if program.i1.dst = 1 then res else inB) ]
+    [ outC = (if program.i1.dst = 2 then res else inC) ]
+    [ outD = (if program.i1.dst = 3 then res else inD) ]
+  t2 : EvalStep
+    [ inA = trace2.t1.outA && inB = trace2.t1.outB && inC = trace2.t1.outC && inD = trace2.t1.outD ]
+    [ arg1 = (if program.i2.src1 = 0 then inA else (if program.i2.src1 = 1 then inB else (if program.i2.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i2.useConst then program.i2.constVal else (if program.i2.src2 = 0 then inA else (if program.i2.src2 = 1 then inB else (if program.i2.src2 = 2 then inC else inD)))) ]
+    [ program.i2.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i2.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i2.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i2.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i2.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i2.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i2.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i2.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i2.dst = 0 then res else inA) ]
+    [ outB = (if program.i2.dst = 1 then res else inB) ]
+    [ outC = (if program.i2.dst = 2 then res else inC) ]
+    [ outD = (if program.i2.dst = 3 then res else inD) ]
+  t3 : EvalStep
+    [ inA = trace2.t2.outA && inB = trace2.t2.outB && inC = trace2.t2.outC && inD = trace2.t2.outD ]
+    [ arg1 = (if program.i3.src1 = 0 then inA else (if program.i3.src1 = 1 then inB else (if program.i3.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i3.useConst then program.i3.constVal else (if program.i3.src2 = 0 then inA else (if program.i3.src2 = 1 then inB else (if program.i3.src2 = 2 then inC else inD)))) ]
+    [ program.i3.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i3.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i3.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i3.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i3.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i3.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i3.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i3.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i3.dst = 0 then res else inA) ]
+    [ outB = (if program.i3.dst = 1 then res else inB) ]
+    [ outC = (if program.i3.dst = 2 then res else inC) ]
+    [ outD = (if program.i3.dst = 3 then res else inD) ]
+  [ t3.outA = 25206 && t3.outB = 15047 && t3.outC = 10849 && t3.outD = 43702 ]
+
+trace3
+  t0 : EvalStep
+    [ inA = 10044 && inB = 14647 && inC = 27923 && inD = 7325 ]
+    [ arg1 = (if program.i0.src1 = 0 then inA else (if program.i0.src1 = 1 then inB else (if program.i0.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i0.useConst then program.i0.constVal else (if program.i0.src2 = 0 then inA else (if program.i0.src2 = 1 then inB else (if program.i0.src2 = 2 then inC else inD)))) ]
+    [ program.i0.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i0.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i0.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i0.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i0.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i0.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i0.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i0.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i0.dst = 0 then res else inA) ]
+    [ outB = (if program.i0.dst = 1 then res else inB) ]
+    [ outC = (if program.i0.dst = 2 then res else inC) ]
+    [ outD = (if program.i0.dst = 3 then res else inD) ]
+  t1 : EvalStep
+    [ inA = trace3.t0.outA && inB = trace3.t0.outB && inC = trace3.t0.outC && inD = trace3.t0.outD ]
+    [ arg1 = (if program.i1.src1 = 0 then inA else (if program.i1.src1 = 1 then inB else (if program.i1.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i1.useConst then program.i1.constVal else (if program.i1.src2 = 0 then inA else (if program.i1.src2 = 1 then inB else (if program.i1.src2 = 2 then inC else inD)))) ]
+    [ program.i1.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i1.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i1.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i1.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i1.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i1.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i1.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i1.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i1.dst = 0 then res else inA) ]
+    [ outB = (if program.i1.dst = 1 then res else inB) ]
+    [ outC = (if program.i1.dst = 2 then res else inC) ]
+    [ outD = (if program.i1.dst = 3 then res else inD) ]
+  t2 : EvalStep
+    [ inA = trace3.t1.outA && inB = trace3.t1.outB && inC = trace3.t1.outC && inD = trace3.t1.outD ]
+    [ arg1 = (if program.i2.src1 = 0 then inA else (if program.i2.src1 = 1 then inB else (if program.i2.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i2.useConst then program.i2.constVal else (if program.i2.src2 = 0 then inA else (if program.i2.src2 = 1 then inB else (if program.i2.src2 = 2 then inC else inD)))) ]
+    [ program.i2.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i2.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i2.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i2.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i2.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i2.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i2.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i2.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i2.dst = 0 then res else inA) ]
+    [ outB = (if program.i2.dst = 1 then res else inB) ]
+    [ outC = (if program.i2.dst = 2 then res else inC) ]
+    [ outD = (if program.i2.dst = 3 then res else inD) ]
+  t3 : EvalStep
+    [ inA = trace3.t2.outA && inB = trace3.t2.outB && inC = trace3.t2.outC && inD = trace3.t2.outD ]
+    [ arg1 = (if program.i3.src1 = 0 then inA else (if program.i3.src1 = 1 then inB else (if program.i3.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i3.useConst then program.i3.constVal else (if program.i3.src2 = 0 then inA else (if program.i3.src2 = 1 then inB else (if program.i3.src2 = 2 then inC else inD)))) ]
+    [ program.i3.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i3.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i3.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i3.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i3.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i3.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i3.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i3.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i3.dst = 0 then res else inA) ]
+    [ outB = (if program.i3.dst = 1 then res else inB) ]
+    [ outC = (if program.i3.dst = 2 then res else inC) ]
+    [ outD = (if program.i3.dst = 3 then res else inD) ]
+  [ t3.outA = 10044 && t3.outB = 15265 && t3.outC = 47177 && t3.outD = 20508 ]
+
+trace4
+  t0 : EvalStep
+    [ inA = 15267 && inB = 2690 && inC = 47355 && inD = 56073 ]
+    [ arg1 = (if program.i0.src1 = 0 then inA else (if program.i0.src1 = 1 then inB else (if program.i0.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i0.useConst then program.i0.constVal else (if program.i0.src2 = 0 then inA else (if program.i0.src2 = 1 then inB else (if program.i0.src2 = 2 then inC else inD)))) ]
+    [ program.i0.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i0.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i0.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i0.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i0.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i0.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i0.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i0.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i0.dst = 0 then res else inA) ]
+    [ outB = (if program.i0.dst = 1 then res else inB) ]
+    [ outC = (if program.i0.dst = 2 then res else inC) ]
+    [ outD = (if program.i0.dst = 3 then res else inD) ]
+  t1 : EvalStep
+    [ inA = trace4.t0.outA && inB = trace4.t0.outB && inC = trace4.t0.outC && inD = trace4.t0.outD ]
+    [ arg1 = (if program.i1.src1 = 0 then inA else (if program.i1.src1 = 1 then inB else (if program.i1.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i1.useConst then program.i1.constVal else (if program.i1.src2 = 0 then inA else (if program.i1.src2 = 1 then inB else (if program.i1.src2 = 2 then inC else inD)))) ]
+    [ program.i1.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i1.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i1.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i1.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i1.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i1.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i1.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i1.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i1.dst = 0 then res else inA) ]
+    [ outB = (if program.i1.dst = 1 then res else inB) ]
+    [ outC = (if program.i1.dst = 2 then res else inC) ]
+    [ outD = (if program.i1.dst = 3 then res else inD) ]
+  t2 : EvalStep
+    [ inA = trace4.t1.outA && inB = trace4.t1.outB && inC = trace4.t1.outC && inD = trace4.t1.outD ]
+    [ arg1 = (if program.i2.src1 = 0 then inA else (if program.i2.src1 = 1 then inB else (if program.i2.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i2.useConst then program.i2.constVal else (if program.i2.src2 = 0 then inA else (if program.i2.src2 = 1 then inB else (if program.i2.src2 = 2 then inC else inD)))) ]
+    [ program.i2.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i2.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i2.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i2.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i2.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i2.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i2.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i2.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i2.dst = 0 then res else inA) ]
+    [ outB = (if program.i2.dst = 1 then res else inB) ]
+    [ outC = (if program.i2.dst = 2 then res else inC) ]
+    [ outD = (if program.i2.dst = 3 then res else inD) ]
+  t3 : EvalStep
+    [ inA = trace4.t2.outA && inB = trace4.t2.outB && inC = trace4.t2.outC && inD = trace4.t2.outD ]
+    [ arg1 = (if program.i3.src1 = 0 then inA else (if program.i3.src1 = 1 then inB else (if program.i3.src1 = 2 then inC else inD))) ]
+    [ arg2 = (if program.i3.useConst then program.i3.constVal else (if program.i3.src2 = 0 then inA else (if program.i3.src2 = 1 then inB else (if program.i3.src2 = 2 then inC else inD)))) ]
+    [ program.i3.op = 0 => res = (arg1 * arg2) % 65536 ]
+    [ program.i3.op = 1 => res = (arg1 - arg2 + 65536) % 65536 ]
+    [ program.i3.op = 2 => res = (arg1 + arg2) % 65536 ]
+    [ program.i3.op >= 3 => (arg1 = (if a0 then 1 else 0) + (if a1 then 2 else 0) + (if a2 then 4 else 0) + (if a3 then 8 else 0) + (if a4 then 16 else 0) + (if a5 then 32 else 0) + (if a6 then 64 else 0) + (if a7 then 128 else 0) + (if a8 then 256 else 0) + (if a9 then 512 else 0) + (if a10 then 1024 else 0) + (if a11 then 2048 else 0) + (if a12 then 4096 else 0) + (if a13 then 8192 else 0) + (if a14 then 16384 else 0) + (if a15 then 32768 else 0) && arg2 = (if b0 then 1 else 0) + (if b1 then 2 else 0) + (if b2 then 4 else 0) + (if b3 then 8 else 0) + (if b4 then 16 else 0) + (if b5 then 32 else 0) + (if b6 then 64 else 0) + (if b7 then 128 else 0) + (if b8 then 256 else 0) + (if b9 then 512 else 0) + (if b10 then 1024 else 0) + (if b11 then 2048 else 0) + (if b12 then 4096 else 0) + (if b13 then 8192 else 0) + (if b14 then 16384 else 0) + (if b15 then 32768 else 0) && res = (if r0 then 1 else 0) + (if r1 then 2 else 0) + (if r2 then 4 else 0) + (if r3 then 8 else 0) + (if r4 then 16 else 0) + (if r5 then 32 else 0) + (if r6 then 64 else 0) + (if r7 then 128 else 0) + (if r8 then 256 else 0) + (if r9 then 512 else 0) + (if r10 then 1024 else 0) + (if r11 then 2048 else 0) + (if r12 then 4096 else 0) + (if r13 then 8192 else 0) + (if r14 then 16384 else 0) + (if r15 then 32768 else 0)) ]
+    [ program.i3.op < 3 => (no a0 && no b0 && no r0 && no a1 && no b1 && no r1 && no a2 && no b2 && no r2 && no a3 && no b3 && no r3 && no a4 && no b4 && no r4 && no a5 && no b5 && no r5 && no a6 && no b6 && no r6 && no a7 && no b7 && no r7 && no a8 && no b8 && no r8 && no a9 && no b9 && no r9 && no a10 && no b10 && no r10 && no a11 && no b11 && no r11 && no a12 && no b12 && no r12 && no a13 && no b13 && no r13 && no a14 && no b14 && no r14 && no a15 && no b15 && no r15) ]
+    [ program.i3.op = 3 => ((r0 <=> (a0 <=> !b0)) && (r1 <=> (a1 <=> !b1)) && (r2 <=> (a2 <=> !b2)) && (r3 <=> (a3 <=> !b3)) && (r4 <=> (a4 <=> !b4)) && (r5 <=> (a5 <=> !b5)) && (r6 <=> (a6 <=> !b6)) && (r7 <=> (a7 <=> !b7)) && (r8 <=> (a8 <=> !b8)) && (r9 <=> (a9 <=> !b9)) && (r10 <=> (a10 <=> !b10)) && (r11 <=> (a11 <=> !b11)) && (r12 <=> (a12 <=> !b12)) && (r13 <=> (a13 <=> !b13)) && (r14 <=> (a14 <=> !b14)) && (r15 <=> (a15 <=> !b15))) ]
+    [ program.i3.op = 4 => ((r0 <=> (a0 || b0)) && (r1 <=> (a1 || b1)) && (r2 <=> (a2 || b2)) && (r3 <=> (a3 || b3)) && (r4 <=> (a4 || b4)) && (r5 <=> (a5 || b5)) && (r6 <=> (a6 || b6)) && (r7 <=> (a7 || b7)) && (r8 <=> (a8 || b8)) && (r9 <=> (a9 || b9)) && (r10 <=> (a10 || b10)) && (r11 <=> (a11 || b11)) && (r12 <=> (a12 || b12)) && (r13 <=> (a13 || b13)) && (r14 <=> (a14 || b14)) && (r15 <=> (a15 || b15))) ]
+    [ program.i3.op = 5 => ((r0 <=> (a0 && b0)) && (r1 <=> (a1 && b1)) && (r2 <=> (a2 && b2)) && (r3 <=> (a3 && b3)) && (r4 <=> (a4 && b4)) && (r5 <=> (a5 && b5)) && (r6 <=> (a6 && b6)) && (r7 <=> (a7 && b7)) && (r8 <=> (a8 && b8)) && (r9 <=> (a9 && b9)) && (r10 <=> (a10 && b10)) && (r11 <=> (a11 && b11)) && (r12 <=> (a12 && b12)) && (r13 <=> (a13 && b13)) && (r14 <=> (a14 && b14)) && (r15 <=> (a15 && b15))) ]
+    [ outA = (if program.i3.dst = 0 then res else inA) ]
+    [ outB = (if program.i3.dst = 1 then res else inB) ]
+    [ outC = (if program.i3.dst = 2 then res else inC) ]
+    [ outD = (if program.i3.dst = 3 then res else inD) ]
+  [ t3.outA = 15267 && t3.outB = 57514 && t3.outC = 26193 && t3.outD = 53395 ]
+

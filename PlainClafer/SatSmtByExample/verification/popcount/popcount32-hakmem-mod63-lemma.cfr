@@ -1,0 +1,25 @@
+// Chapter 5.2: HAKMEM 169 32-bit casting-out-63 arithmetic lemma
+// Source: verif/popcount/files/1.c (hakmem169_32)
+// Proves (d0 + 64*d1 + 64^2*d2 + 64^3*d3 + 64^4*d4 + 64^5*d5) % 63 == sum(d_k) for 0<=d0..d4<=6, 0<=d5<=2.
+Problem
+  d0 -> integer
+  d1 -> integer
+  d2 -> integer
+  d3 -> integer
+  d4 -> integer
+  d5 -> integer
+  val -> integer
+  q -> integer
+  rem -> integer
+  s -> integer
+  [ d0 >= 0 && d0 <= 6 ]
+  [ d1 >= 0 && d1 <= 6 ]
+  [ d2 >= 0 && d2 <= 6 ]
+  [ d3 >= 0 && d3 <= 6 ]
+  [ d4 >= 0 && d4 <= 6 ]
+  [ d5 >= 0 && d5 <= 2 ]
+  [ val = d0 + 64 * d1 + 4096 * d2 + 262144 * d3 + 16777216 * d4 + 1073741824 * d5 ]
+  [ q >= 0 && rem >= 0 && rem < 63 ]
+  [ val = 63 * q + rem ]
+  [ s = d0 + d1 + d2 + d3 + d4 + d5 ]
+  [ rem != s ]

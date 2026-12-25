@@ -1,0 +1,18 @@
+// Reusable structural graph, matching, and automaton abstractions for SatSmtByExample.
+// Pure relational/structural definitions (no integer literals) so importing
+// models stay free of bitwidth side effects across Choco, Z3, and Alloy.
+// Intentionally omits --keep-unused (pass -k when compiling standalone).
+
+abstract UndirectedVertex
+  adj -> UndirectedVertex *
+  [ !(this in adj.dref) ]
+  [ all u : adj.dref | this in u.adj.dref ]
+
+abstract MatchedNode
+  partner -> MatchedNode
+  [ partner != this ]
+  [ partner.partner = this ]
+
+abstract BinaryDfaState
+  on0 -> BinaryDfaState
+  on1 -> BinaryDfaState

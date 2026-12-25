@@ -1,0 +1,194 @@
+// Ch13 §13.3 CRC-16 temporal 9-state LFSR parameter recovery (unique poly=0xa001)
+final Poly
+    final p0 ?
+    final p1 ?
+    final p2 ?
+    final p3 ?
+    final p4 ?
+    final p5 ?
+    final p6 ?
+    final p7 ?
+    final p8 ?
+    final p9 ?
+    final p10 ?
+    final p11 ?
+    final p12 ?
+    final p13 ?
+    final p14 ?
+    final p15 ?
+final reflectIn ?
+final initOnes ?
+final xorOut ?
+final reflectOut ?
+xor tick
+    initial t0 --> t1
+    t1 --> t2
+    t2 --> t3
+    t3 --> t4
+    t4 --> t5
+    t5 --> t6
+    t6 --> t7
+    t7 --> t8
+    t8 --> t8
+final S0
+    b0 ?
+    b1 ?
+    b2 ?
+    b3 ?
+    b4 ?
+    b5 ?
+    b6 ?
+    b7 ?
+    b8 ?
+    b9 ?
+    b10 ?
+    b11 ?
+    b12 ?
+    b13 ?
+    b14 ?
+    b15 ?
+    [ tick.t0 => (b0 <=> (initOnes <=> !reflectIn)) ]
+    [ tick.t0 => (b1 <=> initOnes) ]
+    [ tick.t0 => (b2 <=> initOnes) ]
+    [ tick.t0 => (b3 <=> initOnes) ]
+    [ tick.t0 => (b4 <=> initOnes) ]
+    [ tick.t0 => (b5 <=> initOnes) ]
+    [ tick.t0 => (b6 <=> initOnes) ]
+    [ tick.t0 => (b7 <=> (initOnes <=> reflectIn)) ]
+    [ tick.t0 => (b8 <=> initOnes) ]
+    [ tick.t0 => (b9 <=> initOnes) ]
+    [ tick.t0 => (b10 <=> initOnes) ]
+    [ tick.t0 => (b11 <=> initOnes) ]
+    [ tick.t0 => (b12 <=> initOnes) ]
+    [ tick.t0 => (b13 <=> initOnes) ]
+    [ tick.t0 => (b14 <=> initOnes) ]
+    [ tick.t0 => (b15 <=> initOnes) ]
+    [ !tick.t8 => ((X b0) <=> (b1 <=> !(b0 && Poly.p0))) ]
+    [ !tick.t8 => ((X b1) <=> (b2 <=> !(b0 && Poly.p1))) ]
+    [ !tick.t8 => ((X b2) <=> (b3 <=> !(b0 && Poly.p2))) ]
+    [ !tick.t8 => ((X b3) <=> (b4 <=> !(b0 && Poly.p3))) ]
+    [ !tick.t8 => ((X b4) <=> (b5 <=> !(b0 && Poly.p4))) ]
+    [ !tick.t8 => ((X b5) <=> (b6 <=> !(b0 && Poly.p5))) ]
+    [ !tick.t8 => ((X b6) <=> (b7 <=> !(b0 && Poly.p6))) ]
+    [ !tick.t8 => ((X b7) <=> (b8 <=> !(b0 && Poly.p7))) ]
+    [ !tick.t8 => ((X b8) <=> (b9 <=> !(b0 && Poly.p8))) ]
+    [ !tick.t8 => ((X b9) <=> (b10 <=> !(b0 && Poly.p9))) ]
+    [ !tick.t8 => ((X b10) <=> (b11 <=> !(b0 && Poly.p10))) ]
+    [ !tick.t8 => ((X b11) <=> (b12 <=> !(b0 && Poly.p11))) ]
+    [ !tick.t8 => ((X b12) <=> (b13 <=> !(b0 && Poly.p12))) ]
+    [ !tick.t8 => ((X b13) <=> (b14 <=> !(b0 && Poly.p13))) ]
+    [ !tick.t8 => ((X b14) <=> (b15 <=> !(b0 && Poly.p14))) ]
+    [ !tick.t8 => ((X b15) <=> (b0 && Poly.p15)) ]
+    [ tick.t8 => (b0 <=> !xorOut) ]
+    [ tick.t8 => ((X b0) <=> b0) ]
+    [ tick.t8 => (b1 <=> (reflectOut <=> xorOut)) ]
+    [ tick.t8 => ((X b1) <=> b1) ]
+    [ tick.t8 => (b2 <=> xorOut) ]
+    [ tick.t8 => ((X b2) <=> b2) ]
+    [ tick.t8 => (b3 <=> xorOut) ]
+    [ tick.t8 => ((X b3) <=> b3) ]
+    [ tick.t8 => (b4 <=> xorOut) ]
+    [ tick.t8 => ((X b4) <=> b4) ]
+    [ tick.t8 => (b5 <=> xorOut) ]
+    [ tick.t8 => ((X b5) <=> b5) ]
+    [ tick.t8 => (b6 <=> (reflectOut <=> !xorOut)) ]
+    [ tick.t8 => ((X b6) <=> b6) ]
+    [ tick.t8 => (b7 <=> (reflectOut <=> !xorOut)) ]
+    [ tick.t8 => ((X b7) <=> b7) ]
+    [ tick.t8 => (b8 <=> (reflectOut <=> xorOut)) ]
+    [ tick.t8 => ((X b8) <=> b8) ]
+    [ tick.t8 => (b9 <=> (reflectOut <=> xorOut)) ]
+    [ tick.t8 => ((X b9) <=> b9) ]
+    [ tick.t8 => (b10 <=> xorOut) ]
+    [ tick.t8 => ((X b10) <=> b10) ]
+    [ tick.t8 => (b11 <=> xorOut) ]
+    [ tick.t8 => ((X b11) <=> b11) ]
+    [ tick.t8 => (b12 <=> xorOut) ]
+    [ tick.t8 => ((X b12) <=> b12) ]
+    [ tick.t8 => (b13 <=> xorOut) ]
+    [ tick.t8 => ((X b13) <=> b13) ]
+    [ tick.t8 => (b14 <=> (reflectOut <=> !xorOut)) ]
+    [ tick.t8 => ((X b14) <=> b14) ]
+    [ tick.t8 => (b15 <=> !xorOut) ]
+    [ tick.t8 => ((X b15) <=> b15) ]
+final S1
+    b0 ?
+    b1 ?
+    b2 ?
+    b3 ?
+    b4 ?
+    b5 ?
+    b6 ?
+    b7 ?
+    b8 ?
+    b9 ?
+    b10 ?
+    b11 ?
+    b12 ?
+    b13 ?
+    b14 ?
+    b15 ?
+    [ tick.t0 => (b0 <=> initOnes) ]
+    [ tick.t0 => (b1 <=> (initOnes <=> !reflectIn)) ]
+    [ tick.t0 => (b2 <=> initOnes) ]
+    [ tick.t0 => (b3 <=> initOnes) ]
+    [ tick.t0 => (b4 <=> initOnes) ]
+    [ tick.t0 => (b5 <=> initOnes) ]
+    [ tick.t0 => (b6 <=> (initOnes <=> reflectIn)) ]
+    [ tick.t0 => (b7 <=> initOnes) ]
+    [ tick.t0 => (b8 <=> initOnes) ]
+    [ tick.t0 => (b9 <=> initOnes) ]
+    [ tick.t0 => (b10 <=> initOnes) ]
+    [ tick.t0 => (b11 <=> initOnes) ]
+    [ tick.t0 => (b12 <=> initOnes) ]
+    [ tick.t0 => (b13 <=> initOnes) ]
+    [ tick.t0 => (b14 <=> initOnes) ]
+    [ tick.t0 => (b15 <=> initOnes) ]
+    [ !tick.t8 => ((X b0) <=> (b1 <=> !(b0 && Poly.p0))) ]
+    [ !tick.t8 => ((X b1) <=> (b2 <=> !(b0 && Poly.p1))) ]
+    [ !tick.t8 => ((X b2) <=> (b3 <=> !(b0 && Poly.p2))) ]
+    [ !tick.t8 => ((X b3) <=> (b4 <=> !(b0 && Poly.p3))) ]
+    [ !tick.t8 => ((X b4) <=> (b5 <=> !(b0 && Poly.p4))) ]
+    [ !tick.t8 => ((X b5) <=> (b6 <=> !(b0 && Poly.p5))) ]
+    [ !tick.t8 => ((X b6) <=> (b7 <=> !(b0 && Poly.p6))) ]
+    [ !tick.t8 => ((X b7) <=> (b8 <=> !(b0 && Poly.p7))) ]
+    [ !tick.t8 => ((X b8) <=> (b9 <=> !(b0 && Poly.p8))) ]
+    [ !tick.t8 => ((X b9) <=> (b10 <=> !(b0 && Poly.p9))) ]
+    [ !tick.t8 => ((X b10) <=> (b11 <=> !(b0 && Poly.p10))) ]
+    [ !tick.t8 => ((X b11) <=> (b12 <=> !(b0 && Poly.p11))) ]
+    [ !tick.t8 => ((X b12) <=> (b13 <=> !(b0 && Poly.p12))) ]
+    [ !tick.t8 => ((X b13) <=> (b14 <=> !(b0 && Poly.p13))) ]
+    [ !tick.t8 => ((X b14) <=> (b15 <=> !(b0 && Poly.p14))) ]
+    [ !tick.t8 => ((X b15) <=> (b0 && Poly.p15)) ]
+    [ tick.t8 => (b0 <=> !xorOut) ]
+    [ tick.t8 => ((X b0) <=> b0) ]
+    [ tick.t8 => (b1 <=> (reflectOut <=> xorOut)) ]
+    [ tick.t8 => ((X b1) <=> b1) ]
+    [ tick.t8 => (b2 <=> xorOut) ]
+    [ tick.t8 => ((X b2) <=> b2) ]
+    [ tick.t8 => (b3 <=> xorOut) ]
+    [ tick.t8 => ((X b3) <=> b3) ]
+    [ tick.t8 => (b4 <=> xorOut) ]
+    [ tick.t8 => ((X b4) <=> b4) ]
+    [ tick.t8 => (b5 <=> xorOut) ]
+    [ tick.t8 => ((X b5) <=> b5) ]
+    [ tick.t8 => (b6 <=> xorOut) ]
+    [ tick.t8 => ((X b6) <=> b6) ]
+    [ tick.t8 => (b7 <=> !xorOut) ]
+    [ tick.t8 => ((X b7) <=> b7) ]
+    [ tick.t8 => (b8 <=> !xorOut) ]
+    [ tick.t8 => ((X b8) <=> b8) ]
+    [ tick.t8 => (b9 <=> xorOut) ]
+    [ tick.t8 => ((X b9) <=> b9) ]
+    [ tick.t8 => (b10 <=> xorOut) ]
+    [ tick.t8 => ((X b10) <=> b10) ]
+    [ tick.t8 => (b11 <=> xorOut) ]
+    [ tick.t8 => ((X b11) <=> b11) ]
+    [ tick.t8 => (b12 <=> xorOut) ]
+    [ tick.t8 => ((X b12) <=> b12) ]
+    [ tick.t8 => (b13 <=> xorOut) ]
+    [ tick.t8 => ((X b13) <=> b13) ]
+    [ tick.t8 => (b14 <=> (reflectOut <=> !xorOut)) ]
+    [ tick.t8 => ((X b14) <=> b14) ]
+    [ tick.t8 => (b15 <=> !xorOut) ]
+    [ tick.t8 => ((X b15) <=> b15) ]

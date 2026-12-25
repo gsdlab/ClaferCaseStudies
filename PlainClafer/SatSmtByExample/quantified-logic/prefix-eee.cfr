@@ -1,0 +1,3 @@
+//# OPTIONS --import=truth.cfr
+// SSBE 20.1: quantifier order EEE.
+[ some x : Truth | (some y : Truth | (some z : Truth | (((x = truthTrue) || (y = truthTrue)) && ((x != truthTrue) || (z = truthTrue)) && ((y = truthTrue) || (z != truthTrue))))) ]

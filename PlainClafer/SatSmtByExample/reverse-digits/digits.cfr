@@ -1,0 +1,7 @@
+//# OPTIONS --minint=0 --maxint=9
+a -> integer
+  [ this >= 1 && this <= 9 ]
+b -> integer
+  [ this >= 0 && this <= 9 ]
+c -> integer
+  [ this >= 1 && this <= 9 ]

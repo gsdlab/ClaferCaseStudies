@@ -1,0 +1,38 @@
+//# OPTIONS --import=word.cfr
+// Signed 16-bit division by positive 2 or 3, truncating toward zero.
+// Divide the magnitude using base-256 long division, then restore the sign.
+abstract Division
+  inputWhole -> integer
+  inputFraction -> integer
+  divisor -> integer
+  negative ?
+  magnitudeWhole -> integer
+  magnitudeFraction -> integer
+  quotientWhole -> integer
+  quotientFraction -> integer
+  remainder -> integer
+  output : Word
+  [ 0 <= inputWhole && inputWhole <= 255 ]
+  [ 0 <= inputFraction && inputFraction <= 255 ]
+  [ divisor = 2 || divisor = 3 ]
+  [ negative <=> (inputWhole >= 128) ]
+  [ 0 <= magnitudeWhole && magnitudeWhole <= 128 ]
+  [ 0 <= magnitudeFraction && magnitudeFraction <= 255 ]
+  [ 0 <= quotientWhole && quotientWhole <= 64 ]
+  [ 0 <= quotientFraction && quotientFraction <= 255 ]
+  [ 0 <= remainder && remainder < divisor ]
+  [ magnitudeWhole.dref = (if negative then
+      (255 - inputWhole.dref + (if inputFraction = 0 then 1 else 0)) % 256
+      else inputWhole.dref) ]
+  [ magnitudeFraction.dref = (if negative && inputFraction != 0
+      then 256 - inputFraction.dref else inputFraction.dref) ]
+  [ quotientWhole.dref = magnitudeWhole.dref / divisor.dref ]
+  [ quotientFraction.dref =
+      (256 * (magnitudeWhole.dref % divisor.dref) + magnitudeFraction.dref) / divisor.dref ]
+  [ remainder.dref =
+      (256 * (magnitudeWhole.dref % divisor.dref) + magnitudeFraction.dref) % divisor.dref ]
+  [ output.whole.dref = (if negative then
+      (255 - quotientWhole.dref + (if quotientFraction = 0 then 1 else 0)) % 256
+      else quotientWhole.dref) ]
+  [ output.fraction.dref = (if negative && quotientFraction != 0
+      then 256 - quotientFraction.dref else quotientFraction.dref) ]

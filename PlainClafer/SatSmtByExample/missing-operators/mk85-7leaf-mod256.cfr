@@ -1,0 +1,70 @@
+//# OPTIONS --minint=-256 --maxint=1600
+// SSBE 8.18.mk85 (missing_MK85.py tree #1, exact 8-bit mod 256 arithmetic, target 13 -> 4 solutions).
+Expr7Mod256
+    xor op0
+        add
+        sub
+        mul
+    xor op1
+        add
+        sub
+        mul
+    xor op2
+        add
+        sub
+        mul
+    xor op3
+        add
+        sub
+        mul
+    xor op4
+        add
+        sub
+        mul
+    xor op5
+        add
+        sub
+        mul
+    v0 -> integer
+        [ this >= 0 && this <= 255 ]
+    q0 -> integer
+        [ this >= 0 && this <= 5 ]
+    v1 -> integer
+        [ this >= 0 && this <= 255 ]
+    q1 -> integer
+        [ this >= 0 && this <= 4 ]
+    v2 -> integer
+        [ this >= 0 && this <= 255 ]
+    q2 -> integer
+        [ this >= 0 && this <= 3 ]
+    v3 -> integer
+        [ this >= 0 && this <= 255 ]
+    q3 -> integer
+        [ this >= 0 && this <= 2 ]
+    v4 -> integer
+        [ this >= 0 && this <= 255 ]
+    q4 -> integer
+        [ this >= 0 && this <= 1 ]
+    v5 -> integer
+        [ this >= 0 && this <= 255 ]
+    q5 -> integer
+        [ this >= 0 && this <= 1 ]
+    [ op0.add => (v0 + 256 * q0 = 6 + 7 && q0 <= 1) ]
+    [ op0.sub => (v0 - 256 * q0 = 6 - 7 && q0 <= 1) ]
+    [ op0.mul => (v0 + 256 * q0 = 6 * 7) ]
+    [ op1.add => (v1 + 256 * q1 = 5 + v0 && q1 <= 1) ]
+    [ op1.sub => (v1 - 256 * q1 = 5 - v0 && q1 <= 1) ]
+    [ op1.mul => (v1 + 256 * q1 = 5 * v0) ]
+    [ op2.add => (v2 + 256 * q2 = 4 + v1 && q2 <= 1) ]
+    [ op2.sub => (v2 - 256 * q2 = 4 - v1 && q2 <= 1) ]
+    [ op2.mul => (v2 + 256 * q2 = 4 * v1) ]
+    [ op3.add => (v3 + 256 * q3 = 3 + v2 && q3 <= 1) ]
+    [ op3.sub => (v3 - 256 * q3 = 3 - v2 && q3 <= 1) ]
+    [ op3.mul => (v3 + 256 * q3 = 3 * v2) ]
+    [ op4.add => (v4 + 256 * q4 = 2 + v3 && q4 <= 1) ]
+    [ op4.sub => (v4 - 256 * q4 = 2 - v3 && q4 <= 1) ]
+    [ op4.mul => (v4 + 256 * q4 = 2 * v3) ]
+    [ op5.add => (v5 + 256 * q5 = 1 + v4 && q5 <= 1) ]
+    [ op5.sub => (v5 - 256 * q5 = 1 - v4 && q5 <= 1) ]
+    [ op5.mul => (v5 + 256 * q5 = 1 * v4) ]
+    [ v5 = 13 ]

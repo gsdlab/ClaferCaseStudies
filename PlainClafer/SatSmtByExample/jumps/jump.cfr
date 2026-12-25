@@ -1,0 +1,10 @@
+//# OPTIONS --minint=-400 --maxint=400
+// Unprefixed direct JMP rel8 / JMP rel32; addresses are in one flat code region.
+abstract RelativeJump
+  short ?
+  size -> integer = if short then 2 else 5
+  start -> integer
+  destination -> integer
+  offset -> integer = destination - (start + size)
+  [ short => offset >= -128 && offset <= 127 ]
+// All addresses in these scenarios are within 400, so a rel32 always suffices.

@@ -1,0 +1,48 @@
+//# OPTIONS --import=months.cfr
+// epoch day = 365 * dayBlock + dayRemainder. This is a representation radix,
+// not an assumption that Gregorian years always have 365 days.
+abstract Calendar
+  dayBlock -> integer
+    [ this >= 0 && this <= 136 ]
+  dayRemainder -> integer
+    [ this >= 0 && this < 365 ]
+  [ dayBlock = 136 => dayRemainder <= 70 ]
+  hour -> integer
+    [ this >= 0 && this <= 23 ]
+  minute -> integer
+    [ this >= 0 && this <= 59 ]
+  second -> integer
+    [ this >= 0 && this <= 59 ]
+  [ dayBlock = 136 && dayRemainder = 70 => (hour < 6 || (hour = 6 && (minute < 28 || (minute = 28 && second <= 15)))) ]
+
+  // The C result uses a year offset from 1900. Absolute year = 1900 + yearOffset.
+  yearOffset -> integer
+    [ this >= 70 && this <= 206 ]
+  leap ?
+  [ leap <=> (yearOffset % 4 = 0 && (yearOffset % 100 != 0 || yearOffset % 400 = 100)) ]
+  leapsBefore -> integer
+  // Leap days from 1970 to the beginning of this year, for years 1970..2106.
+  [ leapsBefore = (yearOffset - 1) / 4 - 17 - (yearOffset - 1) / 100 + (if yearOffset > 100 then 1 else 0) ]
+  dayOfYear -> integer
+    [ this >= 0 && this < (if parent.leap then 366 else 365) ]
+  [ dayBlock = yearOffset - 70 + (leapsBefore + dayOfYear) / 365 ]
+  [ dayRemainder = (leapsBefore + dayOfYear) % 365 ]
+  weekday -> integer
+  // 365 is congruent to 1 modulo 7.
+  [ weekday = (dayBlock + dayRemainder + 4) % 7 ]
+
+  faulty ?
+  monthLeap ?
+  [ monthLeap <=> (if faulty then (yearOffset % 4 = 0 && (yearOffset % 100 != 0 || yearOffset % 400 = 0)) else leap) ]
+  xor outcome
+    invalidMonth
+      [ dayOfYear >= (if monthLeap then 366 else 365) ]
+    date
+      month -> Month
+      day -> integer
+      start -> integer
+      length -> integer
+      [ start = month.start + (if monthLeap && month.afterFebruary then 1 else 0) ]
+      [ length = month.length + (if monthLeap && month.february then 1 else 0) ]
+      [ day = dayOfYear - start + 1 ]
+      [ day >= 1 && day <= length ]

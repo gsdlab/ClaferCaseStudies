@@ -1,0 +1,47 @@
+//# OPTIONS --minint=0 --maxint=9
+// Fixed coordinates: each row owns nine named cells.
+abstract Digit -> integer
+    [ this >= 1 && this <= 9 ]
+abstract Row
+    c0 : Digit
+    c1 : Digit
+    c2 : Digit
+    c3 : Digit
+    c4 : Digit
+    c5 : Digit
+    c6 : Digit
+    c7 : Digit
+    c8 : Digit
+    [ #(c0.dref ++ c1.dref ++ c2.dref ++ c3.dref ++ c4.dref ++ c5.dref ++ c6.dref ++ c7.dref ++ c8.dref) = 9 ]
+
+r0 : Row
+r1 : Row
+r2 : Row
+r3 : Row
+r4 : Row
+r5 : Row
+r6 : Row
+r7 : Row
+r8 : Row
+
+// Column uniqueness.
+[ #Row.c0.dref = 9 ]
+[ #Row.c1.dref = 9 ]
+[ #Row.c2.dref = 9 ]
+[ #Row.c3.dref = 9 ]
+[ #Row.c4.dref = 9 ]
+[ #Row.c5.dref = 9 ]
+[ #Row.c6.dref = 9 ]
+[ #Row.c7.dref = 9 ]
+[ #Row.c8.dref = 9 ]
+
+// Each 3x3 box contains all nine digits.
+[ #(r0.c0.dref ++ r0.c1.dref ++ r0.c2.dref ++ r1.c0.dref ++ r1.c1.dref ++ r1.c2.dref ++ r2.c0.dref ++ r2.c1.dref ++ r2.c2.dref) = 9 ]
+[ #(r0.c3.dref ++ r0.c4.dref ++ r0.c5.dref ++ r1.c3.dref ++ r1.c4.dref ++ r1.c5.dref ++ r2.c3.dref ++ r2.c4.dref ++ r2.c5.dref) = 9 ]
+[ #(r0.c6.dref ++ r0.c7.dref ++ r0.c8.dref ++ r1.c6.dref ++ r1.c7.dref ++ r1.c8.dref ++ r2.c6.dref ++ r2.c7.dref ++ r2.c8.dref) = 9 ]
+[ #(r3.c0.dref ++ r3.c1.dref ++ r3.c2.dref ++ r4.c0.dref ++ r4.c1.dref ++ r4.c2.dref ++ r5.c0.dref ++ r5.c1.dref ++ r5.c2.dref) = 9 ]
+[ #(r3.c3.dref ++ r3.c4.dref ++ r3.c5.dref ++ r4.c3.dref ++ r4.c4.dref ++ r4.c5.dref ++ r5.c3.dref ++ r5.c4.dref ++ r5.c5.dref) = 9 ]
+[ #(r3.c6.dref ++ r3.c7.dref ++ r3.c8.dref ++ r4.c6.dref ++ r4.c7.dref ++ r4.c8.dref ++ r5.c6.dref ++ r5.c7.dref ++ r5.c8.dref) = 9 ]
+[ #(r6.c0.dref ++ r6.c1.dref ++ r6.c2.dref ++ r7.c0.dref ++ r7.c1.dref ++ r7.c2.dref ++ r8.c0.dref ++ r8.c1.dref ++ r8.c2.dref) = 9 ]
+[ #(r6.c3.dref ++ r6.c4.dref ++ r6.c5.dref ++ r7.c3.dref ++ r7.c4.dref ++ r7.c5.dref ++ r8.c3.dref ++ r8.c4.dref ++ r8.c5.dref) = 9 ]
+[ #(r6.c6.dref ++ r6.c7.dref ++ r6.c8.dref ++ r7.c6.dref ++ r7.c7.dref ++ r7.c8.dref ++ r8.c6.dref ++ r8.c7.dref ++ r8.c8.dref) = 9 ]

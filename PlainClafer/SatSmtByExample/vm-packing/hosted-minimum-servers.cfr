@@ -1,0 +1,62 @@
+//# OPTIONS --minint=0 --maxint=36900
+// SSBE 10.3 idiomatic Clafer: servers own `hosted -> VM *` with local `sum` invariants.
+// Eliminates the manual 11-term `(if vm_i.host = server then ... else 0)` chains.
+abstract VM
+  ram -> integer
+  storage -> integer
+
+abstract Server
+  ram -> integer
+  storage -> integer
+  hosted -> VM *
+  [ sum hosted.ram <= ram ]
+  [ sum hosted.storage <= storage ]
+
+srv0 : Server ?
+  [ ram = 2 && storage = 100 ]
+srv1 : Server ?
+  [ ram = 4 && storage = 800 ]
+srv2 : Server ?
+  [ ram = 4 && storage = 1000 ]
+srv3 : Server ?
+  [ ram = 16 && storage = 8000 ]
+srv4 : Server ?
+  [ ram = 8 && storage = 3000 ]
+srv5 : Server ?
+  [ ram = 16 && storage = 6000 ]
+srv6 : Server ?
+  [ ram = 16 && storage = 4000 ]
+srv7 : Server ?
+  [ ram = 32 && storage = 2000 ]
+srv8 : Server ?
+  [ ram = 8 && storage = 1000 ]
+srv9 : Server ?
+  [ ram = 16 && storage = 10000 ]
+srv10 : Server ?
+  [ ram = 8 && storage = 1000 ]
+
+vm0 : VM
+  [ ram = 1 && storage = 100 ]
+vm1 : VM
+  [ ram = 16 && storage = 900 ]
+vm2 : VM
+  [ ram = 4 && storage = 710 ]
+vm3 : VM
+  [ ram = 2 && storage = 800 ]
+vm4 : VM
+  [ ram = 4 && storage = 7000 ]
+vm5 : VM
+  [ ram = 8 && storage = 4000 ]
+vm6 : VM
+  [ ram = 2 && storage = 800 ]
+vm7 : VM
+  [ ram = 4 && storage = 2500 ]
+vm8 : VM
+  [ ram = 16 && storage = 450 ]
+vm9 : VM
+  [ ram = 16 && storage = 3700 ]
+vm10 : VM
+  [ ram = 12 && storage = 1300 ]
+
+[ all v : VM | one s : Server | v in s.hosted.dref ]
+<< minimize #Server >>

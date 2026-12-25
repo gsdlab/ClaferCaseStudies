@@ -1,0 +1,15 @@
+//# OPTIONS --minint=0 --maxint=3
+// SSBE 12.1: all symbols are 0..order-1; row and column labels remain fixed.
+abstract Cell -> integer
+  [ 0 <= this && this < 3 ]
+abstract Row
+  c0 : Cell
+  c1 : Cell
+  c2 : Cell
+  [ #(c0.dref ++ c1.dref ++ c2.dref) = 3 ]
+r0 : Row
+r1 : Row
+r2 : Row
+[ #Row.c0.dref = 3 ]
+[ #Row.c1.dref = 3 ]
+[ #Row.c2.dref = 3 ]
