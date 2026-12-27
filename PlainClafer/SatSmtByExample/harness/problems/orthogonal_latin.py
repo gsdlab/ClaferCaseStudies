@@ -33,7 +33,7 @@ def plain(element):
 def decode(instance, size, kind, normalized=False):
     fields = named(instance['elements'])
     if kind == 'arithmetic':
-        require(set(fields) == {'first', 'mate'} | {f'code{r}_{c}' for r in range(size) for c in range(size)},
+        require(set(fields) == {'first', 'mate'} | {f'code_{r}_{c}' for r in range(size) for c in range(size)},
                 'Arithmetic orthogonal-square structure changed')
         for name in ('first', 'mate'):
             require('value' not in fields[name], 'Square must contain its rows')
@@ -41,23 +41,23 @@ def decode(instance, size, kind, normalized=False):
         b = decode_square(fields['mate'], size, 'integers')
         for r in range(size):
             for c in range(size):
-                code = fields[f'code{r}_{c}']
+                code = fields[f'code_{r}_{c}']
                 require(type(code.get('value')) is int and not code.get('elements')
                         and code['value'] == size*a[r][c]+b[r][c], 'Pair code differs from decoded symbols')
     else:
         require(kind == 'references', 'Unknown orthogonal-square encoding')
-        expected = {f's{i}' for i in range(size)} | {f'p{i}_{j}' for i in range(size) for j in range(size)}
-        require(set(fields) == expected | {f'r{i}' for i in range(size)}, 'Pair-object structure changed')
+        expected = {f's_{i}' for i in range(size)} | {f'p_{i}_{j}' for i in range(size) for j in range(size)}
+        require(set(fields) == expected | {f'r_{i}' for i in range(size)}, 'Pair-object structure changed')
         symbols = {}
         objects = {}
         for i in range(size):
-            symbol = fields[f's{i}']
+            symbol = fields[f's_{i}']
             plain(symbol)
             symbols[i] = symbol['uid']
         require(len(set(symbols.values())) == size, 'Symbol identities must be distinct')
         for i in range(size):
             for j in range(size):
-                obj = fields[f'p{i}_{j}']
+                obj = fields[f'p_{i}_{j}']
                 require('value' not in obj, 'Pair object must contain two symbol references')
                 sides = named(obj.get('elements', []))
                 require(set(sides) == {'first', 'second'}, 'Pair fields changed')
@@ -68,13 +68,13 @@ def decode(instance, size, kind, normalized=False):
                 objects[obj['uid']] = (i, j)
         a, b = [], []
         for r in range(size):
-            row = fields[f'r{r}']
+            row = fields[f'r_{r}']
             require('value' not in row, 'Row must contain its cells')
             cells = named(row.get('elements', []))
-            require(set(cells) == {f'c{i}' for i in range(size)}, 'Pair-grid columns changed')
+            require(set(cells) == {f'c_{i}' for i in range(size)}, 'Pair-grid columns changed')
             left, right = [], []
             for c in range(size):
-                cell = cells[f'c{c}']
+                cell = cells[f'c_{c}']
                 require(cell.get('value') in objects and not cell.get('elements'), 'Cell must target one known pair object')
                 i, j = objects[cell['value']]
                 left.append(i)
@@ -86,8 +86,8 @@ def decode(instance, size, kind, normalized=False):
 
 def fixed(kind, first, mate):
     # This checker uses independently decoded coordinates, not generator output.
-    return '\n'.join(f'[ first.r{r}.c{c} = {a} && mate.r{r}.c{c} = {mate[r][c]} ]'
-                     if kind == 'arithmetic' else f'[ r{r}.c{c}.dref = p{a}_{mate[r][c]} ]'
+    return '\n'.join(f'[ first.r[{r}].c[{c}] = {a} && mate.r[{r}].c[{c}] = {mate[r][c]} ]'
+                     if kind == 'arithmetic' else f'[ r[{r}].c[{c}].dref = p[{a}][{mate[r][c]}] ]'
                      for r, row in enumerate(first) for c, a in enumerate(row))+'\n'
 
 

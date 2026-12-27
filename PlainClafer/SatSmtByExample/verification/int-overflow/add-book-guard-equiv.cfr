@@ -1,21 +1,16 @@
-// Chapter 5.1.1: 32-bit signed addition overflow (book-guard-equiv, mul=False)
+// Chapter 5.1.1: 32-bit signed addition overflow (book-guard-equiv, native bv32/bv64)
 // Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)
 Problem
-  a32 -> integer
-  b32 -> integer
-  out32 -> integer
-  out64 -> integer
-  wrap -> integer
-  [ a32 >= -2147483648 && a32 <= 2147483647 ]
-  [ b32 >= -2147483648 && b32 <= 2147483647 ]
-  [ out64 = a32 + b32 ]
-  [ wrap >= -1 && wrap <= 1 ]
-  [ out32 = (if wrap = 1 then out64 - 4294967296 else (if wrap = -1 then out64 + 4294967296 else out64)) ]
-  [ out32 >= -2147483648 && out32 <= 2147483647 ]
+  a32 -> bv32
+  b32 -> bv32
+  out32 -> bv32
+  out64 -> bv64
+  [ out32 = a32 + b32 ]
+  [ out64 = sext(a32, 64) + sext(b32, 64) ]
   overflow ?
-  [ overflow <=> (out32 != out64) ]
+  [ overflow <=> (sext(out32, 64) != out64) ]
   llvmAbort ?
-  [ llvmAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 >= a32)) ]
+  [ llvmAbort <=> ((bvsge(b32, 0) && bvslt(out32, a32)) || (bvslt(b32, 0) && bvsge(out32, a32))) ]
   bookAbort ?
-  [ bookAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 > a32)) ]
+  [ bookAbort <=> ((bvsge(b32, 0) && bvslt(out32, a32)) || (bvslt(b32, 0) && bvsgt(out32, a32))) ]
   [ !(llvmAbort <=> bookAbort) ]

@@ -20,16 +20,9 @@ abstract Quad
   [ second = 16 * (b % 16) + c / 4 ]
   [ third = 64 * (c % 4) + d ]
 abstract Encoded
-  q0 : Quad
-    [ first = 0 && second = 1 && third = 2 ]
-  q1 : Quad
-    [ first = 3 && second = 4 && third = 5 ]
-  q2 : Quad
-    [ first = 6 && second = 7 && third = 8 ]
-  q3 : Quad
-    [ first = 9 && second = 10 && third = 11 ]
-  q4 : Quad
-    [ first = 12 && second = 13 && third = 14 ]
+  q[5] : Quad
+  for i in 0..4
+    [ q[i].first = 3 * i && q[i].second = 3 * i + 1 && q[i].third = 3 * i + 2 ]
   lastA : Sextet
   lastB : Sextet
   lastOutput : Byte

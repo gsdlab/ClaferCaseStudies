@@ -81,17 +81,17 @@ class TestPhase3Idiomatic(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "overlap"):
             decode_idiomatic_jobshop(bad_overlap, js.JOBS_3X3)
 
-        # 2. Domino matching (horizontal pairs)
+        # 2. Domino matching (horizontal pairs inside board : DominoGrid<4, 4>)
         cells = []
         for r in range(4):
             for c in range(4):
-                uid = f"c{r}_{c}$1"
-                p_uid = f"c{r}_{c ^ 1}$1"
-                cells.append({"ident": f"c{r}_{c}", "uid": uid, "elements": [{"ident": "partner", "value": p_uid}]})
-        valid_dom = {"elements": cells}
+                uid = f"c_{r}_{c}$1"
+                p_uid = f"c_{r}_{c ^ 1}$1"
+                cells.append({"ident": f"c_{r}_{c}", "uid": uid, "elements": [{"ident": "partner", "value": p_uid}]})
+        valid_dom = {"elements": [{"ident": "board", "elements": cells}]}
         self.assertIn(decode_domino_matching(valid_dom), domino_4x4_tilings())
         bad_dom = copy.deepcopy(valid_dom)
-        bad_dom["elements"][0]["elements"][0]["value"] = "c2_2$1"  # diagonal non-neighbor
+        bad_dom["elements"][0]["elements"][0]["elements"][0]["value"] = "c_2_2$1"  # diagonal non-neighbor
         with self.assertRaisesRegex(ValueError, "Non-adjacent"):
             decode_domino_matching(bad_dom)
 
@@ -147,8 +147,8 @@ class TestPhase3Idiomatic(unittest.TestCase):
 
         # 7. Modular two-bit adder (3 + 1 = 0 mod 4, carry out from both stages)
         valid_add = {"elements": [
-            {"ident": "left", "elements": [{"ident": "low"}, {"ident": "high"}]},
-            {"ident": "right", "elements": [{"ident": "low"}]},
+            {"ident": "left", "elements": [{"ident": "b_0"}, {"ident": "b_1"}]},
+            {"ident": "right", "elements": [{"ident": "b_0"}]},
             {"ident": "result", "elements": []},
             {"ident": "bit0", "elements": [{"ident": "a"}, {"ident": "b"}, {"ident": "carryOut"}]},
             {"ident": "bit1", "elements": [{"ident": "a"}, {"ident": "carryIn"}, {"ident": "carryOut"}]},

@@ -5,7 +5,7 @@ from fractions import Fraction
 import importlib.util
 from pathlib import Path
 
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 
 def _load_mod(path: Path, name: str):
@@ -190,15 +190,15 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
     elif case == "eq-modinv-16":
         mdir = root / "modinv"
         unm = run(mdir / "modinv-16-source-unmasked.cfr", "src-unmasked", 8, True)
-        got_u = {_word(_root_elems(x, "Problem"), "m", 16) for x in unm}
+        got_u = {bv_val(_root_elems(x, "Problem"), "m", 16) for x in unm}
         require(len(unm) == 2 and got_u == {0x2AAB, 0xAAAB}, f"Unmasked 16-bit modinv mismatch: {got_u}")
         msk = run(mdir / "modinv-16-source-masked.cfr", "src-masked", 4, True)
-        got_m = {_word(_root_elems(x, "Problem"), "m", 16) for x in msk}
+        got_m = {bv_val(_root_elems(x, "Problem"), "m", 16) for x in msk}
         require(len(msk) == 1 and got_m == {0x2AAB}, f"Masked modinv.smt mismatch: {got_m}")
         # Verify the discrepancy explicitly: 3 * 0x2AAB == 0x8001 != 1 (mod 2^16)
         require(((3 * 0x2AAB) & 0xFFFF) == 0x8001, "Expected 3 * 0x2AAB == 0x8001 mod 2^16")
         true_inv = run(mdir / "modinv-16-true-inv3.cfr", "true-inv3", 4, True)
-        got_t = {_word(_root_elems(x, "Problem"), "m", 16) for x in true_inv}
+        got_t = {bv_val(_root_elems(x, "Problem"), "m", 16) for x in true_inv}
         require(len(true_inv) == 1 and got_t == {0xAAAB} and ((3 * 0xAAAB) & 0xFFFF) == 1,
                 f"True 16-bit inverse of 3 mismatch: {got_t}")
         require(run(mdir / "modinv-16-div10-unsat.cfr", "div10-unsat", 1, True) == [],
@@ -209,8 +209,7 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
         s32 = run(mdir / "modinv-32-div3-lia.cfr", "div3-lia", 4, True)
         got = set()
         for x in s32:
-            e = _root_elems(x, "Problem")
-            m = (_int_val(e, "mHi") << 16) | _int_val(e, "mLo")
+            m = bv_val(_root_elems(x, "Problem"), "m", 32)
             require(((57266229 * m) & 0xFFFFFFFF) == 0x1234567 and ((3 * m) & 0xFFFFFFFF) == 1,
                     f"Invalid 32-bit inverse {hex(m)}")
             got.add(m)
@@ -348,7 +347,7 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
     elif case == "eq-taocp-ex15":
         tdir = root / "taocp-ex15"
         sols = run(tdir / "ex15-4bit.cfr", "ex15-4bit", 140, True)
-        got = {(_word(_root_elems(s, "Problem"), "a", 4), _word(_root_elems(s, "Problem"), "b", 4)) for s in sols}
+        got = {(bv_val(_root_elems(s, "Problem"), "a", 4), bv_val(_root_elems(s, "Problem"), "b", 4)) for s in sols}
         expected = taocp_ex15_solutions()
         require(len(sols) == 128 and got == expected, f"TAOCP Ex 15 expected 128 solutions, got {len(sols)}")
         require(run(tdir / "ex15-closed-form-equiv.cfr", "closed-form", 1, True) == [],
@@ -357,14 +356,14 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
     elif case == "eq-leading32":
         ddir = root / "de-bruijn"
         c_sat = run(ddir / "leading32-sat-consistency.cfr", "sat-cons", 1, False)
-        require(len(c_sat) == 1 and _word(_root_elems(c_sat[0], "Problem"), "sat", 32) == 0x0001FFFF,
+        require(len(c_sat) == 1 and bv_val(_root_elems(c_sat[0], "Problem"), "sat", 32) == 0x0001FFFF,
                 "leading32 saturation consistency witness mismatch")
         require(run(ddir / "leading32-sat-equiv.cfr", "sat-equiv", 1, True) == [],
                 "leading32 5-step shift-OR saturation != prefix-OR!")
         for tag, exp_clz in (("zero", -1), ("15", 15), ("0", 0)):
             c = run(ddir / f"leading32-lookup-consistency-{tag}.cfr", f"cons-{tag}", 1, False)
             require(len(c) == 1, f"Missing leading32 lookup witness {tag}")
-            idx = _word(_root_elems(c[0], "Problem"), "idx", 6)
+            idx = bv_val(_root_elems(c[0], "Problem"), "idx", 6)
             require(LZCNT32_TABLE[idx] == exp_clz, f"leading32 {tag} idx={idx} gave {LZCNT32_TABLE[idx]} != {exp_clz}")
         require(run(ddir / "leading32-lookup-equiv.cfr", "lookup-equiv", 1, True) == [],
                 "leading32 multiply-and-table failed on some monotone saturated word!")

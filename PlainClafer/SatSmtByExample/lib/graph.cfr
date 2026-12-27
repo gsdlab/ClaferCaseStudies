@@ -1,4 +1,4 @@
-// Reusable structural graph, matching, and automaton abstractions for SatSmtByExample.
+// Reusable structural graph, grid, matching, and automaton abstractions for SatSmtByExample.
 // Pure relational/structural definitions (no integer literals) so importing
 // models stay free of bitwidth side effects across Choco, Z3, and Alloy.
 // Intentionally omits --keep-unused (pass -k when compiling standalone).
@@ -16,3 +16,12 @@ abstract MatchedNode
 abstract BinaryDfaState
   on0 -> BinaryDfaState
   on1 -> BinaryDfaState
+
+abstract Grid<R, C, T>
+  c[R][C] : T
+
+abstract DominoGrid<R, C>
+  c[R][C] : MatchedNode
+  for r in 0..(R - 1)
+    for col in 0..(C - 1)
+      [ c[r][col].partner in (c[(if r > 0 then r - 1 else 0)..(if r + 1 < R then r + 1 else R - 1)][col] ++ c[r][(if col > 0 then col - 1 else 0)..(if col + 1 < C then col + 1 else C - 1)]) ]

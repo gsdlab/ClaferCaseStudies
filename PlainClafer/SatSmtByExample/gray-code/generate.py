@@ -4,74 +4,74 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
-def _union(names):
-    return ' ++ '.join(names)
-
-
 def render_gray_values(bits, changes_max=None, fix_zero=False, optimize=False):
-    """Integer-valued row encoding using `all disj a; b : Row | a.val != b.val`."""
+    """Integer-valued row encoding using indexed Row sequence and `all disj a; b : Row`."""
     rows = 1 << bits
     maxint = max(rows + 2, 20)
+    terms = [f'{1 << b} * (#b[{b}])' if b > 0 else '(#b[0])' for b in range(bits)]
     lines = [
         f'//# OPTIONS --minint=0 --maxint={maxint}',
         'abstract Row',
         '  val -> integer',
+        f'  b[{bits}] ?',
+        f'  ch[{bits}] ?',
+        '  [ val = ' + ' + '.join(terms) + ' ]',
+        '  [ one ch ]',
+        f'r[{rows}] : Row',
+        '[ all disj a; b : Row | a.val != b.val ]',
     ]
-    for r in range(rows):
-        lines.append(f'r{r} : Row')
-        for b in range(bits):
-            lines.append(f'  b{b} ?')
-        for b in range(bits):
-            lines.append(f'  ch{b} ?')
-        terms = [f'{1 << b} * (#b{b})' if b > 0 else '(#b0)' for b in range(bits)]
-        lines.append('  [ val = ' + ' + '.join(terms) + ' ]')
-        lines.append(f'  [ one ({_union([f"ch{b}" for b in range(bits)])}) ]')
-    lines.append('[ all disj a; b : Row | a.val != b.val ]')
     if fix_zero:
-        lines.append('[ r0.val = 0 ]')
-    for r in range(rows):
-        nxt = (r + 1) % rows
-        for b in range(bits):
-            lines.append(f'[ r{r}.ch{b} <=> ((r{r}.b{b} && no r{nxt}.b{b}) || (no r{r}.b{b} && r{nxt}.b{b})) ]')
+        lines.append('[ r[0].val = 0 ]')
+    lines += [
+        f'for row in 0..{rows - 1}',
+        f'  for bit in 0..{bits - 1}',
+        f'    [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % {rows}].b[bit]) || (no r[row].b[bit] && r[(row + 1) % {rows}].b[bit])) ]',
+    ]
     if optimize:
-        lines.append('maxChanges -> integer')
-        lines.append(f'  [ this >= 0 && this <= {rows} ]')
-        for b in range(bits):
-            col = _union([f'r{r}.ch{b}' for r in range(rows)])
-            lines.append(f'[ #({col}) <= maxChanges ]')
-        lines.append('<< minimize maxChanges >>')
+        lines += [
+            'maxChanges -> integer',
+            f'  [ this >= 0 && this <= {rows} ]',
+            f'for bit in 0..{bits - 1}',
+            '  [ #r[*].ch[bit] <= maxChanges ]',
+            '<< minimize maxChanges >>',
+        ]
     elif changes_max is not None:
-        for b in range(bits):
-            col = _union([f'r{r}.ch{b}' for r in range(rows)])
-            lines.append(f'[ #({col}) <= {changes_max} ]')
+        lines += [
+            f'for bit in 0..{bits - 1}',
+            f'  [ #r[*].ch[bit] <= {changes_max} ]',
+        ]
     return '\n'.join(lines) + '\n'
 
 
 def render_gray_bitwise(bits, changes_max, fix_zero=False):
-    """Pure-Boolean bitwise encoding faithful to gray_code/SMT/gray.py."""
+    """Pure-Boolean bitwise encoding faithful to gray_code/SMT/gray.py using indexed sequences."""
     rows = 1 << bits
     maxint = max(rows + 2, 20)
-    lines = [f'//# OPTIONS --minint=0 --maxint={maxint}']
-    for r in range(rows):
-        lines.append(f'r{r}')
-        for b in range(bits):
-            lines.append(f'  b{b} ?')
-        for b in range(bits):
-            lines.append(f'  ch{b} ?')
-        lines.append(f'  [ one ({_union([f"ch{b}" for b in range(bits)])}) ]')
+    diff_clause = ' || '.join(
+        f'(r[i].b[{b}] && no r[j].b[{b}]) || (no r[i].b[{b}] && r[j].b[{b}])'
+        for b in range(bits)
+    )
+    lines = [
+        f'//# OPTIONS --minint=0 --maxint={maxint}',
+        'abstract Row',
+        f'  b[{bits}] ?',
+        f'  ch[{bits}] ?',
+        '  [ one ch ]',
+        f'r[{rows}] : Row',
+    ]
     if fix_zero:
-        lines.append('[ ' + ' && '.join(f'no r0.b{b}' for b in range(bits)) + ' ]')
-    for i in range(rows):
-        for j in range(i + 1, rows):
-            clauses = [f'(r{i}.b{b} && no r{j}.b{b}) || (no r{i}.b{b} && r{j}.b{b})' for b in range(bits)]
-            lines.append('[ ' + ' || '.join(clauses) + ' ]')
-    for r in range(rows):
-        nxt = (r + 1) % rows
-        for b in range(bits):
-            lines.append(f'[ r{r}.ch{b} <=> ((r{r}.b{b} && no r{nxt}.b{b}) || (no r{r}.b{b} && r{nxt}.b{b})) ]')
-    for b in range(bits):
-        col = _union([f'r{r}.ch{b}' for r in range(rows)])
-        lines.append(f'[ #({col}) <= {changes_max} ]')
+        lines.append('[ no r[0].b ]')
+    lines += [
+        f'for i in 0..{rows - 2}',
+        f'  for j in 0..{rows - 1}',
+        '    if j > i',
+        f'      [ {diff_clause} ]',
+        f'for row in 0..{rows - 1}',
+        f'  for bit in 0..{bits - 1}',
+        f'    [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % {rows}].b[bit]) || (no r[row].b[bit] && r[(row + 1) % {rows}].b[bit])) ]',
+        f'for bit in 0..{bits - 1}',
+        f'  [ #r[*].ch[bit] <= {changes_max} ]',
+    ]
     return '\n'.join(lines) + '\n'
 
 
@@ -83,26 +83,31 @@ def render_gray_temporal_fsm(bits=4, changes_max=4):
         nxt = (t + 1) % rows
         prefix = 'initial ' if t == 0 else ''
         lines.append(f'  {prefix}t{t} --> t{nxt}')
-    lines.append('final reg')
-    for b in range(bits):
-        lines.append(f'  b{b} ?')
-    for b in range(bits):
-        lines.append(f'  ch{b} ?')
-    lines.append(f'  [ one ({_union([f"ch{b}" for b in range(bits)])}) ]')
-    for b in range(bits):
-        lines.append(f'  [ ch{b} <=> ((b{b} && !(X b{b})) || (!b{b} && X b{b})) ]')
-    for b in range(bits):
-        lines.append(f'  xor c{b}')
-        for k in range(changes_max + 1):
-            lines.append(f'    {"initial " if k == 0 else ""}k{k}')
-        for k in range(changes_max):
-            lines.append(f'    [ !tick.t{rows - 1} => (k{k} -[ ch{b} ]-> k{k + 1}) ]')
-            lines.append(f'    [ !tick.t{rows - 1} => (k{k} -[ !ch{b} ]-> k{k}) ]')
-        lines.append(f'    [ k{changes_max} => !ch{b} ]')
-        lines.append(f'    [ !tick.t{rows - 1} => (k{changes_max} -[ !ch{b} ]-> k{changes_max}) ]')
+    lines += [
+        'final reg',
+        f'  b[{bits}] ?',
+        f'  ch[{bits}] ?',
+        '  [ one ch ]',
+        f'  for bit in 0..{bits - 1}',
+        '    [ ch[bit] <=> ((b[bit] && !(X b[bit])) || (!b[bit] && X b[bit])) ]',
+        f'  xor c[{bits}]',
+        '    initial k0',
+        *[f'    k{k}' for k in range(1, changes_max + 1)],
+        f'  for bit in 0..{bits - 1}',
+        *[
+            line
+            for k in range(changes_max)
+            for line in (
+                f'    [ !tick.t{rows - 1} => (c[bit].k{k} -[ ch[bit] ]-> c[bit].k{k + 1}) ]',
+                f'    [ !tick.t{rows - 1} => (c[bit].k{k} -[ !ch[bit] ]-> c[bit].k{k}) ]',
+            )
+        ],
+        f'    [ c[bit].k{changes_max} => !ch[bit] ]',
+        f'    [ !tick.t{rows - 1} => (c[bit].k{changes_max} -[ !ch[bit] ]-> c[bit].k{changes_max}) ]',
+    ]
     reach = []
     for v in range(rows):
-        lit = ' && '.join((f'reg.b{b}' if (v >> b) & 1 else f'!reg.b{b}') for b in range(bits))
+        lit = ' && '.join((f'reg.b[{b}]' if (v >> b) & 1 else f'!reg.b[{b}]') for b in range(bits))
         reach.append(f'F ({lit})')
     lines.append('[ initially (' + ' && '.join(reach) + ') ]')
     return '\n'.join(lines) + '\n'
@@ -120,24 +125,24 @@ def render_gray_temporal_let(bits=4, changes_max=4, fix_zero=True):
         nxt = (t + 1) % rows
         prefix = 'initial ' if t == 0 else ''
         lines.append(f'  {prefix}t{t} --> t{nxt}')
-    lines.append('final reg')
-    for b in range(bits):
-        lines.append(f'  b{b} ?')
-    for b in range(bits):
-        lines.append(f'  ch{b} ?')
-    lines.append(f'  [ one ({_union([f"ch{b}" for b in range(bits)])}) ]')
-    for b in range(bits):
-        lines.append(f'  [ ch{b} <=> ((b{b} && !(X b{b})) || (!b{b} && X b{b})) ]')
-    for b in range(bits):
-        lines.append(f'  c{b} -> integer := 0')
-        lines.append(f'    [ this >= 0 && this <= {changes_max} ]')
-        lines.append(f'  [ !tick.t{rows - 1} => (let nxt = c{b}.dref + (if ch{b} then 1 else 0) in X (c{b} = nxt)) ]')
-        lines.append(f'  [ tick.t{rows - 1} => (c{b} + (if ch{b} then 1 else 0) <= {changes_max}) ]')
+    lines += [
+        'final reg',
+        f'  b[{bits}] ?',
+        f'  ch[{bits}] ?',
+        '  [ one ch ]',
+        f'  for bit in 0..{bits - 1}',
+        '    [ ch[bit] <=> ((b[bit] && !(X b[bit])) || (!b[bit] && X b[bit])) ]',
+        f'  c[{bits}] -> integer := 0',
+        f'    [ this >= 0 && this <= {changes_max} ]',
+        f'  for bit in 0..{bits - 1}',
+        f'    [ !tick.t{rows - 1} => (let nxt = c[bit].dref + (if ch[bit] then 1 else 0) in X (c[bit] = nxt)) ]',
+        f'    [ tick.t{rows - 1} => (c[bit] + (if ch[bit] then 1 else 0) <= {changes_max}) ]',
+    ]
     if fix_zero:
-        lines.append('[ initially (' + ' && '.join(f'!reg.b{b}' for b in range(bits)) + ') ]')
+        lines.append('[ initially (' + ' && '.join(f'!reg.b[{b}]' for b in range(bits)) + ') ]')
     reach = []
     for v in range(rows):
-        lit = ' && '.join((f'reg.b{b}' if (v >> b) & 1 else f'!reg.b{b}') for b in range(bits))
+        lit = ' && '.join((f'reg.b[{b}]' if (v >> b) & 1 else f'!reg.b[{b}]') for b in range(bits))
         reach.append(f'F ({lit})')
     lines.append('[ initially (' + ' && '.join(reach) + ') ]')
     return '\n'.join(lines) + '\n'

@@ -121,23 +121,25 @@ def domino_4x4_tilings() -> set[frozenset[tuple[tuple[int, int], tuple[int, int]
 
 def decode_domino_matching(inst: dict) -> frozenset[tuple[tuple[int, int], tuple[int, int]]]:
     roots = named(inst.get("elements", []))
-    expected_cells = {f"c{r}_{c}" for r in range(4) for c in range(4)}
-    require(set(roots) == expected_cells, "Expected all 16 c{r}_{c} Cell clafers")
+    require(set(roots) == {"board"}, "Expected board : DominoGrid<4, 4> root")
+    cells = named(roots["board"].get("elements", []))
+    expected_cells = {f"c_{r}_{c}" for r in range(4) for c in range(4)}
+    require(set(cells) == expected_cells, "Expected all 16 c_{r}_{c} MatchedNode clafers")
     uid_to_rc: dict[str, tuple[int, int]] = {}
     for r in range(4):
         for c in range(4):
-            uid = roots[f"c{r}_{c}"].get("uid")
-            require(isinstance(uid, str) and bool(uid), f"Missing UID on c{r}_{c}")
+            uid = cells[f"c_{r}_{c}"].get("uid")
+            require(isinstance(uid, str) and bool(uid), f"Missing UID on c_{r}_{c}")
             uid_to_rc[uid] = (r, c)
     require(len(uid_to_rc) == 16, "Duplicate cell UIDs")
 
     partner_map: dict[tuple[int, int], tuple[int, int]] = {}
     for r in range(4):
         for c in range(4):
-            fields = named(roots[f"c{r}_{c}"].get("elements", []))
-            require(set(fields) == {"partner"}, f"Unexpected fields in c{r}_{c}")
+            fields = named(cells[f"c_{r}_{c}"].get("elements", []))
+            require(set(fields) == {"partner"}, f"Unexpected fields in c_{r}_{c}")
             p_uid = fields["partner"].get("value")
-            require(p_uid in uid_to_rc, f"Invalid partner reference in c{r}_{c}")
+            require(p_uid in uid_to_rc, f"Invalid partner reference in c_{r}_{c}")
             pr, pc = uid_to_rc[p_uid]
             require(abs(r - pr) + abs(c - pc) == 1, f"Non-adjacent partner {(r,c)} -> {(pr,pc)}")
             partner_map[(r, c)] = (pr, pc)
@@ -274,17 +276,17 @@ def decode_backup_hosted(inst: dict, storages_spec: list[int], files_spec: list[
 def decode_golf_545_idiomatic(inst: dict) -> tuple[tuple[tuple[int, ...], ...], ...]:
     roots = named(inst.get("elements", []))
     uid_to_rank: dict[str, int] = {}
-    for p in range(1, 21):
-        key = f"p{p}"
+    for p in range(20):
+        key = f"p_{p}"
         require(key in roots and isinstance(roots[key].get("uid"), str) and bool(roots[key]["uid"]),
                 f"Missing {key}")
         pf = named(roots[key].get("elements", []))
-        require(pf["rank"]["value"] == p, f"Wrong rank on {key}")
-        uid_to_rank[roots[key]["uid"]] = p
+        require(pf["rank"]["value"] == p + 1, f"Wrong rank on {key}")
+        uid_to_rank[roots[key]["uid"]] = p + 1
 
     weeks: list[tuple[tuple[int, ...], ...]] = []
-    for w in range(1, 6):
-        wkey = f"w{w}"
+    for w in range(5):
+        wkey = f"w_{w}"
         require(wkey in roots, f"Missing {wkey}")
         idx_val = None
         groups: list[tuple[int, ...]] = []
@@ -300,7 +302,7 @@ def decode_golf_545_idiomatic(inst: dict) -> tuple[tuple[tuple[int, ...], ...], 
                 groups.append(ranks)
             else:
                 raise ValueError(f"Unexpected element {el['ident']} under {wkey}")
-        require(idx_val == w - 1 and len(groups) == 5, f"Invalid week {wkey}")
+        require(idx_val == w and len(groups) == 5, f"Invalid week {wkey}")
         weeks.append(tuple(sorted(groups)))
     sched = tuple(weeks)
     validate_golf_schedule(sched, groups=5, players=4, weeks=5, symmetry=False)
@@ -309,14 +311,14 @@ def decode_golf_545_idiomatic(inst: dict) -> tuple[tuple[tuple[int, ...], ...], 
 
 def decode_golf_545_inverse(inst: dict) -> tuple[tuple[tuple[int, ...], ...], ...]:
     roots = named(inst.get("elements", []))
-    require(set(roots) == {f"p{i}" for i in range(20)}, "Expected p0..p19 Golfer roots")
+    require(set(roots) == {f"p_{i}" for i in range(20)}, "Expected p_0..p_19 Golfer roots")
     week_groups: list[list[list[int]]] = [[[] for _ in range(5)] for _ in range(5)]
     for i in range(20):
-        pf = named(roots[f"p{i}"].get("elements", []))
-        require(set(pf) == {f"w{w}" for w in range(5)}, f"Unexpected week fields on p{i}")
+        pf = named(roots[f"p_{i}"].get("elements", []))
+        require(set(pf) == {f"w_{w}" for w in range(5)}, f"Unexpected week fields on p_{i}")
         for w in range(5):
-            g = pf[f"w{w}"].get("value")
-            require(type(g) is int and 0 <= g <= 4, f"Invalid group index {g} for p{i}.w{w}")
+            g = pf[f"w_{w}"].get("value")
+            require(type(g) is int and 0 <= g <= 4, f"Invalid group index {g} for p_{i}.w_{w}")
             week_groups[w][g].append(i + 1)
     sched = tuple(tuple(sorted(tuple(sorted(grp)) for grp in week)) for week in week_groups)
     validate_golf_schedule(sched, groups=5, players=4, weeks=5, symmetry=False)
@@ -357,10 +359,10 @@ def decode_modular_adder(inst: dict) -> tuple[int, int, int]:
 
     def word_bits(name: str) -> tuple[int, int]:
         ch = named(roots[name].get("elements", []))
-        require(set(ch) <= {"low", "high"}, f"Unexpected bits in {name}")
+        require(set(ch) <= {"b_0", "b_1"}, f"Unexpected bits in {name}")
         for item in ch.values():
             require("value" not in item and not item.get("elements"), "Bit must be plain feature")
-        return int("low" in ch), int("high" in ch)
+        return int("b_0" in ch), int("b_1" in ch)
 
     ll, lh = word_bits("left")
     rl, rh = word_bits("right")

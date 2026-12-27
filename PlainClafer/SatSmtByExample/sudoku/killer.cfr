@@ -3,77 +3,77 @@
 // Cells (2,0), (2,1), (3,0), (3,1) are omitted from cages in killer_sudoku.py,
 // yet the 25 cages still force a unique valid Sudoku solution.
 
-[ r0.c0 + r1.c0 = 13 ]
-[ r0.c0 != r1.c0 ]
+[ r[0].c[0] + r[1].c[0] = 13 ]
+[ r[0].c[0] != r[1].c[0] ]
 
-[ r0.c1 + r1.c1 = 5 ]
-[ r0.c1 != r1.c1 ]
+[ r[0].c[1] + r[1].c[1] = 5 ]
+[ r[0].c[1] != r[1].c[1] ]
 
-[ r0.c2 + r0.c3 + r0.c4 + r0.c5 = 14 ]
-[ #(r0.c2.dref ++ r0.c3.dref ++ r0.c4.dref ++ r0.c5.dref) = 4 ]
+[ r[0].c[2] + r[0].c[3] + r[0].c[4] + r[0].c[5] = 14 ]
+[ #(r[0].c[2].dref ++ r[0].c[3].dref ++ r[0].c[4].dref ++ r[0].c[5].dref) = 4 ]
 
-[ r0.c6 + r1.c6 = 15 ]
-[ r0.c6 != r1.c6 ]
+[ r[0].c[6] + r[1].c[6] = 15 ]
+[ r[0].c[6] != r[1].c[6] ]
 
-[ r0.c7 + r0.c8 + r1.c7 + r1.c8 + r2.c7 + r2.c8 + r3.c7 = 34 ]
-[ #(r0.c7.dref ++ r0.c8.dref ++ r1.c7.dref ++ r1.c8.dref ++ r2.c7.dref ++ r2.c8.dref ++ r3.c7.dref) = 7 ]
+[ r[0].c[7] + r[0].c[8] + r[1].c[7] + r[1].c[8] + r[2].c[7] + r[2].c[8] + r[3].c[7] = 34 ]
+[ #(r[0].c[7].dref ++ r[0].c[8].dref ++ r[1].c[7].dref ++ r[1].c[8].dref ++ r[2].c[7].dref ++ r[2].c[8].dref ++ r[3].c[7].dref) = 7 ]
 
-[ r1.c2 + r2.c2 + r2.c3 = 16 ]
-[ #(r1.c2.dref ++ r2.c2.dref ++ r2.c3.dref) = 3 ]
+[ r[1].c[2] + r[2].c[2] + r[2].c[3] = 16 ]
+[ #(r[1].c[2].dref ++ r[2].c[2].dref ++ r[2].c[3].dref) = 3 ]
 
-[ r1.c3 + r1.c4 = 10 ]
-[ r1.c3 != r1.c4 ]
+[ r[1].c[3] + r[1].c[4] = 10 ]
+[ r[1].c[3] != r[1].c[4] ]
 
-[ r1.c5 + r2.c4 + r2.c5 = 17 ]
-[ #(r1.c5.dref ++ r2.c4.dref ++ r2.c5.dref) = 3 ]
+[ r[1].c[5] + r[2].c[4] + r[2].c[5] = 17 ]
+[ #(r[1].c[5].dref ++ r[2].c[4].dref ++ r[2].c[5].dref) = 3 ]
 
-[ r2.c6 + r3.c5 + r3.c6 + r4.c5 + r4.c6 = 28 ]
-[ #(r2.c6.dref ++ r3.c5.dref ++ r3.c6.dref ++ r4.c5.dref ++ r4.c6.dref) = 5 ]
+[ r[2].c[6] + r[3].c[5] + r[3].c[6] + r[4].c[5] + r[4].c[6] = 28 ]
+[ #(r[2].c[6].dref ++ r[3].c[5].dref ++ r[3].c[6].dref ++ r[4].c[5].dref ++ r[4].c[6].dref) = 5 ]
 
-[ r3.c2 + r3.c3 = 7 ]
-[ r3.c2 != r3.c3 ]
+[ r[3].c[2] + r[3].c[3] = 7 ]
+[ r[3].c[2] != r[3].c[3] ]
 
-[ r3.c4 + r4.c4 + r5.c4 = 16 ]
-[ #(r3.c4.dref ++ r4.c4.dref ++ r5.c4.dref) = 3 ]
+[ r[3].c[4] + r[4].c[4] + r[5].c[4] = 16 ]
+[ #(r[3].c[4].dref ++ r[4].c[4].dref ++ r[5].c[4].dref) = 3 ]
 
-[ r3.c8 + r4.c7 + r4.c8 = 11 ]
-[ #(r3.c8.dref ++ r4.c7.dref ++ r4.c8.dref) = 3 ]
+[ r[3].c[8] + r[4].c[7] + r[4].c[8] = 11 ]
+[ #(r[3].c[8].dref ++ r[4].c[7].dref ++ r[4].c[8].dref) = 3 ]
 
-[ r4.c0 + r4.c1 + r5.c0 = 11 ]
-[ #(r4.c0.dref ++ r4.c1.dref ++ r5.c0.dref) = 3 ]
+[ r[4].c[0] + r[4].c[1] + r[5].c[0] = 11 ]
+[ #(r[4].c[0].dref ++ r[4].c[1].dref ++ r[5].c[0].dref) = 3 ]
 
-[ r4.c2 + r4.c3 + r5.c2 + r5.c3 + r6.c2 = 25 ]
-[ #(r4.c2.dref ++ r4.c3.dref ++ r5.c2.dref ++ r5.c3.dref ++ r6.c2.dref) = 5 ]
+[ r[4].c[2] + r[4].c[3] + r[5].c[2] + r[5].c[3] + r[6].c[2] = 25 ]
+[ #(r[4].c[2].dref ++ r[4].c[3].dref ++ r[5].c[2].dref ++ r[5].c[3].dref ++ r[6].c[2].dref) = 5 ]
 
-[ r5.c1 + r6.c0 + r6.c1 + r7.c0 + r7.c1 + r8.c0 + r8.c1 = 40 ]
-[ #(r5.c1.dref ++ r6.c0.dref ++ r6.c1.dref ++ r7.c0.dref ++ r7.c1.dref ++ r8.c0.dref ++ r8.c1.dref) = 7 ]
+[ r[5].c[1] + r[6].c[0] + r[6].c[1] + r[7].c[0] + r[7].c[1] + r[8].c[0] + r[8].c[1] = 40 ]
+[ #(r[5].c[1].dref ++ r[6].c[0].dref ++ r[6].c[1].dref ++ r[7].c[0].dref ++ r[7].c[1].dref ++ r[8].c[0].dref ++ r[8].c[1].dref) = 7 ]
 
-[ r5.c5 + r5.c6 = 13 ]
-[ r5.c5 != r5.c6 ]
+[ r[5].c[5] + r[5].c[6] = 13 ]
+[ r[5].c[5] != r[5].c[6] ]
 
-[ r5.c7 + r6.c7 = 7 ]
-[ r5.c7 != r6.c7 ]
+[ r[5].c[7] + r[6].c[7] = 7 ]
+[ r[5].c[7] != r[6].c[7] ]
 
-[ r5.c8 + r6.c8 = 16 ]
-[ r5.c8 != r6.c8 ]
+[ r[5].c[8] + r[6].c[8] = 16 ]
+[ r[5].c[8] != r[6].c[8] ]
 
-[ r6.c3 + r6.c4 + r7.c3 = 22 ]
-[ #(r6.c3.dref ++ r6.c4.dref ++ r7.c3.dref) = 3 ]
+[ r[6].c[3] + r[6].c[4] + r[7].c[3] = 22 ]
+[ #(r[6].c[3].dref ++ r[6].c[4].dref ++ r[7].c[3].dref) = 3 ]
 
-[ r6.c5 + r6.c6 + r7.c6 = 6 ]
-[ #(r6.c5.dref ++ r6.c6.dref ++ r7.c6.dref) = 3 ]
+[ r[6].c[5] + r[6].c[6] + r[7].c[6] = 6 ]
+[ #(r[6].c[5].dref ++ r[6].c[6].dref ++ r[7].c[6].dref) = 3 ]
 
-[ r7.c2 + r8.c2 = 11 ]
-[ r7.c2 != r8.c2 ]
+[ r[7].c[2] + r[8].c[2] = 11 ]
+[ r[7].c[2] != r[8].c[2] ]
 
-[ r7.c4 + r7.c5 = 8 ]
-[ r7.c4 != r7.c5 ]
+[ r[7].c[4] + r[7].c[5] = 8 ]
+[ r[7].c[4] != r[7].c[5] ]
 
-[ r7.c7 + r8.c7 = 10 ]
-[ r7.c7 != r8.c7 ]
+[ r[7].c[7] + r[8].c[7] = 10 ]
+[ r[7].c[7] != r[8].c[7] ]
 
-[ r7.c8 + r8.c8 = 12 ]
-[ r7.c8 != r8.c8 ]
+[ r[7].c[8] + r[8].c[8] = 12 ]
+[ r[7].c[8] != r[8].c[8] ]
 
-[ r8.c3 + r8.c4 + r8.c5 + r8.c6 = 17 ]
-[ #(r8.c3.dref ++ r8.c4.dref ++ r8.c5.dref ++ r8.c6.dref) = 4 ]
+[ r[8].c[3] + r[8].c[4] + r[8].c[5] + r[8].c[6] = 17 ]
+[ #(r[8].c[3].dref ++ r[8].c[4].dref ++ r[8].c[5].dref ++ r[8].c[6].dref) = 4 ]

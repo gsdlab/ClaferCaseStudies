@@ -7,16 +7,19 @@ def base(n):
     lines = [f'//# OPTIONS --minint=0 --maxint={n}',
              '// The unknown mate is Latin and its first column is ascending.',
              'abstract Cell -> integer', f'  [ 0 <= this && this < {n} ]',
-             'abstract Row', *[f'  c{i} : Cell' for i in range(n)],
-             '  [ #('+' ++ '.join(f'c{i}.dref' for i in range(n))+f') = {n} ]',
-             *[f'r{i} : Row' for i in range(n)],
-             *[f'[ #Row.c{c}.dref = {n} ]' for c in range(n)],
-             *[f'[ r{r}.c0 = {r} ]' for r in range(n)]]
+             'abstract Row',
+             f'  c[{n}] : Cell',
+             f'  [ #c.dref = {n} ]',
+             f'r[{n}] : Row',
+             f'for col in 0..{n - 1}',
+             f'  [ #r[*].c[col].dref = {n} ]',
+             f'for row in 0..{n - 1}',
+             '  [ r[row].c[0] = row ]']
     return '\n'.join(lines)+'\n'
 
 
 def fixed(square):
-    return ''.join(f'[ r{r}.c{c} = {v} ]\n' for r, row in enumerate(square) for c, v in enumerate(row))
+    return ''.join(f'[ r[{r}].c[{c}] = {v} ]\n' for r, row in enumerate(square) for c, v in enumerate(row))
 
 
 def generated(data):
@@ -30,7 +33,7 @@ def generated(data):
                      f'// SSBE 12.2.2: Knuth ({case}), {convention} first square.',
                      '// Each symbol class of the fixed square sees every mate symbol once.']
             for symbol in range(n):
-                cells = [f'r{r}.c{c}.dref' for r, row in enumerate(first)
+                cells = [f'r[{r}].c[{c}].dref' for r, row in enumerate(first)
                          for c, value in enumerate(row) if value == symbol]
                 if len(cells) != n:
                     raise ValueError('Fixed square symbol class has the wrong size')

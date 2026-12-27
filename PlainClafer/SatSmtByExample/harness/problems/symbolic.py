@@ -4,7 +4,7 @@ from __future__ import annotations
 from fractions import Fraction
 import math
 from pathlib import Path
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 LCG_A = 1103515245
 LCG_C = 12345
@@ -210,7 +210,7 @@ def decode_fft8(inst: dict) -> list[complex]:
 
 def decode_lcg_seed(inst: dict, expected_outputs: list[int]) -> int:
     elems = _prob_elems(inst)
-    seed = _bits_val(elems, "x", 31)
+    seed = bv_val(elems, "x", 31)
     got = lcg_outputs(seed, len(expected_outputs))
     require(got == expected_outputs, f"Decoded LCG seed {seed} gave {got} != {expected_outputs}")
     return seed

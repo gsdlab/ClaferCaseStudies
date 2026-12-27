@@ -89,23 +89,26 @@ class CrcTest(unittest.TestCase):
         self.assertEqual(bitrev(16, 0xA001), 0x8005)
 
     def test_decoders_reject_corrupted_evidence(self):
-        # Out-of-range lowercase char (lo5 == 0)
-        bad_lower = _inst([])
+        def _bv(width, val):
+            return {"type": "bv", "width": width, "hex": f"0x{val:x}", "unsigned": str(val)}
+
+        # Out-of-range lowercase char (0x60)
+        bad_lower = _inst([_elem("c_0", value=_bv(8, 0x60))])
         with self.assertRaises(ValueError):
             decode_crc64_buffer(bad_lower, length=1, mode="lower")
 
-        # Out-of-range hex letter (c0_6 + c0_0 + c0_1 + c0_2 -> lo4 == 7)
-        bad_hex = _inst([_elem("c0_6"), _elem("c0_0"), _elem("c0_1"), _elem("c0_2")])
+        # Out-of-range hex letter ('g' = 0x67)
+        bad_hex = _inst([_elem("c_0", value=_bv(8, 0x67))])
         with self.assertRaises(ValueError):
             decode_crc64_buffer(bad_hex, length=1, mode="hex")
 
         # Wrong polynomial for CRC-16 tied
-        bad_poly = _inst([_elem("p0"), _elem("reflectIn"), _elem("reflectOut")])
+        bad_poly = _inst([_elem("poly", value=_bv(16, 1)), _elem("reflectIn"), _elem("reflectOut")])
         with self.assertRaises(ValueError):
             decode_cracker_tied(bad_poly, 16, [b"\x01", b"\x02"], [0xC0C1, 0xC181])
 
         # Wrong polynomial for untied
-        bad_untied = _inst([_elem("p0"), _elem("reflectIn"), _elem("reflectOut0"), _elem("reflectOut1")])
+        bad_untied = _inst([_elem("poly", value=_bv(16, 1)), _elem("reflectIn"), _elem("reflectOut0"), _elem("reflectOut1")])
         with self.assertRaises(ValueError):
             decode_cracker_untied(bad_untied, 16, [b"\x01", b"\x02"], [0xC0C1, 0xC181])
 

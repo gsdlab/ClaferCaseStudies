@@ -31,7 +31,7 @@ def validate_fixture(data):
 
 
 def fixed(square):
-    return '\n'.join(f'[ r{r}.c{c} = {value} ]' for r, row in enumerate(square)
+    return '\n'.join(f'[ r[{r}].c[{c}] = {value} ]' for r, row in enumerate(square)
                      for c, value in enumerate(row))+'\n'
 
 

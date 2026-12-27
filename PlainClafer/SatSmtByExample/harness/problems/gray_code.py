@@ -77,24 +77,24 @@ def gray_3_starting_zero():
 def decode_static(instance, bits, changes_max=None, fix_zero=False, has_val=True, has_max_var=False):
     n = 1 << bits
     roots = named(instance['elements'])
-    expected_roots = {f'r{i}' for i in range(n)} | ({'maxChanges'} if has_max_var else set())
+    expected_roots = {f'r_{i}' for i in range(n)} | ({'maxChanges'} if has_max_var else set())
     require(set(roots) == expected_roots, 'Gray-code root declarations changed')
     seq = []
     ch_rows = []
     for i in range(n):
-        row = roots[f'r{i}']
+        row = roots[f'r_{i}']
         require('value' not in row, 'Gray row must be an object')
         elems = named(row.get('elements', []))
-        allowed = ({'val'} if has_val else set()) | {f'b{b}' for b in range(bits)} | {f'ch{b}' for b in range(bits)}
+        allowed = ({'val'} if has_val else set()) | {f'b_{b}' for b in range(bits)} | {f'ch_{b}' for b in range(bits)}
         require(set(elems) <= allowed, 'Unknown Gray row child')
         word = 0
         ch_mask = 0
         for b in range(bits):
-            if f'b{b}' in elems:
-                require('value' not in elems[f'b{b}'] and not elems[f'b{b}'].get('elements'), 'Bit must be plain presence')
+            if f'b_{b}' in elems:
+                require('value' not in elems[f'b_{b}'] and not elems[f'b_{b}'].get('elements'), 'Bit must be plain presence')
                 word |= (1 << b)
-            if f'ch{b}' in elems:
-                require('value' not in elems[f'ch{b}'] and not elems[f'ch{b}'].get('elements'), 'ch must be plain presence')
+            if f'ch_{b}' in elems:
+                require('value' not in elems[f'ch_{b}'] and not elems[f'ch_{b}'].get('elements'), 'ch must be plain presence')
                 ch_mask |= (1 << b)
         if has_val:
             require('val' in elems, 'Gray row missing val')
@@ -122,9 +122,9 @@ def decode_temporal(trace, bits, changes_max, counter_kind='fsm', fix_zero=False
     ch_rows = []
     reg_uid = None
     running = [0] * bits
-    allowed_reg = ({f'b{b}' for b in range(bits)}
-                   | {f'ch{b}' for b in range(bits)}
-                   | {f'c{b}' for b in range(bits)})
+    allowed_reg = ({f'b_{b}' for b in range(bits)}
+                   | {f'ch_{b}' for b in range(bits)}
+                   | {f'c_{b}' for b in range(bits)})
     for t in range(n):
         roots = named(states[t]['elements'])
         require(set(roots) == {'tick', 'reg'}, 'Temporal Gray root changed')
@@ -140,16 +140,16 @@ def decode_temporal(trace, bits, changes_max, counter_kind='fsm', fix_zero=False
         word = 0
         ch_mask = 0
         for b in range(bits):
-            if f'b{b}' in elems:
-                require('value' not in elems[f'b{b}'] and not elems[f'b{b}'].get('elements'), 'Temporal bit must be plain')
+            if f'b_{b}' in elems:
+                require('value' not in elems[f'b_{b}'] and not elems[f'b_{b}'].get('elements'), 'Temporal bit must be plain')
                 word |= (1 << b)
-            if f'ch{b}' in elems:
-                require('value' not in elems[f'ch{b}'] and not elems[f'ch{b}'].get('elements'), 'Temporal ch must be plain')
+            if f'ch_{b}' in elems:
+                require('value' not in elems[f'ch_{b}'] and not elems[f'ch_{b}'].get('elements'), 'Temporal ch must be plain')
                 ch_mask |= (1 << b)
         require(popcount(ch_mask) == 1, 'Temporal Gray ch_mask must have Hamming weight 1')
         for b in range(bits):
-            require(f'c{b}' in elems, f'Missing temporal counter c{b} at state {t}')
-            c_node = elems[f'c{b}']
+            require(f'c_{b}' in elems, f'Missing temporal counter c_{b} at state {t}')
+            c_node = elems[f'c_{b}']
             if counter_kind == 'fsm':
                 c_states = named(c_node.get('elements', []))
                 require(set(c_states) == {f'k{running[b]}'},
@@ -171,7 +171,7 @@ def decode_temporal(trace, bits, changes_max, counter_kind='fsm', fix_zero=False
 def _fix_bits_constraints(seq, bits, prefix='r'):
     lines = []
     for i, w in enumerate(seq):
-        lits = [(f'{prefix}{i}.b{b}' if (w >> b) & 1 else f'no {prefix}{i}.b{b}') for b in range(bits)]
+        lits = [(f'{prefix}[{i}].b[{b}]' if (w >> b) & 1 else f'no {prefix}[{i}].b[{b}]') for b in range(bits)]
         lines.append('[ ' + ' && '.join(lits) + ' ]')
     return '\n'.join(lines) + '\n'
 
@@ -179,7 +179,7 @@ def _fix_bits_constraints(seq, bits, prefix='r'):
 def _fix_temporal_constraints(seq, bits):
     lines = []
     for t, w in enumerate(seq):
-        lits = [(f'reg.b{b}' if (w >> b) & 1 else f'!reg.b{b}') for b in range(bits)]
+        lits = [(f'reg.b[{b}]' if (w >> b) & 1 else f'!reg.b[{b}]') for b in range(bits)]
         lines.append(f'[ tick.t{t} => (' + ' && '.join(lits) + ') ]')
     return '\n'.join(lines) + '\n'
 
@@ -199,7 +199,7 @@ def check_case(encoding, root, temporary, run):
         rows = run(model, 'complete', len(expected) + 2, True)
         actual = {decode_static(r, 3, None, True, has_val=True)[0] for r in rows}
         require(actual == expected, '3-bit cyclic Gray-code enumeration differs')
-        bound = '\n'.join(f'[ #({" ++ ".join(f"r{r}.ch{b}" for r in range(8))}) <= 2 ]' for b in range(3)) + '\n'
+        bound = 'for b in 0..2\n  [ #r[*].ch[b] <= 2 ]\n'
         require(not scenario('impossible-balance', bound), '3-bit Gray code cannot have <=2 changes per bit')
     elif kind == 'gray-4-balanced':
         rows = run(model, 'witness', 1, False)
@@ -210,9 +210,9 @@ def check_case(encoding, root, temporary, run):
         require(len(pub_rows) == 1 and decode_static(pub_rows[0], 4, 4, False, has_val=False) == (PRINTED_4, (4, 4, 4, 4)),
                 'Published 4-bit balanced Gray code witness (pp. 206-207) failed validation')
         # Direct constraint negative checks: two-bit jump and >4 changes on bit 0
-        require(not scenario('two-bit-jump', '[ r0.b0 && no r1.b0 && r0.b1 && no r1.b1 ]\n'),
+        require(not scenario('two-bit-jump', '[ r[0].b[0] && no r[1].b[0] && r[0].b[1] && no r[1].b[1] ]\n'),
                 'Adjacent Gray rows cannot flip two bits simultaneously')
-        over5 = ' && '.join(f'r{r}.ch0' for r in range(5))
+        over5 = ' && '.join(f'r[{r}].ch[0]' for r in range(5))
         require(not scenario('exceed-balance', f'[ {over5} ]\n'),
                 '4-bit balanced Gray code cannot exceed 4 changes on bit 0')
     elif kind == 'gray-4-optimize':
@@ -231,7 +231,7 @@ def check_case(encoding, root, temporary, run):
         require(len(pub_rows) == 1 and decode_temporal(pub_rows[0], 4, 4, counter_kind='fsm', fix_zero=False) == (PRINTED_4, (4, 4, 4, 4)),
                 'Published 4-bit witness rejected by temporal FSM model')
         require(not scenario('duplicate-start',
-                             '[ initially (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3 && X (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3)) ]\n'),
+                             '[ initially (!reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3] && X (!reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3])) ]\n'),
                 'Consecutive identical states must be rejected in temporal Gray code')
     elif kind == 'gray-4-balanced-temporal-let':
         rows = run(model, 'witness', 1, False)
@@ -244,7 +244,7 @@ def check_case(encoding, root, temporary, run):
         require(len(pub_rows) == 1 and decode_temporal(pub_rows[0], 4, 4, counter_kind='let', fix_zero=True) == (rot4, (4, 4, 4, 4)),
                 'Rotated published 4-bit witness rejected by temporal let model')
         require(not scenario('duplicate-start',
-                             '[ initially (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3 && X (!reg.b0 && !reg.b1 && !reg.b2 && !reg.b3)) ]\n'),
+                             '[ initially (!reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3] && X (!reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3])) ]\n'),
                 'Consecutive identical states must be rejected in temporal let Gray code')
     elif kind == 'gray-5-balanced-bitwise':
         rows = run(model, 'witness', 1, False)
@@ -253,22 +253,22 @@ def check_case(encoding, root, temporary, run):
         pub_rows = scenario('published-5txt', _fix_bits_constraints(PUBLISHED_5, 5), cap=2, complete=True)
         require(len(pub_rows) == 1 and decode_static(pub_rows[0], 5, 8, False, has_val=False)[0] == PUBLISHED_5,
                 'Published 5.txt witness rejected by bitwise model')
-        require(not scenario('two-bit-jump', '[ r0.b0 && no r1.b0 && r0.b1 && no r1.b1 ]\n'),
+        require(not scenario('two-bit-jump', '[ r[0].b[0] && no r[1].b[0] && r[0].b[1] && no r[1].b[1] ]\n'),
                 'Adjacent 5-bit Gray rows cannot flip two bits simultaneously')
-        over9 = ' && '.join(f'r{r}.ch0' for r in range(9))
+        over9 = ' && '.join(f'r[{r}].ch[0]' for r in range(9))
         require(not scenario('exceed-balance', f'[ {over9} ]\n'),
                 '5-bit balanced Gray code cannot exceed 8 changes on bit 0')
     elif kind == 'gray-5-balanced-values':
         rows = run(model, 'witness', 1, False)
         require(len(rows) == 1, 'Missing 5-bit values balanced Gray code witness')
         decode_static(rows[0], 5, 8, False, has_val=True)
-        pub_rows = scenario('published-5txt', '\n'.join(f'[ r{i}.val = {w} ]' for i, w in enumerate(PUBLISHED_5)) + '\n',
+        pub_rows = scenario('published-5txt', '\n'.join(f'[ r[{i}].val = {w} ]' for i, w in enumerate(PUBLISHED_5)) + '\n',
                             cap=2, complete=True)
         require(len(pub_rows) == 1 and decode_static(pub_rows[0], 5, 8, False, has_val=True)[0] == PUBLISHED_5,
                 'Published 5.txt witness rejected by values model')
-        require(not scenario('two-bit-jump', '[ r0.b0 && no r1.b0 && r0.b1 && no r1.b1 ]\n'),
+        require(not scenario('two-bit-jump', '[ r[0].b[0] && no r[1].b[0] && r[0].b[1] && no r[1].b[1] ]\n'),
                 'Adjacent 5-bit Gray rows cannot flip two bits simultaneously')
-        over9 = ' && '.join(f'r{r}.ch0' for r in range(9))
+        over9 = ' && '.join(f'r[{r}].ch[0]' for r in range(9))
         require(not scenario('exceed-balance', f'[ {over9} ]\n'),
                 '5-bit balanced Gray code cannot exceed 8 changes on bit 0')
     elif kind == 'gray-6-balanced':
@@ -278,9 +278,9 @@ def check_case(encoding, root, temporary, run):
         pub_rows = scenario('published-6txt', _fix_bits_constraints(PUBLISHED_6, 6), cap=2, complete=True)
         require(len(pub_rows) == 1 and decode_static(pub_rows[0], 6, 12, False, has_val=False)[0] == PUBLISHED_6,
                 'Published 6.txt witness rejected by 6-bit model')
-        require(not scenario('two-bit-jump', '[ r0.b0 && no r1.b0 && r0.b1 && no r1.b1 ]\n'),
+        require(not scenario('two-bit-jump', '[ r[0].b[0] && no r[1].b[0] && r[0].b[1] && no r[1].b[1] ]\n'),
                 'Adjacent 6-bit Gray rows cannot flip two bits simultaneously')
-        over13 = ' && '.join(f'r{r}.ch0' for r in range(13))
+        over13 = ' && '.join(f'r[{r}].ch[0]' for r in range(13))
         require(not scenario('exceed-balance', f'[ {over13} ]\n'),
                 '6-bit balanced Gray code cannot exceed 12 changes on bit 0')
     else:

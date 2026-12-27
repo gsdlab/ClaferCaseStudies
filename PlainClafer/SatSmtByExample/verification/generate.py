@@ -12,138 +12,14 @@ MOD32 = 1 << 32
 
 
 # ---------------------------------------------------------------------------
-# Bitwise circuit helpers (pure optional-feature Boolean logic)
+# Bitvector expression helpers
 # ---------------------------------------------------------------------------
 
-def xor2(a: str, b: str) -> str:
-    return f"!({a} <=> {b})"
+def _bitsum_expr(var: str, width: int) -> str:
+    return " + ".join(f"zext(extract({var}, {i}, {i}), {width})" for i in range(width))
 
 
-def xor3(a: str, b: str, c: str) -> str:
-    return f"(({a} <=> {b}) <=> {c})"
-
-
-def maj3(a: str, b: str, c: str) -> str:
-    return f"(({a} && {b}) || ({c} && ({a} || {b})))"
-
-
-def bit_add_constraints(
-    width: int,
-    a_exprs: list[str],
-    b_exprs: list[str],
-    s_prefix: str,
-    c_prefix: str,
-    *,
-    carry_in: str | None = None,
-    keep_carry_out: bool = False,
-) -> tuple[list[str], list[str]]:
-    """Emit optional-bit declarations and constraints for `s = a + b (+ cin)`."""
-    decls: list[str] = []
-    cons: list[str] = []
-    for i in range(width):
-        decls.append(f"  {s_prefix}{i} ?")
-        if i < width - 1 or keep_carry_out:
-            decls.append(f"  {c_prefix}{i} ?")
-    for i in range(width):
-        ae = a_exprs[i]
-        be = b_exprs[i]
-        cin = carry_in if i == 0 else f"{c_prefix}{i - 1}"
-        if cin is None:
-            if ae == "0" and be == "0":
-                cons.append(f"  [ !{s_prefix}{i} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ !{c_prefix}{i} ]")
-            elif ae == "0":
-                cons.append(f"  [ {s_prefix}{i} <=> {be} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ !{c_prefix}{i} ]")
-            elif be == "0":
-                cons.append(f"  [ {s_prefix}{i} <=> {ae} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ !{c_prefix}{i} ]")
-            else:
-                cons.append(f"  [ {s_prefix}{i} <=> {xor2(ae, be)} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ {c_prefix}{i} <=> ({ae} && {be}) ]")
-        else:
-            if ae == "0" and be == "0":
-                cons.append(f"  [ {s_prefix}{i} <=> {cin} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ !{c_prefix}{i} ]")
-            elif ae == "0":
-                cons.append(f"  [ {s_prefix}{i} <=> {xor2(be, cin)} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ {c_prefix}{i} <=> ({be} && {cin}) ]")
-            elif be == "0":
-                cons.append(f"  [ {s_prefix}{i} <=> {xor2(ae, cin)} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ {c_prefix}{i} <=> ({ae} && {cin}) ]")
-            else:
-                cons.append(f"  [ {s_prefix}{i} <=> {xor3(ae, be, cin)} ]")
-                if i < width - 1 or keep_carry_out:
-                    cons.append(f"  [ {c_prefix}{i} <=> {maj3(ae, be, cin)} ]")
-    return decls, cons
-
-
-def bit_sub_constraints(
-    width: int,
-    a_exprs: list[str],
-    b_exprs: list[str],
-    d_prefix: str,
-    br_prefix: str,
-    *,
-    borrow_in: str | None = None,
-) -> tuple[list[str], list[str]]:
-    """Emit optional-bit declarations and constraints for `d = a - b (- bin)` (mod 2^width)."""
-    decls: list[str] = []
-    cons: list[str] = []
-    for i in range(width):
-        decls.append(f"  {d_prefix}{i} ?")
-        if i < width - 1:
-            decls.append(f"  {br_prefix}{i} ?")
-    for i in range(width):
-        ae = a_exprs[i]
-        be = b_exprs[i]
-        bin_e = borrow_in if i == 0 else f"{br_prefix}{i - 1}"
-        if bin_e is None:
-            if be == "0":
-                cons.append(f"  [ {d_prefix}{i} <=> {ae} ]")
-                if i < width - 1:
-                    cons.append(f"  [ !{br_prefix}{i} ]")
-            else:
-                cons.append(f"  [ {d_prefix}{i} <=> {xor2(ae, be)} ]")
-                if i < width - 1:
-                    cons.append(f"  [ {br_prefix}{i} <=> (!{ae} && {be}) ]")
-        else:
-            if be == "0":
-                cons.append(f"  [ {d_prefix}{i} <=> {xor2(ae, bin_e)} ]")
-                if i < width - 1:
-                    cons.append(f"  [ {br_prefix}{i} <=> (!{ae} && {bin_e}) ]")
-            else:
-                cons.append(f"  [ {d_prefix}{i} <=> {xor3(ae, be, bin_e)} ]")
-                if i < width - 1:
-                    cons.append(f"  [ {br_prefix}{i} <=> ((!{ae} && {be}) || ({bin_e} && (!{ae} || {be}))) ]")
-    return decls, cons
-
-
-def mask_bits(width: int, exprs: list[str], mask: int) -> list[str]:
-    return [exprs[i] if ((mask >> i) & 1) else "0" for i in range(width)]
-
-
-def lshr_bits(width: int, exprs: list[str], shift: int) -> list[str]:
-    return [exprs[i + shift] if i + shift < width else "0" for i in range(width)]
-
-
-def shl_bits(width: int, exprs: list[str], shift: int) -> list[str]:
-    return ["0"] * shift + exprs[:width - shift]
-
-
-def ashr_bits(width: int, exprs: list[str], shift: int) -> list[str]:
-    return [exprs[i + shift] if i + shift < width else exprs[width - 1] for i in range(width)]
-
-
-def swar_popcount_a(width: int, bits: list[str], pfx: str, m1_override: int | None = None) -> tuple[list[str], list[str], list[str]]:
-    """Build SWAR popcount_a bit circuit for width in {16, 32, 64}."""
+def _swar_popcount_a_expr(var: str, width: int, out_var: str, m1_override: int | None = None) -> str:
     full_masks = [
         (1, 0x5555555555555555),
         (2, 0x3333333333333333),
@@ -153,65 +29,21 @@ def swar_popcount_a(width: int, bits: list[str], pfx: str, m1_override: int | No
         (32, 0x00000000FFFFFFFF),
     ]
     wmask = (1 << width) - 1
-    decls: list[str] = []
-    cons: list[str] = []
-    cur = list(bits)
-    stage = 0
-    for sh, mask in full_masks:
-        if sh >= width:
-            break
-        stage += 1
-        eff = (m1_override if (sh == 1 and m1_override is not None) else mask) & wmask
-        sd, sc = bit_add_constraints(
-            width,
-            mask_bits(width, cur, eff),
-            mask_bits(width, lshr_bits(width, cur, sh), eff),
-            f"{pfx}s{stage}_",
-            f"{pfx}c{stage}_",
-        )
-        decls += sd
-        cons += sc
-        cur = [f"{pfx}s{stage}_{i}" for i in range(width)]
-    return decls, cons, cur
-
-
-def swar_popcount_b64(bits: list[str], pfx: str, mutate_m4: bool = False) -> tuple[list[str], list[str], list[str], list[str]]:
-    """Build 64-bit popcount64b circuit; returns (decls, cons, x3_masked, x6_final)."""
-    w = 64
-    m1 = 0x5555555555555555
-    m2 = 0x3333333333333333
-    m4 = 0x0F0F0F0F0F0F0F0F ^ (1 if mutate_m4 else 0)
-    decls: list[str] = []
-    cons: list[str] = []
-    d1, c1 = bit_sub_constraints(w, bits, mask_bits(w, lshr_bits(w, bits, 1), m1), f"{pfx}1_", f"{pfx}br1_")
-    decls += d1; cons += c1; x1 = [f"{pfx}1_{i}" for i in range(w)]
-    d2, c2 = bit_add_constraints(w, mask_bits(w, x1, m2), mask_bits(w, lshr_bits(w, x1, 2), m2), f"{pfx}2_", f"{pfx}c2_")
-    decls += d2; cons += c2; x2 = [f"{pfx}2_{i}" for i in range(w)]
-    d3, c3 = bit_add_constraints(w, x2, lshr_bits(w, x2, 4), f"{pfx}3_", f"{pfx}c3_")
-    decls += d3; cons += c3; x3 = mask_bits(w, [f"{pfx}3_{i}" for i in range(w)], m4)
-    d4, c4 = bit_add_constraints(w, x3, lshr_bits(w, x3, 8), f"{pfx}4_", f"{pfx}c4_")
-    decls += d4; cons += c4; x4 = [f"{pfx}4_{i}" for i in range(w)]
-    d5, c5 = bit_add_constraints(w, x4, lshr_bits(w, x4, 16), f"{pfx}5_", f"{pfx}c5_")
-    decls += d5; cons += c5; x5 = [f"{pfx}5_{i}" for i in range(w)]
-    d6, c6 = bit_add_constraints(w, x5, lshr_bits(w, x5, 32), f"{pfx}6_", f"{pfx}c6_")
-    decls += d6; cons += c6; x6 = [f"{pfx}6_{i}" for i in range(w)]
-    return decls, cons, x3, x6
-
-
-def swar_popcount_c64_from_x3(x3: list[str], pfx: str, mutate_h01: bool = False) -> tuple[list[str], list[str], list[str]]:
-    """Build (x3 * h01) >> 56 from stage-3 byte-count vector x3 (h01 = 0x0101010101010101)."""
-    w = 64
-    decls: list[str] = []
-    cons: list[str] = []
-    acc = list(x3)
-    # h01 adds x3 << (8*k) for k in 1..7; mutation omits k=4 (0x0101010001010101)
-    shifts = [8 * k for k in range(1, 8) if not (mutate_h01 and k == 4)]
-    for idx, sh in enumerate(shifts, start=1):
-        sd, sc = bit_add_constraints(w, acc, shl_bits(w, x3, sh), f"{pfx}m{idx}_", f"{pfx}mc{idx}_")
-        decls += sd; cons += sc
-        acc = [f"{pfx}m{idx}_{i}" for i in range(w)]
-    # Return top 8 bits (acc[56..63])
-    return decls, cons, acc[56:64]
+    hex_w = width // 4
+    stages = [(sh, (m1_override if sh == 1 and m1_override is not None else m) & wmask)
+              for sh, m in full_masks if sh < width]
+    parts = []
+    cur = var
+    for idx, (sh, mask) in enumerate(stages, start=1):
+        mhex = f"0x{mask:0{hex_w}X}"
+        step = f"({cur} & {mhex}) + (({cur} >>> {sh}) & {mhex})"
+        if idx < len(stages):
+            nxt = f"a{idx}"
+            parts.append(f"let {nxt} = {step} in")
+            cur = nxt
+        else:
+            parts.append(f"{out_var} = {step}")
+    return " ".join(parts)
 
 
 # ---------------------------------------------------------------------------
@@ -219,532 +51,372 @@ def swar_popcount_c64_from_x3(x3: list[str], pfx: str, mutate_h01: bool = False)
 # ---------------------------------------------------------------------------
 
 def gen_add_overflow(mode: str, *, use_mul: bool = False) -> str:
-    """verif/int_over/1.py & main.tex §5.1.1 (Z3 unbounded ints)."""
-    wrap_line = (
-        f"  [ out32 = out64 - wrap * {MOD32} ]"
-        if use_mul
-        else f"  [ out32 = (if wrap = 1 then out64 - {MOD32} else (if wrap = -1 then out64 + {MOD32} else out64)) ]"
-    )
-    lines = [
-        f"// Chapter 5.1.1: 32-bit signed addition overflow ({mode}, mul={use_mul})",
-        "// Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)",
-        "Problem",
-        "  a32 -> integer",
-        "  b32 -> integer",
-        "  out32 -> integer",
-        "  out64 -> integer",
-        "  wrap -> integer",
-        f"  [ a32 >= {INT32_MIN} && a32 <= {INT32_MAX} ]",
-        f"  [ b32 >= {INT32_MIN} && b32 <= {INT32_MAX} ]",
-        "  [ out64 = a32 + b32 ]",
-        "  [ wrap >= -1 && wrap <= 1 ]",
-        wrap_line,
-        f"  [ out32 >= {INT32_MIN} && out32 <= {INT32_MAX} ]",
-        "  overflow ?",
-        "  [ overflow <=> (out32 != out64) ]",
-        "  llvmAbort ?",
-        "  [ llvmAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 >= a32)) ]",
-        "  bookAbort ?",
-        "  [ bookAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 > a32)) ]",
-    ]
-    if mode == "min-positive":
-        lines += [
-            "  // Positive overflow minimum matching 1.py unsigned BitVec minimize(a32), minimize(b32)",
+    """verif/int_over/1.py & main.tex §5.1.1 (native bv32/bv64, plus integer wrap*2^32 regression check)."""
+    if use_mul:
+        # Keep the unbounded-integer wrap * 2^32 regression check for Z3 large-constant multiplication (#185).
+        lines = [
+            f"// Chapter 5.1.1: 32-bit signed addition overflow ({mode}, unbounded-int wrap*2^32 regression)",
+            "// Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)",
+            "Problem",
+            "  a32 -> integer",
+            "  b32 -> integer",
+            "  out32 -> integer",
+            "  out64 -> integer",
+            "  wrap -> integer",
+            f"  [ a32 >= {INT32_MIN} && a32 <= {INT32_MAX} ]",
+            f"  [ b32 >= {INT32_MIN} && b32 <= {INT32_MAX} ]",
+            "  [ out64 = a32 + b32 ]",
+            "  [ wrap >= -1 && wrap <= 1 ]",
+            f"  [ out32 = out64 - wrap * {MOD32} ]",
+            f"  [ out32 >= {INT32_MIN} && out32 <= {INT32_MAX} ]",
+            "  overflow ?",
+            "  [ overflow <=> (out32 != out64) ]",
             "  [ a32 >= 0 && b32 >= 0 && overflow ]",
             "",
             "<< minimize Problem.a32 >>",
         ]
+        return "\n".join(lines) + "\n"
+
+    lines = [
+        f"// Chapter 5.1.1: 32-bit signed addition overflow ({mode}, native bv32/bv64)",
+        "// Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)",
+        "Problem",
+        "  a32 -> bv32",
+        "  b32 -> bv32",
+        "  out32 -> bv32",
+        "  out64 -> bv64",
+        "  [ out32 = a32 + b32 ]",
+        "  [ out64 = sext(a32, 64) + sext(b32, 64) ]",
+        "  overflow ?",
+        "  [ overflow <=> (sext(out32, 64) != out64) ]",
+        "  llvmAbort ?",
+        "  [ llvmAbort <=> ((bvsge(b32, 0) && bvslt(out32, a32)) || (bvslt(b32, 0) && bvsge(out32, a32))) ]",
+        "  bookAbort ?",
+        "  [ bookAbort <=> ((bvsge(b32, 0) && bvslt(out32, a32)) || (bvslt(b32, 0) && bvsgt(out32, a32))) ]",
+    ]
+    if mode == "min-positive":
+        lines += [
+            "  // Positive overflow minimum matching 1.py BitVec minimize(a32)",
+            "  [ bvsge(a32, 0) && bvsge(b32, 0) && overflow ]",
+            "",
+            "<< minimize Problem.a32 >>",
+        ]
     elif mode == "llvm-guard-equiv":
-        lines += [
-            "  [ !(overflow <=> llvmAbort) ]",
-        ]
+        lines.append("  [ !(overflow <=> llvmAbort) ]")
     elif mode == "book-guard-equiv":
-        lines += [
-            "  [ !(llvmAbort <=> bookAbort) ]",
-        ]
+        lines.append("  [ !(llvmAbort <=> bookAbort) ]")
     elif mode == "consistency":
-        lines += [
-            "  [ a32 = 1 && b32 = 2147483647 ]",
-        ]
+        lines.append("  [ a32 = 1 && b32 = 0x7FFFFFFF ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_mean_overflow(mode: str) -> str:
-    """verif/int_over/main.tex §5.1.2: (a+b)/2 signed 32-bit overflow (Z3 unbounded ints)."""
+    """verif/int_over/main.tex §5.1.2: (a+b)/2 signed 32-bit overflow (native bv32/bv64)."""
     lines = [
-        f"// Chapter 5.1.2: 32-bit signed arithmetic mean (a+b)/2 overflow ({mode})",
+        f"// Chapter 5.1.2: 32-bit signed arithmetic mean (a+b)/2 overflow ({mode}, native bv32/bv64)",
         "// Source: verif/int_over/main.tex",
         "Problem",
-        "  a32 -> integer",
-        "  b32 -> integer",
-        "  sum32 -> integer",
-        "  sum64 -> integer",
-        "  wrap -> integer",
-        "  out32 -> integer",
-        "  rem32 -> integer",
-        "  out64 -> integer",
-        "  rem64 -> integer",
-        f"  [ a32 >= {INT32_MIN} && a32 <= {INT32_MAX} ]",
-        f"  [ b32 >= {INT32_MIN} && b32 <= {INT32_MAX} ]",
-        "  [ sum64 = a32 + b32 ]",
-        "  [ wrap >= -1 && wrap <= 1 ]",
-        f"  [ sum32 = (if wrap = 1 then sum64 - {MOD32} else (if wrap = -1 then sum64 + {MOD32} else sum64)) ]",
-        f"  [ sum32 >= {INT32_MIN} && sum32 <= {INT32_MAX} ]",
-        "  // C/Z3 signed division truncating toward zero (written without constant multiply for 0.6.2-dev compatibility)",
-        "  [ sum32 = out32 + out32 + rem32 ]",
-        "  [ (sum32 >= 0 => (rem32 = 0 || rem32 = 1)) && (sum32 < 0 => (rem32 = 0 || rem32 = -1)) ]",
-        "  [ sum64 = out64 + out64 + rem64 ]",
-        "  [ (sum64 >= 0 => (rem64 = 0 || rem64 = 1)) && (sum64 < 0 => (rem64 = 0 || rem64 = -1)) ]",
+        "  a32 -> bv32",
+        "  b32 -> bv32",
+        "  out32 -> bv32",
+        "  out64 -> bv64",
+        "  [ out32 = bvsdiv(a32 + b32, 2) ]",
+        "  [ out64 = bvsdiv(sext(a32, 64) + sext(b32, 64), 2) ]",
     ]
     if mode == "min-positive":
         lines += [
-            "  [ a32 >= 0 && b32 >= 0 && out32 != out64 ]",
+            "  [ bvsge(a32, 0) && bvsge(b32, 0) && sext(out32, 64) != out64 ]",
             "",
             "<< minimize Problem.a32 >>",
         ]
     elif mode == "no-overflow-guard":
-        lines += [
-            "  [ a32 >= 0 && b32 >= 0 && a32 <= 1073741823 && b32 <= 1073741823 && out32 != out64 ]",
-        ]
+        lines.append(
+            "  [ bvsge(a32, 0) && bvsge(b32, 0) && bvsle(a32, 1073741823) && bvsle(b32, 1073741823) && sext(out32, 64) != out64 ]"
+        )
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_mean_dietz(mode: str) -> str:
-    """verif/int_over/main.tex §5.1.2: 32-bit bit-precise Dietz ((a^b)>>1)+(a&b)."""
-    w = 32
-    a = [f"a{i}" for i in range(w)]
-    b = [f"b{i}" for i in range(w)]
-    decls = [f"  a{i} ?" for i in range(w)] + [f"  b{i} ?" for i in range(w)]
-    cons: list[str] = []
-
-    for i in range(w):
-        decls.append(f"  x{i} ?")
-        decls.append(f"  y{i} ?")
-        cons.append(f"  [ x{i} <=> {xor2(a[i], b[i])} ]")
-        cons.append(f"  [ y{i} <=> ({a[i]} && {b[i]}) ]")
-
-    x_ashr1 = ashr_bits(w, [f"x{i}" for i in range(w)], 1)
-    y = [f"y{i}" for i in range(w)]
-    d_decls, d_cons = bit_add_constraints(w, x_ashr1, y, "d", "dc")
-    decls += d_decls; cons += d_cons
-
-    # Exact 33-bit signed sum: sign-extend a and b to 33 bits; floor((a+b)/2) is s1..s32
-    s_decls, s_cons = bit_add_constraints(33, a + [a[31]], b + [b[31]], "s", "sc")
-    decls += s_decls; cons += s_cons
-
-    # Exact C/Z3 truncating (a+b)/2 = floor((a+b)/2) + (1 if s32 && s0 else 0)
-    decls.append("  negOdd ?")
-    cons.append("  [ negOdd <=> (s32 && s0) ]")
-    t_decls, t_cons = bit_add_constraints(w, [f"s{i + 1}" for i in range(w)], ["0"] * w, "t", "tc", carry_in="negOdd")
-    decls += t_decls; cons += t_cons
-
+    """verif/int_over/main.tex §5.1.2: 32-bit bit-precise Dietz ((a^b)>>1)+(a&b) (native bv32/bv33)."""
     lines = [
-        f"// Chapter 5.1.2: 32-bit bit-precise Dietz mean ((a^b)>>1)+(a&b) ({mode})",
+        f"// Chapter 5.1.2: 32-bit bit-precise Dietz mean ((a^b)>>1)+(a&b) ({mode}, native bv32/bv33)",
         "// Source: verif/int_over/main.tex",
         "Problem",
-    ] + decls + cons
-
+        "  a -> bv32",
+        "  b -> bv32",
+        "  d -> bv32",
+        "  fl -> bv32",
+        "  tr -> bv32",
+        "  [ d = ((a ^ b) >> 1) + (a & b) ]",
+        "  [ fl = extract((sext(a, 33) + sext(b, 33)) >> 1, 31, 0) ]",
+        "  [ tr = extract(bvsdiv(sext(a, 33) + sext(b, 33), 2), 31, 0) ]",
+    ]
     if mode == "consistency":
-        for i in range(w):
-            av = (1 >> i) & 1
-            bv = (INT32_MAX >> i) & 1
-            lines.append(f"  [ {'a' + str(i) if av else '!a' + str(i)} ]")
-            lines.append(f"  [ {'b' + str(i) if bv else '!b' + str(i)} ]")
+        lines.append("  [ a = 1 && b = 0x7FFFFFFF ]")
     elif mode == "equiv-floor":
-        lines.append("  [ " + " || ".join(xor2(f"d{i}", f"s{i + 1}") for i in range(w)) + " ]")
+        lines.append("  [ d != fl ]")
     elif mode == "diff-sdiv":
-        lines.append("  [ " + " || ".join(xor2(f"d{i}", f"t{i}") for i in range(w)) + " ]")
+        lines.append("  [ d != tr ]")
     elif mode == "equiv-sdiv-nonneg":
-        lines.append("  [ !a31 && !b31 ]")
-        lines.append("  [ " + " || ".join(xor2(f"d{i}", f"t{i}") for i in range(w)) + " ]")
+        lines.append("  [ bvsge(a, 0) && bvsge(b, 0) && d != tr ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_chunks_alloc(mode: str) -> str:
-    """verif/int_over/2.py & main.tex §5.1.3: a * 1024 signed 32-bit vs 64-bit (Z3)."""
+    """verif/int_over/2.py & main.tex §5.1.3: a * 1024 signed 32-bit vs 64-bit (native bv32/bv64)."""
     lines = [
-        f"// Chapter 5.1.3: Chunk allocation a * 1024 overflow ({mode})",
+        f"// Chapter 5.1.3: Chunk allocation a * 1024 overflow ({mode}, native bv32/bv64)",
         "// Source: verif/int_over/2.py & main.tex",
         "Problem",
-        "  a32 -> integer",
-        "  out32 -> integer",
-        "  out64 -> integer",
-        "  wrap -> integer",
-        f"  [ a32 >= {INT32_MIN} && a32 <= {INT32_MAX} ]",
-        "  [ out64 = a32 * 1024 ]",
-        "  [ wrap >= -512 && wrap <= 512 ]",
-        f"  [ out32 = out64 - wrap * {MOD32} ]",
-        f"  [ out32 >= {INT32_MIN} && out32 <= {INT32_MAX} ]",
+        "  a32 -> bv32",
+        "  out32 -> bv32",
+        "  out64 -> bv64",
+        "  [ out32 = a32 * 1024 ]",
+        "  [ out64 = sext(a32, 64) * 1024 ]",
     ]
     if mode == "min-positive":
         lines += [
-            "  [ a32 >= 0 && out32 != out64 ]",
+            "  [ bvsge(a32, 0) && sext(out32, 64) != out64 ]",
             "",
             "<< minimize Problem.a32 >>",
         ]
     elif mode == "upper-only":
-        lines += [
-            "  [ a32 < 100 && out32 != out64 ]",
-        ]
+        lines.append("  [ bvslt(a32, 100) && sext(out32, 64) != out64 ]")
     elif mode == "safe":
-        lines += [
-            "  [ a32 > 0 && a32 < 100 && out32 != out64 ]",
-        ]
+        lines.append("  [ bvsgt(a32, 0) && bvslt(a32, 100) && sext(out32, 64) != out64 ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_abs_intmin(mode: str) -> str:
-    """verif/int_over/main.tex §5.1.4 & itoa_KR.c: 32-bit signed abs()."""
+    """verif/int_over/main.tex §5.1.4 & itoa_KR.c: 32-bit signed abs() (native bv32/bv64)."""
     if mode in ("z3-counterexample", "z3-guarded"):
         lines = [
-            f"// Chapter 5.1.4: 32-bit signed abs() / K&R itoa() ({mode})",
+            f"// Chapter 5.1.4: 32-bit signed abs() / K&R itoa() ({mode}, native bv32/bv64)",
             "// Source: verif/int_over/main.tex & itoa_KR.c",
             "Problem",
-            "  a32 -> integer",
-            "  out32 -> integer",
-            "  out64 -> integer",
-            f"  [ a32 >= {INT32_MIN} && a32 <= {INT32_MAX} ]",
-            "  [ out64 = (if a32 < 0 then -a32 else a32) ]",
-            f"  [ out32 = (if a32 = {INT32_MIN} then {INT32_MIN} else out64) ]",
-            "  [ out32 != out64 ]",
+            "  a32 -> bv32",
+            "  out32 -> bv32",
+            "  out64 -> bv64",
+            "  [ out32 = (if bvslt(a32, 0) then -a32 else a32) ]",
+            "  [ let a64 = sext(a32, 64) in out64 = (if bvslt(a64, 0) then -a64 else a64) ]",
+            "  [ sext(out32, 64) != out64 ]",
         ]
         if mode == "z3-guarded":
-            lines.append(f"  [ a32 != {INT32_MIN} ]")
+            lines.append("  [ a32 != 0x80000000 ]")
         return "\n".join(lines) + "\n"
 
-    w = 32
-    decls = [f"  a{i} ?" for i in range(w)] + ["  bitOne"]
-    cons: list[str] = ["  [ bitOne ]"]
-    n_decls, n_cons = bit_add_constraints(w, [f"!a{i}" for i in range(w)], ["0"] * w, "n", "nc", carry_in="bitOne")
-    decls += n_decls; cons += n_cons
-    for i in range(w):
-        decls.append(f"  o{i} ?")
-        cons.append(f"  [ o{i} <=> ((a31 && n{i}) || (!a31 && a{i})) ]")
     lines = [
-        f"// Chapter 5.1.4: 32-bit bit-precise two's complement abs() ({mode})",
+        f"// Chapter 5.1.4: 32-bit two's complement abs() sign check ({mode}, native bv32)",
         "// Source: verif/int_over/main.tex & itoa_KR.c",
         "Problem",
-    ] + decls + cons
+        "  a -> bv32",
+        "  o -> bv32",
+        "  [ o = (if bvslt(a, 0) then -a else a) ]",
+    ]
     if mode == "bits-counterexample":
-        lines.append("  [ o31 ]")
+        lines.append("  [ bvslt(o, 0) ]")
     elif mode == "bits-guarded":
-        non_zero_low = " || ".join(f"a{i}" for i in range(31))
-        lines.append(f"  [ (!a31 || {non_zero_low}) && o31 ]")
+        lines.append("  [ a != 0x80000000 && bvslt(o, 0) ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------------------
-# §5.2 Population Count Formal Verification
+# §5.2 Population Count Formal Verification (native bv<N>)
 # ---------------------------------------------------------------------------
 
+def _popcount64b_expr(var: str, out_var: str, mutate_m4: bool = False) -> str:
+    m4 = 0x0F0F0F0F0F0F0F0F ^ (1 if mutate_m4 else 0)
+    return (
+        f"let b1 = {var} - (({var} >>> 1) & 0x5555555555555555) in "
+        "let b2 = (b1 & 0x3333333333333333) + ((b1 >>> 2) & 0x3333333333333333) in "
+        f"let b3 = (b2 + (b2 >>> 4)) & 0x{m4:016X} in "
+        "let b4 = b3 + (b3 >>> 8) in "
+        "let b5 = b4 + (b4 >>> 16) in "
+        f"{out_var} = (b5 + (b5 >>> 32)) & 0x7F"
+    )
+
+
 def gen_popcount64_a_vs_b(mode: str) -> str:
-    """verif/popcount/files/1.c line 169: full 64-bit popcount64a == popcount64b."""
-    w = 64
-    bits = [f"b{i}" for i in range(w)]
-    decls = [f"  b{i} ?" for i in range(w)]
-    cons: list[str] = []
-    ad, ac, out_a = swar_popcount_a(w, bits, "a_")
-    bd, bc, _, out_b = swar_popcount_b64(bits, "p_", mutate_m4=(mode == "mutated"))
-    decls += ad + bd
-    cons += ac + bc
+    """verif/popcount/files/1.c line 169: full 64-bit popcount64a == popcount64b (native bv64)."""
     lines = [
-        f"// Chapter 5.2: Full 64-bit popcount64a vs popcount64b ({mode})",
+        f"// Chapter 5.2: Full 64-bit popcount64a vs popcount64b ({mode}, native bv64)",
         "// Source: verif/popcount/files/1.c (active assert line 169)",
         "Problem",
-    ] + decls + cons
+        "  x -> bv64",
+        "  outA -> bv64",
+        "  outB -> bv64",
+        f"  [ {_swar_popcount_a_expr('x', 64, 'outA')} ]",
+        f"  [ {_popcount64b_expr('x', 'outB', mutate_m4=(mode == 'mutated'))} ]",
+    ]
     if mode == "consistency":
-        val = 0x123456789ABCDEF0
-        for i in range(w):
-            lines.append(f"  [ {'b' + str(i) if ((val >> i) & 1) else '!b' + str(i)} ]")
+        lines.append("  [ x = 0x123456789ABCDEF0 && outA = outB ]")
     elif mode in ("equiv", "mutated"):
-        diff = " || ".join([xor2(out_a[i], out_b[i]) for i in range(7)] + [out_a[i] for i in range(7, w)])
-        lines.append(f"  [ {diff} ]")
+        lines.append("  [ outA != outB ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_popcount64_b_vs_c(mode: str) -> str:
-    """verif/popcount/files/1.c line 170: full 64-bit popcount64b == popcount64c."""
-    w = 64
-    bits = [f"b{i}" for i in range(w)]
-    decls = [f"  b{i} ?" for i in range(w)]
-    cons: list[str] = []
-    bd, bc, x3, out_b = swar_popcount_b64(bits, "p_")
-    cd, cc, out_c = swar_popcount_c64_from_x3(x3, "q_", mutate_h01=(mode == "mutated"))
-    decls += bd + cd
-    cons += bc + cc
+    """verif/popcount/files/1.c line 170: full 64-bit popcount64b == popcount64c (native bv64)."""
+    h01 = 0x0101010001010101 if mode == "mutated" else 0x0101010101010101
     lines = [
-        f"// Chapter 5.2: Full 64-bit popcount64b vs popcount64c ((x*h01)>>56) ({mode})",
+        f"// Chapter 5.2: Full 64-bit popcount64b vs popcount64c ((x*h01)>>56) ({mode}, native bv64)",
         "// Source: verif/popcount/files/1.c (line 170)",
         "Problem",
-    ] + decls + cons
+        "  x -> bv64",
+        "  outB -> bv64",
+        "  outC -> bv64",
+        "  [ let b1 = x - ((x >>> 1) & 0x5555555555555555) in"
+        " let b2 = (b1 & 0x3333333333333333) + ((b1 >>> 2) & 0x3333333333333333) in"
+        " let b3 = (b2 + (b2 >>> 4)) & 0x0F0F0F0F0F0F0F0F in"
+        " let b4 = b3 + (b3 >>> 8) in"
+        " let b5 = b4 + (b4 >>> 16) in"
+        f" outB = ((b5 + (b5 >>> 32)) & 0x7F) && outC = ((b3 * 0x{h01:016X}) >>> 56) ]",
+    ]
     if mode == "consistency":
-        val = 0xFEDCBA9876543210
-        for i in range(w):
-            lines.append(f"  [ {'b' + str(i) if ((val >> i) & 1) else '!b' + str(i)} ]")
+        lines.append("  [ x = 0xFEDCBA9876543210 && outB = outC ]")
     elif mode in ("equiv", "mutated"):
-        diff = " || ".join([xor2(out_b[i], out_c[i]) for i in range(7)] + [out_c[7]])
-        lines.append(f"  [ {diff} ]")
+        lines.append("  [ outB != outC ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_popcount64_a_vs_table(mode: str) -> str:
-    """verif/popcount/files/1.c line 173: full 64-bit popcount64a == popcount64_table."""
-    w = 64
-    bits = [f"b{i}" for i in range(w)]
-    decls = [f"  b{i} ?" for i in range(w)]
-    cons: list[str] = []
-    ad, ac, out_a = swar_popcount_a(w, bits, "a_")
-    decls += ad; cons += ac
-
-    # 16 nibbles, each mapped through tbl[16] = {0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4}
-    tbl = [bin(v).count("1") for v in range(16)]
-    if mode == "mutated":
-        tbl[13] = 2  # Deliberate typo in tbl[13] (should be 3)
-    nib_vecs: list[list[str]] = []
-    for n in range(16):
-        nb = [f"b{4 * n + j}" for j in range(4)]
-        for bit_out in range(3):
-            decls.append(f"  t{n}_{bit_out} ?")
-            minterms = []
-            for v in range(16):
-                if (tbl[v] >> bit_out) & 1:
-                    mt = " && ".join(nb[j] if ((v >> j) & 1) else f"!{nb[j]}" for j in range(4))
-                    minterms.append(f"({mt})")
-            cons.append(f"  [ t{n}_{bit_out} <=> (" + " || ".join(minterms) + ") ]")
-        nib_vecs.append([f"t{n}_{bit_out}" for bit_out in range(3)] + ["0"])
-
-    lvl = nib_vecs
-    for r, bw in enumerate([4, 5, 6, 7], start=1):
-        nxt: list[list[str]] = []
-        for k in range(0, len(lvl), 2):
-            lhs = lvl[k] + ["0"] * (bw - len(lvl[k]))
-            rhs = lvl[k + 1] + ["0"] * (bw - len(lvl[k + 1]))
-            sd, sc = bit_add_constraints(bw, lhs, rhs, f"tr{r}_{k}_", f"tc{r}_{k}_")
-            decls += sd; cons += sc
-            nxt.append([f"tr{r}_{k}_{i}" for i in range(bw)])
-        lvl = nxt
-    out_t = lvl[0]
-
+    """verif/popcount/files/1.c line 173: full 64-bit popcount64a == popcount64_table (native bv64)."""
+    # tbl[13] = 2 (deliberate typo; true popcount is 3) in mutated mode
+    three_cond = "n = 7 || n = 11 || n = 14" if mode == "mutated" else "n = 7 || n = 11 || n = 13 || n = 14"
+    sum_nibs = " + ".join(f"nib[{i}]" for i in range(16))
     lines = [
-        f"// Chapter 5.2: Full 64-bit popcount64a vs 16-nibble lookup table ({mode})",
+        f"// Chapter 5.2: Full 64-bit popcount64a vs 16-nibble lookup table ({mode}, native bv64)",
         "// Source: verif/popcount/files/1.c (line 173) & 1.smt",
         "Problem",
-    ] + decls + cons
+        "  x -> bv64",
+        "  outA -> bv64",
+        "  outT -> bv64",
+        f"  [ {_swar_popcount_a_expr('x', 64, 'outA')} ]",
+        "  nib[16] -> bv64",
+        "  for i in 0..15",
+        f"    [ let n = extract(x, 4 * i + 3, 4 * i) in"
+        f" nib[i] = (if n = 0 then bv64(0)"
+        f" else (if n = 1 || n = 2 || n = 4 || n = 8 then bv64(1)"
+        f" else (if n = 15 then bv64(4)"
+        f" else (if {three_cond} then bv64(3) else bv64(2))))) ]",
+        f"  [ outT = {sum_nibs} ]",
+    ]
     if mode == "consistency":
-        val = 0x0123456789ABCDEF
-        for i in range(w):
-            lines.append(f"  [ {'b' + str(i) if ((val >> i) & 1) else '!b' + str(i)} ]")
+        lines.append("  [ x = 0x0123456789ABCDEF && outA = outT ]")
     elif mode in ("equiv", "mutated"):
-        diff = " || ".join([xor2(out_a[i], out_t[i]) for i in range(7)] + [out_a[i] for i in range(7, w)])
-        lines.append(f"  [ {diff} ]")
+        lines.append("  [ outA != outT ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_popcount16_a_vs_naive(mode: str) -> str:
-    """verif/popcount/files/1.smt: 16-bit SWAR popcount_a vs #Bit cardinality (Choco/Z3/Alloy)."""
-    w = 16
-    bits = [f"b{i}" for i in range(w)]
-    decls = ["  abstract Bit"] + [f"  b{i} : Bit ?" for i in range(w)]
-    cons: list[str] = []
+    """verif/popcount/files/1.smt: 16-bit SWAR popcount_a vs exact bit sum (native bv16)."""
     m1_ov = (0x5555 ^ 1) if mode == "mutated" else None
-    ad, ac, out_a = swar_popcount_a(w, bits, "a_", m1_override=m1_ov)
-    decls += ad; cons += ac
-    decls += ["  naive -> integer", "  fast -> integer", "  upperNonZero ?"]
-    cons += [
-        "  [ naive = #Bit ]",
-        "  [ fast = " + " + ".join(f"(if {out_a[i]} then {1 << i} else 0)" for i in range(5)) + " ]",
-        "  [ upperNonZero <=> (" + " || ".join(out_a[5:]) + ") ]",
-    ]
     lines = [
-        "//# OPTIONS --maxint=31",
-        f"// Chapter 5.2: 16-bit SWAR popcount_a vs #Bit cardinality ({mode})",
+        f"// Chapter 5.2: 16-bit SWAR popcount_a vs exact bit sum ({mode}, native bv16)",
         "// Source: verif/popcount/files/1.c & 1.smt",
         "Problem",
-    ] + decls + cons
+        "  x -> bv16",
+        "  naive -> bv16",
+        "  fast -> bv16",
+        f"  [ naive = {_bitsum_expr('x', 16)} ]",
+        f"  [ {_swar_popcount_a_expr('x', 16, 'fast', m1_override=m1_ov)} ]",
+    ]
     if mode == "consistency":
-        val = 0xA53C  # popcount 8
-        for i in range(w):
-            lines.append(f"  [ {'b' + str(i) if ((val >> i) & 1) else '!b' + str(i)} ]")
+        lines.append("  [ x = 0xA53C && fast = naive ]")
     elif mode in ("equiv", "mutated"):
-        lines.append("  [ fast != naive || upperNonZero ]")
+        lines.append("  [ fast != naive ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
 
 
 def gen_popcount_hakmem(mode: str) -> str:
-    """verif/popcount/files/1.c: HAKMEM 169 casting out 63.
-
-    Modes:
-    - mono12-consistency / mono12-equiv / mono12-mutated: monolithic 12-bit end-to-end (x % 63 == #Bit)
-    - comp32-consistency / comp32-bits-equiv / comp32-mod63-lemma: compositional full 32-bit proof of hakmem169_32
-    """
-    if mode == "comp32-mod63-lemma":
-        lines = [
-            "// Chapter 5.2: HAKMEM 169 32-bit casting-out-63 arithmetic lemma",
-            "// Source: verif/popcount/files/1.c (hakmem169_32)",
-            "// Proves (d0 + 64*d1 + 64^2*d2 + 64^3*d3 + 64^4*d4 + 64^5*d5) % 63 == sum(d_k) for 0<=d0..d4<=6, 0<=d5<=2.",
-            "Problem",
-            "  d0 -> integer",
-            "  d1 -> integer",
-            "  d2 -> integer",
-            "  d3 -> integer",
-            "  d4 -> integer",
-            "  d5 -> integer",
-            "  val -> integer",
-            "  q -> integer",
-            "  rem -> integer",
-            "  s -> integer",
-            "  [ d0 >= 0 && d0 <= 6 ]",
-            "  [ d1 >= 0 && d1 <= 6 ]",
-            "  [ d2 >= 0 && d2 <= 6 ]",
-            "  [ d3 >= 0 && d3 <= 6 ]",
-            "  [ d4 >= 0 && d4 <= 6 ]",
-            "  [ d5 >= 0 && d5 <= 2 ]",
-            f"  [ val = d0 + 64 * d1 + {64**2} * d2 + {64**3} * d3 + {64**4} * d4 + {64**5} * d5 ]",
-            "  [ q >= 0 && rem >= 0 && rem < 63 ]",
-            "  [ val = 63 * q + rem ]",
-            "  [ s = d0 + d1 + d2 + d3 + d4 + d5 ]",
-            "  [ rem != s ]",
-        ]
-        return "\n".join(lines) + "\n"
-
+    """verif/popcount/files/1.c: HAKMEM 169 casting out 63 (direct end-to-end native bv12 and bv32)."""
     if mode.startswith("mono12-"):
         w = 12
         m333 = 0o33333333333 & ((1 << w) - 1)
         m111 = 0o11111111111 & ((1 << w) - 1)
         m307 = (0o30707070707 & ((1 << w) - 1)) ^ (1 if mode == "mono12-mutated" else 0)
-        decls = ["  abstract Bit"] + [f"  b{i} : Bit ?" for i in range(w)]
-        cons: list[str] = []
-        x0 = [f"b{i}" for i in range(w)]
-        d1, c1 = bit_sub_constraints(w, x0, mask_bits(w, lshr_bits(w, x0, 1), m333), "t1_", "br1_")
-        decls += d1; cons += c1; t1 = [f"t1_{i}" for i in range(w)]
-        d2, c2 = bit_sub_constraints(w, t1, mask_bits(w, lshr_bits(w, x0, 2), m111), "t2_", "br2_")
-        decls += d2; cons += c2; t2 = [f"t2_{i}" for i in range(w)]
-        d3, c3 = bit_add_constraints(w, t2, lshr_bits(w, t2, 3), "t3_", "c3_")
-        decls += d3; cons += c3; t3 = mask_bits(w, [f"t3_{i}" for i in range(w)], m307)
-        val_terms = [f"(if {t3[i]} then {1 << i} else 0)" for i in range(w) if t3[i] != "0"]
-        decls += ["  val -> integer", "  q -> integer", "  fast -> integer", "  naive -> integer"]
-        cons += [
-            "  [ val = " + " + ".join(val_terms) + " ]",
-            "  [ q >= 0 && fast >= 0 && fast < 63 ]",
-            "  [ val = 63 * q + fast ]",
-            "  [ naive = #Bit ]",
-        ]
         lines = [
-            f"// Chapter 5.2: 12-bit monolithic HAKMEM 169 (% 63 vs #Bit) ({mode})",
+            f"// Chapter 5.2: 12-bit monolithic HAKMEM 169 (% 63 vs bit sum) ({mode}, native bv12)",
             "// Source: verif/popcount/files/1.c (hakmem169_32)",
             "Problem",
-        ] + decls + cons
+            "  x -> bv12",
+            "  fast -> bv12",
+            "  naive -> bv12",
+            f"  [ let t1 = x - ((x >>> 1) & 0x{m333:03X}) - ((x >>> 2) & 0x{m111:03X}) in"
+            f" fast = ((t1 + (t1 >>> 3)) & 0x{m307:03X}) % 63 ]",
+            f"  [ naive = {_bitsum_expr('x', 12)} ]",
+        ]
         if mode == "mono12-consistency":
-            for i in range(w):
-                lines.append(f"  [ b{i} ]")
+            lines.append("  [ x = 0xFFF && fast = naive ]")
         else:
             lines.append("  [ fast != naive ]")
         return "\n".join(lines) + "\n"
 
-    if mode in ("comp32-consistency", "comp32-bits-equiv"):
+    if mode in ("comp32-consistency", "comp32-equiv", "comp32-mutated"):
         w = 32
         m333 = 0o33333333333 & 0xFFFFFFFF
         m111 = 0o11111111111 & 0xFFFFFFFF
-        m307 = 0o30707070707 & 0xFFFFFFFF
-        decls = [f"  b{i} ?" for i in range(w)]
-        cons: list[str] = []
-        x0 = [f"b{i}" for i in range(w)]
-        d1, c1 = bit_sub_constraints(w, x0, mask_bits(w, lshr_bits(w, x0, 1), m333), "t1_", "br1_")
-        decls += d1; cons += c1; t1 = [f"t1_{i}" for i in range(w)]
-        d2, c2 = bit_sub_constraints(w, t1, mask_bits(w, lshr_bits(w, x0, 2), m111), "t2_", "br2_")
-        decls += d2; cons += c2; t2 = [f"t2_{i}" for i in range(w)]
-        d3, c3 = bit_add_constraints(w, t2, lshr_bits(w, t2, 3), "t3_", "c3_")
-        decls += d3; cons += c3; t3 = mask_bits(w, [f"t3_{i}" for i in range(w)], m307)
-
-        # Reference 32-bit SWAR popcount32a
-        ad, ac, out_a = swar_popcount_a(w, x0, "a_")
-        decls += ad; cons += ac
-
-        # Extract the 6 base-64 octal lanes d0..d5 (bits 6*k .. 6*k+2, except d5 is bits 30..31)
-        # Check lane range invariant: d0..d4 <= 6 (not all 3 bits 1 => !(b2 && b1 && b0)), d5 <= 2 (!(b31 && b30))
-        lanes: list[list[str]] = []
-        lane_bad: list[str] = []
-        for k in range(5):
-            lb = [t3[6 * k], t3[6 * k + 1], t3[6 * k + 2]]
-            lanes.append(lb + ["0", "0", "0"])
-            lane_bad.append(f"({lb[0]} && {lb[1]} && {lb[2]})")
-        lanes.append([t3[30], t3[31], "0", "0", "0", "0"])
-        lane_bad.append(f"({t3[30]} && {t3[31]})")
-        # Sum the 6 6-bit lanes in binary
-        acc = lanes[0]
-        for k in range(1, 6):
-            sd, sc = bit_add_constraints(6, acc, lanes[k], f"hs{k}_", f"hc{k}_")
-            decls += sd; cons += sc
-            acc = [f"hs{k}_{i}" for i in range(6)]
+        m307 = (0o30707070707 & 0xFFFFFFFF) ^ (1 if mode == "comp32-mutated" else 0)
         lines = [
-            f"// Chapter 5.2: Full 32-bit HAKMEM 169 octal-digit extraction vs popcount32a ({mode})",
+            f"// Chapter 5.2: Full 32-bit end-to-end HAKMEM 169 (% 63 vs popcount32a) ({mode}, native bv32)",
             "// Source: verif/popcount/files/1.c (hakmem169_32)",
             "Problem",
-        ] + decls + cons
+            "  x -> bv32",
+            "  fast -> bv32",
+            "  swar -> bv32",
+            f"  [ let t1 = x - ((x >>> 1) & 0x{m333:08X}) - ((x >>> 2) & 0x{m111:08X}) in"
+            f" fast = ((t1 + (t1 >>> 3)) & 0x{m307:08X}) % 63 ]",
+            f"  [ {_swar_popcount_a_expr('x', 32, 'swar')} ]",
+        ]
         if mode == "comp32-consistency":
-            for i in range(w):
-                lines.append(f"  [ b{i} ]")
+            lines.append("  [ x = 0xFFFFFFFF && fast = swar ]")
         else:
-            diffs = [xor2(acc[i], out_a[i]) for i in range(6)] + out_a[6:] + lane_bad
-            lines.append("  [ " + " || ".join(diffs) + " ]")
+            lines.append("  [ fast != swar ]")
         return "\n".join(lines) + "\n"
 
     raise ValueError(mode)
 
 
 def gen_popcount_kernighan_8(mode: str) -> str:
-    """verif/popcount/files/1.c: 8-bit unrolled Kernighan x &= x - 1."""
-    w = 8
+    """verif/popcount/files/1.c: 8-bit unrolled Kernighan x &= x - 1 (native bv8)."""
     steps = 7 if mode == "truncated" else 8
-    decls = ["  abstract Bit"] + [f"  x0_{i} : Bit ?" for i in range(w)] + ["  bitOne"]
-    cons: list[str] = ["  [ bitOne ]"]
-
-    for st in range(steps):
-        cur = [f"x{st}_{i}" for i in range(w)]
-        decls.append(f"  nz{st} ?")
-        cons.append("  [ nz" + str(st) + " <=> (" + " || ".join(cur) + ") ]")
-        dd, dc = bit_sub_constraints(w, cur, ["0"] * w, f"dec{st}_", f"br{st}_", borrow_in="bitOne")
-        decls += dd; cons += dc
-        for i in range(w):
-            decls.append(f"  x{st + 1}_{i} ?")
-            cons.append(f"  [ x{st + 1}_{i} <=> (nz{st} && {cur[i]} && dec{st}_{i}) ]")
-
-    final_bits = [f"x{steps}_{i}" for i in range(w)]
-    decls += ["  finalNonZero ?", "  naive -> integer", "  fast -> integer"]
-    cons += [
-        "  [ finalNonZero <=> (" + " || ".join(final_bits) + ") ]",
-        "  [ naive = #Bit ]",
-        "  [ fast = " + " + ".join(f"(if nz{st} then 1 else 0)" for st in range(steps)) + " ]",
-    ]
-
     lines = [
-        "//# OPTIONS --maxint=31",
-        f"// Chapter 5.2: 8-bit unrolled Kernighan popcount ({mode}, steps={steps})",
+        f"// Chapter 5.2: 8-bit unrolled Kernighan popcount ({mode}, steps={steps}, native bv8)",
         "// Source: verif/popcount/files/1.c (popcount64d_unrolled)",
         "Problem",
-    ] + decls + cons
+        f"  x[{steps + 1}] -> bv8",
+        f"  cnt[{steps + 1}] -> bv8",
+        "  [ cnt[0] = 0 ]",
+        f"  for st in 0..{steps - 1}",
+        "    [ x[st + 1] = x[st] & (x[st] - 1) ]",
+        "    [ cnt[st + 1] = cnt[st] + (if x[st] != 0 then bv8(1) else bv8(0)) ]",
+        "  finalNonZero ?",
+        f"  [ finalNonZero <=> (x[{steps}] != 0) ]",
+        "  naive -> bv8",
+        "  fast -> bv8",
+        f"  [ naive = {_bitsum_expr('x[0]', 8)} ]",
+        f"  [ fast = cnt[{steps}] ]",
+    ]
     if mode == "consistency":
-        val = 0b10110101
-        for i in range(w):
-            lines.append(f"  [ {'x0_' + str(i) if ((val >> i) & 1) else '!x0_' + str(i)} ]")
+        lines.append("  [ x[0] = 0xB5 && !finalNonZero && fast = naive ]")
     elif mode in ("equiv", "truncated"):
         lines.append("  [ finalNonZero || fast != naive ]")
     else:
@@ -753,51 +425,28 @@ def gen_popcount_kernighan_8(mode: str) -> str:
 
 
 def gen_popcount_kernighan_temporal(mode: str) -> str:
-    """Temporal Clafer lasso (--tl 10) proving Kernighan x' = x & (x - 1) on 8-bit words."""
-    w = 8
+    """Temporal Clafer lasso (--tl 10) proving Kernighan x' = x & (x - 1) on 8-bit words (native bv8)."""
     lines = [
-        "//# OPTIONS --maxint=31",
-        f"// Chapter 5.2: Temporal 8-bit Kernighan loop verification ({mode})",
+        f"// Chapter 5.2: Temporal 8-bit Kernighan loop verification ({mode}, native bv8)",
         "// Source: verif/popcount/files/1.c (popcount64d)",
         "final Init",
-        "  abstract Bit",
-    ]
-    for i in range(w):
-        lines.append(f"  final b{i} : Bit ?")
-    lines += [
-        "  final pop -> integer",
-        "  [ pop = #Bit ]",
+        "  final x0 -> bv8",
+        "  final pop -> bv8",
+        f"  [ pop = {_bitsum_expr('x0', 8)} ]",
         "",
         "Reg",
-        "  abstract RBit",
+        "  x -> bv8",
+        "  c -> bv8",
+        "  [ initially (x = Init.x0 && c = 0) ]",
+        "  [ let cur = x.dref in let cc = c.dref in X (x = (cur & (cur - 1)) && c = (if cur != 0 then cc + 1 else cc)) ]",
     ]
-    for i in range(w):
-        lines.append(f"  b{i} : RBit ?")
-        lines.append(f"  [ initially (b{i} <=> Init.b{i}) ]")
-    lines.append("  [ X !b0 ]")
-    for i in range(1, w):
-        lower = " || ".join(f"b{j}" for j in range(i))
-        lines.append(f"  [ (b{i} && ({lower})) <=> X b{i} ]")
-
-    lines += [
-        "",
-        "xor cnt",
-        "  initial c0",
-    ] + [f"  c{k}" for k in range(1, w + 1)]
-    for k in range(w):
-        lines.append(f"  [ c{k} -[ some Reg.RBit ]-> c{k + 1} ]")
-        lines.append(f"  [ c{k} -[ no Reg.RBit ]-> c{k} ]")
-    lines.append(f"  [ c{w} --> c{w} ]")
-
-    match_disj = " || ".join(f"(cnt.c{k} && Init.pop = {k})" for k in range(w + 1))
-
     if mode == "consistency":
-        val = 0b10110101
-        for i in range(w):
-            lines.append(f"[ {'Init.b' + str(i) if ((val >> i) & 1) else '!Init.b' + str(i)} ]")
-        lines.append("[ initially (F (no Reg.RBit && cnt.c5)) ]")
+        lines += [
+            "[ Init.x0 = 0xB5 ]",
+            "[ initially (F (Reg.x = 0 && Reg.c = 5)) ]",
+        ]
     elif mode == "equiv":
-        lines.append(f"[ initially (G (some Reg.RBit) || F (no Reg.RBit && !({match_disj}))) ]")
+        lines.append("[ initially (G (Reg.x != 0) || F (Reg.x = 0 && Reg.c != Init.pop)) ]")
     else:
         raise ValueError(mode)
     return "\n".join(lines) + "\n"
@@ -1207,8 +856,8 @@ def build_all() -> dict[Path, str]:
     files[d_pc / "popcount12-hakmem-equiv.cfr"] = gen_popcount_hakmem("mono12-equiv")
     files[d_pc / "popcount12-hakmem-mutated.cfr"] = gen_popcount_hakmem("mono12-mutated")
     files[d_pc / "popcount32-hakmem-consistency.cfr"] = gen_popcount_hakmem("comp32-consistency")
-    files[d_pc / "popcount32-hakmem-bits-equiv.cfr"] = gen_popcount_hakmem("comp32-bits-equiv")
-    files[d_pc / "popcount32-hakmem-mod63-lemma.cfr"] = gen_popcount_hakmem("comp32-mod63-lemma")
+    files[d_pc / "popcount32-hakmem-equiv.cfr"] = gen_popcount_hakmem("comp32-equiv")
+    files[d_pc / "popcount32-hakmem-mutated.cfr"] = gen_popcount_hakmem("comp32-mutated")
     files[d_pc / "popcount-kernighan-8-consistency.cfr"] = gen_popcount_kernighan_8("consistency")
     files[d_pc / "popcount-kernighan-8-equiv.cfr"] = gen_popcount_kernighan_8("equiv")
     files[d_pc / "popcount-kernighan-8-truncated.cfr"] = gen_popcount_kernighan_8("truncated")
@@ -1246,13 +895,6 @@ def build_all() -> dict[Path, str]:
 
 def main() -> None:
     files = build_all()
-    # Clean stale .cfr files in verification subdirectories
-    for sub in ("int-overflow", "popcount", "kmp", "boyer-moore"):
-        sub_dir = ROOT / sub
-        if sub_dir.exists():
-            for p in sub_dir.glob("*.cfr"):
-                if p not in files:
-                    p.unlink()
     for path, content in sorted(files.items()):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)

@@ -426,106 +426,28 @@ def _crc32_sensitivity(mode: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _lcg_model(mode: str, outputs: list[int] | None = None) -> str:
-    decls: list[str] = []
-    cons: list[str] = []
-
-    def add_bits(pfx: str, width: int, a_bits: list[str], b_bits: list[str]) -> list[str]:
-        out: list[str] = []
-        carry = "0"
-        for k in range(width):
-            a, b = a_bits[k], b_bits[k]
-            terms = [t for t in (a, b, carry) if t != "0"]
-            ones = sum(1 for t in terms if t == "1")
-            vs = [t for t in terms if t != "1"]
-            if len(vs) == 0:
-                out.append("1" if (ones & 1) else "0")
-                carry = "1" if (ones >= 2) else "0"
-            elif len(vs) == 1:
-                v = vs[0]
-                if ones == 0:
-                    out.append(v)
-                    carry = "0"
-                elif ones == 1:
-                    s = f"{pfx}_s{k}"
-                    decls.append(f"    {s} ?")
-                    cons.append(f"    [ {s} <=> !{v} ]")
-                    out.append(s)
-                    carry = v
-                else:
-                    out.append(v)
-                    carry = "1"
-            elif len(vs) == 2:
-                u, v = vs
-                s = f"{pfx}_s{k}"
-                decls.append(f"    {s} ?")
-                if ones == 0:
-                    cons.append(f"    [ {s} <=> ({u} <=> !{v}) ]")
-                    if k < width - 1:
-                        c = f"{pfx}_c{k}"
-                        decls.append(f"    {c} ?")
-                        cons.append(f"    [ {c} <=> ({u} && {v}) ]")
-                        carry = c
-                else:
-                    cons.append(f"    [ {s} <=> ({u} <=> {v}) ]")
-                    if k < width - 1:
-                        c = f"{pfx}_c{k}"
-                        decls.append(f"    {c} ?")
-                        cons.append(f"    [ {c} <=> ({u} || {v}) ]")
-                        carry = c
-                out.append(s)
-            else:
-                u, v, w = vs
-                s = f"{pfx}_s{k}"
-                decls.append(f"    {s} ?")
-                cons.append(f"    [ {s} <=> ({u} <=> ({v} <=> {w})) ]")
-                if k < width - 1:
-                    c = f"{pfx}_c{k}"
-                    decls.append(f"    {c} ?")
-                    cons.append(f"    [ {c} <=> (({u} && {v}) || ({u} && {w}) || ({v} && {w})) ]")
-                    carry = c
-                out.append(s)
-        return out
-
-    def lcg_step(pfx: str, width: int, x_bits: list[str]) -> list[str]:
-        summands: list[list[str]] = [[("1" if ((LCG_C >> k) & 1) else "0") for k in range(width)]]
-        for sh in LCG_A_SHIFTS:
-            if sh < width:
-                summands.append(["0"] * sh + x_bits[: width - sh])
-        lvl = 0
-        while len(summands) > 1:
-            nxt: list[list[str]] = []
-            for j in range(0, len(summands), 2):
-                if j + 1 < len(summands):
-                    nxt.append(add_bits(f"{pfx}_{lvl}_{j}", width, summands[j], summands[j + 1]))
-                else:
-                    nxt.append(summands[j])
-            summands = nxt
-            lvl += 1
-        return summands[0]
-
     if mode == "bit31-invariance":
-        # Exact Z3 modular proof over all 2^32 seeds: flipping bit 31 (+ 2^31) never changes (x*a+c) mod 2^31!
         return "\n".join([
             "// Ch17 §17.1.5 OpenWatcom LCG bit-31 unobservability over all 2^32 seeds (UNSAT)",
             "Problem",
-            "    x -> integer",
-            "    [ x >= 0 && x < 2147483648 ]",
-            "    x_hi -> integer = x + 2147483648",
-            "    s_lo -> integer = (x * 1103515245 + 12345) % 2147483648",
-            "    s_hi -> integer = (x_hi * 1103515245 + 12345) % 2147483648",
-            "    [ s_lo != s_hi ]",
+            "    x -> bv32",
+            "    [ (((x * 1103515245 + 12345) >>> 16) & 0x7FFF) != ((((x ^ 0x80000000) * 1103515245 + 12345) >>> 16) & 0x7FFF) ]",
         ]) + "\n"
 
     assert outputs is not None
-    for k in range(31):
-        decls.append(f"    x{k} ?")
-    cur = [f"x{k}" for k in range(31)]
-    for si, want in enumerate(outputs):
-        cur = lcg_step(f"m{si}", 31, cur)
-        for k in range(15):
-            cons.append(f"    [ {cur[16 + k]} ]" if ((want >> k) & 1) else f"    [ !{cur[16 + k]} ]")
     hdr = f"Ch17 §17.1.5 OpenWatcom LCG 31-bit seed recovery from {len(outputs)} outputs {outputs}"
-    return f"// {hdr}\nProblem\n" + "\n".join(decls + cons) + "\n"
+    lines = [
+        f"// {hdr}",
+        "Problem",
+        "    x -> bv31",
+        f"    s[{len(outputs)}] -> bv31",
+    ]
+    prev = "x"
+    for si, want in enumerate(outputs):
+        lines.append(f"    [ s[{si}] = {prev} * 1103515245 + 12345 ]")
+        lines.append(f"    [ (s[{si}] >>> 16) = {want} ]")
+        prev = f"s[{si}]"
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------------------

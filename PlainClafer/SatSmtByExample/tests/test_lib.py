@@ -45,15 +45,33 @@ class TestSharedLibrary(unittest.TestCase):
                     importers.setdefault(target.name, []).append(text)
 
         for mod in sorted(LIB_DIR.glob("*.cfr")):
-            exports = ABSTRACT_RE.findall(mod.read_text())
+            mod_text = mod.read_text()
+            exports = ABSTRACT_RE.findall(mod_text)
             self.assertGreater(len(exports), 0, f"{mod.name} exports no abstract clafers")
             texts = importers.get(mod.name, [])
             self.assertGreater(len(texts), 0, f"{mod.name} is not imported by any model")
             combined = "\n".join(texts)
+            # An exported abstract clafer is used if directly referenced by an importer
+            # OR transitively referenced inside another used abstract clafer in the same lib file.
+            bodies: dict[str, str] = {}
+            matches = list(ABSTRACT_RE.finditer(mod_text))
+            for idx, m in enumerate(matches):
+                start = m.end()
+                end = matches[idx + 1].start() if idx + 1 < len(matches) else len(mod_text)
+                bodies[m.group(1)] = mod_text[start:end]
+            used = {name for name in exports if re.search(rf"\b{re.escape(name)}\b", combined)}
+            changed = True
+            while changed:
+                changed = False
+                for u in list(used):
+                    for dep in exports:
+                        if dep not in used and re.search(rf"\b{re.escape(dep)}\b", bodies[u]):
+                            used.add(dep)
+                            changed = True
             for name in exports:
-                self.assertRegex(
-                    combined,
-                    rf"\b{re.escape(name)}\b",
+                self.assertIn(
+                    name,
+                    used,
                     f"Exported clafer {name} in {mod.name} is not used by any importing model",
                 )
 

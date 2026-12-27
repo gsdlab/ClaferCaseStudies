@@ -5,6 +5,8 @@ abstract Server
   storage -> integer
   usedRam -> integer
   usedStorage -> integer
+  [ usedRam = (sum v : VM where v.host = this | v.ram) ]
+  [ usedStorage = (sum v : VM where v.host = this | v.storage) ]
   [ usedRam <= ram && usedStorage <= storage ]
 abstract VM
   ram -> integer
@@ -54,7 +56,5 @@ vm9 : VM
   [ ram = 16 && storage = 3700 ]
 vm10 : VM
   [ ram = 12 && storage = 1300 ]
-[ all server : Server | server.usedRam = (if vm0.host = server then vm0.ram else 0) + (if vm1.host = server then vm1.ram else 0) + (if vm2.host = server then vm2.ram else 0) + (if vm3.host = server then vm3.ram else 0) + (if vm4.host = server then vm4.ram else 0) + (if vm5.host = server then vm5.ram else 0) + (if vm6.host = server then vm6.ram else 0) + (if vm7.host = server then vm7.ram else 0) + (if vm8.host = server then vm8.ram else 0) + (if vm9.host = server then vm9.ram else 0) + (if vm10.host = server then vm10.ram else 0) ]
-[ all server : Server | server.usedStorage = (if vm0.host = server then vm0.storage else 0) + (if vm1.host = server then vm1.storage else 0) + (if vm2.host = server then vm2.storage else 0) + (if vm3.host = server then vm3.storage else 0) + (if vm4.host = server then vm4.storage else 0) + (if vm5.host = server then vm5.storage else 0) + (if vm6.host = server then vm6.storage else 0) + (if vm7.host = server then vm7.storage else 0) + (if vm8.host = server then vm8.storage else 0) + (if vm9.host = server then vm9.storage else 0) + (if vm10.host = server then vm10.storage else 0) ]
 totalRam -> integer = sum Server.ram
 totalStorage -> integer = sum Server.storage

@@ -179,16 +179,16 @@ def ca1d_solutions(wolfram_rule, steps, width=15, shifted=0):
 
 def decode_gol_grid(instance, h, w):
     rows = named(instance['elements'])
-    require(set(rows) == {f'r{r}' for r in range(h)}, 'GoL row structure changed')
+    require(set(rows) == {f'r_{r}' for r in range(h)}, 'GoL row structure changed')
     grid = []
     for r in range(h):
-        row = rows[f'r{r}']
+        row = rows[f'r_{r}']
         require('value' not in row, 'GoL row must be an object')
         cells = named(row.get('elements', []))
-        require(set(cells) <= {f'c{c}' for c in range(w)}, 'Unknown GoL cell')
+        require(set(cells) <= {f'c_{c}' for c in range(w)}, 'Unknown GoL cell')
         for cell in cells.values():
             require('value' not in cell and not cell.get('elements'), 'GoL cell must be plain presence')
-        grid.append(tuple(1 if f'c{c}' in cells else 0 for c in range(w)))
+        grid.append(tuple(1 if f'c_{c}' in cells else 0 for c in range(w)))
     return tuple(grid)
 
 
@@ -200,14 +200,14 @@ def decode_gol_temporal(trace, target_rows):
     grids = []
     for idx, expected_phase in ((0, 'start'), (1, 'goal')):
         roots = named(states[idx]['elements'])
-        require(set(roots) == {'phase'} | {f'r{r}' for r in range(h)}, 'Temporal GoL root changed')
+        require(set(roots) == {'phase'} | {f'r_{r}' for r in range(h)}, 'Temporal GoL root changed')
         phase_children = named(roots['phase'].get('elements', []))
         require(set(phase_children) == {expected_phase}, f'Expected phase.{expected_phase} at state {idx}')
-        row_elems = {'elements': [roots[f'r{r}'] for r in range(h)]}
+        row_elems = {'elements': [roots[f'r_{r}'] for r in range(h)]}
         grids.append(decode_gol_grid(row_elems, h, w))
-    # Verify stable row object identities across states (final r0..r{h-1})
-    uids0 = {e['ident']: e.get('uid') for e in states[0]['elements'] if e['ident'].startswith('r')}
-    uids1 = {e['ident']: e.get('uid') for e in states[1]['elements'] if e['ident'].startswith('r')}
+    # Verify stable row object identities across states (final r[h])
+    uids0 = {e['ident']: e.get('uid') for e in states[0]['elements'] if e['ident'].startswith('r_')}
+    uids1 = {e['ident']: e.get('uid') for e in states[1]['elements'] if e['ident'].startswith('r_')}
     require(uids0 == uids1, 'Temporal GoL row identities changed across states')
     require(grids[1] == target, 'Temporal GoL state 1 does not match target')
     nxt, border = gol_step(grids[0], True)
@@ -217,17 +217,17 @@ def decode_gol_temporal(trace, target_rows):
 
 def decode_ca1d_static(instance, num_states, width, wolfram_rule, shifted):
     roots = named(instance['elements'])
-    require(set(roots) == {f's{t}' for t in range(num_states)}, '1D CA state structure changed')
+    require(set(roots) == {f's_{t}' for t in range(num_states)}, '1D CA state structure changed')
     masks = []
     full = (1 << width) - 1
     for t in range(num_states):
-        st = roots[f's{t}']
+        st = roots[f's_{t}']
         require('value' not in st, '1D CA state must be an object')
         cells = named(st.get('elements', []))
-        require(set(cells) <= {f'c{i}' for i in range(width)}, 'Unknown 1D CA cell')
+        require(set(cells) <= {f'c_{i}' for i in range(width)}, 'Unknown 1D CA cell')
         for cell in cells.values():
             require('value' not in cell and not cell.get('elements'), '1D CA cell must be plain presence')
-        mask = sum((1 << i) for i in range(width) if f'c{i}' in cells)
+        mask = sum((1 << i) for i in range(width) if f'c_{i}' in cells)
         require(0 < mask < full, '1D CA state must be non-empty and non-full')
         masks.append(mask)
     steps = num_states if shifted == 0 else num_states - 1
@@ -259,10 +259,10 @@ def decode_ca1d_temporal(trace, period, width, wolfram_rule):
         else:
             require(tape.get('uid') == tape_uid, 'Temporal 1D CA tape identity changed across states')
         cells = named(tape.get('elements', []))
-        require(set(cells) <= {f'c{i}' for i in range(width)}, 'Unknown temporal 1D CA cell')
+        require(set(cells) <= {f'c_{i}' for i in range(width)}, 'Unknown temporal 1D CA cell')
         for cell in cells.values():
             require('value' not in cell and not cell.get('elements'), 'Temporal 1D CA cell must be plain presence')
-        mask = sum((1 << i) for i in range(width) if f'c{i}' in cells)
+        mask = sum((1 << i) for i in range(width) if f'c_{i}' in cells)
         require(0 < mask < full, 'Temporal 1D CA state must be non-empty and non-full')
         masks.append(mask)
     for t in range(period):
@@ -285,13 +285,13 @@ def check_case(encoding, root, temporary, run):
         rows = run(model, 'complete', 16, True)
         actual = {decode_gol_grid(r, 3, 3) for r in rows}
         require(actual == gol_reverse_small(DIAMOND), '3x3 diamond predecessors differ')
-        require(not scenario('empty-predecessor', '[ no (r0.c0 ++ r0.c1 ++ r0.c2 ++ r1.c0 ++ r1.c1 ++ r1.c2 ++ r2.c0 ++ r2.c1 ++ r2.c2) ]\n'),
+        require(not scenario('empty-predecessor', '[ no r[*].c[*] ]\n'),
                 'Empty predecessor cannot yield diamond')
     elif kind == 'gol-reverse-diamond-temporal':
         rows = run(model, 'complete', 16, True)
         actual = {decode_gol_temporal(r, DIAMOND) for r in rows}
         require(actual == gol_reverse_small(DIAMOND), 'Temporal 3x3 diamond predecessors differ')
-        require(not scenario('empty-initial', '[ initially (no (r0.c0 ++ r0.c1 ++ r0.c2 ++ r1.c0 ++ r1.c1 ++ r1.c2 ++ r2.c0 ++ r2.c1 ++ r2.c2)) ]\n'),
+        require(not scenario('empty-initial', '[ initially (no r[*].c[*]) ]\n'),
                 'Empty initial predecessor cannot yield diamond')
     elif kind == 'gol-reverse-invader':
         rows = run(model, 'witness', 1, False)
@@ -299,7 +299,7 @@ def check_case(encoding, root, temporary, run):
         grid = decode_gol_grid(rows[0], 10, 13)
         nxt, border = gol_step(grid, True)
         require(not border and nxt == parse_grid(INVADER), 'Decoded Space Invader predecessor invalid')
-        require(not scenario('empty-predecessor', '[ ' + ' && '.join(f'no r{r}.c{c}' for r in range(10) for c in range(13)) + ' ]\n'),
+        require(not scenario('empty-predecessor', '[ no r[*].c[*] ]\n'),
                 'Empty 10x13 grid cannot produce Space Invader')
     elif kind in ('gol-eden-source', 'gol-eden-infinite'):
         infinite = kind == 'gol-eden-infinite'
@@ -323,7 +323,7 @@ def check_case(encoding, root, temporary, run):
         actual = {decode_gol_grid(r, n, n) for r in rows}
         require(actual == expected, f'{n}x{n} still-life set differs')
         require(not scenario('single-live-cell',
-                             '[ r0.c0 && ' + ' && '.join(f'no r{r}.c{c}' for r in range(n) for c in range(n) if (r, c) != (0, 0)) + ' ]\n'),
+                             '[ r[0].c[0] && ' + ' && '.join(f'no r[{r}].c[{c}]' for r in range(n) for c in range(n) if (r, c) != (0, 0)) + ' ]\n'),
                 'A lone live cell is not a still life')
     elif kind == 'gol-still-max-4x4':
         expected_all = gol_still_small(4, 4)
@@ -366,7 +366,7 @@ def check_case(encoding, root, temporary, run):
             pmasks = tuple(parse_row_1d(s) for s in PRINTED_1D[printed_key])
             require(pmasks in expected, 'Printed 1D CA witness not in oracle set')
             bind = '[ ' + ' && '.join(
-                (f's0.c{i}' if (pmasks[0] >> i) & 1 else f'no s0.c{i}') for i in range(15)
+                (f's[0].c[{i}]' if (pmasks[0] >> i) & 1 else f'no s[0].c[{i}]') for i in range(15)
             ) + ' ]\n'
             wrows = scenario('printed', bind, 2, True)
             require(len(wrows) == 1 and decode_ca1d_static(wrows[0], num_states, 15, wrule, shifted) == pmasks,
@@ -391,7 +391,7 @@ def check_case(encoding, root, temporary, run):
         if printed_key:
             pmasks = tuple(parse_row_1d(s) for s in PRINTED_1D[printed_key])
             bind = '[ initially (' + ' && '.join(
-                (f'tape.c{i}' if (pmasks[0] >> i) & 1 else f'no tape.c{i}') for i in range(15)
+                (f'tape.c[{i}]' if (pmasks[0] >> i) & 1 else f'no tape.c[{i}]') for i in range(15)
             ) + ') ]\n'
             wrows = scenario('printed', bind, 2, True)
             require(len(wrows) == 1 and decode_ca1d_temporal(wrows[0], period, 15, wrule) == pmasks,

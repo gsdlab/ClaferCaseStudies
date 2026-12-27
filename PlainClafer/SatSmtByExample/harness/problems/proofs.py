@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 
 # ---------------------------------------------------------------------------
@@ -72,7 +72,7 @@ def _plain_bit(elems: dict, name: str) -> bool:
 
 
 def _word(elems: dict, prefix: str, width: int) -> int:
-    return sum((1 << i) for i in range(width) if _plain_bit(elems, f"{prefix}_{i}"))
+    return bv_val(elems, prefix, width)
 
 
 def _int_val(elems: dict, name: str) -> int:

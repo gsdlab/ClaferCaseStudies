@@ -42,88 +42,78 @@ EDEN_CONSISTENT = tuple(
 )
 
 
-def _neighbors(r, c, h, w):
-    out = []
-    for dr in (-1, 0, 1):
-        for dc in (-1, 0, 1):
-            if dr == 0 and dc == 0:
-                continue
-            nr, nc = r + dr, c + dc
-            if 0 <= nr < h and 0 <= nc < w:
-                out.append(f'r{nr}.c{nc}')
-    return out
+def _clamp_box(row_var, col_var, h, w):
+    r_lo = f'(if {row_var} > 0 then {row_var} - 1 else 0)'
+    r_hi = f'(if {row_var} + 1 < {h} then {row_var} + 1 else {h - 1})'
+    c_lo = f'(if {col_var} > 0 then {col_var} - 1 else 0)'
+    c_hi = f'(if {col_var} + 1 < {w} then {col_var} + 1 else {w - 1})'
+    return f'r[{r_lo}..{r_hi}].c[{c_lo}..{c_hi}]'
 
 
-def _union(names):
-    return ' ++ '.join(names)
+def _halo_constraints(h, w, prefix=''):
+    lines = []
+    if w >= 3:
+        lines += [
+            f'for col in 0..{w - 3}',
+            f'  [ {prefix}!(r[0].c[col] && r[0].c[col + 1] && r[0].c[col + 2]) ]',
+            f'  [ {prefix}!(r[{h - 1}].c[col] && r[{h - 1}].c[col + 1] && r[{h - 1}].c[col + 2]) ]',
+        ]
+    if h >= 3:
+        lines += [
+            f'for row in 0..{h - 3}',
+            f'  [ {prefix}!(r[row].c[0] && r[row + 1].c[0] && r[row + 2].c[0]) ]',
+            f'  [ {prefix}!(r[row].c[{w - 1}] && r[row + 1].c[{w - 1}] && r[row + 2].c[{w - 1}]) ]',
+        ]
+    return lines
 
 
 def render_gol_reverse(target_rows, infinite_border=False):
     h, w = len(target_rows), len(target_rows[0])
     ph, pw = (h + 2, w + 2) if infinite_border else (h, w)
-    lines = ['//# OPTIONS --minint=0 --maxint=10']
-    for r in range(ph):
-        lines.append(f'r{r}')
-        for c in range(pw):
-            lines.append(f'  c{c} ?')
-    # Target cells
-    for r in range(h):
-        for c in range(w):
-            pr, pc = (r + 1, c + 1) if infinite_border else (r, c)
-            nbs = _neighbors(pr, pc, ph, pw)
-            cnt = f'#({_union(nbs)})'
-            cell = f'r{pr}.c{pc}'
-            alive = target_rows[r][c] in ('*', 'O')
+    lines = [
+        '//# OPTIONS --minint=0 --maxint=10',
+        f'r[{ph}]',
+        f'  c[{pw}] ?',
+    ]
+    for row in range(h):
+        for col in range(w):
+            pr, pc = (row + 1, col + 1) if infinite_border else (row, col)
+            r_lo, r_hi = max(0, pr - 1), min(ph - 1, pr + 1)
+            c_lo, c_hi = max(0, pc - 1), min(pw - 1, pc + 1)
+            box = f'#r[{r_lo}..{r_hi}].c[{c_lo}..{c_hi}]'
+            cell = f'r[{pr}].c[{pc}]'
+            alive = target_rows[row][col] in ('*', 'O')
+            # 3x3 box includes cell itself: 3 neighbors (dead) or 2..3 neighbors (live)
+            # iff (box = 3) || (cell && box = 4).
             if alive:
-                lines.append(f'[ {cnt} = 3 || ({cell} && {cnt} = 2) ]')
+                lines.append(f'[ {box} = 3 || ({cell} && {box} = 4) ]')
             else:
-                lines.append(f'[ !({cnt} = 3 || ({cell} && {cnt} = 2)) ]')
+                lines.append(f'[ !({box} = 3 || ({cell} && {box} = 4)) ]')
     if not infinite_border:
-        # Source zero-border rule: cells immediately outside the HxW box must stay dead.
-        border_coords = (
-            [(r, c) for r in (-1, h) for c in range(-1, w + 1)]
-            + [(r, c) for c in (-1, w) for r in range(0, h)]
-        )
-        for r, c in border_coords:
-            nbs = _neighbors(r, c, h, w)
-            if len(nbs) >= 3:
-                lines.append(f'[ #({_union(nbs)}) != 3 ]')
+        lines.extend(_halo_constraints(h, w))
     return '\n'.join(lines) + '\n'
 
 
 def render_gol_reverse_temporal(target_rows):
     """Two-state temporal GoL reversal: state 0 is predecessor, state 1 loops at target."""
     h, w = len(target_rows), len(target_rows[0])
+    box = _clamp_box('row', 'col', h, w)
     lines = [
         '//# OPTIONS --minint=0 --maxint=10',
         'xor phase',
         '  initial start --> goal',
         '  goal --> goal',
+        f'final r[{h}]',
+        f'  c[{w}] ?',
+        f'for row in 0..{h - 1}',
+        f'  for col in 0..{w - 1}',
+        f'    [ phase.start => (X r[row].c[col] <=> (#{box} = 3 || (r[row].c[col] && #{box} = 4))) ]',
     ]
-    for r in range(h):
-        lines.append(f'final r{r}')
-        for c in range(w):
-            lines.append(f'  c{c} ?')
-    # State 0 -> State 1 GoL transition rules (scoped to phase.before via implication)
-    for r in range(h):
-        for c in range(w):
-            nbs = _neighbors(r, c, h, w)
-            cnt = f'#({_union(nbs)})'
-            cell = f'r{r}.c{c}'
-            lines.append(f'[ phase.start => (X {cell} <=> ({cnt} = 3 || ({cell} && {cnt} = 2))) ]')
-    border_coords = (
-        [(r, c) for r in (-1, h) for c in range(-1, w + 1)]
-        + [(r, c) for c in (-1, w) for r in range(0, h)]
-    )
-    for r, c in border_coords:
-        nbs = _neighbors(r, c, h, w)
-        if len(nbs) >= 3:
-            lines.append(f'[ phase.start => #({_union(nbs)}) != 3 ]')
-    # State 1 (and absorbing loop): grid equals target_rows
-    for r in range(h):
-        for c in range(w):
-            cell = f'r{r}.c{c}'
-            if target_rows[r][c] in ('*', 'O'):
+    lines.extend(_halo_constraints(h, w, prefix='phase.start => '))
+    for row in range(h):
+        for col in range(w):
+            cell = f'r[{row}].c[{col}]'
+            if target_rows[row][col] in ('*', 'O'):
                 lines.append(f'[ phase.goal => {cell} ]')
             else:
                 lines.append(f'[ phase.goal => no {cell} ]')
@@ -132,27 +122,18 @@ def render_gol_reverse_temporal(target_rows):
 
 def render_gol_still(h, w, optimize=False):
     maxint = max(10, h * w + 2)
+    box = _clamp_box('row', 'col', h, w)
     lines = [f'//# OPTIONS --minint=0 --maxint={maxint}']
     if optimize:
         lines.append('abstract Live')
-    for r in range(h):
-        lines.append(f'r{r}')
-        for c in range(w):
-            lines.append(f'  c{c} : Live ?' if optimize else f'  c{c} ?')
-    for r in range(h):
-        for c in range(w):
-            nbs = _neighbors(r, c, h, w)
-            cnt = f'#({_union(nbs)})'
-            cell = f'r{r}.c{c}'
-            lines.append(f'[ {cell} <=> ({cnt} = 3 || ({cell} && {cnt} = 2)) ]')
-    border_coords = (
-        [(r, c) for r in (-1, h) for c in range(-1, w + 1)]
-        + [(r, c) for c in (-1, w) for r in range(0, h)]
-    )
-    for r, c in border_coords:
-        nbs = _neighbors(r, c, h, w)
-        if len(nbs) >= 3:
-            lines.append(f'[ #({_union(nbs)}) != 3 ]')
+    lines += [
+        f'r[{h}]',
+        f'  c[{w}] : Live ?' if optimize else f'  c[{w}] ?',
+        f'for row in 0..{h - 1}',
+        f'  for col in 0..{w - 1}',
+        f'    [ r[row].c[col] <=> (#{box} = 3 || (r[row].c[col] && #{box} = 4)) ]',
+    ]
+    lines.extend(_halo_constraints(h, w))
     if optimize:
         lines.append('<< maximize #Live >>')
     return '\n'.join(lines) + '\n'
@@ -170,37 +151,42 @@ def _rule_expr(wolfram_rule, left, center, right):
 
 
 def render_ca1d_static(wolfram_rule, steps, width=15, shifted=0):
-    """Unrolled static 1D wrapped CA over states s0..s{steps} with non-empty/non-full guard."""
-    lines = ['//# OPTIONS --minint=0 --maxint=20']
-    # steps+1 states when shifted != 0; when shifted == 0, s{steps} == s0 so only s0..s{steps-1}
+    """Unrolled static 1D wrapped CA over indexed states s[T] and cells c[W]."""
     num_states = steps if shifted == 0 else steps + 1
-    for t in range(num_states):
-        lines.append(f's{t}')
-        for i in range(width):
-            lines.append(f'  c{i} ?')
-        all_cells = _union([f's{t}.c{i}' for i in range(width)])
-        lines.append(f'[ some ({all_cells}) ]')
-        lines.append(f'[ !(' + ' && '.join(f's{t}.c{i}' for i in range(width)) + ') ]')
-    for t in range(steps):
-        nxt = (t + 1) % steps if shifted == 0 else t + 1
-        for i in range(width):
-            left = f's{t}.c{(i - 1) % width}'
-            center = f's{t}.c{i}'
-            right = f's{t}.c{(i + 1) % width}'
-            rhs = _rule_expr(wolfram_rule, left, center, right)
-            lines.append(f'[ s{nxt}.c{i} <=> ({rhs}) ]')
+    rhs = _rule_expr(
+        wolfram_rule,
+        f's[t].c[(i + {width - 1}) % {width}]',
+        's[t].c[i]',
+        f's[t].c[(i + 1) % {width}]',
+    )
+    nxt_expr = f'(t + 1) % {steps}' if shifted == 0 else 't + 1'
+    lines = [
+        '//# OPTIONS --minint=0 --maxint=20',
+        f's[{num_states}]',
+        f'  c[{width}] ?',
+        '  [ some c ]',
+        '  [ !(' + ' && '.join(f'c[{i}]' for i in range(width)) + ') ]',
+        f'for t in 0..{steps - 1}',
+        f'  for i in 0..{width - 1}',
+        f'    [ s[{nxt_expr}].c[i] <=> ({rhs}) ]',
+    ]
     if shifted in (1, 2):
-        # Match 1D_CA.py lines 86-89:
-        # SHIFTED=1: S[0][i] == S[steps][(i - 1) % width]
-        # SHIFTED=2: S[0][i] == S[steps][(i + 1) % width]
-        delta = -1 if shifted == 1 else 1
-        for i in range(width):
-            lines.append(f'[ s0.c{i} <=> s{steps}.c{(i + delta) % width} ]')
+        delta = width - 1 if shifted == 1 else 1
+        lines += [
+            f'for i in 0..{width - 1}',
+            f'  [ s[0].c[i] <=> s[{steps}].c[(i + {delta}) % {width}] ]',
+        ]
     return '\n'.join(lines) + '\n'
 
 
 def render_ca1d_temporal(wolfram_rule, period, width=15):
     """Temporal lasso 1D wrapped CA with exact cyclic tick enforcing loop=0 at --tl period."""
+    rhs = _rule_expr(
+        wolfram_rule,
+        f'tape.c[(i + {width - 1}) % {width}]',
+        'tape.c[i]',
+        f'tape.c[(i + 1) % {width}]',
+    )
     lines = [
         '//# OPTIONS --minint=0 --maxint=20',
         'xor tick',
@@ -209,18 +195,14 @@ def render_ca1d_temporal(wolfram_rule, period, width=15):
         nxt = (t + 1) % period
         prefix = 'initial ' if t == 0 else ''
         lines.append(f'  {prefix}t{t} --> t{nxt}')
-    lines.append('final tape')
-    for i in range(width):
-        lines.append(f'  c{i} ?')
-    # Non-empty and non-full in every state (implicit G).
-    lines.append('[ ' + ' || '.join(f'tape.c{i}' for i in range(width)) + ' ]')
-    lines.append('[ !(' + ' && '.join(f'tape.c{i}' for i in range(width)) + ') ]')
-    for i in range(width):
-        left = f'tape.c{(i - 1) % width}'
-        center = f'tape.c{i}'
-        right = f'tape.c{(i + 1) % width}'
-        rhs = _rule_expr(wolfram_rule, left, center, right)
-        lines.append(f'[ X tape.c{i} <=> ({rhs}) ]')
+    lines += [
+        'final tape',
+        f'  c[{width}] ?',
+        '[ some tape.c ]',
+        '[ !(' + ' && '.join(f'tape.c[{i}]' for i in range(width)) + ') ]',
+        f'for i in 0..{width - 1}',
+        f'  [ X tape.c[i] <=> ({rhs}) ]',
+    ]
     return '\n'.join(lines) + '\n'
 
 

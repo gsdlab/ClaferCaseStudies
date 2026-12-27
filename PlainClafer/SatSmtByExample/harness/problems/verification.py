@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 INT32_MIN = -(1 << 31)
 INT32_MAX = (1 << 31) - 1
@@ -18,6 +18,11 @@ MASK64 = (1 << 64) - 1
 def to_signed32(x: int) -> int:
     x &= MASK32
     return x - MOD32 if x >= (1 << 31) else x
+
+
+def to_signed64(x: int) -> int:
+    x &= MASK64
+    return x - (1 << 64) if x >= (1 << 63) else x
 
 
 def trunc_div2(x: int) -> int:
@@ -230,12 +235,21 @@ def _decode_string(elems: dict, length: int, alphabet: tuple[str, ...]) -> str:
     return "".join(out)
 
 
+def _signed_int_or_bv(elems: dict, name: str, width: int) -> int:
+    require(name in elems, f"Missing child {name}")
+    val = elems[name].get("value")
+    if isinstance(val, dict) and val.get("type") == "bv":
+        u = bv_val(elems, name, width)
+        return to_signed32(u) if width == 32 else to_signed64(u)
+    return _int_val(elems, name)
+
+
 def decode_add_overflow(inst: dict) -> tuple[int, int, int, int]:
     elems = _prob_elems(inst)
-    a = _int_val(elems, "a32")
-    b = _int_val(elems, "b32")
-    out32 = _int_val(elems, "out32")
-    out64 = _int_val(elems, "out64")
+    a = _signed_int_or_bv(elems, "a32", 32)
+    b = _signed_int_or_bv(elems, "b32", 32)
+    out32 = _signed_int_or_bv(elems, "out32", 32)
+    out64 = _signed_int_or_bv(elems, "out64", 64)
     require(INT32_MIN <= a <= INT32_MAX and INT32_MIN <= b <= INT32_MAX, "Signed 32-bit input out of range")
     require(out64 == a + b and out32 == to_signed32(a + b), "Decoded 32/64-bit addition mismatch")
     return a, b, out32, out64
@@ -243,10 +257,10 @@ def decode_add_overflow(inst: dict) -> tuple[int, int, int, int]:
 
 def decode_mean_overflow(inst: dict) -> tuple[int, int, int, int]:
     elems = _prob_elems(inst)
-    a = _int_val(elems, "a32")
-    b = _int_val(elems, "b32")
-    out32 = _int_val(elems, "out32")
-    out64 = _int_val(elems, "out64")
+    a = _signed_int_or_bv(elems, "a32", 32)
+    b = _signed_int_or_bv(elems, "b32", 32)
+    out32 = _signed_int_or_bv(elems, "out32", 32)
+    out64 = _signed_int_or_bv(elems, "out64", 64)
     require(INT32_MIN <= a <= INT32_MAX and INT32_MIN <= b <= INT32_MAX, "Signed 32-bit input out of range")
     require(out32 == trunc_div2(to_signed32(a + b)), "Decoded 32-bit mean mismatch")
     require(out64 == trunc_div2(a + b), "Decoded 64-bit mean mismatch")
@@ -255,12 +269,11 @@ def decode_mean_overflow(inst: dict) -> tuple[int, int, int, int]:
 
 def decode_dietz(inst: dict) -> tuple[int, int, int, int, int]:
     elems = _prob_elems(inst)
-    a = to_signed32(_bits_from_elems(elems, "a", 32))
-    b = to_signed32(_bits_from_elems(elems, "b", 32))
-    d = to_signed32(_bits_from_elems(elems, "d", 32))
-    s_raw = _bits_from_elems(elems, "s", 33)
-    fl = to_signed32(s_raw >> 1)
-    tr = to_signed32(_bits_from_elems(elems, "t", 32))
+    a = to_signed32(bv_val(elems, "a", 32))
+    b = to_signed32(bv_val(elems, "b", 32))
+    d = to_signed32(bv_val(elems, "d", 32))
+    fl = to_signed32(bv_val(elems, "fl", 32))
+    tr = to_signed32(bv_val(elems, "tr", 32))
     require(d == dietz_mean32(a, b), "Decoded Dietz mean disagrees with independent oracle")
     require(fl == (a + b) // 2, "Decoded exact floor mean disagrees with oracle")
     require(tr == trunc_div2(a + b), "Decoded exact truncating mean disagrees with oracle")
@@ -269,9 +282,9 @@ def decode_dietz(inst: dict) -> tuple[int, int, int, int, int]:
 
 def decode_chunks(inst: dict) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    a = _int_val(elems, "a32")
-    out32 = _int_val(elems, "out32")
-    out64 = _int_val(elems, "out64")
+    a = _signed_int_or_bv(elems, "a32", 32)
+    out32 = _signed_int_or_bv(elems, "out32", 32)
+    out64 = _signed_int_or_bv(elems, "out64", 64)
     require(INT32_MIN <= a <= INT32_MAX, "a32 out of range")
     require(out64 == a * 1024 and out32 == to_signed32(a * 1024), "Decoded chunks product mismatch")
     return a, out32, out64
@@ -279,9 +292,9 @@ def decode_chunks(inst: dict) -> tuple[int, int, int]:
 
 def decode_abs_z3(inst: dict) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    a = _int_val(elems, "a32")
-    out32 = _int_val(elems, "out32")
-    out64 = _int_val(elems, "out64")
+    a = _signed_int_or_bv(elems, "a32", 32)
+    out32 = _signed_int_or_bv(elems, "out32", 32)
+    out64 = _signed_int_or_bv(elems, "out64", 64)
     require(INT32_MIN <= a <= INT32_MAX, "a32 out of range")
     require(out64 == abs(a) and out32 == to_signed32(abs(a)), "Decoded abs mismatch")
     return a, out32, out64
@@ -289,54 +302,53 @@ def decode_abs_z3(inst: dict) -> tuple[int, int, int]:
 
 def decode_abs_bits(inst: dict) -> tuple[int, int]:
     elems = _prob_elems(inst)
-    a = to_signed32(_bits_from_elems(elems, "a", 32))
-    o = to_signed32(_bits_from_elems(elems, "o", 32))
+    a = to_signed32(bv_val(elems, "a", 32))
+    o = to_signed32(bv_val(elems, "o", 32))
     require(o == to_signed32(abs(a)), "Decoded bitwise abs mismatch")
     return a, o
 
 
 def decode_popcount64_ab(inst: dict) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    x = _bits_from_elems(elems, "b", 64)
-    out_a = _bits_from_elems(elems, "a_s6_", 64)
-    out_b = _bits_from_elems(elems, "p_6_", 7)
+    x = bv_val(elems, "x", 64)
+    out_a = bv_val(elems, "outA", 64)
+    out_b = bv_val(elems, "outB", 64)
     require(out_a == popcount64a(x), "Decoded popcount64a disagrees with oracle")
     return x, out_a, out_b
 
 
 def decode_popcount64_bc(inst: dict, mutated: bool = False) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    x = _bits_from_elems(elems, "b", 64)
-    out_b = _bits_from_elems(elems, "p_6_", 7)
-    pfx = "q_m6_" if mutated else "q_m7_"
-    out_c = sum((1 << i) for i in range(8) if f"{pfx}{56 + i}" in elems)
+    x = bv_val(elems, "x", 64)
+    out_b = bv_val(elems, "outB", 64)
+    out_c = bv_val(elems, "outC", 64)
     require(out_b == popcount64b(x), "Decoded popcount64b disagrees with oracle")
     return x, out_b, out_c
 
 
 def decode_popcount64_at(inst: dict) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    x = _bits_from_elems(elems, "b", 64)
-    out_a = _bits_from_elems(elems, "a_s6_", 64)
-    out_t = _bits_from_elems(elems, "tr4_0_", 7)
+    x = bv_val(elems, "x", 64)
+    out_a = bv_val(elems, "outA", 64)
+    out_t = bv_val(elems, "outT", 64)
     require(out_a == popcount64a(x), "Decoded popcount64a disagrees with oracle")
     return x, out_a, out_t
 
 
 def decode_popcount16(inst: dict) -> tuple[int, int, int]:
     elems = _prob_elems(inst)
-    x = _bits_from_elems(elems, "b", 16)
-    naive = _int_val(elems, "naive")
-    fast = _int_val(elems, "fast")
+    x = bv_val(elems, "x", 16)
+    naive = bv_val(elems, "naive", 16)
+    fast = bv_val(elems, "fast", 16)
     require(naive == bin(x).count("1"), "Decoded 16-bit naive popcount mismatch")
     return x, naive, fast
 
 
 def decode_kernighan_8(inst: dict) -> tuple[int, int, int, bool]:
     elems = _prob_elems(inst)
-    x = _bits_from_elems(elems, "x0_", 8)
-    naive = _int_val(elems, "naive")
-    fast = _int_val(elems, "fast")
+    x = bv_val(elems, "x_0", 8)
+    naive = bv_val(elems, "naive", 8)
+    fast = bv_val(elems, "fast", 8)
     fin_nz = "finalNonZero" in elems
     require(naive == bin(x).count("1"), "Decoded 8-bit Kernighan naive mismatch")
     return x, naive, fast, fin_nz
@@ -347,18 +359,16 @@ def decode_kernighan_temporal(trace: dict) -> tuple[int, int]:
     require(bool(states), "Empty Kernighan temporal trace")
     r0 = named(states[0].get("elements", []))
     init_elems = named(r0["Init"].get("elements", []))
-    x0 = _bits_from_elems(init_elems, "b", 8)
-    pop = _int_val(init_elems, "pop")
-    require(pop == bin(x0).count("1"), "Temporal Init.pop disagrees with Init bits")
+    x0 = bv_val(init_elems, "x0", 8)
+    pop = bv_val(init_elems, "pop", 8)
+    require(pop == bin(x0).count("1"), "Temporal Init.pop disagrees with Init.x0")
     cur_x = x0
     cur_c = 0
     for idx, st in enumerate(states):
         roots = named(st.get("elements", []))
         reg_elems = named(roots["Reg"].get("elements", []))
-        rx = _bits_from_elems(reg_elems, "b", 8)
-        cnt_sub = named(roots["cnt"].get("elements", []))
-        require(len(cnt_sub) == 1, f"Expected single cnt state at tick {idx}")
-        cval = int(next(iter(cnt_sub))[1:])
+        rx = bv_val(reg_elems, "x", 8)
+        cval = bv_val(reg_elems, "c", 8)
         require(rx == cur_x and cval == cur_c, f"Kernighan step mismatch at tick {idx}: got ({rx},{cval}) expected ({cur_x},{cur_c})")
         if cur_x != 0:
             cur_x = cur_x & (cur_x - 1)
@@ -541,21 +551,23 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
         c12 = run(vdir / "popcount/popcount12-hakmem-consistency.cfr", "mono12-consistency", 2, True)
         require(len(c12) == 1, "Expected hakmem12 consistency")
         p12 = _prob_elems(c12[0])
-        require(_int_val(p12, "fast") == 12 and _int_val(p12, "naive") == 12, "hakmem12 0xFFF must give 12")
-        require(run(vdir / "popcount/popcount12-hakmem-equiv.cfr", "mono12-equiv", 1, True) == [], "hakmem12 != #Bit!")
+        require(bv_val(p12, "fast", 12) == 12 and bv_val(p12, "naive", 12) == 12, "hakmem12 0xFFF must give 12")
+        require(run(vdir / "popcount/popcount12-hakmem-equiv.cfr", "mono12-equiv", 1, True) == [], "hakmem12 != bit-sum!")
         m12 = run(vdir / "popcount/popcount12-hakmem-mutated.cfr", "mono12-mutated", 1, False)
         require(len(m12) == 1, "Mutated hakmem12 must produce counterexample")
         pm12 = _prob_elems(m12[0])
-        require(_int_val(pm12, "fast") != _int_val(pm12, "naive"), "Mutated hakmem12 did not disagree")
+        require(bv_val(pm12, "fast", 12) != bv_val(pm12, "naive", 12), "Mutated hakmem12 did not disagree")
         c32 = run(vdir / "popcount/popcount32-hakmem-consistency.cfr", "comp32-consistency", 2, True)
         require(len(c32) == 1, "Expected hakmem32 consistency")
         p32 = _prob_elems(c32[0])
-        require(_bits_from_elems(p32, "b", 32) == MASK32 and _bits_from_elems(p32, "hs5_", 6) == 32,
-                "hakmem32 0xFFFFFFFF must sum to 32")
-        require(run(vdir / "popcount/popcount32-hakmem-bits-equiv.cfr", "comp32-bits", 1, True) == [],
-                "hakmem32 octal extraction != popcount32a!")
-        require(run(vdir / "popcount/popcount32-hakmem-mod63-lemma.cfr", "comp32-mod63", 1, True) == [],
-                "hakmem32 casting-out-63 lemma failed!")
+        require(bv_val(p32, "x", 32) == MASK32 and bv_val(p32, "fast", 32) == 32 and bv_val(p32, "swar", 32) == 32,
+                "hakmem32 0xFFFFFFFF must give 32")
+        require(run(vdir / "popcount/popcount32-hakmem-equiv.cfr", "comp32-equiv", 1, True) == [],
+                "Full 32-bit HAKMEM 169 (% 63) != popcount32a!")
+        m32 = run(vdir / "popcount/popcount32-hakmem-mutated.cfr", "comp32-mutated", 1, False)
+        require(len(m32) == 1, "Mutated hakmem32 must produce counterexample")
+        pm32 = _prob_elems(m32[0])
+        require(bv_val(pm32, "fast", 32) != bv_val(pm32, "swar", 32), "Mutated hakmem32 did not disagree")
 
     elif case == "verif-popcount-kernighan-8":
         c = run(vdir / "popcount/popcount-kernighan-8-consistency.cfr", "consistency", 2, True)

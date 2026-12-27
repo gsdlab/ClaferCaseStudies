@@ -620,30 +620,30 @@ def project(kind, instance, givens):
         case = json.loads((ROOT/'social-golfer/instances.json').read_text())['cases'][key]
         groups, players, weeks = (case[k] for k in ('groups', 'players_per_group', 'weeks'))
         size, values = groups*players, named(elements)
-        require(set(values) == {f'p{i}' for i in range(1, size+1)} | {f'w{i}' for i in range(1, weeks+1)},
+        require(set(values) == {f'p_{i}' for i in range(size)} | {f'w_{i}' for i in range(weeks)},
                 'Golf population or week declarations changed')
         golfers = {}
-        for i in range(1, size+1):
-            golfer = values[f'p{i}']
+        for i in range(size):
+            golfer = values[f'p_{i}']
             attrs = named(golfer['elements'])
-            require(set(attrs) == {'rank'} and attrs['rank']['value'] == i, 'Golfer rank changed')
-            golfers[golfer['uid']] = i
+            require(set(attrs) == {'rank'} and attrs['rank']['value'] == i + 1, 'Golfer rank changed')
+            golfers[golfer['uid']] = i + 1
         require(len(golfers) == size, 'Golfer identities repeated')
-        require(len({values[f'w{i}']['uid'] for i in range(1, weeks+1)}) == weeks, 'Week identities repeated')
+        require(len({values[f'w_{i}']['uid'] for i in range(weeks)}) == weeks, 'Week identities repeated')
         schedule, group_ids = [], set()
-        for week in range(1, weeks+1):
-            attrs = named(values[f'w{week}']['elements'])
-            require(set(attrs) == {'index'} | {f'g{i}' for i in range(1, groups+1)}
-                    and attrs['index']['value'] == week-1, 'Week structure or index changed')
+        for week in range(weeks):
+            attrs = named(values[f'w_{week}']['elements'])
+            require(set(attrs) == {'index'} | {f'g_{i}' for i in range(groups)}
+                    and attrs['index']['value'] == week, 'Week structure or index changed')
             row = []
-            for group in range(1, groups+1):
-                node = attrs[f'g{group}']
+            for group in range(groups):
+                node = attrs[f'g_{group}']
                 require(node['uid'] not in group_ids, 'Golf group identity is reused')
                 group_ids.add(node['uid'])
                 seats = named([e for e in node['elements'] if e['ident'] != 'members'])
                 members = [golfers[e['value']] for e in node['elements'] if e['ident'] == 'members']
-                require(set(seats) == {f's{i}' for i in range(1, players+1)}, 'Golf seat declarations changed')
-                occupants = tuple(golfers[seats[f's{i}']['value']] for i in range(1, players+1))
+                require(set(seats) == {f's_{i}' for i in range(players)}, 'Golf seat declarations changed')
+                occupants = tuple(golfers[seats[f's_{i}']['value']] for i in range(players))
                 require(len(members) == len(set(members)) == players and sorted(members) == sorted(occupants),
                         'Golf membership does not match the seats')
                 row.append(occupants)
@@ -1315,10 +1315,10 @@ def project(kind, instance, givens):
                 and (dog + cat) % 65536 == 24, 'Incorrect modular sums')
         return result
     if kind == 'queens':
-        require(set(values) == {f'q{r}' for r in range(8)}, 'Incorrect queens')
+        require(set(values) == {f'q_{r}' for r in range(8)}, 'Incorrect queens')
         result = []
         for r in range(8):
-            attributes = named(values[f'q{r}']['elements'])
+            attributes = named(values[f'q_{r}']['elements'])
             require(attributes['row']['value'] == r, 'Queen changed row')
             result.append(attributes['column']['value'])
         require(nonattacking(result), 'Attacking queens')
@@ -1349,12 +1349,12 @@ def project(kind, instance, givens):
         require(a + 3 * b + 5 * c == values['total']['value'], "Incorrect popsicle total")
         return result
     if kind == 'sudoku-named':
-        require(set(values) == {f'r{r}' for r in range(9)}, "Unexpected rows")
+        require(set(values) == {f'r_{r}' for r in range(9)}, "Unexpected rows")
         board = []
         for r in range(9):
-            cells = named(values[f'r{r}']['elements'])
-            require(set(cells) == {f'c{c}' for c in range(9)}, "Unexpected columns")
-            board.extend(cells[f'c{c}']['value'] for c in range(9))
+            cells = named(values[f'r_{r}']['elements'])
+            require(set(cells) == {f'c_{c}' for c in range(9)}, "Unexpected columns")
+            board.extend(cells[f'c_{c}']['value'] for c in range(9))
         validate_sudoku(board, givens)
         return tuple(board)
     raise ValueError(f'Unknown projection: {kind}')
@@ -1419,8 +1419,12 @@ def run_cli(jar, backend, model, timeout, log, options):
         raise
     log.write_text(process.stdout + '\nSTDERR\n' + process.stderr)
     require(process.returncode == 0, process.stderr or process.stdout)
+    non_banner = '\n'.join(
+        line for line in (process.stdout + '\n' + process.stderr).splitlines()
+        if not line.startswith('Optimizing with Z3 (')
+    )
     require(not re.search(r'\b(unknown|inconclusive|timed out|timeout)\b',
-                          process.stdout + process.stderr, re.I), "Inconclusive solver result")
+                          non_banner, re.I), "Inconclusive solver result")
     return process.stdout
 
 
@@ -1470,12 +1474,12 @@ def check_sorting_probes(jar, backend, encoding, timeout, temporary, log_root):
 def golf_schedule_constraint(schedule):
     """Match weekly partitions while ignoring group and seat labels."""
     terms = []
-    for week, groups in enumerate(schedule, 1):
+    for week, groups in enumerate(schedule):
         for group in groups:
-            members = '(' + ' ++ '.join(f'p{player}' for player in group) + ')'
+            members = '(' + ' ++ '.join(f'p[{player - 1}]' for player in group) + ')'
             terms.append('(' + ' || '.join(
-                f'w{week}.g{i}.members.dref = {members}'
-                for i in range(1, len(groups)+1)) + ')')
+                f'w[{week}].g[{i}].members.dref = {members}'
+                for i in range(len(groups))) + ')')
     return '(' + ' && '.join(terms) + ')'
 
 
@@ -2004,13 +2008,13 @@ def main():
             'indicators-empty': ('subset-sum/indicators.cfr',
                                  '[ negativeSeven + negativeThree + negativeTwo + positiveFive + positiveEight = 0 ]'),
             'popsicles-better-than-optimum': ('popsicles/purchase.cfr', f'[ total > {optimum} ]'),
-            'sudoku-duplicate': ('sudoku/book.cfr', '[ r0.c0 = 5 ]'),
+            'sudoku-duplicate': ('sudoku/book.cfr', '[ r[0].c[0] = 5 ]'),
             'calculator-wrong-sum': ('calculator/book.cfr', '[ z != 5 ]'),
             'menu-empty-order': ('menu/book.cfr', '[ a + b + c + d + e + f = 0 ]'),
             'workshop-better-than-optimum': ('workshop/production.cfr', f'[ pieces < {minimum_pieces} ]'),
             'animals-impossible-weight': ('animals/modular.cfr', '[ rabbit = 4 ]'),
-            'queens-same-column': ('queens/book.cfr', '[ q0.column = q1.column ]'),
-            'queens-same-diagonal': ('queens/book.cfr', '[ q0.column = 0 && q1.column = 1 ]'),
+            'queens-same-column': ('queens/book.cfr', '[ q[0].column = q[1].column ]'),
+            'queens-same-diagonal': ('queens/book.cfr', '[ q[0].column = 0 && q[1].column = 1 ]'),
             'committees-two-hours': ('committees/book.cfr', '[ all c : Committee | c.hour <= 1 ]'),
             'reciprocals-counterexample': ('reciprocals/property.cfr', '[ (1 / x) + (1 / y) != 4 ]'),
             'fred-guilty': ('fred/book.cfr', '[ fred.verdict.guilty ]'),
@@ -2066,8 +2070,8 @@ def main():
             'dependency-order-cycle': ('dependency-order/order.cfr', '[ t1.position < t7.position ]'),
             'dependency-order-collision': ('dependency-order/order.cfr', '[ t0.position = t1.position ]'),
             'golf-repeated-pair': ('social-golfer/2-2-3-free.cfr',
-                                  '[ w1.g1.s1 = w2.g1.s1 && w1.g1.s2 = w2.g1.s2 ]'),
-            'golf-repeated-player': ('social-golfer/2-2-3-free.cfr', '[ w1.g1.s1 = w1.g2.s1 ]'),
+                                  '[ w[0].g[0].s[0] = w[1].g[0].s[0] && w[0].g[0].s[1] = w[1].g[0].s[1] ]'),
+            'golf-repeated-player': ('social-golfer/2-2-3-free.cfr', '[ w[0].g[0].s[0] = w[0].g[1].s[0] ]'),
             'menage-adjacent-spouses': ('menage/3.cfr', '[ p0.woman = p0.man ]'),
             'menage-wrapping-spouses': ('menage/3.cfr', '[ p2.woman = p0.man ]'),
             'menage-repeated-person': ('menage/3.cfr', '[ p0.man = p1.man ]'),

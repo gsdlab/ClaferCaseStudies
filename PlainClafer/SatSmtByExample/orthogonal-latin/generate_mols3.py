@@ -24,47 +24,34 @@ def render_mols3(n: int, fixed: tuple[str, str, str] | None = None, comment: str
         f"//# OPTIONS --minint=0 --maxint={max_val}",
         f"// {comment}",
         "MOLS3",
+        f"    a[{n}][{n}] -> integer",
+        f"        [ this >= 0 && this <= {n - 1} ]",
+        f"    b[{n}][{n}] -> integer",
+        f"        [ this >= 0 && this <= {n - 1} ]",
+        f"    c[{n}][{n}] -> integer",
+        f"        [ this >= 0 && this <= {n - 1} ]",
+        f"    ab[{n}][{n}] -> integer",
+        f"    ac[{n}][{n}] -> integer",
+        f"    bc[{n}][{n}] -> integer",
+        f"    for r in 0..{n - 1}",
+        f"        for col in 0..{n - 1}",
+        f"            [ ab[r][col] = a[r][col] * {n} + b[r][col] ]",
+        f"            [ ac[r][col] = a[r][col] * {n} + c[r][col] ]",
+        f"            [ bc[r][col] = b[r][col] * {n} + c[r][col] ]",
+        f"    for i in 0..{n - 1}",
+        f"        [ #a[i][*].dref = {n} && #a[*][i].dref = {n} ]",
+        f"        [ #b[i][*].dref = {n} && #b[*][i].dref = {n} ]",
+        f"        [ #c[i][*].dref = {n} && #c[*][i].dref = {n} ]",
+        f"    [ #ab[*][*].dref = {n * n} && #ac[*][*].dref = {n * n} && #bc[*][*].dref = {n * n} ]",
+        f"    for i in 0..{n - 1}",
+        "        [ a[0][i] = i && a[i][0] = i && b[i][0] = i && c[i][0] = i ]",
     ]
-    for sq in ("a", "b", "c"):
-        for r in range(n):
-            for c in range(n):
-                lines.append(f"    {sq}_{r}_{c} -> integer")
-                lines.append(f"        [ this >= 0 && this <= {n - 1} ]")
-    # Pair products for mutual orthogonality: ab, ac, bc
-    for tag, s1, s2 in (("ab", "a", "b"), ("ac", "a", "c"), ("bc", "b", "c")):
-        for r in range(n):
-            for c in range(n):
-                lines.append(f"    {tag}_{r}_{c} -> integer")
-                lines.append(f"        [ this = {s1}_{r}_{c} * {n} + {s2}_{r}_{c} ]")
-
-    # Latin row and column distinctness via set cardinality (exact AllDifferent)
-    for sq in ("a", "b", "c"):
-        for r in range(n):
-            u = " ++ ".join(f"{sq}_{r}_{c}.dref" for c in range(n))
-            lines.append(f"    [ #({u}) = {n} ]")
-        for c in range(n):
-            u = " ++ ".join(f"{sq}_{r}_{c}.dref" for r in range(n))
-            lines.append(f"    [ #({u}) = {n} ]")
-
-    # Pairwise orthogonality: all n^2 ordered pairs distinct
-    for tag in ("ab", "ac", "bc"):
-        u = " ++ ".join(f"{tag}_{r}_{c}.dref" for r in range(n) for c in range(n))
-        lines.append(f"    [ #({u}) = {n * n} ]")
-
-    # Normalization matching MOLS3_par.py --normalize:
-    # row 0 of A = 0..n-1; col 0 of A, B, C = 0..n-1
-    for i in range(n):
-        lines.append(f"    [ a_0_{i} = {i} ]")
-        lines.append(f"    [ a_{i}_0 = {i} ]")
-        lines.append(f"    [ b_{i}_0 = {i} ]")
-        lines.append(f"    [ c_{i}_0 = {i} ]")
-
     if fixed is not None:
         for sq, s in zip(("a", "b", "c"), fixed):
             assert len(s) == n * n
             for r in range(n):
                 for c in range(n):
-                    lines.append(f"    [ {sq}_{r}_{c} = {int(s[r * n + c])} ]")
+                    lines.append(f"    [ {sq}[{r}][{c}] = {int(s[r * n + c])} ]")
 
     return "\n".join(lines) + "\n"
 

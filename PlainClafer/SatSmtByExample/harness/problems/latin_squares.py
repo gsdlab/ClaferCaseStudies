@@ -51,27 +51,27 @@ def squares(size, reduced=False):
 def decode(instance, size, kind, reduced=False):
     require(kind in ('integers', 'cube'), 'Unknown Latin encoding')
     rows = named(instance['elements'])
-    require(set(rows) == {f'r{i}' for i in range(size)}, 'Latin row population changed')
+    require(set(rows) == {f'r_{i}' for i in range(size)}, 'Latin row population changed')
     square = []
     for i in range(size):
-        row = rows[f'r{i}']
+        row = rows[f'r_{i}']
         require('value' not in row, 'Latin row must contain its cells')
         cells = named(row.get('elements', []))
-        require(set(cells) == {f'c{i}' for i in range(size)}, 'Latin cell population changed')
+        require(set(cells) == {f'c_{k}' for k in range(size)}, 'Latin cell population changed')
         values = []
         for j in range(size):
-            cell = cells[f'c{j}']
+            cell = cells[f'c_{j}']
             if kind == 'integers':
                 require(type(cell.get('value')) is int and not cell.get('elements'), 'Invalid integer Latin cell')
                 values.append(cell['value'])
             else:
                 require('value' not in cell, 'Incidence-cube cell must contain a symbol choice')
                 choices = named(cell.get('elements', []))
-                require(len(choices) == 1 and set(choices) <= {f'v{i}' for i in range(size)},
+                require(len(choices) == 1 and set(choices) <= {f'v_{k}' for k in range(size)},
                         'Incidence-cube cell must have exactly one symbol')
                 name, choice = next(iter(choices.items()))
                 require('value' not in choice and not choice.get('elements'), 'Symbol choice must use plain presence')
-                values.append(int(name[1:]))
+                values.append(int(name[2:]))
         square.append(tuple(values))
     return validate(tuple(square), reduced)
 
@@ -93,6 +93,6 @@ def check_case(encoding, root, temporary, run):
         require(results == expected, 'Complete Latin solution set differs')
     # Refute a repeated symbol in the first row, including on unrestricted models.
     path = Path(temporary)/(encoding['id']+'-duplicate.cfr')
-    duplicate = '[ r0.c0.v0 && r0.c1.v0 ]' if kind == 'cube' else '[ r0.c0 = 0 && r0.c1 = 0 ]'
+    duplicate = '[ r[0].c[0].v[0] && r[0].c[1].v[0] ]' if kind == 'cube' else '[ r[0].c[0] = 0 && r[0].c[1] = 0 ]'
     path.write_text(f'//# OPTIONS --import="{model.as_posix()}"\n'+duplicate+'\n')
     require(not run(path, 'duplicate', 2, True), 'A duplicated row symbol was accepted')

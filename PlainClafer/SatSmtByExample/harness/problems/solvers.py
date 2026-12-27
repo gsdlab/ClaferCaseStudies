@@ -124,25 +124,26 @@ def decode_adder4_modular(inst: dict) -> tuple[int, int]:
     roots = named(inst.get("elements", []))
     require(set(roots) == {"adder"}, f"Unexpected modular adder roots: {set(roots)}")
     elems = named(roots["adder"].get("elements", []))
-    a = _bits_val(elems, "a", 4)
-    b = _bits_val(elems, "b", 4)
-    s = _bits_val(elems, "sum", 4)
+    for key in ("a", "b", "out"):
+        require(key in elems, f"Missing Word<4> child {key}")
+    a = _bits_val(named(elems["a"].get("elements", [])), "b_", 4)
+    b = _bits_val(named(elems["b"].get("elements", [])), "b_", 4)
+    s = _bits_val(named(elems["out"].get("elements", [])), "b_", 4)
     cout = int(_plain_bit(elems, "carryOut"))
     require(s + 16 * cout == a + b and s == 4,
             f"Modular 4-bit adder mismatch: {a} + {b} = {s} (carry {cout})")
     carry = 0
     for k in range(4):
-        stage = named(elems[f"s{k}"].get("elements", []))
+        stage = named(elems[f"stage_{k}"].get("elements", []))
         ak = (a >> k) & 1
         bk = (b >> k) & 1
         require(int(_plain_bit(stage, "a")) == ak and int(_plain_bit(stage, "b")) == bk,
-                f"Stage s{k} inputs mismatch")
-        if k > 0:
-            require(int(_plain_bit(stage, "carryIn")) == carry, f"Stage s{k} carryIn mismatch")
+                f"Stage stage_{k} inputs mismatch")
+        require(int(_plain_bit(stage, "carryIn")) == carry, f"Stage stage_{k} carryIn mismatch")
         sk = ak ^ bk ^ carry
         carry = (ak & bk) | (carry & (ak ^ bk))
         require(int(_plain_bit(stage, "sumOut")) == sk and int(_plain_bit(stage, "carryOut")) == carry,
-                f"Stage s{k} outputs mismatch")
+                f"Stage stage_{k} outputs mismatch")
     require(cout == carry, "Top-level carryOut mismatch")
     return a, b
 

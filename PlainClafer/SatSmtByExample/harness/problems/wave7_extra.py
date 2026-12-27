@@ -8,7 +8,7 @@ import json
 import random
 from pathlib import Path
 
-from harness.common import named, require
+from harness.common import bv_val, named, require
 from harness.problems.latin_mates import transversals
 from harness.problems.latin_squares import validate as validate_latin
 from harness.problems.orthogonal_latin import validate_pair
@@ -316,14 +316,10 @@ def eval_megahash(buf: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
 
 def decode_megahash_state(inst: dict, rnd: str) -> tuple[int, int, int, int]:
     roots = named(inst.get("elements", []))
-    require(rnd in roots, f"Missing round {rnd}")
-    re_el = named(roots[rnd].get("elements", []))
-    words = []
-    for w in range(4):
-        wk = f"w{w}"
-        require(wk in re_el, f"Missing {rnd}.{wk}")
-        we = named(re_el[wk].get("elements", []))
-        words.append(sum((1 << b) for b in range(32) if f"b{b}" in we))
+    key = f"r_{rnd[1:]}" if rnd.startswith("r") and rnd[1:].isdigit() and f"r_{rnd[1:]}" in roots else rnd
+    require(key in roots, f"Missing round {rnd}")
+    re_el = named(roots[key].get("elements", []))
+    words = [bv_val(re_el, f"w_{w}", 32) for w in range(4)]
     return (words[0], words[1], words[2], words[3])
 
 
@@ -386,12 +382,7 @@ def decode_simple_hash(inst: dict) -> tuple[int, int]:
     roots = named(inst.get("elements", []))
     require("hash" in roots, "Missing hash root")
     he = named(roots["hash"].get("elements", []))
-    out = []
-    for wk in ("inpW", "outW"):
-        require(wk in he, f"Missing hash.{wk}")
-        we = named(he[wk].get("elements", []))
-        out.append(sum((1 << b) for b in range(64) if f"b{b}" in we))
-    return out[0], out[1]
+    return bv_val(he, "inp", 64), bv_val(he, "outp", 64)
 
 
 def check_simple_hash(encoding: dict, root: Path, temporary, run) -> None:

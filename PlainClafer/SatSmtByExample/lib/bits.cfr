@@ -26,37 +26,20 @@ abstract Mux2
   out ?
   [ out <=> ((sel && d1) || (!sel && d0)) ]
 
-abstract RippleAdder4
-  a0 ?
-  a1 ?
-  a2 ?
-  a3 ?
-  b0 ?
-  b1 ?
-  b2 ?
-  b3 ?
-  s0 : HalfAdder
-    [ a <=> parent.a0 ]
-    [ b <=> parent.b0 ]
-  s1 : FullAdder
-    [ a <=> parent.a1 ]
-    [ b <=> parent.b1 ]
-    [ carryIn <=> parent.s0.carryOut ]
-  s2 : FullAdder
-    [ a <=> parent.a2 ]
-    [ b <=> parent.b2 ]
-    [ carryIn <=> parent.s1.carryOut ]
-  s3 : FullAdder
-    [ a <=> parent.a3 ]
-    [ b <=> parent.b3 ]
-    [ carryIn <=> parent.s2.carryOut ]
-  sum0 ?
-  sum1 ?
-  sum2 ?
-  sum3 ?
+abstract Word<N>
+  b[N] ?
+
+abstract RippleAdder<N>
+  a : Word<N>
+  b : Word<N>
+  out : Word<N>
   carryOut ?
-  [ sum0 <=> s0.sumOut ]
-  [ sum1 <=> s1.sumOut ]
-  [ sum2 <=> s2.sumOut ]
-  [ sum3 <=> s3.sumOut ]
-  [ carryOut <=> s3.carryOut ]
+  stage[N] : FullAdder
+  [ !stage[0].carryIn ]
+  for i in 0..(N - 1)
+    [ stage[i].a <=> a.b[i] ]
+    [ stage[i].b <=> b.b[i] ]
+    [ out.b[i] <=> stage[i].sumOut ]
+  for i in 1..(N - 1)
+    [ stage[i].carryIn <=> stage[i - 1].carryOut ]
+  [ carryOut <=> stage[N - 1].carryOut ]

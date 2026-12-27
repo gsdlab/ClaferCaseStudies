@@ -142,7 +142,11 @@ class VerificationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             decode_mean_overflow(bad_mean)
 
-        bad_dietz = _inst([_elem("a0"), _elem("b0"), _elem("s1"), _elem("t0")])
+        bv32 = lambda v: {"type": "bv", "width": 32, "hex": f"0x{v & 0xFFFFFFFF:08x}", "unsigned": str(v & 0xFFFFFFFF)}
+        bad_dietz = _inst([
+            _elem("a", bv32(1)), _elem("b", bv32(1)),
+            _elem("d", bv32(0)), _elem("fl", bv32(1)), _elem("tr", bv32(1)),
+        ])
         with self.assertRaises(ValueError):
             decode_dietz(bad_dietz)
 

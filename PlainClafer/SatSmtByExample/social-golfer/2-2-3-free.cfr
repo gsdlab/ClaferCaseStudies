@@ -2,35 +2,31 @@
 // SSBE 11: 2 groups of 2 players for 3 weeks.
 abstract Golfer
   rank -> integer
-p1 : Golfer
-  [ rank = 1 ]
-p2 : Golfer
-  [ rank = 2 ]
-p3 : Golfer
-  [ rank = 3 ]
-p4 : Golfer
-  [ rank = 4 ]
+p[4] : Golfer
+for i in 0..3
+  [ p[i].rank = i + 1 ]
 
-abstract Group
-  s1 -> Golfer
-  s2 -> Golfer
-  members -> Golfer 2
-  [ members.dref = s1.dref ++ s2.dref ]
+abstract Group<Size>
+  s[Size] -> Golfer
+  members -> Golfer Size
+  [ members.dref = s.dref ]
 
-abstract Week
+abstract Week<NumGroups, Size>
   index -> integer
-  g1 : Group
-  g2 : Group
-  [ no (g1.members.dref ** g2.members.dref) ]
-w1 : Week
-  [ index = 0 ]
-w2 : Week
-  [ index = 1 ]
-w3 : Week
-  [ index = 2 ]
+  g[NumGroups] : Group<Size>
+  for i in 0..(NumGroups - 2)
+    for j in 0..(NumGroups - 1)
+      if j > i
+        [ no (g[i].members.dref ** g[j].members.dref) ]
+
+w[3] : Week<2, 2>
+for wk in 0..2
+  [ w[wk].index = wk ]
 
 // Groups in different weeks share at most one golfer.
-[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g1.members.dref) <= 1 ]
-[ all a; b : Week | a.index < b.index => #(a.g1.members.dref ** b.g2.members.dref) <= 1 ]
-[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g1.members.dref) <= 1 ]
-[ all a; b : Week | a.index < b.index => #(a.g2.members.dref ** b.g2.members.dref) <= 1 ]
+for a in 0..1
+  for b in 0..2
+    if b > a
+      for i in 0..1
+        for j in 0..1
+          [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]

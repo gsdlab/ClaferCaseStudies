@@ -51,8 +51,8 @@ class CellularAutomataTest(unittest.TestCase):
         target = ca.parse_grid(ca.DIAMOND)
         def grid_elems(g):
             return [
-                {'ident': f'r{r}', 'uid': f'row{r}', 'elements': [
-                    {'ident': f'c{c}', 'elements': []} for c in range(len(g[0])) if g[r][c]
+                {'ident': f'r_{r}', 'uid': f'row{r}', 'elements': [
+                    {'ident': f'c_{c}', 'elements': []} for c in range(len(g[0])) if g[r][c]
                 ]} for r in range(len(g))
             ]
         trace = {
@@ -80,7 +80,7 @@ class CellularAutomataTest(unittest.TestCase):
                 {'elements': [
                     {'ident': 'tick', 'elements': [{'ident': f't{t}', 'elements': []}]},
                     {'ident': 'tape', 'uid': 'tape0', 'elements': [
-                        {'ident': f'c{i}', 'elements': []} for i in range(15) if (p90[t] >> i) & 1
+                        {'ident': f'c_{i}', 'elements': []} for i in range(15) if (p90[t] >> i) & 1
                     ]},
                 ]} for t in range(3)
             ],

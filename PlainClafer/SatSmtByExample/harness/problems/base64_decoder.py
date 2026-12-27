@@ -46,14 +46,14 @@ def decode(instance, kind):
     raw_fields = roots['input'].get('elements', [])
     suffix = [x for x in raw_fields if x['ident'] == 'suffix']
     fields = named([x for x in raw_fields if x['ident'] != 'suffix'])
-    expected = {f'q{i}' for i in range(5)} | {'lastA','lastB','lastOutput','stop','finalNul'}
+    expected = {f'q_{i}' for i in range(5)} | {'lastA','lastB','lastOutput','stop','finalNul'}
     require(kind in ('named','indexed'), 'Unknown suffix representation')
     if kind == 'named':
-        expected |= {f's{i}' for i in range(8)}
+        expected |= {f's_{i}' for i in range(8)}
     require(set(fields) == expected, 'Encoded input fields changed')
     codes = []
     for i in range(5):
-        group = fields[f'q{i}']
+        group = fields[f'q_{i}']
         require('value' not in group, 'Quad must contain symbols and decoded bytes')
         items = named(group.get('elements', []))
         require(set(items) == {'a','b','c','d','first','second','third'}, 'Quad structure changed')
@@ -69,7 +69,7 @@ def decode(instance, kind):
             'Decoded final byte differs')
     if kind == 'named':
         require(not suffix, 'Named suffix contains indexed entries')
-        tail = [plain_value(fields[f's{i}']) for i in range(8)]
+        tail = [plain_value(fields[f's_{i}']) for i in range(8)]
     else:
         require(len(suffix) == 8, 'Indexed suffix must retain eight bytes')
         indexed = {}
@@ -88,11 +88,11 @@ def decode(instance, kind):
 
 def binding(raw,kind):
     require(len(raw) == 32, 'Expected a complete driver input')
-    expressions = [f'input.q{i//4}.{"abcd"[i%4]}.ascii = {raw[i]}' for i in range(20)]
+    expressions = [f'input.q[{i//4}].{"abcd"[i%4]}.ascii = {raw[i]}' for i in range(20)]
     expressions += [f'input.lastA.ascii = {raw[20]}',f'input.lastB.ascii = {raw[21]}',
                     f'input.stop = {raw[22]}',f'input.finalNul = {raw[31]}']
     if kind == 'named':
-        expressions += [f'input.s{i} = {raw[23+i]}' for i in range(8)]
+        expressions += [f'input.s[{i}] = {raw[23+i]}' for i in range(8)]
     else:
         expressions += [f'all s : input.suffix | (s.position = {i} => s.dref = {raw[23+i]})'
                         for i in range(8)]
@@ -140,7 +140,7 @@ def check_case(encoding,root,temporary,run):
     else:
         require(workload == 'prefixes', 'Unknown inverse Base64 workload')
         fixed = '[ input.stop = 0 ]\n'
-        fixed += ('\n'.join(f'[ input.s{i} = 0 ]' for i in range(8))+'\n' if kind == 'named' else
+        fixed += ('\n'.join(f'[ input.s[{i}] = 0 ]' for i in range(8))+'\n' if kind == 'named' else
                   '[ all s : input.suffix | s.dref = 0 ]\n')
         actual = set()
         for index in range(17):

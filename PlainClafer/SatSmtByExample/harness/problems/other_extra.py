@@ -5,7 +5,7 @@ import importlib.util
 import itertools
 from pathlib import Path
 
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 
 def _load_mod(path: Path, name: str):
@@ -193,7 +193,7 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
     elif case == "tsort-mk85-4bit":
         ddir = root / "dependency-order"
         sols = run(ddir / "mk85-4bit-unsigned.cfr", "unsigned", 160, True)
-        got = {tuple(_word(_root_elems(s, "Sort"), f"o{i}", 4) for i in range(8)) for s in sols}
+        got = {tuple(bv_val(_root_elems(s, "Sort"), f"o_{i}", 4) for i in range(8)) for s in sols}
         expected = tsort_orders()
         require(len(sols) == 150 and got == expected, f"MK85 4-bit tsort expected 150 orders, got {len(sols)}")
         require(run(ddir / "mk85-4bit-signed-unsat.cfr", "signed-unsat", 1, True) == [],

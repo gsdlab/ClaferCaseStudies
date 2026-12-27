@@ -188,12 +188,12 @@ def _mk85_adder4(mode: str) -> str:
             "    [ sVal != (aVal + bVal) % 16 ]",
         ]
     elif mode == "modular":
-        # Modular companion composed from shared lib/bits.cfr RippleAdder4 (same 16 solutions)
+        # Modular companion composed from shared lib/bits.cfr RippleAdder<4> (same 16 solutions)
         return (
             "//# OPTIONS --import=../../lib/bits.cfr\n"
-            "// Ch23 §23.3.1 MK85 4-bit adder composed from shared lib/bits.cfr RippleAdder4.\n"
-            "adder : RippleAdder4\n"
-            "    [ !sum0 && !sum1 && sum2 && !sum3 ]\n"
+            "// Ch23 §23.3.1 MK85 4-bit adder composed from shared lib/bits.cfr RippleAdder<4>.\n"
+            "adder : RippleAdder<4>\n"
+            "    [ !out.b[0] && !out.b[1] && out.b[2] && !out.b[3] ]\n"
         )
     else:
         raise ValueError(mode)

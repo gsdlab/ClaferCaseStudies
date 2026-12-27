@@ -1,41 +1,21 @@
 //# OPTIONS --minint=0 --maxint=9
 // Every cell chooses an ordered pair; all pair objects must be used.
-enum Symbol = s0 | s1 | s2
+abstract Symbol
+s[3] : Symbol
 abstract Pair
   first -> Symbol
   second -> Symbol
-p0_0 : Pair
-  [ first.dref = s0 && second.dref = s0 ]
-p0_1 : Pair
-  [ first.dref = s0 && second.dref = s1 ]
-p0_2 : Pair
-  [ first.dref = s0 && second.dref = s2 ]
-p1_0 : Pair
-  [ first.dref = s1 && second.dref = s0 ]
-p1_1 : Pair
-  [ first.dref = s1 && second.dref = s1 ]
-p1_2 : Pair
-  [ first.dref = s1 && second.dref = s2 ]
-p2_0 : Pair
-  [ first.dref = s2 && second.dref = s0 ]
-p2_1 : Pair
-  [ first.dref = s2 && second.dref = s1 ]
-p2_2 : Pair
-  [ first.dref = s2 && second.dref = s2 ]
+p[3][3] : Pair
+for a in 0..2
+  for b in 0..2
+    [ p[a][b].first.dref = s[a] && p[a][b].second.dref = s[b] ]
 abstract Cell -> Pair
 abstract Row
-  c0 : Cell
-  c1 : Cell
-  c2 : Cell
-  [ #(c0.dref.first.dref ++ c1.dref.first.dref ++ c2.dref.first.dref) = 3 ]
-  [ #(c0.dref.second.dref ++ c1.dref.second.dref ++ c2.dref.second.dref) = 3 ]
-r0 : Row
-r1 : Row
-r2 : Row
-[ #(r0.c0.dref.first.dref ++ r1.c0.dref.first.dref ++ r2.c0.dref.first.dref) = 3 ]
-[ #(r0.c0.dref.second.dref ++ r1.c0.dref.second.dref ++ r2.c0.dref.second.dref) = 3 ]
-[ #(r0.c1.dref.first.dref ++ r1.c1.dref.first.dref ++ r2.c1.dref.first.dref) = 3 ]
-[ #(r0.c1.dref.second.dref ++ r1.c1.dref.second.dref ++ r2.c1.dref.second.dref) = 3 ]
-[ #(r0.c2.dref.first.dref ++ r1.c2.dref.first.dref ++ r2.c2.dref.first.dref) = 3 ]
-[ #(r0.c2.dref.second.dref ++ r1.c2.dref.second.dref ++ r2.c2.dref.second.dref) = 3 ]
-[ #(r0.c0.dref ++ r0.c1.dref ++ r0.c2.dref ++ r1.c0.dref ++ r1.c1.dref ++ r1.c2.dref ++ r2.c0.dref ++ r2.c1.dref ++ r2.c2.dref) = 9 ]
+  c[3] : Cell
+  [ #c.dref.first.dref = 3 ]
+  [ #c.dref.second.dref = 3 ]
+r[3] : Row
+for col in 0..2
+  [ #r[*].c[col].dref.first.dref = 3 ]
+  [ #r[*].c[col].dref.second.dref = 3 ]
+[ #r[*].c[*].dref = 9 ]

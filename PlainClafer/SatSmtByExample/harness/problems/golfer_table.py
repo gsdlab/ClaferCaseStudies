@@ -37,46 +37,46 @@ def verify_sgp_schedule(schedule: list[list[list[int]]], groups: int, players: i
 def decode_sgp_instance(inst: dict, groups: int, players: int, weeks: int, symmetry: bool) -> list[list[list[int]]]:
     roots = named(inst.get("elements", []))
     size = groups * players
-    expected_roots = {f"p{i}" for i in range(1, size + 1)} | {f"w{i}" for i in range(1, weeks + 1)}
+    expected_roots = {f"p_{i}" for i in range(size)} | {f"w_{i}" for i in range(weeks)}
     require(set(roots) == expected_roots, "Golf population or week declarations changed")
     uid_to_rank: dict[str, int] = {}
-    for idx in range(1, size + 1):
-        pk = f"p{idx}"
+    for idx in range(size):
+        pk = f"p_{idx}"
         pnode = roots[pk]
         uid = pnode.get("uid")
         require(isinstance(uid, str) and bool(uid), f"Missing uid for {pk}")
         pe = named(pnode.get("elements", []))
-        require(set(pe) == {"rank"} and pe["rank"].get("value") == idx, f"Bad rank for {pk}")
-        uid_to_rank[uid] = idx
+        require(set(pe) == {"rank"} and pe["rank"].get("value") == idx + 1, f"Bad rank for {pk}")
+        uid_to_rank[uid] = idx + 1
     require(len(uid_to_rank) == size, "Golfer identities repeated")
-    week_uids = {roots[f"w{w}"].get("uid") for w in range(1, weeks + 1)}
+    week_uids = {roots[f"w_{w}"].get("uid") for w in range(weeks)}
     require(len(week_uids) == weeks and all(isinstance(u, str) and u for u in week_uids), "Week identities repeated")
 
     sched: list[list[list[int]]] = []
     group_uids: set[str] = set()
-    for w in range(1, weeks + 1):
-        wk_key = f"w{w}"
+    for w in range(weeks):
+        wk_key = f"w_{w}"
         we = named(roots[wk_key].get("elements", []))
-        expected_we = {"index"} | {f"g{g}" for g in range(1, groups + 1)}
-        require(set(we) == expected_we and we["index"].get("value") == w - 1, f"Bad structure/index in {wk_key}")
+        expected_we = {"index"} | {f"g_{g}" for g in range(groups)}
+        require(set(we) == expected_we and we["index"].get("value") == w, f"Bad structure/index in {wk_key}")
         wk_groups: list[list[int]] = []
-        for g in range(1, groups + 1):
-            gk = f"g{g}"
+        for g in range(groups):
+            gk = f"g_{g}"
             node = we[gk]
             guid = node.get("uid")
             require(isinstance(guid, str) and guid not in group_uids, f"Golf group identity reused at {wk_key}.{gk}")
             group_uids.add(guid)
             elems = node.get("elements", [])
             seat_nodes = named([e for e in elems if e.get("ident") != "members"])
-            require(set(seat_nodes) == {f"s{s}" for s in range(1, players + 1)},
+            require(set(seat_nodes) == {f"s_{s}" for s in range(players)},
                     f"Seat declarations changed at {wk_key}.{gk}")
             member_refs = [e.get("value") for e in elems if e.get("ident") == "members"]
             require(all(isinstance(r, str) and r in uid_to_rank for r in member_refs),
                     f"Invalid member reference at {wk_key}.{gk}")
             members = [uid_to_rank[r] for r in member_refs]
             seats: list[int] = []
-            for s in range(1, players + 1):
-                sk = f"s{s}"
+            for s in range(players):
+                sk = f"s_{s}"
                 ref = seat_nodes[sk].get("value")
                 require(isinstance(ref, str) and ref in uid_to_rank, f"Invalid golfer ref {ref} at {wk_key}.{gk}.{sk}")
                 seats.append(uid_to_rank[ref])

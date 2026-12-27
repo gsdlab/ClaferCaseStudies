@@ -3,6 +3,8 @@
 abstract Storage
     capacity -> integer
     used -> integer
+    [ used = (sum f : File where f.location = this | f.size) ]
+    [ used <= capacity ]
 abstract File
     size -> integer
     location -> Storage
@@ -54,5 +56,3 @@ file11 : File
     [ size = 100 ]
 file12 : File
     [ size = 999 ]
-[ all disk : Storage | disk.used = (if file0.location = disk then file0.size else 0) + (if file1.location = disk then file1.size else 0) + (if file2.location = disk then file2.size else 0) + (if file3.location = disk then file3.size else 0) + (if file4.location = disk then file4.size else 0) + (if file5.location = disk then file5.size else 0) + (if file6.location = disk then file6.size else 0) + (if file7.location = disk then file7.size else 0) + (if file8.location = disk then file8.size else 0) + (if file9.location = disk then file9.size else 0) + (if file10.location = disk then file10.size else 0) + (if file11.location = disk then file11.size else 0) + (if file12.location = disk then file12.size else 0) ]
-[ all disk : Storage | disk.used <= disk.capacity ]

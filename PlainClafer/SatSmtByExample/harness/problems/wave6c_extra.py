@@ -578,12 +578,12 @@ def decode_latin_pair6(inst: dict) -> tuple[tuple[tuple[int, ...], ...], tuple[t
         re_el = named(roots[sk].get("elements", []))
         rows = []
         for r in range(6):
-            rk = f"r{r}"
+            rk = f"r_{r}"
             require(rk in re_el, f"Missing {sk}.{rk}")
             ce = named(re_el[rk].get("elements", []))
             row = []
             for c in range(6):
-                ck = f"c{c}"
+                ck = f"c_{c}"
                 require(ck in ce and type(ce[ck].get("value")) is int, f"Missing {sk}.{rk}.{ck}")
                 row.append(ce[ck]["value"])
             rows.append(row)

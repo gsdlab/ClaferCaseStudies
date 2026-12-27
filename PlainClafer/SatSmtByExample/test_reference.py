@@ -302,12 +302,12 @@ class ReferenceTest(unittest.TestCase):
                 return {'ident':name,'value':B64_ALPHABET.index(ascii),'elements':[byte('ascii',ascii)]}
             fields=[]
             for i in range(5):
-                fields.append({'ident':f'q{i}','elements':
+                fields.append({'ident':f'q_{i}','elements':
                     [symbol(name,raw[4*i+j]) for j,name in enumerate('abcd')]
                     +[byte(name,3*i+j) for j,name in enumerate(('first','second','third'))]})
             fields += [symbol('lastA',raw[20]),symbol('lastB',raw[21]),byte('lastOutput',15),
                        byte('stop',raw[22]),byte('finalNul',raw[31])]
-            if kind=='named': fields += [byte(f's{i}',raw[23+i]) for i in range(8)]
+            if kind=='named': fields += [byte(f's_{i}',raw[23+i]) for i in range(8)]
             else: fields += [{'ident':'suffix','value':raw[23+i],'elements':[byte('position',i)]}
                              for i in range(8)]
             return {'elements':[{'ident':'input','elements':fields}]}
@@ -535,8 +535,8 @@ class ReferenceTest(unittest.TestCase):
                 check_knuth_mates(negative, ROOT, temporary, lambda *args: [])
         witnesses = next(e for e in rows if e['id'] == 'knuth-mates-a-original-witnesses')
         def image(square):
-            return {'elements': [{'ident': f'r{r}', 'elements': [
-                {'ident': f'c{c}', 'value': value} for c, value in enumerate(row)]}
+            return {'elements': [{'ident': f'r_{r}', 'elements': [
+                {'ident': f'c_{c}', 'value': value} for c, value in enumerate(row)]}
                 for r, row in enumerate(square)]}
         fixture = json.loads((ROOT/'knuth-mates/instances.json').read_text())['cases']['a']
         expected = sorted(tuple(map(tuple, m)) for m in fixture['published_mates_original'])
@@ -571,25 +571,25 @@ class ReferenceTest(unittest.TestCase):
     def test_orthogonal_decoders_validate_auxiliaries_and_references(self):
         a, b = next(iter(orthogonal_pairs(3, True)))
         def square(name, values):
-            return {'ident': name, 'elements': [{'ident': f'r{r}', 'elements': [
-                {'ident': f'c{c}', 'value': value} for c, value in enumerate(row)]}
+            return {'ident': name, 'elements': [{'ident': f'r_{r}', 'elements': [
+                {'ident': f'c_{c}', 'value': value} for c, value in enumerate(row)]}
                 for r, row in enumerate(values)]}
         arithmetic = {'elements': [square('first', a), square('mate', b)] + [
-            {'ident': f'code{r}_{c}', 'value': 3*a[r][c]+b[r][c]} for r in range(3) for c in range(3)]}
+            {'ident': f'code_{r}_{c}', 'value': 3*a[r][c]+b[r][c]} for r in range(3) for c in range(3)]}
         self.assertEqual(decode_pair(arithmetic, 3, 'arithmetic', True), (a, b))
         bad = copy.deepcopy(arithmetic)
         bad['elements'][-1]['value'] += 1
         with self.assertRaisesRegex(ValueError, 'Pair code'):
             decode_pair(bad, 3, 'arithmetic', True)
-        refs = {'elements': [{'ident': f's{i}', 'uid': f's{i}$1'} for i in range(3)] + [
-            {'ident': f'p{i}_{j}', 'uid': f'p{i}_{j}$1', 'elements': [
-                {'ident': 'first', 'value': f's{i}$1'}, {'ident': 'second', 'value': f's{j}$1'}]}
+        refs = {'elements': [{'ident': f's_{i}', 'uid': f's_{i}$1'} for i in range(3)] + [
+            {'ident': f'p_{i}_{j}', 'uid': f'p_{i}_{j}$1', 'elements': [
+                {'ident': 'first', 'value': f's_{i}$1'}, {'ident': 'second', 'value': f's_{j}$1'}]}
             for i in range(3) for j in range(3)] + [
-            {'ident': f'r{r}', 'elements': [{'ident': f'c{c}', 'value': f'p{a[r][c]}_{b[r][c]}$1'}
+            {'ident': f'r_{r}', 'elements': [{'ident': f'c_{c}', 'value': f'p_{a[r][c]}_{b[r][c]}$1'}
                                            for c in range(3)]} for r in range(3)]}
         self.assertEqual(decode_pair(refs, 3, 'references', True), (a, b))
         bad = copy.deepcopy(refs)
-        bad['elements'][3]['elements'][0]['value'] = 's1$1'
+        bad['elements'][3]['elements'][0]['value'] = 's_1$1'
         with self.assertRaisesRegex(ValueError, 'wrong symbol target'):
             decode_pair(bad, 3, 'references', True)
 
@@ -616,9 +616,9 @@ class ReferenceTest(unittest.TestCase):
 
     def test_latin_decoder_rejects_missing_and_multiple_choices(self):
         for kind in ('integers', 'cube'):
-            fixture = {'elements': [{'ident': f'r{r}', 'elements': [
-                {'ident': f'c{c}', **({'value': value} if kind == 'integers' else
-                                    {'elements': [{'ident': f'v{value}'}]})}
+            fixture = {'elements': [{'ident': f'r_{r}', 'elements': [
+                {'ident': f'c_{c}', **({'value': value} if kind == 'integers' else
+                                    {'elements': [{'ident': f'v_{value}'}]})}
                 for c, value in enumerate(row)]} for r, row in enumerate(((0, 1), (1, 0)))]}
             self.assertEqual(decode_latin(fixture, 2, kind, True), ((0, 1), (1, 0)))
             bad = copy.deepcopy(fixture)
@@ -628,7 +628,7 @@ class ReferenceTest(unittest.TestCase):
             bad = copy.deepcopy(fixture)
             first = bad['elements'][0]['elements'][0]
             if kind == 'cube':
-                first['elements'].append({'ident': 'v1'})
+                first['elements'].append({'ident': 'v_1'})
             else:
                 first['value'] = True
             with self.assertRaises(ValueError):
@@ -642,8 +642,8 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual((ROOT/'latin-squares'/name).read_text(), text)
 
     def test_latin_checker_compares_projections_after_complete_enumeration(self):
-        rows = [{'elements': [{'ident': f'r{r}', 'elements': [
-            {'ident': f'c{c}', 'value': value} for c, value in enumerate(row)]}
+        rows = [{'elements': [{'ident': f'r_{r}', 'elements': [
+            {'ident': f'c_{c}', 'value': value} for c, value in enumerate(row)]}
             for r, row in enumerate(square)]} for square in latin_squares(3)]
         rows.append(copy.deepcopy(rows[0]))
         calls = []
@@ -1448,15 +1448,15 @@ class ReferenceTest(unittest.TestCase):
     def test_golf_decoder_checks_membership_and_object_identity(self):
         def instance(schedule):
             size = sum(len(group) for group in schedule[0])
-            elements = [{'ident': f'p{i}', 'uid': f'person{i}', 'elements': [{'ident': 'rank', 'value': i}]}
+            elements = [{'ident': f'p_{i - 1}', 'uid': f'person{i}', 'elements': [{'ident': 'rank', 'value': i}]}
                         for i in range(1, size+1)]
             for week, row in enumerate(schedule, 1):
                 groups = []
                 for group, occupants in enumerate(row, 1):
-                    seats = [{'ident': f's{j}', 'value': f'person{p}'} for j, p in enumerate(occupants, 1)]
+                    seats = [{'ident': f's_{j - 1}', 'value': f'person{p}'} for j, p in enumerate(occupants, 1)]
                     members = [{'ident': 'members', 'value': f'person{p}'} for p in occupants]
-                    groups.append({'ident': f'g{group}', 'uid': f'week{week}group{group}', 'elements': seats+members})
-                elements.append({'ident': f'w{week}', 'uid': f'week{week}', 'elements':
+                    groups.append({'ident': f'g_{group - 1}', 'uid': f'week{week}group{group}', 'elements': seats+members})
+                elements.append({'ident': f'w_{week - 1}', 'uid': f'week{week}', 'elements':
                                  [{'ident': 'index', 'value': week-1}] + groups})
             return {'elements': elements}
 

@@ -1,7 +1,6 @@
 """Generate Eight Queens SAT and dihedral-symmetry-breaking Clafer models (SSBE 8.4.1-8.4.4)."""
 from __future__ import annotations
 
-from itertools import combinations
 from pathlib import Path
 
 
@@ -44,58 +43,46 @@ def render_one_hot() -> str:
 
 
 def render_sat_grid() -> str:
-    # Mirrors 8queens/8queens.py: 64-cell Boolean board with make_one_hot rows
-    # and AtMost1 columns and diagonals.
-    N = 8
-    lines = [
-        "// SSBE 8.4.2 (8queens/8queens.py): 64-cell Boolean SAT board.",
-        "Board",
-    ]
-    for r in range(N):
-        lines.append(f"    xor r{r}")
-        for c in range(N):
-            lines.append(f"        c{c}")
-    # Column AtMost1
-    for c in range(N):
-        for r1, r2 in combinations(range(N), 2):
-            lines.append(f"    [ !(r{r1}.c{c} && r{r2}.c{c}) ]")
-    # Diagonals AtMost1
-    for diff in range(-(N - 1), N):
-        cells = [(r, r - diff) for r in range(N) if 0 <= r - diff < N]
-        for (r1, c1), (r2, c2) in combinations(cells, 2):
-            lines.append(f"    [ !(r{r1}.c{c1} && r{r2}.c{c2}) ]")
-    for s in range(0, 2 * N - 1):
-        cells = [(r, s - r) for r in range(N) if 0 <= s - r < N]
-        for (r1, c1), (r2, c2) in combinations(cells, 2):
-            lines.append(f"    [ !(r{r1}.c{c1} && r{r2}.c{c2}) ]")
-    return "\n".join(lines) + "\n"
+    # Mirrors 8queens/8queens.py: 64-cell Boolean SAT board with indexed rows/columns and for loops.
+    return (
+        "// SSBE 8.4.2 (8queens/8queens.py): 64-cell Boolean SAT board.\n"
+        "abstract xor QRow\n"
+        "    c[8]\n"
+        "Board\n"
+        "    r[8] : QRow\n"
+        "    for col in 0..7\n"
+        "        for r1 in 0..6\n"
+        "            for r2 in 0..7\n"
+        "                if r2 > r1\n"
+        "                    [ !(r[r1].c[col] && r[r2].c[col]) ]\n"
+        "    for r1 in 0..6\n"
+        "        for r2 in 0..7\n"
+        "            if r2 > r1\n"
+        "                for c1 in 0..7\n"
+        "                    for c2 in 0..7\n"
+        "                        if r1 - c1 = r2 - c2 || r1 + c1 = r2 + c2\n"
+        "                            [ !(r[r1].c[c1] && r[r2].c[c2]) ]\n"
+    )
 
 
 def render_bijection_92() -> str:
     # SSBE 8.4.3: compact pure-Boolean row+column bijection model enumerating all 92 solutions.
-    N = 8
-    lines = [
-        "// SSBE 8.4.3: pure-Boolean 8-queens bijection (row xor + column coverage + diagonal AtMost1).",
-        "Queens92",
-    ]
-    for r in range(N):
-        lines.append(f"    xor r{r}")
-        for c in range(N):
-            lines.append(f"        c{c}")
-    # Each column covered at least once (with 8 rows xor => exact bijection!).
-    for c in range(N):
-        disj = " || ".join(f"r{r}.c{c}" for r in range(N))
-        lines.append(f"    [ {disj} ]")
-    # Diagonals AtMost1
-    for diff in range(-(N - 1), N):
-        cells = [(r, r - diff) for r in range(N) if 0 <= r - diff < N]
-        for (r1, c1), (r2, c2) in combinations(cells, 2):
-            lines.append(f"    [ !(r{r1}.c{c1} && r{r2}.c{c2}) ]")
-    for s in range(0, 2 * N - 1):
-        cells = [(r, s - r) for r in range(N) if 0 <= s - r < N]
-        for (r1, c1), (r2, c2) in combinations(cells, 2):
-            lines.append(f"    [ !(r{r1}.c{c1} && r{r2}.c{c2}) ]")
-    return "\n".join(lines) + "\n"
+    return (
+        "// SSBE 8.4.3: pure-Boolean 8-queens bijection (row xor + column coverage + diagonal AtMost1).\n"
+        "abstract xor QRow\n"
+        "    c[8]\n"
+        "Queens92\n"
+        "    r[8] : QRow\n"
+        "    for col in 0..7\n"
+        "        [ some r[*].c[col] ]\n"
+        "    for r1 in 0..6\n"
+        "        for r2 in 0..7\n"
+        "            if r2 > r1\n"
+        "                for c1 in 0..7\n"
+        "                    for c2 in 0..7\n"
+        "                        if r1 - c1 = r2 - c2 || r1 + c1 = r2 + c2\n"
+        "                            [ !(r[r1].c[c1] && r[r2].c[c2]) ]\n"
+    )
 
 
 def render_fundamental_12() -> str:
@@ -107,17 +94,14 @@ def render_fundamental_12() -> str:
         "// SSBE 8.4.4: exact D4 dihedral lex-min symmetry breaking (12 fundamental solutions).",
         "// Inverse permutation p[c] = row of queen in column c.",
         "Inv",
+        "    p[8] -> integer",
+        "        [ this >= 0 && this <= 7 ]",
+        "    for r in 0..7",
+        "        for col in 0..7",
+        "            [ (q[r].column = col) <=> (p[col] = r) ]",
     ]
-    for c in range(N):
-        lines.append(f"    p{c} -> integer")
-        lines.append(f"        [ this >= 0 && this <= 7 ]")
-    # Channel q[r].column = c <=> Inv.p[c] = r
-    for r in range(N):
-        for c in range(N):
-            lines.append(f"    [ (q{r}.column = {c}) <=> (p{c} = {r}) ]")
-
-    q = [f"q{r}.column" for r in range(N)]
-    p = [f"p{c}" for c in range(N)]
+    q = [f"q[{r}].column" for r in range(N)]
+    p = [f"p[{c}]" for c in range(N)]
     transforms = [
         ("horiz_flip", [f"(7 - {q[r]})" for r in range(N)]),
         ("vert_flip", [q[7 - r] for r in range(N)]),

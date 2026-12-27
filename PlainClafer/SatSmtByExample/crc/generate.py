@@ -1,4 +1,4 @@
-"""Generate Clafer models for Chapter 13 (Cyclic Redundancy Check)."""
+"""Generate native bv<N> + indexed-sequence Clafer models for Chapter 13 (CRC)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -36,6 +36,14 @@ def bitrev(width: int, value: int) -> int:
     return out
 
 
+def _crc64_ecma_step_const(crc: int, data: bytes) -> int:
+    for b in data:
+        crc ^= b
+        for _ in range(8):
+            crc = ((crc >> 1) ^ POLY64_ECMA) if (crc & 1) else (crc >> 1)
+    return crc
+
+
 def _crc64_ecma_model(
     *,
     header: str,
@@ -47,135 +55,63 @@ def _crc64_ecma_model(
     self_ref_offset: int | None = None,
     fix_bytes: dict[int, int] | None = None,
 ) -> str:
-    """Emit literal step-by-step bit-shift CRC-64-ECMA Clafer model.
-
-    Polarity tracking folds constant bits and pure negations without adding
-    dummy negation clafers, while preserving every symbolic XOR step of the
-    book's crc64() loop verbatim.
-    """
-    decls: list[str] = []
-    cons: list[str] = []
+    """Emit concise native bv64/bv8 + indexed-sequence CRC-64-ECMA model."""
     sym_start = len(fixed_prefix)
     sym_end = length - len(fixed_suffix)
     fix_map = fix_bytes or {}
+    lines = [
+        f"// {header}",
+        "Problem",
+        f"    c[{length}] -> bv8",
+    ]
+    for i, b in enumerate(fixed_prefix):
+        lines.append(f"    [ c[{i}] = 0x{b:02X} ]")
+    for i, b in enumerate(fixed_suffix):
+        lines.append(f"    [ c[{sym_end + i}] = 0x{b:02X} ]")
 
-    for pos in range(sym_start, sym_end):
-        if mode == "lower":
-            for b in range(5):
-                decls.append(f"    c{pos}_{b} ?")
-            b0, b1, b2, b3, b4 = [f"c{pos}_{b}" for b in range(5)]
-            # ASCII 'a'..'z' = 0x61..0x7A => b7=0, b6=1, b5=1, 1 <= b4..b0 <= 26
-            cons.append(f"    [ {b4} || {b3} || {b2} || {b1} || {b0} ]")
-            cons.append(f"    [ !({b4} && {b3} && ({b2} || ({b1} && {b0}))) ]")
-        elif mode == "hex":
-            # ASCII '0'..'9' (0x30..0x39) or 'a'..'f' (0x61..0x66):
-            # b7=0, b5=1, b4=!b6; if !b6 then lo4<=9 else 1<=lo4<=6
-            for b in (0, 1, 2, 3, 6):
-                decls.append(f"    c{pos}_{b} ?")
-            b0, b1, b2, b3, b6 = [f"c{pos}_{b}" for b in (0, 1, 2, 3, 6)]
-            cons.append(f"    [ !{b6} => !({b3} && ({b2} || {b1})) ]")
-            cons.append(
-                f"    [ {b6} => (!{b3} && ({b2} || {b1} || {b0}) && !({b2} && {b1} && {b0})) ]"
-            )
-        elif mode == "any":
-            for b in range(8):
-                decls.append(f"    c{pos}_{b} ?")
-        else:
-            raise ValueError(f"Unknown CRC64 mode: {mode}")
+    if mode == "lower":
+        lines += [
+            f"    for i in {sym_start}..{sym_end - 1}",
+            "        [ c[i] >= 0x61 && c[i] <= 0x7A ]",
+        ]
+    elif mode == "hex":
+        lines += [
+            f"    for i in {sym_start}..{sym_end - 1}",
+            "        [ (c[i] >= 0x30 && c[i] <= 0x39) || (c[i] >= 0x61 && c[i] <= 0x66) ]",
+        ]
+    elif mode != "any":
+        raise ValueError(f"Unknown CRC64 mode: {mode}")
 
-        if pos in fix_map:
-            bv = fix_map[pos]
-            bits_to_fix = (
-                range(5)
-                if mode == "lower"
-                else (0, 1, 2, 3, 6)
-                if mode == "hex"
-                else range(8)
-            )
-            for b in bits_to_fix:
-                cons.append(f"    [ c{pos}_{b} ]" if ((bv >> b) & 1) else f"    [ !c{pos}_{b} ]")
+    for pos in sorted(fix_map):
+        lines.append(f"    [ c[{pos}] = 0x{fix_map[pos]:02X} ]")
 
-    # Initial CRC state: crc = ~0 = 0xFFFFFFFFFFFFFFFF
-    # Each bit is (clafer_name_or_None, invert_bool)
-    state: list[tuple[str | None, bool]] = [(None, True)] * 64
+    # Pre-fold any constant leading prefix so only remaining bytes enter the LFSR state array
+    init_crc = _crc64_ecma_step_const(0xFFFFFFFFFFFFFFFF, fixed_prefix)
+    rem_bytes = length - sym_start
+    poly_hex = f"0x{POLY64_ECMA:016X}"
+    step = " ".join(
+        f"let x{k + 1} = (x{k} >>> 1) ^ ((-(x{k} & 1)) & {poly_hex}) in"
+        for k in range(7)
+    )
+    lines += [
+        f"    s[{rem_bytes + 1}] -> bv64",
+        f"    [ s[0] = 0x{init_crc:016X} ]",
+        f"    for pos in 0..{rem_bytes - 1}",
+        f"        [ let x0 = s[pos] ^ zext(c[pos + {sym_start}], 64) in {step} s[pos + 1] = (x7 >>> 1) ^ ((-(x7 & 1)) & {poly_hex}) ]",
+    ]
 
-    def emit_xor(
-        a: tuple[str | None, bool], b: tuple[str | None, bool], name: str
-    ) -> tuple[str | None, bool]:
-        va, ia = a
-        vb, ib = b
-        if va is None:
-            return (vb, ib ^ ia)
-        if vb is None:
-            return (va, ia ^ ib)
-        if va == vb:
-            return (None, ia ^ ib)
-        decls.append(f"    {name} ?")
-        cons.append(f"    [ {name} <=> ({va} <=> !{vb}) ]")
-        return (name, ia ^ ib)
+    if self_ref_offset is not None:
+        cat_args = ", ".join(f"c[{self_ref_offset + k}]" for k in range(7, -1, -1))
+        lines.append(f"    [ ~s[{rem_bytes}] = bvconcat({cat_args}) ]")
+    else:
+        assert target is not None
+        lines.append(f"    [ ~s[{rem_bytes}] = 0x{target:016X} ]")
 
-    for pos in range(length):
-        if pos < sym_start:
-            byte = fixed_prefix[pos]
-            in_bits: list[tuple[str | None, bool]] = [
-                (None, bool((byte >> k) & 1)) for k in range(8)
-            ]
-        elif pos >= sym_end:
-            byte = fixed_suffix[pos - sym_end]
-            in_bits = [(None, bool((byte >> k) & 1)) for k in range(8)]
-        else:
-            if mode == "lower":
-                in_bits = [(f"c{pos}_{k}", False) for k in range(5)] + [
-                    (None, True),
-                    (None, True),
-                    (None, False),
-                ]
-            elif mode == "hex":
-                in_bits = [(f"c{pos}_{k}", False) for k in range(4)] + [
-                    (f"c{pos}_6", True),
-                    (None, True),
-                    (f"c{pos}_6", False),
-                    (None, False),
-                ]
-            else:
-                in_bits = [(f"c{pos}_{k}", False) for k in range(8)]
+    return "\n".join(lines) + "\n"
 
-        for k in range(8):
-            state[k] = emit_xor(state[k], in_bits[k], f"x{pos}_{k}")
 
-        for r in range(8):
-            lsb = state[0]
-            nxt: list[tuple[str | None, bool]] = [(None, False)] * 64
-            for k in range(64):
-                shifted = state[k + 1] if k < 63 else (None, False)
-                if (POLY64_ECMA >> k) & 1:
-                    nxt[k] = emit_xor(shifted, lsb, f"s{pos}_{r}_{k}")
-                else:
-                    nxt[k] = shifted
-            state = nxt
-
-    # Final output is ~state
-    for k in range(64):
-        vs, inv = state[k]
-        inv = not inv
-        if self_ref_offset is not None:
-            tbit = f"c{self_ref_offset + k // 8}_{k % 8}"
-            if vs is None:
-                cons.append(f"    [ {tbit} ]" if inv else f"    [ !{tbit} ]")
-            else:
-                cons.append(
-                    f"    [ {vs} <=> !{tbit} ]" if inv else f"    [ {vs} <=> {tbit} ]"
-                )
-        else:
-            assert target is not None
-            want = bool((target >> k) & 1)
-            if vs is None:
-                if inv != want:
-                    cons.append("    [ 1 = 0 ]")
-            else:
-                cons.append(f"    [ {vs} ]" if (want ^ inv) else f"    [ !{vs} ]")
-
-    return f"// {header}\nProblem\n" + "\n".join(decls + cons) + "\n"
+def _bv_hex(width: int, val: int) -> str:
+    return f"bv{width}(0x{val:0{width // 4}X})"
 
 
 def _crc_cracker_static_model(
@@ -186,87 +122,53 @@ def _crc_cracker_static_model(
     must_be: list[int],
     tied: bool = True,
 ) -> str:
-    """Emit static Clafer CRC parameter cracker for CRC_cracker.py (§13.3).
-
-    When tied=True, initOnes, xorOut, and reflectOut are shared across all samples.
-    When tied=False, each sample independently chooses initOnes_s, xorOut_s,
-    and reflectOut_s, reproducing CRC_cracker.py lines 123 and 136-140 verbatim.
-    """
-    decls: list[str] = []
-    cons: list[str] = []
-    for k in range(width):
-        decls.append(f"    p{k} ?")
-    decls.append("    reflectIn ?")
-
+    """Emit concise native bv<W> + indexed-sequence CRC parameter cracker (§13.3)."""
+    all_ones = (1 << width) - 1
+    lines = [
+        f"// {header}",
+        "Problem",
+        f"    poly -> bv{width}",
+        "    reflectIn ?",
+    ]
     if tied:
-        decls.append("    initOnes ?")
-        decls.append("    xorOut ?")
-        decls.append("    reflectOut ?")
+        lines += ["    initOnes ?", "    xorOut ?", "    reflectOut ?"]
     else:
         for si in range(len(samples)):
-            decls.append(f"    initOnes{si} ?")
-            decls.append(f"    xorOut{si} ?")
-            decls.append(f"    reflectOut{si} ?")
-
-    def lit(v: str, neg: bool) -> str:
-        return f"!{v}" if neg else v
+            lines += [f"    initOnes{si} ?", f"    xorOut{si} ?", f"    reflectOut{si} ?"]
 
     for si, (sample, target) in enumerate(zip(samples, must_be)):
         init_var = "initOnes" if tied else f"initOnes{si}"
         xor_var = "xorOut" if tied else f"xorOut{si}"
         ref_var = "reflectOut" if tied else f"reflectOut{si}"
-
-        # Each bit is represented as a Clafer Boolean expression string
-        state: list[str] = [init_var] * width
+        steps = len(sample) * 8
+        lines.append(f"    s{si}[{steps + 1}] -> bv{width}")
+        lines.append(f"    [ s{si}[0] = (if {init_var} then {_bv_hex(width, all_ones)} else bv{width}(0)) ]")
         for bi, byte in enumerate(sample):
             rev_b = bitrev(8, byte)
-            # XOR low 8 bits with (reflectIn ? byte : rev_b)
-            for k in range(8):
-                b_ri = bool((byte >> k) & 1)
-                b_no = bool((rev_b >> k) & 1)
-                nm = f"x{si}_{bi}_{k}"
-                decls.append(f"    {nm} ?")
-                cur = state[k]
-                if b_ri == b_no:
-                    expr = f"!{cur}" if b_ri else cur
-                elif b_ri and not b_no:
-                    expr = f"({cur} <=> !reflectIn)"
-                else:
-                    expr = f"({cur} <=> reflectIn)"
-                cons.append(f"    [ {nm} <=> {expr} ]")
-                state[k] = nm
+            base = bi * 8
+            in_expr = (
+                f"(if reflectIn then {_bv_hex(width, byte)} else {_bv_hex(width, rev_b)})"
+                if byte != rev_b
+                else _bv_hex(width, byte)
+            )
+            lines += [
+                "    for r in 0..7",
+                "        if r = 0",
+                f"            [ let x = s{si}[{base}] ^ {in_expr} in s{si}[{base} + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]",
+                "        else",
+                f"            [ s{si}[{base} + r + 1] = (s{si}[{base} + r] >>> 1) ^ ((-(s{si}[{base} + r] & 1)) & poly) ]",
+            ]
+        rev_t = bitrev(width, target)
+        t_expr = (
+            f"(if {ref_var} then {_bv_hex(width, target)} else {_bv_hex(width, rev_t)})"
+            if target != rev_t
+            else _bv_hex(width, target)
+        )
+        lines.append(
+            f"    [ s{si}[{steps}] = {t_expr} ^ (if {xor_var} then {_bv_hex(width, all_ones)} else bv{width}(0)) ]"
+        )
 
-            # 8 LFSR shift-and-conditional-XOR steps
-            for r in range(8):
-                lsb = state[0]
-                nxt: list[str] = []
-                for k in range(width):
-                    nm = f"s{si}_{bi}_{r}_{k}"
-                    decls.append(f"    {nm} ?")
-                    if k < width - 1:
-                        shifted = state[k + 1]
-                        cons.append(
-                            f"    [ {nm} <=> ({shifted} <=> !({lsb} && p{k})) ]"
-                        )
-                    else:
-                        cons.append(f"    [ {nm} <=> ({lsb} && p{k}) ]")
-                    nxt.append(nm)
-                state = nxt
-
-        # Final output constraint matching must_be[si] under (reflectOut, xorOut)
-        rev_target = bitrev(width, target)
-        for k in range(width):
-            v_rr = bool((target >> k) & 1)       # reflectOut=True, xorOut=False
-            v_nr = bool((rev_target >> k) & 1)   # reflectOut=False, xorOut=False
-            if v_rr == v_nr:
-                expr = lit(xor_var, v_rr)
-            elif v_rr and not v_nr:
-                expr = f"({ref_var} <=> !{xor_var})"
-            else:
-                expr = f"({ref_var} <=> {xor_var})"
-            cons.append(f"    [ {state[k]} <=> {expr} ]")
-
-    return f"// {header}\nProblem\n" + "\n".join(decls + cons) + "\n"
+    return "\n".join(lines) + "\n"
 
 
 def _crc_cracker_16_temporal_model(
@@ -275,20 +177,10 @@ def _crc_cracker_16_temporal_model(
     samples: list[int],
     must_be: list[int],
 ) -> str:
-    """Emit temporal LFSR CRC-16 parameter cracker (--tl 9, ticks t0..t8).
-
-    Note: S0 and S1 declare separate b0..b15 children rather than inheriting from a
-    shared `abstract final Crc16Lane`: sharing b0..b15 under an abstract parent gives
-    each bit scope 2 across both lanes, triggering >60s atom-symmetry timeouts on
-    Z3 and Alloy uniqueness proofs (profiled in FINDINGS.md).
-    """
+    """Emit temporal LFSR CRC-16 parameter cracker (--tl 9, ticks t0..t8) in native bv16."""
     lines = [
         f"// {header}",
-        "final Poly",
-    ]
-    for k in range(16):
-        lines.append(f"    final p{k} ?")
-    lines += [
+        "final poly -> bv16",
         "final reflectIn ?",
         "final initOnes ?",
         "final xorOut ?",
@@ -303,41 +195,21 @@ def _crc_cracker_16_temporal_model(
         "    t6 --> t7",
         "    t7 --> t8",
         "    t8 --> t8",
+        "abstract final Crc16Lane",
+        "    s -> bv16",
+        "    [ !tick.t8 => (let cur = s.dref in X (s = (cur >>> 1) ^ ((-(cur & 1)) & poly))) ]",
+        "    [ tick.t8 => (let cur = s.dref in X (s = cur)) ]",
     ]
     for si, (byte, target) in enumerate(zip(samples, must_be)):
         rev_b = bitrev(8, byte)
         rev_t = bitrev(16, target)
-        lines.append(f"final S{si}")
-        for k in range(16):
-            lines.append(f"    b{k} ?")
-        for k in range(16):
-            b_ri = bool((byte >> k) & 1)
-            b_no = bool((rev_b >> k) & 1)
-            if b_ri == b_no:
-                expr = "!initOnes" if b_ri else "initOnes"
-            elif b_ri and not b_no:
-                expr = "(initOnes <=> !reflectIn)"
-            else:
-                expr = "(initOnes <=> reflectIn)"
-            lines.append(f"    [ tick.t0 => (b{k} <=> {expr}) ]")
-        for k in range(16):
-            if k < 15:
-                lines.append(
-                    f"    [ !tick.t8 => ((X b{k}) <=> (b{k+1} <=> !(b0 && Poly.p{k}))) ]"
-                )
-            else:
-                lines.append("    [ !tick.t8 => ((X b15) <=> (b0 && Poly.p15)) ]")
-        for k in range(16):
-            v_rr = bool((target >> k) & 1)
-            v_nr = bool((rev_t >> k) & 1)
-            if v_rr == v_nr:
-                expr = "!xorOut" if v_rr else "xorOut"
-            elif v_rr and not v_nr:
-                expr = "(reflectOut <=> !xorOut)"
-            else:
-                expr = "(reflectOut <=> xorOut)"
-            lines.append(f"    [ tick.t8 => (b{k} <=> {expr}) ]")
-            lines.append(f"    [ tick.t8 => ((X b{k}) <=> b{k}) ]")
+        in_expr = f"(if reflectIn then bv16(0x{byte:04X}) else bv16(0x{rev_b:04X}))"
+        t_expr = f"(if reflectOut then bv16(0x{target:04X}) else bv16(0x{rev_t:04X}))"
+        lines += [
+            f"final S{si} : Crc16Lane",
+            f"    [ tick.t0 => s = (if initOnes then bv16(0xFFFF) else bv16(0)) ^ {in_expr} ]",
+            f"    [ tick.t8 => s = {t_expr} ^ (if xorOut then bv16(0xFFFF) else bv16(0)) ]",
+        ]
     return "\n".join(lines) + "\n"
 
 
@@ -347,9 +219,7 @@ def build_all() -> dict[Path, str]:
     def add(rel: str, text: str) -> None:
         files[ROOT / rel] = text
 
-    # ------------------------------------------------------------------
     # §13.1.1 Buffer alteration case #1 (klee_CRC64.c)
-    # ------------------------------------------------------------------
     add(
         "crc64/crc64-alter-1-witness.cfr",
         _crc64_ecma_model(
@@ -386,9 +256,7 @@ def build_all() -> dict[Path, str]:
         ),
     )
 
-    # ------------------------------------------------------------------
     # §13.1.2 Buffer alteration case #2 (klee_CRC64_v2.c, self-fixed-point)
-    # ------------------------------------------------------------------
     add(
         "crc64/crc64-alter-2-witness.cfr",
         _crc64_ecma_model(
@@ -425,9 +293,7 @@ def build_all() -> dict[Path, str]:
         ),
     )
 
-    # ------------------------------------------------------------------
     # §13.1.3 & §13.2 Recovering 'undisciplined' from CRC64 == 0x811265a32d6ac13a
-    # ------------------------------------------------------------------
     add(
         "crc64/crc64-undisciplined-unique.cfr",
         _crc64_ecma_model(
@@ -448,9 +314,7 @@ def build_all() -> dict[Path, str]:
         ),
     )
 
-    # ------------------------------------------------------------------
     # §13.1.4 & §13.2 Finding 14-lowercase string with CRC64 == 0
-    # ------------------------------------------------------------------
     add(
         "crc64/crc64-zero-14lower-witness.cfr",
         _crc64_ecma_model(
@@ -481,9 +345,7 @@ def build_all() -> dict[Path, str]:
         ),
     )
 
-    # ------------------------------------------------------------------
     # §13.2 CBMC_crc64_find_3.c (16 hex chars -> CRC64 == 0)
-    # ------------------------------------------------------------------
     add(
         "crc64/crc64-zero-16hex-witness.cfr",
         _crc64_ecma_model(
@@ -524,9 +386,7 @@ def build_all() -> dict[Path, str]:
         ),
     )
 
-    # ------------------------------------------------------------------
     # §13.3 CRC_cracker.py parameter recovery
-    # ------------------------------------------------------------------
     add(
         "cracker/crc-cracker-16-tied.cfr",
         _crc_cracker_static_model(
@@ -644,7 +504,7 @@ def main() -> None:
     for path, content in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
-    print(f"Generated {len(files)} CRC Clafer models under {ROOT}")
+    print(f"Generated {len(files)} native bv<N> CRC Clafer models under {ROOT}")
 
 
 if __name__ == "__main__":

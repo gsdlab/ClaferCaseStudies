@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from harness.common import named, require
+from harness.common import bv_val, named, require
 
 POLY64_ECMA = 0xC96C5795D7870F42
 MASK64 = (1 << 64) - 1
@@ -158,26 +158,20 @@ def decode_crc64_buffer(
     elems = _prob_elems(inst)
     sym_start = len(fixed_prefix)
     sym_end = length - len(fixed_suffix)
-    buf = bytearray(fixed_prefix)
-    for pos in range(sym_start, sym_end):
-        if mode == "lower":
-            lo5 = sum((1 << b) for b in range(5) if _plain_bit(elems, f"c{pos}_{b}"))
-            require(1 <= lo5 <= 26, f"Decoded lowercase index out of range at pos {pos}: {lo5}")
-            buf.append(0x60 | lo5)
+    buf = bytearray()
+    for pos in range(length):
+        b = bv_val(elems, f"c_{pos}", 8)
+        if pos < sym_start:
+            require(b == fixed_prefix[pos], f"Prefix byte mismatch at {pos}")
+        elif pos >= sym_end:
+            require(b == fixed_suffix[pos - sym_end], f"Suffix byte mismatch at {pos}")
+        elif mode == "lower":
+            require(0x61 <= b <= 0x7A, f"Decoded lowercase byte out of range at pos {pos}: {hex(b)}")
         elif mode == "hex":
-            is_alpha = _plain_bit(elems, f"c{pos}_6")
-            lo4 = sum((1 << b) for b in range(4) if _plain_bit(elems, f"c{pos}_{b}"))
-            if is_alpha:
-                require(1 <= lo4 <= 6, f"Decoded hex letter out of range at pos {pos}: {lo4}")
-                buf.append(0x60 | lo4)
-            else:
-                require(0 <= lo4 <= 9, f"Decoded hex digit out of range at pos {pos}: {lo4}")
-                buf.append(0x30 | lo4)
-        elif mode == "any":
-            buf.append(sum((1 << b) for b in range(8) if _plain_bit(elems, f"c{pos}_{b}")))
-        else:
+            require((0x30 <= b <= 0x39) or (0x61 <= b <= 0x66), f"Decoded hex byte out of range at pos {pos}: {hex(b)}")
+        elif mode != "any":
             raise ValueError(f"Unknown mode: {mode}")
-    buf.extend(fixed_suffix)
+        buf.append(b)
     require(len(buf) == length, "Decoded CRC64 buffer has wrong length")
     return bytes(buf)
 
@@ -186,7 +180,7 @@ def decode_cracker_tied(
     inst: dict, width: int, samples: list[bytes], must_be: list[int]
 ) -> tuple[int, bool, bool, bool, bool]:
     elems = _prob_elems(inst)
-    poly = _bits_val(elems, "p", width)
+    poly = bv_val(elems, "poly", width)
     init_ones = _plain_bit(elems, "initOnes")
     reflect_in = _plain_bit(elems, "reflectIn")
     xor_out = _plain_bit(elems, "xorOut")
@@ -212,7 +206,7 @@ def decode_cracker_untied(
     inst: dict, width: int, samples: list[bytes], must_be: list[int]
 ) -> tuple[int, bool, tuple[bool, ...], tuple[bool, ...], tuple[bool, ...]]:
     elems = _prob_elems(inst)
-    poly = _bits_val(elems, "p", width)
+    poly = bv_val(elems, "poly", width)
     reflect_in = _plain_bit(elems, "reflectIn")
     inits = tuple(_plain_bit(elems, f"initOnes{si}") for si in range(len(samples)))
     xors = tuple(_plain_bit(elems, f"xorOut{si}") for si in range(len(samples)))
@@ -240,8 +234,7 @@ def decode_cracker_16_temporal(
     states = trace.get("states", [])
     require(len(states) >= 9, f"Expected >= 9 LFSR ticks, got {len(states)}")
     r0 = named(states[0].get("elements", []))
-    require("Poly" in r0, "Missing Poly in temporal trace")
-    poly = _bits_val(named(r0["Poly"].get("elements", [])), "p", 16)
+    poly = bv_val(r0, "poly", 16)
     init_ones = _plain_bit(r0, "initOnes")
     reflect_in = _plain_bit(r0, "reflectIn")
     xor_out = _plain_bit(r0, "xorOut")
@@ -257,7 +250,7 @@ def decode_cracker_16_temporal(
         tick_elems = named(rt["tick"].get("elements", []))
         require(set(tick_elems) == {f"t{t}"}, f"Expected tick t{t}, got {set(tick_elems)}")
         for si in range(len(samples)):
-            s_val = _bits_val(named(rt[f"S{si}"].get("elements", [])), "b", 16)
+            s_val = bv_val(named(rt[f"S{si}"].get("elements", [])), "s", 16)
             require(
                 s_val == cur[si],
                 f"LFSR S{si} mismatch at tick {t}: got {hex(s_val)} expected {hex(cur[si])}",

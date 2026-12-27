@@ -1,4 +1,4 @@
-// Chapter 5.1.1: 32-bit signed addition overflow (min-positive, mul=True)
+// Chapter 5.1.1: 32-bit signed addition overflow (min-positive, unbounded-int wrap*2^32 regression)
 // Source: verif/int_over/1.py & main.tex (LLVM __addvsi3)
 Problem
   a32 -> integer
@@ -14,11 +14,6 @@ Problem
   [ out32 >= -2147483648 && out32 <= 2147483647 ]
   overflow ?
   [ overflow <=> (out32 != out64) ]
-  llvmAbort ?
-  [ llvmAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 >= a32)) ]
-  bookAbort ?
-  [ bookAbort <=> ((b32 >= 0 && out32 < a32) || (b32 < 0 && out32 > a32)) ]
-  // Positive overflow minimum matching 1.py unsigned BitVec minimize(a32), minimize(b32)
   [ a32 >= 0 && b32 >= 0 && overflow ]
 
 << minimize Problem.a32 >>

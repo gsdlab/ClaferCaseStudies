@@ -272,9 +272,9 @@ def decode_sudoku_grid(inst: dict) -> tuple[tuple[int, ...], ...]:
     roots = named(inst.get("elements", []))
     rows = []
     for r in range(9):
-        require(f"r{r}" in roots, f"Missing row r{r}")
-        re = named(roots[f"r{r}"].get("elements", []))
-        rows.append(tuple(_int_val(re, f"c{c}") for c in range(9)))
+        require(f"r_{r}" in roots, f"Missing row r_{r}")
+        re = named(roots[f"r_{r}"].get("elements", []))
+        rows.append(tuple(_int_val(re, f"c_{c}") for c in range(9)))
     grid = tuple(rows)
     verify_sudoku_grid(grid)
     return grid
@@ -338,9 +338,9 @@ def decode_queens_bool(inst: dict, root_name: str) -> tuple[int, ...]:
     e = _root_elems(inst, root_name)
     cols = []
     for r in range(8):
-        ch = _xor_choice(e, f"r{r}")
-        require(ch.startswith("c") and ch[1:].isdigit(), f"Bad queen col {ch}")
-        cols.append(int(ch[1:]))
+        ch = _xor_choice(e, f"r_{r}")
+        require(ch.startswith("c_") and ch[2:].isdigit(), f"Bad queen col {ch}")
+        cols.append(int(ch[2:]))
     q = tuple(cols)
     require(len(set(q)) == 8, f"Queens share column: {q}")
     require(len({r + c for r, c in enumerate(q)}) == 8, f"Queens share main diag: {q}")
@@ -352,9 +352,9 @@ def decode_queens_int(inst: dict) -> tuple[int, ...]:
     roots = named(inst.get("elements", []))
     cols = []
     for r in range(8):
-        require(f"q{r}" in roots, f"Missing q{r}")
-        qe = named(roots[f"q{r}"].get("elements", []))
-        require(_int_val(qe, "row") == r, f"Row mismatch for q{r}")
+        require(f"q_{r}" in roots, f"Missing q_{r}")
+        qe = named(roots[f"q_{r}"].get("elements", []))
+        require(_int_val(qe, "row") == r, f"Row mismatch for q_{r}")
         cols.append(_int_val(qe, "column"))
     q = tuple(cols)
     require(len(set(q)) == 8, f"Queens share column: {q}")

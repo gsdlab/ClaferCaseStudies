@@ -46,10 +46,10 @@ class GrayCodeTest(unittest.TestCase):
         elems_val, elems_bit = [], []
         for i, w in enumerate(seq_t):
             diff = seq_t[i] ^ seq_t[(i + 1) % 16]
-            bits = [{'ident': f'b{b}', 'elements': []} for b in range(4) if (w >> b) & 1]
-            chs = [{'ident': f'ch{b}', 'elements': []} for b in range(4) if (diff >> b) & 1]
-            elems_val.append({'ident': f'r{i}', 'elements': [{'ident': 'val', 'value': w}, *bits, *chs]})
-            elems_bit.append({'ident': f'r{i}', 'elements': [*bits, *chs]})
+            bits = [{'ident': f'b_{b}', 'elements': []} for b in range(4) if (w >> b) & 1]
+            chs = [{'ident': f'ch_{b}', 'elements': []} for b in range(4) if (diff >> b) & 1]
+            elems_val.append({'ident': f'r_{i}', 'elements': [{'ident': 'val', 'value': w}, *bits, *chs]})
+            elems_bit.append({'ident': f'r_{i}', 'elements': [*bits, *chs]})
         inst_val = {'elements': elems_val}
         inst_bit = {'elements': elems_bit}
         self.assertEqual(gc.decode_static(inst_val, 4, 4, True, has_val=True), (seq_t, (4, 4, 4, 4)))
@@ -66,13 +66,13 @@ class GrayCodeTest(unittest.TestCase):
             for t, w in enumerate(seq_t):
                 diff = seq_t[t] ^ seq_t[(t + 1) % 16]
                 reg_elems = []
-                reg_elems.extend({'ident': f'b{b}', 'elements': []} for b in range(4) if (w >> b) & 1)
-                reg_elems.extend({'ident': f'ch{b}', 'elements': []} for b in range(4) if (diff >> b) & 1)
+                reg_elems.extend({'ident': f'b_{b}', 'elements': []} for b in range(4) if (w >> b) & 1)
+                reg_elems.extend({'ident': f'ch_{b}', 'elements': []} for b in range(4) if (diff >> b) & 1)
                 for b in range(4):
                     if kind == 'fsm':
-                        reg_elems.append({'ident': f'c{b}', 'elements': [{'ident': f'k{running[b]}', 'elements': []}]})
+                        reg_elems.append({'ident': f'c_{b}', 'elements': [{'ident': f'k{running[b]}', 'elements': []}]})
                     else:
-                        reg_elems.append({'ident': f'c{b}', 'value': running[b]})
+                        reg_elems.append({'ident': f'c_{b}', 'value': running[b]})
                 for b in range(4):
                     if (diff >> b) & 1:
                         running[b] += 1
