@@ -43,7 +43,7 @@ def models() -> dict[str, str]:
             "// Because 0x1234567 is odd, the solution is unique: m = 0xAAAAAAAB.\n"
             "Problem\n"
             "  m -> bv32\n"
-            "  [ (bv32(0x01234567) * 3) * m = 0x01234567 ]\n"
+            "  [ (0x01234567 * 3) * m = 0x01234567 ]\n"
         ),
         # 6. 32-bit divisor 10 UNSAT in native bv32: 10 * m == 1 (mod 2^32)
         "modinv-32-div10-unsat-lia.cfr": (

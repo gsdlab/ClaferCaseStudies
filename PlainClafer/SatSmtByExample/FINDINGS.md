@@ -3,16 +3,18 @@
 This report synthesizes what we learned from auditing and modeling Dennis Yurichev's
 *SAT/SMT by Example* (April 21, 2026 edition, 28 chapters, 636 pages) in **Clafer**
 using the Java toolchain (`claferc` / `clafersg`) across all three backends (**Choco**,
-**Z3**, and **Alloy**), updated through **Clafer `0.6.2`** (`release-0-6-2@550f3331`,
+**Z3**, and **Alloy**), updated through **Clafer `0.6.2`** (`release-0-6-2@1069b85`,
 including merged language and backend PRs `#172`–`#181`, `#214`, `#219`–`#225`, `#230`,
-`#259`, `#274`, `#279`, and `#288`).
+`#259`, `#268`, `#274`, `#277`, `#279`, `#288`–`#291`, `#293`, `#296`, `#297`, `#305`–`#311`,
+`#314`, `#315`, `#317`, and `#318`).
 
 It separates **expressibility**, **solving success**, **compilation/encoding cost**, and
 **backend portability**, documents the **upstream tool bugs/bottlenecks** (both fixed in
-`0.6.2` and newly uncovered during this `0.6.2` re-benchmark: `#292`, `#294`, `#295`) and
+`0.6.2` and newly uncovered during this `1069b85` re-benchmark: `#319`, `#320`, `#321`) and
 **14 book/source discrepancies** discovered along the way, compares **before vs. after**
 the `0.6.2` language additions (`bv<N>`, indexed sequences & parameterized abstractions,
-filtered comprehension aggregates) across a controlled zero-contention 3-way benchmark,
+compile-time index folds, filtered `sum`/`count` comprehensions, and relational
+`inverse`/`closure`/`rclosure`) across a controlled zero-contention 3-way benchmark,
 and tracks status against our **tiered Clafer roadmap**.
 
 ---
@@ -32,36 +34,37 @@ the original book PDF and public source tree (`https://smt.st/current_tree/`):
 | `awaiting-source-data` | **2** | Required upstream data file missing from public source distribution (`§14.1`, `§3.10` Knuth `b`) |
 | `pending-review` / `scope-review` / `not-modeled` | **0** | Zero unaudited sections and zero unmodeled eligible textbook problems remain |
 
-| Encoding Manifest Metric (`encodings.json`, 692 encodings) | Count | Notes |
+| Encoding Manifest Metric (`encodings.json`, 693 encodings) | Count | Notes |
 | --- | ---: | --- |
-| `checked` | **638** | Verified on Clafer `0.6.2` (`release-0-6-2`, including `73` refreshed directly on `0.6.2+550f3331`) against independent oracles (`0` legacy `0.6.1` baselines remaining) |
+| `checked` | **639** | Verified on Clafer `0.6.2` (`release-0-6-2`, including `30` refreshed directly on `0.6.2+1069b85` and `55` on `0.6.2+550f3331`) against independent oracles (`0` legacy `0.6.1` baselines remaining) |
 | `inconclusive` | **54** | Compile cleanly; exceed solver time/search limits even under high-resource `300s–900s` WSL runs (large Ch. 11/12 Latin/Golfer searches, 32-input integer sorting proofs, 10×10 PCB MaxSAT, and free 16-hex CRC-64) |
-| `blocked-implementation` | **0** | All 6 tool bugs discovered in the initial study are merged in Clafer `0.6.2`; 3 newly discovered issues (`#292`, `#294`, `#295`) already have clean workarounds verified and open fix PRs (`#293`, `#297`, `#296`) |
+| `blocked-implementation` | **0** | All 6 original tool bugs and all 8 `0.6.2` follow-ups (`#292`, `#294`, `#295`, `#298`–`#304`) are merged in `release-0-6-2@1069b85`; 3 fine-grained follow-ups (`#319`, `#320`, `#321`) are filed with verified workarounds |
 
-**Artifact footprint**: `1,127` `.cfr` files totaling **`148,855` lines** (down from
+**Artifact footprint**: `1,129` `.cfr` files totaling **`148,643` lines** (down from
 `459,081` lines before adopting Clafer `0.6.2` native `bv<N>`, indexed sequences
-`T[N]`/`T[R][C]` + parameterized abstractions `<N, T>`, and filtered comprehensions —
-**`-310,226` net `.cfr` lines, `-67.6%`** across the entire collection, completing
+`T[N]`/`T[R][C]` + parameterized abstractions `<N, T>`, compile-time index folds,
+filtered `sum`/`count` comprehensions, and relational `inverse`/`closure`/`rclosure` —
+**`-310,438` net `.cfr` lines, `-67.6%`** across the entire collection, completing
 `ClaferCaseStudies#3` and `ClaferCaseStudies#4`), including 3 shared library modules
 under [`lib/`](lib/README.md) imported by `23` `.cfr` files across `8` topic directories;
 `179` `.py` files across `89` topic directories; and **230/230** passing unit tests
-(strict JSON decoders, negative/mutation rejection, independent oracles, generator
-parity, library integrity, and schema invariants).
+(strict JSON decoders compatible with JSON format 2 `#268`, negative/mutation rejection,
+independent oracles, generator parity, library integrity, and schema invariants).
 
-### Expressibility vs. Solving vs. Backend Portability (692 Registered Encodings)
+### Expressibility vs. Solving vs. Backend Portability (693 Registered Encodings)
 
 Keeping expressibility, solving success, and backend portability distinct prevents
 conflating language expressiveness with solver-theory limits:
 
 | Backend | Checked & Passed | Resource-Limited | Unsupported (Feature) | Blocked (Bug) | Not Run / Inconclusive |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Z3** | **564** (+2) | 125 (-2) | **0** | **0** | 3\* |
-| **Choco** | **511** (+2 / -20 `bv`) | 70 (-13) | 108 (77 temporal/`real`/`double`/wide-int + 31 `bv<N>`\*\*) | **0** | 3\* |
-| **Alloy** | **255** (+1 / -30 `bv`) | 269 (-6) | 164 (129 opt/`real`/`double`/string/wide-int + 35 `bv<N>`\*\*) | 3 (`Alloy#361`) | 1\* |
+| **Z3** | **565** (+3) | 125 (-2) | **0** | **0** | 3\* |
+| **Choco** | **514** (+5 / -20 `bv`) | 68 (-15) | 108 (77 temporal/`real`/`double`/wide-int + 31 `bv<N>`\*\*) | **0** | 3\* |
+| **Alloy** | **255** (+1 / -30 `bv`) | 270 (-5) | 164 (129 opt/`real`/`double`/string/wide-int + 35 `bv<N>`\*\*) | 3 (`Alloy#361`) | 1\* |
 
-\*Includes `sudoku-symbolic` (`not-run`) plus (for Z3 and Choco) two Alloy-only decision companions (`maxsat-gcd-alloy`, `maxsat-lcm-alloy`) whose full optimization counterparts (`maxsat-gcd-14-8`, `maxsat-gcd-300`, `maxsat-lcm-4-6`) are checked on both Z3 and Choco. Z3 supports **100%** of the Clafer features used across all 692 encodings (`0` feature gaps).
+\*Includes `sudoku-symbolic` (`not-run`, though `sudoku/symbolic-book.cfr` now solves on Z3 in `28.61s` on `1069b85`) plus (for Z3 and Choco) two Alloy-only decision companions (`maxsat-gcd-alloy`, `maxsat-lcm-alloy`) whose full optimization counterparts (`maxsat-gcd-14-8`, `maxsat-gcd-300`, `maxsat-lcm-4-6`) are checked on both Z3 and Choco. Z3 supports **100%** of the Clafer features used across all 693 encodings (`0` feature gaps).
 
-\*\*Deltas relative to `0.6.2+50058287`: **5 previously resource-limited backend checks flipped to passing** on `0.6.2+550f3331` — `vm-packing-hosted-minimum` (`0.73s`) and `backup-hosted-optimize` (`0.63s`) on **Choco** (PR `#223`), `golf-5-4-5` (`25.14s`) and `golf-5-4-5-idiomatic` (`1.33s`) on **Z3** (PR `#222`), and `sudoku-sat-onehot` (`6.73s`) on **Alloy** (indexed `Grid<9, 9, Cell>` + Alloy PRs `#221`/`#231`/`#232`). Simultaneously, `47` bitvector-heavy encodings (`crypto/`, `crc/`, `modinv/`, `proofs/`, `taocp-ex15/`, `de-bruijn/leading32`, `dependency-order/mk85`, `symbolic/lcg/`, `verification/int-overflow/`, `verification/popcount/`) were migrated to native `bv<N>` (`Z3`-only in `0.6.2`, replacing >260k LOC of generated Boolean bit-circuits), moving `31` Choco and `35` Alloy entries into `Unsupported (Feature)`.
+\*\*Deltas relative to `0.6.2+50058287`: **7 previously resource-limited backend checks flipped to passing** on `0.6.2+1069b85` — `jobshop-10x10-sas` (`3.19s`) and `jobshop-10x10-idiomatic` (`3.92s`) on **Choco** (PR `#311`), `vm-packing-hosted-minimum` (`0.77s`) and `backup-hosted-optimize` (`0.67s`) on **Choco** (PR `#223`), `golf-5-4-5` (`2.01s`, PR `#277`) and `golf-5-4-5-idiomatic` (`1.42s`, PR `#222`) on **Z3**, and `sudoku-sat-onehot` (`2.41s`, PR `#297` + Alloy PRs) on **Alloy** — plus 1 new encoding (`numberlink-pcb-closure`, passing Choco `1.74s` & Z3 `19.60s`). Simultaneously, `47` bitvector-heavy encodings were migrated to native `bv<N>` (`Z3`-only in `0.6.2`, replacing >260k LOC of generated Boolean bit-circuits), moving `31` Choco and `35` Alloy entries into `Unsupported (Feature)`.
 
 ### High-Resource `0.6.2` Follow-Up (Removing Artificial Harness Caps)
 
@@ -119,8 +122,8 @@ or invariants:
    - *4×4 Domino Tiling* (`tiling/domino-4x4-matching.cfr`, **1 line** importing 18-line `lib/graph.cfr`):
      `board : DominoGrid<4, 4>` instantiates a reusable 5-line `DominoGrid<R, C>` built on
      `MatchedNode` (`[ partner.partner = this ]`) with clamped 2D neighbor slices—replacing
-     93 LOC of SAT placement exclusions and enumerating all 36 tilings in `0.63s` (Choco) /
-     `0.79s` (Z3) / `1.19s` (Alloy).
+     93 LOC of SAT placement exclusions and enumerating all 36 tilings in `0.60s` (Choco) /
+     `0.74s` (Z3) / `1.07s` (Alloy).
    - *Stable Marriage* (`stable-marriage/references.cfr`): `[ wife.husband = this ]` and
      `[ husband.wife = this ]` encode a perfect bipartite matching in two lines.
 3. **Local context scoping & filtered comprehensions eliminate boilerplate without sacrificing Choco speed.**
@@ -130,8 +133,8 @@ or invariants:
    - *VM Packing & Backups* (`vm-packing/feasible.cfr`, `backup/feasible.cfr`): Clafer `0.6.2`'s
      `[ usedRam = (sum v : VM where v.host = this | v.ram) ]` (PR `#230`) encapsulates capacity
      invariants inside `abstract Server` / `abstract Storage` without 11–13-term `if-then-else`
-     chains, solving in `0.73s`–`1.18s` on Choco and Z3—while PR `#223` simultaneously fixed
-     the Choco blowup on the dual `hosted -> VM *` relation (`>60s` → **`0.61s`–`0.70s`**!).
+     chains, solving in `0.72s`–`1.14s` on Choco and Z3—while PR `#223` simultaneously fixed
+     the Choco blowup on the dual `hosted -> VM *` relation (`>60s` → **`0.64s`–`0.74s`**!).
    - *Register Allocation* (`register-allocation/allocation.cfr`): `[ #live.dref.reg.dref = #live ]`
      inside `abstract LivePoint` captures graph coloring over simultaneous live variables
      without writing pairwise `v_i.reg != v_j.reg` interference edges.
@@ -142,7 +145,7 @@ or invariants:
      `18–31` LOC vs. `66–109` LOC), and *Latin / MOLS / 3-MOLS* (`20–25` LOC per order) all
      compile purely in the frontend and remain **100% portable across Choco, Z3, and Alloy**.
 5. **Native `bv<N>` bitvectors (PR `#224` + `#274`) cut bit-level chapters by 50×–800×.**
-   - *64-bit Simple Hash* (`5,810` → **9 LOC** `bv64`, enumerating all 16 preimages in `0.75s`),
+   - *64-bit Simple Hash* (`5,810` → **9 LOC** `bv64`, enumerating all 16 preimages in `0.62s`),
      *4-round Megahash* (`~780` → **9 LOC** `bv32`), *64-bit Bizarre XOR & Dietz* (`1,644` → **4 LOC**),
      *31-bit OpenWatcom LCG* (`3,234` → **9 LOC** `bv31`), *CRC-64* (`15,531` → **41 LOC** `bv64`),
      and *direct end-to-end 32-bit HAKMEM `% 63`* (**7 LOC** `bv32`, eliminating the former
@@ -152,7 +155,7 @@ or invariants:
      (`gray-4-balanced-temporal.cfr`, `--tl 16`), *KMP / Boyer-Moore / Kernighan / Binary Search*
      verification, *3×3×3 Rubik's Cube* (`rubik/cube3-temporal.cfr`), and *CRC-16 LFSR*
      (`crc-cracker-16-temporal.cfr`, **25 LOC** using `abstract final Crc16Lane` + `bv16`,
-     uniqueness proved in **`1.72s`** on Z3).
+     uniqueness proved in **`1.53s`** on Z3).
 7. **Multi-theory Z3 support (`bv<N>`, `real`, `double`, unbounded `integer`, `string`, Pareto `<< minimize >>`)**
    handled exact rational floor/ceiling proofs (`§4.14`), 8-point algebraic FFT == DFT
    (`§17.1.4`), 64-bit unsigned division-by-multiplication (`§16.4.1`), and native IEEE 754
@@ -160,133 +163,127 @@ or invariants:
 
 ---
 
-## 3. Controlled 3-Way Comparison Study (Before vs. After Clafer `0.6.2`)
+## 3. Controlled 3-Way Comparison Study (Before vs. After Clafer `0.6.2@1069b85`)
 
 To evaluate readability, compilation/encoding cost, and solving speed separately—and to
 verify **both what `0.6.2`'s merged PRs fixed and what still remains slow or sensitive**—we
-re-ran our zero-contention benchmark suite sequentially on **`release-0-6-2@550f3331`**
+re-ran our zero-contention benchmark suite sequentially on **`release-0-6-2@1069b85`**
 (30s timeout per backend, `-Xmx4g -Xss16m`; LOC counts non-blank, non-comment lines
 including transitive `--import` files; `-n 0` measures JVM startup ~`0.35s` + frontend +
 Z3 encoding without solving\*) and compared directly against the earlier **`0.6.2-dev`**
-baseline from before PRs `#214`–`#288`:
+baseline from before PRs `#214`–`#318`:
 
 | Family | Treatment / Model | LOC (Before → Now) | Z3 Encode (`-n 0`) | Choco (Before → Now) | Z3 (Before → Now) | Alloy (Before → Now) | Native Ref. |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Job-Shop 3×3** (§22.8.2) | Flat (`jobshop-3x3-opt.cfr`) | 32 | `0.58s` | `0.52s` → `0.55s` | `0.55s` → `0.63s` | unsup. | `job_fix.py` (`5.58s` total) |
-| | Idiomatic OO (`idiomatic-3x3-opt.cfr`) | 33 | `0.63s` | `0.58s` → `0.58s` | `0.65s` → `0.66s` | unsup. | |
-| **Job-Shop 10×10** (§22.8.1) | Flat 450 pairs (`jobshop-10x10-m842.cfr`) | 743 | `1.10s` | `>30s` → **`>30s`** | `1.85s` → `2.39s` | unsup. | `job_fix.py` (`5.58s` total) |
-| | Idiomatic 1 quant (`idiomatic-10x10-m842.cfr`) | **229** (-69%) | `9.10s` → **`1.13s`** | `>30s` → **`>30s`** | `9.99s` → **`2.40s`** | unsup. | |
-| **Domino 4×4** (§22.7.2, 36 sols) | Flat SAT 68 excl (`domino-4x4.cfr`) | 93 | `0.59s` | `0.54s` → `0.57s` | `0.60s` → `0.63s` | `0.94s` → `1.06s` | `other-extra` (`0.20s`) |
-| | Idiomatic `one(...)` (`domino-4x4-one.cfr`) | 41 | `0.57s` | `0.60s` → `0.59s` | `0.55s` → **`0.59s`** | `0.85s` → **`0.94s`** | |
-| | `DominoGrid<4,4>` (`domino-4x4-matching.cfr`) | 35 → **19** (1 + lib) | `0.71s` | `0.53s` → `0.63s` | `0.63s` → `0.79s` | `1.43s` → **`1.19s`** | |
-| **VM Packing** (§10.3, opt 5) | `#230` Comprehension (`minimum-servers.cfr`) | 59 (clean `sum where`) | `0.76s` | `0.78s` → `0.85s` | `1.04s` → `1.18s` | unsup. | `VM_pack.py` (`0.27s`) |
-| | Idiomatic `hosted*` (`hosted-minimum-servers.cfr`) | **55** | `0.78s` | `>30s` → **`0.70s`** | `2.32s` → `2.32s` | unsup. | |
-| **Backups** (§10.2, opt 5) | `#230` Comprehension (`backup/optimize.cfr`) | 57 (clean `sum where`) | `0.68s` | `0.71s` → `0.73s` | `0.89s` → `1.08s` | unsup. | `backup.py` (`0.18s`) |
-| | Idiomatic `stored*` (`hosted-optimize.cfr`) | **56** | `0.70s` | `>30s` → **`0.61s`** | `3.09s` → `3.09s` | unsup. | |
-| **Social Golfer 5-4-5** (Ch. 11) | `Week<5,4>` (`5-4-5.cfr`) | 109 → **31** | `1.14s` | `2.54s` → `2.75s` | `>30s` → **`26.13s`** | unsup. | `gen.py` (`0.16s`) |
-| | Idiomatic `Group<4>` (`5-4-5-idiomatic.cfr`) | 59 → **18** | `0.81s` | `20.43s` → **`21.08s`** | `>30s` → **`1.37s`** | unsup. | |
-| | Inverse + `#230` (`5-4-5-inverse.cfr`) | 66 → **18** | `0.79s` | `1.15s` → **`1.03s`** | `1.03s` → **`1.01s`** | unsup. | |
-| **Package Mgr** (§22.5.1) | Flat `999`-sentinel (`z3-source-p1-p7-opt.cfr`) | 22 | `0.61s` | `0.49s` → `0.48s` | `0.54s` → `0.55s` | unsup. | `dependency.py` (`0.05s`) |
-| | Idiomatic Optional (`fm-p1-p7-opt.cfr`) | 28 | `0.59s` | `0.54s` → `0.55s` | `0.54s` → `0.57s` | unsup. | |
-| | Pure FM `mux` (`fm-xor-p1-p7.cfr`) | 42 | `0.53s` | `0.49s` → `0.47s` | `0.53s` → `0.57s` | `0.85s` → `0.88s` | |
-| **Two-Bit Adder** (§2.3.2, 16 sols) | Flat Gates (`gates.cfr`) | 12 | `0.52s` | `0.44s` → `0.50s` | `0.51s` → `0.57s` | `0.69s` → `0.78s` | `adder.cnf` (`0.11s`) |
-| | Modular `Word<2>` (`lib/bits` + `modular-gates`) | 30 → 49 (generic lib) | `0.58s` | `0.50s` → `0.56s` | `0.53s` → `0.60s` | `0.78s` → `0.84s` | |
-| | Integer Arithmetic (`integers.cfr`) | **7** | `0.52s` | `0.40s` → `0.40s` | `0.51s` → `0.53s` | `0.69s` → `0.70s` | |
-| **Sudoku Inkala** (§8.1.1) | Idiomatic Symbolic (`symbolic-book.cfr`) | 35 | `4.77s` → **`1.66s`** | `>30s` → **`>30s`** | `>30s` → **`>30s`** | `>30s` → **`>30s`** | `sudoku.py` (`0.47s`) |
-| | Indexed `Row + c[9]` (`book.cfr`) | 63 → **34** | `0.66s` | `2.09s` → **`1.95s`** | `1.05s` → `1.24s` | `>30s` → **`>30s`** | |
-| | Indexed SAT One-Hot (`sat-onehot.cfr`) | 9,107 → **120** (-98.7%) | `2.82s` → **`2.02s`** | `2.85s` → `3.03s` | `2.67s` → **`2.30s`** | `>30s` → **`7.17s`** | |
-| | Indexed KLEE Bitmask (`klee-bitmask.cfr`) | 350 → **84** | `1.01s` | unsup. | `3.08s` | unsup. | |
-| **Zebra Puzzle** (§8.2) | Idiomatic OO `House` (`cbmc-houses.cfr`) | **56** | `0.60s` | `0.60s` → `0.62s` | `0.59s` → `0.63s` | `1.25s` → **`0.93s`** | `zebra.py` (`0.09s`) |
-| | Flat SMT Ints (`smt.cfr`) | 70 | `0.61s` | `0.55s` → `0.59s` | `0.59s` → `0.65s` | `0.97s` → `1.03s` | |
-| | SAT One-Hot (`sat-onehot.cfr`) | 215 | `0.69s` | `0.73s` → `0.84s` | `0.64s` → `0.80s` | `1.58s` → `1.87s` | |
-| **Water Pouring** (§8.21) | Static 7-step (`seven-pours.cfr`) | 36 | `1.02s` | `0.94s` → `0.92s` | `0.88s` → `0.93s` | `4.91s` → **`4.12s`** | BFS/Z3 (`0.20s`) |
-| | Temporal `--tl 8` (`temporal.cfr`) | **22** | `0.33s`\* | unsup. | `0.92s` → `0.95s` | `>30s` → **`>30s`** | |
-| **MOLS(3)** (§12.2.1) | Indexed Int Codes (`arithmetic-3-normalized.cfr`) | 40 → **20** | `0.65s` | `0.56s` → `0.63s` | `0.60s` → `0.67s` | `>20s` → **`2.63s`**\*\* | `MOLS2_par.py` (`0.13s`) |
-| | Indexed Pair Objs (`references-type-3-normalized`) | 42 → **21** | `0.72s` | `0.55s` → `0.61s` | `0.65s` → `0.77s` | `1.04s` → **`1.00s`** | |
-| | Indexed Ref Unions (`references-3-normalized.cfr`) | 42 → **21** | `0.77s` | `0.53s` → `0.67s` | `0.64s` → `0.84s` | `1.01s` → `1.05s` | |
-| **64-bit Simple Hash** (§19.2.7, all 16) | Native `bv64` (`hash-preimage-all16.cfr`) | 5,810 → **9** (-99.8%) | `1.96s` → **`0.59s`** | unsup. (`bv`) | `2.45s` → **`0.75s`** | unsup. (`bv`) | `3.py` (`0.15s`) |
-| **Megahash 4-Round** (§19.2, UNSAT) | Native `bv32` + `r[5]` (`megahash-4round-book-unsat`) | ~780 → **9** (-98.8%) | `0.69s` | unsup. (`bv`) | **`0.66s`** | unsup. (`bv`) | `1.c` / Z3 (`0.1s`) |
-| **CRC-64 Free** (§13.1–2) | Native `bv64` `alter-1` (`crc64-alter-1-free.cfr`) | 15,531 → **41** (-99.7%) | `0.93s` | unsup. (`bv`) | `5.59s` → `5.46s` | unsup. (`bv`) | CBMC/Z3 (`~5s`) |
-| | Native `bv64` `undisciplined` (`-n 2` unique) | 6,810 → **9** (-99.9%) | `0.74s` | unsup. (`bv`) | **`15.52s`** (vs `1.78s` 1st) | unsup. (`bv`) | Z3 (`~2s`) |
-| **CRC-16 Cracker** (§13.3, `-n 2`) | Static `bv16` (`crc-cracker-16-tied.cfr`) | 597 → **22** (-96.3%) | `0.62s` | unsup. (`bv`) | `0.75s` → `0.82s` | unsup. (`bv`) | `CRC_cracker.py` (`1.35s`) |
-| | Temporal `abstract final Crc16Lane` `bv16` | 147 → **25** (-83.0%) | `0.31s`\* | unsup. (`bv`) | `3.50s` → **`1.72s`** | unsup. (`bv`) | |
-| **KMP `cocos` Verif.** (§5.3) | Static unrolled `LEN=10` (`kmp-cocos-fixed-len10`) | 185 | `0.68s` | `0.66s` → `0.75s` | `0.62s` → `0.68s` | `1.65s` → `1.77s` | `verif-kmp` (`0.19s`) |
-| | Temporal `--tl 12` (`kmp-cocos-temporal-equiv`) | **76** (-59%) | `0.39s`\* | unsup. | `1.16s` → `1.21s` | `7.85s` → `8.85s` | |
-| **64-bit Proofs** (§4.1, §4.3) | Bizarre XOR `bv64` UNSAT (`bizarre-64-equiv.cfr`) | 1,644 → **4** (-99.8%) | `0.53s` | unsup. (`bv`) | `0.90s` → **`0.61s`** | unsup. (`bv`) | Z3 (`0.05s`) |
+| **Job-Shop 3×3** (§22.8.2) | Flat (`jobshop-3x3-opt.cfr`) | 32 | `0.55s` | `0.52s` → `0.53s` | `0.55s` → `0.58s` | unsup. | `job_fix.py` (`5.58s` total) |
+| | Idiomatic OO (`idiomatic-3x3-opt.cfr`) | 33 | `0.60s` | `0.58s` → `0.60s` | `0.65s` → `0.63s` | unsup. | |
+| **Job-Shop 10×10** (§22.8.1) | Flat 450 pairs (`jobshop-10x10-m842.cfr`) | 743 | `0.93s` | `>30s` → **`3.33s`** | `1.85s` → `2.03s` | unsup. | `job_fix.py` (`5.58s` total) |
+| | Idiomatic 1 quant (`idiomatic-10x10-m842.cfr`) | **229** (-69%) | `9.10s` → **`0.95s`** | `>30s` → **`3.86s`** | `9.99s` → **`2.35s`** | unsup. | |
+| **Domino 4×4** (§22.7.2, 36 sols) | Flat SAT 68 excl (`domino-4x4.cfr`) | 93 | `0.57s` | `0.54s` → `0.56s` | `0.60s` → `0.60s` | `0.94s` → `0.96s` | `other-extra` (`0.20s`) |
+| | Idiomatic `one(...)` (`domino-4x4-one.cfr`) | 41 | `0.51s` | `0.60s` → `0.59s` | `0.55s` → **`0.55s`** | `0.85s` → **`0.87s`** | |
+| | `DominoGrid<4,4>` (`domino-4x4-matching.cfr`) | 35 → **19** (1 + lib) | `0.68s` | `0.53s` → `0.60s` | `0.63s` → `0.74s` | `1.43s` → **`1.07s`** | |
+| **PCB 4×4 Router** (§8.8.2) | MaxSAT `#EmptyCell` (`pcb-small-maxsat.cfr`) | 123 | `0.67s` | `0.73s` | `0.67s` | unsup. | `numberlink_WBO.py` |
+| | `#315` `inverse`/`closure`/`rclosure` (`pcb-small-closure`) | **17** (-86%) | **`9.25s`**†† | **`0.87s`** | `9.46s` (`0.21s` solve) | **`1.03s`**\*\* | |
+| **VM Packing** (§10.3, opt 5) | `#230` Comprehension (`minimum-servers.cfr`) | 59 (clean `sum where`) | `0.71s` | `0.78s` → `0.85s` | `1.04s` → `1.14s` | unsup. | `VM_pack.py` (`0.27s`) |
+| | Idiomatic `hosted*` (`hosted-minimum-servers.cfr`) | **55** | `0.69s` | `>30s` → **`0.74s`** | `2.32s` → **`2.00s`** | unsup. | |
+| **Backups** (§10.2, opt 5) | `#230` Comprehension (`backup/optimize.cfr`) | 57 (clean `sum where`) | `0.63s` | `0.71s` → `0.72s` | `0.89s` → `1.00s` | unsup. | `backup.py` (`0.18s`) |
+| | Idiomatic `stored*` (`hosted-optimize.cfr`) | **56** | `0.69s` | `>30s` → **`0.64s`** | `3.09s` → **`2.78s`** | unsup. | |
+| **Social Golfer 5-4-5** (Ch. 11) | `Week<5,4>` (`5-4-5.cfr`, `1..20` rank) | 109 → **29** | `1.07s` | `2.54s` → `2.75s` | `>30s` → **`2.01s`** | unsup. | `gen.py` (`0.16s`) |
+| | Idiomatic `Group<4>` (`5-4-5-idiomatic.cfr`) | 59 → **17** | `0.75s` | `20.43s` → **`20.21s`** | `>30s` → **`1.40s`** | unsup. | |
+| | Inverse `#308`+`#309` (`5-4-5-inverse.cfr`) | 66 → **13** | `0.75s` | `1.15s` → **`1.10s`** | `1.03s` → **`1.07s`** | unsup. | |
+| **Package Mgr** (§22.5.1) | Flat `999`-sentinel (`z3-source-p1-p7-opt.cfr`) | 22 | `0.55s` | `0.49s` → `0.51s` | `0.54s` → `0.57s` | unsup. | `dependency.py` (`0.05s`) |
+| | Idiomatic Optional (`fm-p1-p7-opt.cfr`) | 28 | `0.58s` | `0.54s` → `0.55s` | `0.54s` → `0.57s` | unsup. | |
+| | Pure FM `mux` (`fm-xor-p1-p7.cfr`) | 42 | `0.53s` | `0.49s` → `0.50s` | `0.53s` → `0.55s` | `0.85s` → `0.81s` | |
+| **Two-Bit Adder** (§2.3.2, 16 sols) | Flat Gates (`gates.cfr`) | 12 | `0.49s` | `0.44s` → `0.45s` | `0.51s` → `0.51s` | `0.69s` → `0.72s` | `adder.cnf` (`0.11s`) |
+| | Modular `Word<2>` (`lib/bits` + `modular-gates`) | 30 → 49 (generic lib) | `0.54s` | `0.50s` → `0.52s` | `0.53s` → `0.58s` | `0.78s` → `0.85s` | |
+| | Integer Arithmetic (`integers.cfr`) | **7** | `0.47s` | `0.40s` → `0.41s` | `0.51s` → `0.53s` | `0.69s` → `0.67s` | |
+| **Sudoku Inkala** (§8.1.1) | Idiomatic Symbolic (`symbolic-book.cfr`) | 35 | `4.77s` → **`1.65s`** | `>30s` → **`>30s`** | `>30s` → **`28.61s`** | `>30s` → **`>30s`** | `sudoku.py` (`0.47s`) |
+| | Indexed `Row + c[9]` (`book.cfr`) | 63 → **34** | `0.68s` | `2.09s` → **`1.95s`** | `1.05s` → `1.22s` | `>30s` → **`>30s`** | |
+| | `#297` `one(...)` Grid (`sat-onehot.cfr`) | 9,107 → **38** (20 + lib) | `2.82s` → **`0.97s`** | `2.85s` → **`1.96s`** | `2.67s` → **`1.06s`** | `>30s` → **`2.49s`** | |
+| | Indexed KLEE Bitmask (`klee-bitmask.cfr`) | 350 → **38** (20 + lib) | `0.94s` | unsup. | `4.47s` | unsup. | |
+| **Zebra Puzzle** (§8.2) | Idiomatic OO `House` (`cbmc-houses.cfr`) | **56** | `0.57s` | `0.60s` → `0.62s` | `0.59s` → `0.60s` | `1.25s` → **`0.91s`** | `zebra.py` (`0.09s`) |
+| | Flat SMT Ints (`smt.cfr`) | 70 | `0.58s` | `0.55s` → `0.61s` | `0.59s` → `0.61s` | `0.97s` → `1.01s` | |
+| | SAT One-Hot (`sat-onehot.cfr`) | 215 | `0.65s` | `0.73s` → `0.80s` | `0.64s` → `0.70s` | `1.58s` → `1.54s` | |
+| **Water Pouring** (§8.21) | Static 7-step (`seven-pours.cfr`) | 36 | `1.04s` → **`0.69s`** | `0.94s` → **`0.68s`** | `0.88s` → **`0.75s`** | `4.91s` → **`3.73s`** | BFS/Z3 (`0.20s`) |
+| | Temporal `--tl 8` (`temporal.cfr`) | **22** | `0.31s`\* | unsup. | `0.92s` → `0.92s` | `>30s` → **`>30s`** | |
+| **MOLS(3)** (§12.2.1) | Indexed Int Codes (`arithmetic-3-normalized.cfr`) | 40 → **20** | `0.58s` | `0.56s` → `0.61s` | `0.60s` → `0.61s` | `>20s` → **`2.50s`**\*\* | `MOLS2_par.py` (`0.13s`) |
+| | Indexed Pair Objs (`references-type-3-normalized`) | 42 → **21** | `0.64s` | `0.55s` → `0.59s` | `0.65s` → `0.67s` | `1.04s` → **`0.89s`** | |
+| | Indexed Ref Unions (`references-3-normalized.cfr`) | 42 → **21** | `0.64s` | `0.53s` → `0.61s` | `0.64s` → `0.70s` | `1.01s` → **`0.88s`** | |
+| **64-bit Simple Hash** (§19.2.7, all 16) | Native `bv64` (`hash-preimage-all16.cfr`) | 5,810 → **9** (-99.8%) | `1.96s` → **`0.52s`** | unsup. (`bv`) | `2.45s` → **`0.62s`** | unsup. (`bv`) | `3.py` (`0.15s`) |
+| **Megahash 4-Round** (§19.2, UNSAT) | Native `bv32` + `r[5]` (`megahash-4round-book-unsat`) | ~780 → **9** (-98.8%) | `0.58s` | unsup. (`bv`) | **`0.60s`** | unsup. (`bv`) | `1.c` / Z3 (`0.1s`) |
+| **CRC-64 Free** (§13.1–2) | Native `bv64` `alter-1` (`crc64-alter-1-free.cfr`) | 15,531 → **41** (-99.7%) | `0.81s` | unsup. (`bv`) | `5.59s` → **`5.05s`** | unsup. (`bv`) | CBMC/Z3 (`~5s`) |
+| | Native `bv64` `undisciplined` (`-n 2` unique) | 6,810 → **9** (-99.9%) | `0.70s` | unsup. (`bv`) | `15.52s` → **`9.19s`** | unsup. (`bv`) | Z3 (`~2s`) |
+| **CRC-16 Cracker** (§13.3, `-n 2`) | Static `bv16` uncast `if` (`crc-cracker-16-tied`) | 597 → **22** (-96.3%) | `0.59s` | unsup. (`bv`) | `0.75s` → **`0.67s`** | unsup. (`bv`) | `CRC_cracker.py` (`1.35s`) |
+| | Temporal `abstract final Crc16Lane` `bv16` | 147 → **25** (-83.0%) | `0.30s`\* | unsup. (`bv`) | `3.50s` → **`1.53s`** | unsup. (`bv`) | |
+| **KMP `cocos` Verif.** (§5.3) | Static unrolled `LEN=10` (`kmp-cocos-fixed-len10`) | 185 | `0.63s` | `0.66s` → `0.75s` | `0.62s` → `0.65s` | `1.65s` → `1.71s` | `verif-kmp` (`0.19s`) |
+| | Temporal `--tl 12` (`kmp-cocos-temporal-equiv`) | **76** (-59%) | `0.31s`\* | unsup. | `1.16s` → **`0.90s`** | `7.85s` → `8.16s` | |
+| **64-bit Proofs** (§4.1, §4.3) | Bizarre XOR `bv64` UNSAT (`bizarre-64-equiv.cfr`) | 1,644 → **4** (-99.8%) | `0.53s` | unsup. (`bv`) | `0.90s` → **`0.80s`** | unsup. (`bv`) | Z3 (`0.05s`) |
 | | Dietz unsigned `bv64/65` UNSAT (`unsigned-64-equiv`) | 1,648 → **4** (-99.8%) | `0.52s` | unsup. (`bv`) | `0.89s` → **`0.55s`** | unsup. (`bv`) | Z3 (`0.05s`) |
-| **Popcount Verif.** (§5.2) | `popcount64` b vs c `bv64` UNSAT | 3,368 → **6** (-99.8%) | `0.51s` | unsup. (`bv`) | `1.40s` → **`5.30s`**† | unsup. (`bv`) | Z3 (`~1s`) |
-| | Direct 32-bit HAKMEM `% 63` `bv32` UNSAT | split → **7** (direct!) | `0.56s` | unsup. (`bv`) | **`6.87s`**† (`1.04s` enum) | unsup. (`bv`) | Z3 (`~1s`) |
-| **LCG 31-bit Seed** (§17.1.5) | Native `bv31` 3-output (`lcg-3outputs.cfr`) | 3,234 → **9** (-99.7%) | `0.57s` | unsup. (`bv`) | **`2.45s`** | unsup. (`bv`) | `Z3_solve.py` (`0.3s`) |
-| **GoL Still 20×20** (§21.1.2) | Indexed 20×20 `sl2` (`gol-still-20x20-sl2.cfr`) | 1,315 → **15** (-98.9%) | `1.46s` | **`1.72s`** | **`1.77s`** | **`5.04s`** | Z3 (`~1s`) |
-| **Balanced Gray 6-bit** (§7.1) | Indexed 64-row (`gray-6-balanced.cfr`) | 3,303 → **14** (-99.6%) | `2.59s` | **`>30s`** | **`>30s`** (`37.19s` full‡) | **`>30s`** | `gray.py` (`~20s`) |
+| **Popcount Verif.** (§5.2) | `popcount64` b vs c `bv64` UNSAT (`#296` fixed!) | 3,368 → **6** (-99.8%) | `0.53s` | unsup. (`bv`) | `5.30s` → **`3.09s`** | unsup. (`bv`) | Z3 (`~1s`) |
+| | Direct 32-bit HAKMEM `% 63` `bv32` UNSAT (`#296`!) | split → **7** (direct!) | `0.50s` | unsup. (`bv`) | `6.87s` → **`1.55s`** | unsup. (`bv`) | Z3 (`~1s`) |
+| **LCG 31-bit Seed** (§17.1.5) | Native `bv31` 3-output (`lcg-3outputs.cfr`) | 3,234 → **9** (-99.7%) | `0.71s` | unsup. (`bv`) | **`2.42s`** | unsup. (`bv`) | `Z3_solve.py` (`0.3s`) |
+| | Bit-31 invariance UNSAT (`lcg-bit31-invariance`, `#296`) | 6 (readable!) | `0.49s` | unsup. (`bv`) | `>60s` → **`0.50s`** | unsup. (`bv`) | Z3 (`0.01s`) |
+| **GoL Still 20×20** (§21.1.2) | Indexed 20×20 `sl2` (`gol-still-20x20-sl2.cfr`) | 1,315 → **15** (-98.9%) | `1.30s` | **`1.78s`** | **`1.49s`** | **`4.62s`** | Z3 (`~1s`) |
+| **Balanced Gray 6-bit** (§7.1) | Inline 12-LOC `#308` fold (`gray-6-balanced.cfr`) | 3,303 → **12** (-99.6%) | `2.29s` | **`>30s`** | **`>30s`** (`37.19s` full‡) | **`>30s`** | `gray.py` (`~20s`) |
 
-\*Temporal `-n 0` encode times (`0.31s`–`0.39s`) reflect PR `#259`, which defers bounded `TemporalEncoding` construction until `nextTrace()` or `checkAssertions()` is actually invoked.
-\*\*`mols-arithmetic-3-normalized` base model now solves in `2.63s` on Alloy (down from `>20s`), though its negative duplicate-pair probe in `verify.py` still exceeds `60s` on Alloy.
-†Includes wasted `unsatCore()` re-solve time caused by newly discovered [chocosolver#295](https://github.com/gsdlab/chocosolver/issues/295) (open PR `#296`): `popcount32-hakmem-equiv.cfr` proves UNSAT in `1.04s` inside `enumeration.check()` and then spends `4.83s` re-solving `base()`; `popcount64-b-vs-c-equiv.cfr` spends `2.65s` + `1.78s` wasted.
-‡Full 3-scenario `verify.py` workload (`gray-6-balanced`) passes Z3 in **`37.19s`** at 14 LOC (faster than `54.94s` on `0.6.2-dev` at 3,303 LOC), while exceeding the 30s single-check benchmark cutoff.
+\*Temporal `-n 0` encode times (`0.30s`–`0.31s`) reflect PR `#259`, which defers bounded `TemporalEncoding` construction until `nextTrace()` or `checkAssertions()` is actually invoked.
+\*\*`mols-arithmetic-3-normalized` base model solves in `2.50s` on Alloy and `pcb-small-closure` base model solves in `1.03s` on Alloy, though their UNSAT/negative sub-probes still exceed `60s` on Alloy's stock MiniSatProver.
+††On `pcb-small-closure.cfr` (16 cells), Z3 spends `9.25s` encoding `closure(adj)`/`rclosure(adj)` across `all x : Cell` and only `0.21s` solving!
+‡Full 3-scenario `verify.py` workload (`gray-6-balanced`) passes Z3 in **`37.19s`** (faster than `54.94s` on `0.6.2-dev` at 3,303 LOC), while exceeding the 30s single-check benchmark cutoff.
 
-### What Is Now Great vs. What Still Hurts (Empirical Takeaways)
+### What Is Now Great vs. What Still Hurts (Empirical Takeaways on `1069b85`)
 
-**Major confirmed wins in Clafer `0.6.2` (`release-0-6-2@550f3331`):**
-1. **The Choco `hosted -> T *` set-sum cliff is completely gone (PR `#223`).**
-   `vm-packing/hosted-minimum-servers` (`>30s` → **`0.70s`**) and `backup/hosted-optimize`
-   (`>30s` → **`0.61s`**) achieved **>85× speedups** on Choco—actually beating the flat /
-   comprehension encodings (`0.85s` / `0.73s`). Users no longer have to choose between
-   idiomatic relation direction and Choco performance.
-2. **The Z3 quantifier-grounding penalty on `jobshop-10x10-idiomatic` is completely gone (PR `#220`).**
-   Encoding time dropped **8×** (`9.10s` → **`1.13s`**) and total wall time dropped **4.1×**
-   (`9.99s` → **`2.40s`**), matching the 743-LOC flat model (`2.39s`) at **-69% LOC**.
-3. **Z3 bounded set-intersection lowering (PR `#222`) fixed `golf-5-4-5-idiomatic` (>43× speedup).**
-   `5-4-5-idiomatic` (now 18 LOC via `Group<4>`) flipped from **`>30s` timeout to `1.37s`**
-   on Z3, and `5-4-5.cfr` (`Week<5, 4>`, 31 LOC) also flipped from timeout to passing (`26.13s`).
-4. **Indexed sequences + `bv<N>` deleted >310,000 lines with zero loss of oracle fidelity—and even flipped Alloy on one-hot Sudoku.**
-   `sudoku/sat-onehot` dropped **98.7%** (`9,107` → `120` LOC) and flipped Alloy from `>30s`
-   timeout to **`7.17s`**; `simple-hash` dropped **99.8%** (`5,810` → `9` LOC) and ran **3.3×
-   faster** (`2.45s` → `0.75s` for all 16 preimages); `crc-cracker-16-temporal` (`abstract
-   final Crc16Lane` + `bv16`) dropped **83%** (`147` → `25` LOC) and ran **2× faster**
-   (`3.50s` → `1.72s`).
+**Major confirmed wins across `release-0-6-2@1069b85`:**
+1. **Choco 10×10 Job-Shop scheduling is FIXED (PR `#311`).**
+   Both flat `jobshop-10x10-m842` (`>30s` → **`3.33s`**) and idiomatic `idiomatic-10x10-m842`
+   (`>30s` → **`3.86s`**) now solve cleanly on Choco via scheduling cliques + conflict learning!
+2. **Z3 nested UNSAT `definednessDiagnostics()` overhead is GONE (PR `#296`).**
+   `lcg-bit31-invariance.cfr` (with readable intermediate `x_hi`, `s_lo`, `s_hi`) dropped from
+   **`>60s` timeout → `0.50s` (>120× speedup)**, `popcount32-hakmem-equiv.cfr` dropped
+   **`6.87s` → `1.55s` (4.4×)**, and `popcount64-b-vs-c-equiv.cfr` dropped **`5.30s` → `3.09s` (1.7×)**.
+3. **20-LOC `one(...)` Sudoku is now the fastest all-3-backend Sudoku in the study (PR `#297`).**
+   Replacing pairwise CNF loops with direct `[ one c[i][*].val.d[d] ]` over `Grid<9, 9, Cell>`
+   cut `sudoku/sat-onehot.cfr` from `9,107` → `120` → **`20` code LOC** (+ `lib/graph.cfr`) and
+   solved Inkala uniqueness in **`1.96s` Choco / `1.06s` Z3 / `2.49s` Alloy**!
+   Even `sudoku/symbolic-book.cfr` (35 LOC) newly solved on Z3 in **`28.61s`** (was `>30s` timeout).
+4. **Relational `inverse`/`closure`/`rclosure` (PR `#315`) unlocks pure-relational loop-free routing.**
+   `numberlink/pcb-small-closure.cfr` (17 LOC, zero integers, zero MaxSAT) forbids disconnected loops
+   via `[ all x : Cell | some x.adj => x in (c[0][0] ++ c[3][0]).rclosure(adj) ]` and solves in
+   **`0.87s` Choco / `1.03s` Alloy / `9.46s` Z3** (`0.21s` Z3 solve). On 12-vertex degree-sequence
+   realization (`se-12.cfr`), `[ adj.dref in this.inverse(adj) ]` speeds up SAT across all 3 backends
+   (`0.61s` Choco / `0.80s` Z3 / `21.44s` Alloy vs `0.67s`/`1.24s`/`25.10s` for `all u : adj.dref`),
+   but its Alloy UNSAT sub-probe exceeds `65s` (vs `31.34s` for `all u`), so `lib/graph.cfr` keeps
+   `all u` for 3-backend UNSAT reliability.
+5. **Choco `hosted*` (`#223`), Z3 `jobshop-10x10-idiomatic` (`#220`), Z3 `golf-5-4-5` (`#222`/`#277`), and `#308`/`#309` folds.**
+   `vm-packing/backup` `hosted*` Choco `>30s` → **`0.64s`–`0.74s`**; `jobshop-10x10-idiomatic` Z3
+   `9.99s` → **`2.35s`**; `golf-5-4-5` Z3 `>30s` → **`2.01s`** (`1.40s` `idiomatic`, `1.07s`
+   13-LOC `#308`+`#309` `5-4-5-inverse`); `simple-hash` Z3 `2.45s` → **`0.62s`** (9 LOC);
+   `water-pouring/seven-pours` improved across all 3 backends (`#318`).
 
-**What is still slow, sensitive, or broken (concrete gaps uncovered by the rerun):**
-1. **Z3 `hasNonTrivialDefinedness()` double-solve bug ([chocosolver#295](https://github.com/gsdlab/chocosolver/issues/295), open PR `#296`).**
-   `SolverSession.collectUnitTrue()` only collects bare top-level unit atoms (`alive!1`),
-   ignoring mandatory-child Horn implications (`(=> alive!1 alive!2)`). Consequently, **every
-   UNSAT model wrapping mandatory `bv<N>` clafers inside a root `Problem { ... }`** triggers
-   a redundant `unsatCore()` re-solve with `assertAndTrack`, disabling Z3 `solve-eqs`:
-   `lcg-bit31-invariance.cfr` jumped from **`2.1 ms` to `>60s` timeout** (>28,000× slowdown
-   until `x_hi` was inlined), `popcount32-hakmem-equiv.cfr` paid **`1.04s` + `4.83s` wasted**
-   (5.6×), and `popcount64-b-vs-c-equiv.cfr` paid **`2.65s` + `1.78s` wasted** (1.7×).
-2. **Choco `one (b0 ++ ... ++ b8)` cardinality cliff ([chocosolver#294](https://github.com/gsdlab/chocosolver/issues/294), open PR `#297`).**
-   Writing `[ one c[r][*].val.d1 ]` in 9×9 one-hot Sudoku solved in **`1.11s` on Z3** but
-   timed out **`>15s` on Choco**; rewriting with `some` + `for`-loop pairwise `!(a && b)`
-   solved in **`3.03s` Choco / `2.30s` Z3 / `7.17s` Alloy** at 120 LOC.
-3. **Bitvector contextual literal coercion gaps ([chocosolver#292](https://github.com/gsdlab/chocosolver/issues/292), open PR `#293`).**
-   `if f then 0xFFFF else 0` (two literals in conditional branches) and `(0x01234567 * 3) * m`
-   (closed constant expression) failed type checking without explicit `bv16(...)` / `bv32(...)`
-   casts.
-4. **Shared `abstract` cell pools vs. inline indexed declarations on grids and temporal slots.**
-   Factoring `gol-eden-infinite` as `abstract Row { c[13] ? }; r[11] : Row` regressed Choco
-   from `4.48s` to **`>61s` timeout** because Choco pooled all 11 rows into shared `Row::c_k`
-   set variables; switching to inline `r[11] { c[13] ? }` restored **`3.78s`** (`5.13s` full
-   workload) while being 1 line shorter. Similarly, inline `final r[3] { c[3] ? }` and inline
-   `xor c[4]` avoided atom-permutation trace blowup in `gol-reverse-diamond-temporal` and
-   `gray-4-balanced-temporal`.
-5. **Z3 bit-blaster sensitivity on serial `bv64` CRC-64 (not a Clafer bug, but a real authoring pitfall).**
-   Testing raw Z3 JNI (`QF_BV`) confirmed that branchless `(-(x & 1)) & POLY` solves CRC-64
-   in `4.18s`–`5.46s`, whereas `if (x & 1) != 0 then POLY else 0` or `sext(extract(x,0,0), 64) & POLY`
-   times out `>20s` in Z3 itself. Likewise, `crc64-undisciplined` uniqueness takes `15.52s`
-   as 104 serial `bv64` steps vs. `1.45s` for the pre-folded affine GF(2) Boolean circuit.
-6. **Remaining backend ceilings.**
-   - **Choco**: `jobshop-10x10` (`>30s`), `golf-5-4-5-idiomatic` (`21.08s` vs `1.03s` inverse),
-     `gray-6-balanced` (`>30s`), and no `bv<N>`, temporal, `real`, or `double`.
-   - **Z3**: `golf-5-4-5.cfr` ordered `Week<5, 4>` still takes `26.13s` vs `1.37s` `idiomatic`
-     (targeted by open PR `#277`), `sudoku/killer` remains `>60s`, `sudoku/symbolic-book`
-     remains `>30s` (decision-variable cell coordinates), and `crc64-zero-16hex-free` remains `>120s`.
-   - **Alloy**: `sudoku/book`, `sudoku/symbolic-book`, `water-pouring/temporal`, and
-     `gray-6-balanced` remain `>30s`, `mols-arithmetic-3-normalized` duplicate probe stays `>60s`,
-     and `bv<N>`, optimization, `real`, `double`, and `string` remain unsupported. (Note: PR `#279`
-     now auto-discovers bundled `-O3` native MiniSat libraries beside `clafersg.jar` when shipped
-     in `clafer-tools` releases, which cuts Alloy SAT search times ~3–4× over Alloy 6.2.0's
-     unoptimized built-in MiniSat; the numbers above use the stock `clafersg` fat JAR.)
+**Regressions, remaining cliffs, and newly filed follow-ups on `1069b85`:**
+1. **Unfolded `for`-loop constant `i + 1` bypasses Z3 `collectPinnedInts()` ([chocosolver#319](https://github.com/gsdlab/chocosolver/issues/319)).**
+   In `social-golfer/5-4-5.cfr`, writing `for i in 0..19 { [ p[i].rank = i + 1 ] }` emitted
+   `[p_0.rank.dref = (0 + 1)]`, which wasn't matched as `IntNum` in `FiniteSetEncoding.collectPinnedInts()`,
+   disabling PR `#277` (`49.78s` vs **`1.53s`** — **32× slower** — when written `for i in 1..20 { [ p[i - 1].rank = i ] }`).
+2. **Choco regression (`550f3331` → `1069b85`) on `gray-4-balanced` with `abstract Row` ([chocosolver#320](https://github.com/gsdlab/chocosolver/issues/320)).**
+   While PR `#310` fixed `gol-eden-infinite` with `abstract Row` (`>61s` → `11.85s`, vs `3.78s` inline),
+   `gray-4-balanced.cfr` with `abstract Row { b[4] ?; ch[4] ?; [ one ch ] }; r[16] : Row` regressed
+   from `12.40s` on `550f3331` to **`>60s` timeout on `1069b85`**, whereas inline `r[16]` solves in **`1.19s`**.
+3. **Contextual `bv<N>` coercion across binary ops with two conditional operands ([chocosolver#321](https://github.com/gsdlab/chocosolver/issues/321)).**
+   PR `#293` fixed `[ s = if f then 0xFFFF else 0 ]` and `(0x01234567 * 3) * m`, but
+   `[ s = (if f then 0x1234 else 0x5678) ^ (if g then 0xFFFF else 0) ]` still reports `TInteger ^ TInteger`
+   unless rearranged to `(s ^ (if g ...)) = if f ...`.
+4. **Z3 `rclosure` encoding cost on 16-node graphs & remaining solver ceilings.**
+   - `pcb-small-closure.cfr` spends `9.25s` encoding `rclosure(adj)` on Z3 (`0.21s` solve), matching
+     `docs/language-and-backends.md`'s 15–20 node note; caching closure matrices per relation could
+     substantially speed up Z3 encoding.
+   - Z3 bit-blaster sensitivity on serial `bv64` CRC-64 (branchless mask `5.05s` vs `if`/`sext` `>20s`
+     even in raw Z3 `QF_BV` JNI; `crc64-undisciplined` `-n 2` `9.19s`).
+   - Remaining solver ceilings: `golf-5-4-5-idiomatic` Choco (`20.21s`), `sudoku/killer` Z3 (`>60s`),
+     `sudoku/book` & `water-pouring/temporal` Alloy (`>30s`), `gray-6-balanced` (`37.19s` Z3 / `>30s`
+     Choco & Alloy), `crc64-zero-16hex-free` (`>120s` Z3), and Alloy UNSAT-core overhead on
+     `pcb-small-closure-loop-unsat` & `mols-arithmetic-3-normalized` duplicate probe (stock unoptimized
+     MiniSatProver vs `-O3` bundled MiniSat via PR `#279`).
 
 ---
 
@@ -294,8 +291,8 @@ baseline from before PRs `#214`–`#288`:
 
 | Dimension | Choco (CP) | Z3 (SMT) | Alloy (Kodkod / SAT) |
 | --- | --- | --- | --- |
-| **Sweet spots** | Set-cardinality & combinatorial design (Social Golfer up to 100 players `10-10-3` in `1.68s`, `9-9-3` free in `7.90s`), partitioned `hosted -> T *` packing (`0.61s`–`0.70s` via PR `#223`), Greater-Than Sudoku (`0.97s` where Z3Py Int timed out), full 15×15 British crossword string synthesis (`166s`), LZSS ring & copy-range enumeration, small/medium MaxSMT | Broadest coverage (**564/692** checked, `0` unsupported features): native `bv<N>` (`simple-hash` `0.75s`, CRC-64, CRC crackers, 64-bit proofs, direct 32-bit HAKMEM, 31-bit LCG), unbounded ints, `real`, `double`, strings, temporal `--tl`, 10×10 job-shop (`2.39s`–`2.40s` flat & idiomatic), Social Golfer `5-4-5-idiomatic` (`1.37s`), pentominoes (`2.64s`), all four Knuth order-10 transversal proofs (`182s–356s`), free order-7 MOLS (`243s`), Pareto opt | Relational models without wide arithmetic (`MOLS(3)` refs `1.00s`, 9×9 `sudoku/sat-onehot` `6.73s`–`7.17s`, temporal DFAs/Rubik/KMP, 20×20 GoL still lifes `5.04s`) |
-| **Profiled bottlenecks & failure modes** | 1. `one (b0 ++ ... ++ bk)` over optional Booleans (`>15s` on 9×9 one-hot Sudoku; `#294` / PR `#297`).<br>2. Shared `abstract Row` pooling on large Boolean grids (`gol-eden-infinite` `>61s` vs `3.78s` inline).<br>3. `jobshop-10x10` (`>30s`) & `golf-5-4-5-idiomatic` (`21.1s`).<br>4. 32-bit signed intermediate overflow (open PR `#291`).<br>5. No `bv<N>`, temporal, `real`, or `double`. | 1. `hasNonTrivialDefinedness()` redundant `unsatCore()` re-solve on nested UNSAT models (`#295` / PR `#296`: up to `>60s` timeout on 2ms proofs).<br>2. Ordered `Week<5, 4>` `golf-5-4-5` (`26.1s` vs `1.37s` `idiomatic`; open PR `#277`).<br>3. Pure Z3 `QF_BV` bit-blaster sensitivity (`if` vs branchless mask in CRC-64; serial `bv64` vs pre-folded GF(2)).<br>4. Symbolic `if-then-else` over `double` `fp.div` (`>20s` vs `0.62s` concrete) & Killer Sudoku (`>60s`). | 1. Integer bitwidth wraparound & Kodkod arity-2 universe limit (`524,292` atoms on `--maxint=131072`).<br>2. Kodkod CNF polarity `StackOverflowError` on deep arithmetic (`Alloy#361`, 3 blocked).<br>3. Unoptimized built-in MiniSat unless bundled `-O3` libs are placed beside `clafersg.jar` (PR `#279`).<br>4. No `bv<N>`, `<< minimize/maximize >>`, `real`, `double`, or `string`. |
+| **Sweet spots** | Set-cardinality & combinatorial design (Social Golfer up to 100 players `10-10-3` in `1.68s`, `9-9-3` free in `7.90s`, 13-LOC `5-4-5-inverse` in `1.10s`), partitioned `hosted -> T *` packing (`0.64s`–`0.74s` via PR `#223`), 10×10 job-shop scheduling (`3.33s`–`3.86s` via PR `#311`), 20-LOC `one(...)` Sudoku (`1.96s` via PR `#297`), 17-LOC `inverse`/`closure`/`rclosure` PCB routing (`0.87s` via PR `#315`), Greater-Than Sudoku (`0.97s` where Z3Py Int timed out), full 15×15 British crossword string synthesis (`166s`), LZSS ring & copy-range enumeration, small/medium MaxSMT | Broadest coverage (**565/693** checked, `0` unsupported features): native `bv<N>` (`simple-hash` `0.62s`, CRC-64, CRC crackers, 64-bit proofs, direct 32-bit HAKMEM `1.55s`, 31-bit LCG), unbounded ints, `real`, `double`, strings, temporal `--tl`, 10×10 job-shop (`2.03s`–`2.35s` flat & idiomatic), 20-LOC `one(...)` Sudoku (`1.06s`), Social Golfer `5-4-5-inverse`/`idiomatic`/`Week` (`1.07s`–`2.01s`), pentominoes (`2.64s`), all four Knuth order-10 transversal proofs (`182s–356s`), free order-7 MOLS (`243s`), Pareto opt | Relational models without wide arithmetic (`MOLS(3)` refs `0.88s`–`0.89s`, 20-LOC 9×9 `sudoku/sat-onehot` `2.49s`, 17-LOC `pcb-small-closure` `1.03s` SAT, temporal DFAs/Rubik/KMP, 20×20 GoL still lifes `4.62s`) |
+| **Profiled bottlenecks & failure modes** | 1. Shared `abstract Row` pooling on Boolean grids (`gray-4-balanced` regressed `12.40s` → `>60s` on `1069b85`, [#320](https://github.com/gsdlab/chocosolver/issues/320); `gol-eden-infinite` improved `>61s` → `11.85s` via PR `#310`, vs `3.78s` inline).<br>2. `golf-5-4-5-idiomatic` (`20.21s` vs `1.10s` `5-4-5-inverse`).<br>3. No `bv<N>`, temporal, `real`, or `double`. | 1. Unfolded `for`-loop constant arithmetic (`i + 1`) bypassing `collectPinnedInts()` ([chocosolver#319](https://github.com/gsdlab/chocosolver/issues/319), `49.78s` vs `1.53s` on `golf-5-4-5`).<br>2. `rclosure(adj)` encoding overhead on 16-node graphs (`pcb-small-closure`: `9.25s` encode vs `0.21s` solve).<br>3. Pure Z3 `QF_BV` bit-blaster sensitivity (`if` vs branchless mask in CRC-64; serial `bv64` vs pre-folded GF(2)).<br>4. Symbolic `if-then-else` over `double` `fp.div` (`>20s` vs `0.62s` concrete) & Killer Sudoku (`>60s`). | 1. Integer bitwidth wraparound & Kodkod arity-2 universe limit (`524,292` atoms on `--maxint=131072`).<br>2. Kodkod CNF polarity `StackOverflowError` on deep arithmetic (`Alloy#361`, 3 blocked).<br>3. Unoptimized built-in MiniSat unless bundled `-O3` libs are placed beside `clafersg.jar` (PR `#279`).<br>4. No `bv<N>`, `<< minimize/maximize >>`, `real`, `double`, or `string`. |
 
 > **Note on `ExpressionEncoder.distinct()` profiling**: Code inspection of
 > `z3/.../ExpressionEncoder.java:376` revealed that `distinct()` iterates over the
@@ -318,12 +315,13 @@ baseline from before PRs `#214`–`#288`:
 | [PR #177](https://github.com/gsdlab/chocosolver/pull/177) | Z3 symmetry | **Merged (`0.6.2`)** | 4-tier global lex vector keeping Z3 primitive symmetry breaking active under >16 incoming references (`lzss-15/16` printed witnesses pass Z3 in `10.9`–`18.8s`). |
 | [PR #178](https://github.com/gsdlab/chocosolver/pull/178) | Z3 optimization | **Merged (`0.6.2`)** | Unwraps singleton constants in `ExpressionEncoder.scalar()` and extends `ParetoSearch.linear()` for constant factors/divisors (`verif-add-overflow-mul` passes Z3 in **`4.16s`**). |
 | [PR #180](https://github.com/gsdlab/chocosolver/pull/180) | Choco IR | **Merged (`0.6.2`)** | Fixed soundness bug in `DuplicateConstraints.removeDuplicates` adding converse `b < a` instead of `a < b` (`queens-fundamental-12` passes Choco with exact 12 solutions in **`4.52s`**). |
-| [PR #181](https://github.com/gsdlab/chocosolver/pull/181) | Z3 temporal | **Merged (`0.6.2`)** | Added sound first-appearance sibling-slot ordering to `TemporalEncoding` (`crc16-abstract-lane -n 2`: `>60s` → **`3.50s`**, now **`1.72s`** with `bv16`). |
-| [PR #220](https://github.com/gsdlab/chocosolver/pull/220), [#221](https://github.com/gsdlab/chocosolver/pull/221), [#222](https://github.com/gsdlab/chocosolver/pull/222), [#223](https://github.com/gsdlab/chocosolver/pull/223) | Z3 / Alloy / Choco perf | **Merged (`0.6.2`)** | Implemented Tier-2 roadmap optimizations (`#191`–`#194`): `jobshop-10x10-idiomatic` `9.99s` → **`2.40s`**, `vm-packing/backup` `hosted*` Choco `>60s` → **`0.61s`–`0.70s`**, `golf-5-4-5-idiomatic` Z3 `>60s` → **`1.33s`**. |
-| [PR #224](https://github.com/gsdlab/chocosolver/pull/224)/[#274](https://github.com/gsdlab/chocosolver/pull/274), [#225](https://github.com/gsdlab/chocosolver/pull/225), [#230](https://github.com/gsdlab/chocosolver/pull/230) | Language (`bv<N>`, `T[N]`/`<N,T>`, `sum where`) | **Merged (`0.6.2`)** | Implemented all three Tier-4 language additions (`#196`–`#198`), eliminating **`-310,226` LOC (-67.6%)** across `SatSmtByExample`. |
-| [#292](https://github.com/gsdlab/chocosolver/issues/292) ([PR #293](https://github.com/gsdlab/chocosolver/pull/293)) | Frontend `bv<N>` | **Open PR** | Propagate contextual `bv<N>` literal coercion into `if-then-else` branches and closed integer constants (found in `crc-cracker` and `modinv-32`). |
-| [#294](https://github.com/gsdlab/chocosolver/issues/294) ([PR #297](https://github.com/gsdlab/chocosolver/pull/297)) | Choco `one (...)` | **Open PR** | Lower disjoint sibling-set Boolean union cardinality linearly (`one c[r][*].val.d1` timed out `>15s` on Choco vs `1.11s` on Z3 in 9×9 one-hot Sudoku). |
-| [#295](https://github.com/gsdlab/chocosolver/issues/295) ([PR #296](https://github.com/gsdlab/chocosolver/pull/296)) | Z3 definedness | **Open PR** | Propagate mandatory-child Horn implications in `SolverSession.hasNonTrivialDefinedness()` to eliminate redundant `unsatCore()` re-solves on nested UNSAT models (`2.1 ms` → `>60s` on `lcg-bit31-invariance`; 1.7×–5.6× on `popcount`). |
+| [PR #181](https://github.com/gsdlab/chocosolver/pull/181) | Z3 temporal | **Merged (`0.6.2`)** | Added sound first-appearance sibling-slot ordering to `TemporalEncoding` (`crc16-abstract-lane -n 2`: `>60s` → **`3.50s`**, now **`1.53s`** with `bv16`). |
+| [PR #220](https://github.com/gsdlab/chocosolver/pull/220), [#221](https://github.com/gsdlab/chocosolver/pull/221), [#222](https://github.com/gsdlab/chocosolver/pull/222), [#223](https://github.com/gsdlab/chocosolver/pull/223) | Z3 / Alloy / Choco perf | **Merged (`0.6.2`)** | Implemented Tier-2 roadmap optimizations (`#191`–`#194`): `jobshop-10x10-idiomatic` `9.99s` → **`2.35s`**, `vm-packing/backup` `hosted*` Choco `>60s` → **`0.64s`–`0.74s`**, `golf-5-4-5-idiomatic` Z3 `>60s` → **`1.40s`**. |
+| [PR #224](https://github.com/gsdlab/chocosolver/pull/224)/[#274](https://github.com/gsdlab/chocosolver/pull/274), [#225](https://github.com/gsdlab/chocosolver/pull/225), [#230](https://github.com/gsdlab/chocosolver/pull/230) | Language (`bv<N>`, `T[N]`/`<N,T>`, `sum where`) | **Merged (`0.6.2`)** | Implemented all three Tier-4 language additions (`#196`–`#198`), eliminating **`-310,438` LOC (-67.6%)** across `SatSmtByExample`. |
+| [PR #293](https://github.com/gsdlab/chocosolver/pull/293), [#296](https://github.com/gsdlab/chocosolver/pull/296), [#297](https://github.com/gsdlab/chocosolver/pull/297), [#305](https://github.com/gsdlab/chocosolver/pull/305)–[#311](https://github.com/gsdlab/chocosolver/pull/311), [#315](https://github.com/gsdlab/chocosolver/pull/315), [#277](https://github.com/gsdlab/chocosolver/pull/277) | Frontend / Choco / Z3 / Alloy | **Merged (`0.6.2`)** | Resolved `#292`, `#294`, `#295`, `#298`–`#304` + added `inverse`/`closure`/`rclosure` (`#315`): `jobshop-10x10` Choco `>30s` → **`3.33s`–`3.86s`**, `sudoku/sat-onehot` `one(...)` 20 LOC (**`1.96s`/`1.06s`/`2.49s`**), `popcount32-hakmem` `6.87s` → **`1.55s`**, `lcg-bit31-invariance` `>60s` → **`0.50s`**, `golf-5-4-5` Z3 `26.1s` → **`2.01s`**, `pcb-small-closure` 17 LOC (`0.87s` Choco / `1.03s` Alloy). |
+| [#319](https://github.com/gsdlab/chocosolver/issues/319) | Z3 / Frontend | **Open** | Unfolded `for`-loop constant arithmetic (`0 + 1`) bypasses `FiniteSetEncoding.collectPinnedInts()`, disabling `#277` (`49.78s` vs `1.53s` on `golf-5-4-5`). |
+| [#320](https://github.com/gsdlab/chocosolver/issues/320) | Choco | **Open** | Choco regression (`550f3331` → `1069b85`): `gray-4-balanced` with `abstract Row` regressed from `12.40s` to `>60s` timeout (vs `1.19s` inline `r[16]`). |
+| [#321](https://github.com/gsdlab/chocosolver/issues/321) | Frontend `bv<N>` | **Open** | Propagate contextual `bv<N>` expected type through binary ops (`^`, etc.) when both operands are untyped conditionals/literals (`#292` follow-up). |
 
 ### B. Book & Source Discrepancies Exposed by Independent Validation
 
@@ -403,8 +401,9 @@ subtleties** in the book's prose and upstream source scripts:
 
 **9 of the 11 upstream compiler/language issues (`#189`–`#194`, `#196`–`#198`) generated
 from this study have now been implemented and merged on `gsdlab/chocosolver:release-0-6-2`**
-(plus `#195` closed/incubated here in `lib/`), and all three newly discovered follow-up
-issues (`#292`, `#294`, `#295`) already have open fix PRs:
+(plus `#195` closed/incubated here in `lib/`), along with all 8 follow-up issues (`#292`,
+`#294`, `#295`, `#298`–`#304`), leaving only 2 UX warnings (`#187`–`#188`) and 3 fine-grained
+follow-ups (`#319`–`#321`) open:
 
 ### Tier 1 — Compiler/LSP Diagnostics & UX
 1. **Precedence warning for unparenthesized `<=>` mixed with `&&` / `||`** ([chocosolver#187](https://github.com/gsdlab/chocosolver/issues/187)) — **Open**.
@@ -415,15 +414,13 @@ issues (`#292`, `#294`, `#295`) already have open fix PRs:
 4. **Visible Z3 optimization timeout reporting & CLI consistency** ([chocosolver#190](https://github.com/gsdlab/chocosolver/issues/190)) — **Implemented & Merged in [PR #219](https://github.com/gsdlab/chocosolver/pull/219)**.
 
 ### Tier 2 — Compiler & Backend Lowering Optimizations
-1. **Constant-reference & symmetric-pair pruning in Z3 `ExpressionEncoder.bind()`** ([chocosolver#191](https://github.com/gsdlab/chocosolver/issues/191)) — **Implemented & Merged in [PR #220](https://github.com/gsdlab/chocosolver/pull/220)** (`jobshop-10x10-idiomatic` `9.99s` → **`2.40s`**, encode `9.10s` → **`1.13s`**).
+1. **Constant-reference & symmetric-pair pruning in Z3 `ExpressionEncoder.bind()`** ([chocosolver#191](https://github.com/gsdlab/chocosolver/issues/191)) — **Implemented & Merged in [PR #220](https://github.com/gsdlab/chocosolver/pull/220)** (`jobshop-10x10-idiomatic` `9.99s` → **`2.35s`**, encode `9.10s` → **`0.95s`**).
 2. **Alloy shared-abstract temporal/static atom partitioning & symmetry breaking** ([chocosolver#192](https://github.com/gsdlab/chocosolver/issues/192)) — **Implemented & Merged in [PR #221](https://github.com/gsdlab/chocosolver/pull/221)** (plus `-O3` MiniSat auto-discovery in [PR #279](https://github.com/gsdlab/chocosolver/pull/279)).
-3. **Choco `AstCompiler.concatRefs()` optimization for partitioned `hosted -> T *` sets** ([chocosolver#193](https://github.com/gsdlab/chocosolver/issues/193)) — **Implemented & Merged in [PR #223](https://github.com/gsdlab/chocosolver/pull/223)** (`vm-packing/hosted` & `backup/hosted` Choco `>60s` → **`0.61s`–`0.70s`**!).
-4. **Z3 specialized SAT/PB lowering for `#(A ** B) <= k`** ([chocosolver#194](https://github.com/gsdlab/chocosolver/issues/194)) — **Implemented & Merged in [PR #222](https://github.com/gsdlab/chocosolver/pull/222)** (`golf-5-4-5-idiomatic` Z3 `>60s` → **`1.33s`**; follow-up [PR #277](https://github.com/gsdlab/chocosolver/pull/277) open for ordered `Week<5, 4>` `26.1s`).
-5. **New follow-up backend items from this `0.6.2` rerun**:
-   - **Z3 `hasNonTrivialDefinedness()` mandatory-child Horn closure** ([chocosolver#295](https://github.com/gsdlab/chocosolver/issues/295), open [PR #296](https://github.com/gsdlab/chocosolver/pull/296)).
-   - **Choco linear lowering for disjoint Boolean-union `one (...)`** ([chocosolver#294](https://github.com/gsdlab/chocosolver/issues/294), open [PR #297](https://github.com/gsdlab/chocosolver/pull/297)).
-   - **Contextual `bv<N>` literal coercion inside `if-then-else` & closed constants** ([chocosolver#292](https://github.com/gsdlab/chocosolver/issues/292), open [PR #293](https://github.com/gsdlab/chocosolver/pull/293)).
-   - **Choco shared `abstract` grid row pooling (`gol-eden-infinite` `>61s` vs `3.78s` inline)** and **Choco `jobshop-10x10` / `golf-5-4-5-idiomatic`** remain worthwhile future optimization targets.
+3. **Choco `AstCompiler.concatRefs()` optimization for partitioned `hosted -> T *` sets** ([chocosolver#193](https://github.com/gsdlab/chocosolver/issues/193)) — **Implemented & Merged in [PR #223](https://github.com/gsdlab/chocosolver/pull/223)** (`vm-packing/hosted` & `backup/hosted` Choco `>60s` → **`0.64s`–`0.74s`**!).
+4. **Z3 specialized SAT/PB lowering for `#(A ** B) <= k`** ([chocosolver#194](https://github.com/gsdlab/chocosolver/issues/194)) — **Implemented & Merged in [PR #222](https://github.com/gsdlab/chocosolver/pull/222) + [PR #277](https://github.com/gsdlab/chocosolver/pull/277)** (`golf-5-4-5-idiomatic` `1.40s`, `golf-5-4-5` `2.01s`; follow-up [#319](https://github.com/gsdlab/chocosolver/issues/319) open for constant-folding `i + 1`).
+5. **Follow-up backend & language items merged in `1069b85` + remaining 3 fine-grained issues**:
+   - **Merged**: Z3 nested definedness ([PR #296](https://github.com/gsdlab/chocosolver/pull/296)), Choco linear `one(...)` ([PR #297](https://github.com/gsdlab/chocosolver/pull/297)), Choco disjunctive scheduling ([PR #311](https://github.com/gsdlab/chocosolver/pull/311)), Choco singleton-owner grids ([PR #310](https://github.com/gsdlab/chocosolver/pull/310)), contextual `bv<N>` coercion ([PR #293](https://github.com/gsdlab/chocosolver/pull/293)), unparenthesized conditional operands ([PR #305](https://github.com/gsdlab/chocosolver/pull/305)), reserved-name diagnostics ([PR #306](https://github.com/gsdlab/chocosolver/pull/306)), compile-time index folds ([PR #308](https://github.com/gsdlab/chocosolver/pull/308)), typed aggregates & `count` ([PR #309](https://github.com/gsdlab/chocosolver/pull/309)), and relational `inverse`/`closure`/`rclosure` ([PR #315](https://github.com/gsdlab/chocosolver/pull/315)).
+   - **Open follow-ups**: [#319](https://github.com/gsdlab/chocosolver/issues/319) (constant-folding `i + 1` in `collectPinnedInts()`), [#320](https://github.com/gsdlab/chocosolver/issues/320) (Choco `abstract Row` regression on `gray-4-balanced`), [#321](https://github.com/gsdlab/chocosolver/issues/321) (`bv<N>` propagation through `^` with two conditional operands), plus Z3 `rclosure` encoding caching (`pcb-small-closure` `9.25s` encode / `0.21s` solve) and Choco `golf-5-4-5-idiomatic` (`20.2s`).
 
 ### Tier 3 — Reusable Library Modules (`--import`)
 - Incubated directly inside this case study under [`lib/`](lib/README.md)
@@ -442,7 +439,7 @@ issues (`#292`, `#294`, `#295`) already have open fix PRs:
 
 ## 7. Curated 25-Model Idiomatic Showcase (Reader's Guide)
 
-The full 28-chapter study (`692` encodings, `1,127` `.cfr` files totaling `148,855` lines,
+The full 28-chapter study (`693` encodings, `1,129` `.cfr` files totaling `148,643` lines,
 shared `lib/` modules, independent oracles, generators, and 230 unit tests) lives here in
 **`gsdlab/ClaferCaseStudies/PlainClafer/SatSmtByExample`**.
 
@@ -464,8 +461,8 @@ and temporal lassos:
 | 7 | `verification/int-overflow/mean-dietz-equiv-floor.cfr` & `popcount32-hakmem-equiv.cfr` | §§5.1–2 | 10 / 7 | Native `bv32`/`sext`/`urem 63` full-domain proofs | Z3 |
 | 8 | `regular-expressions/date-either-optdash.cfr` | §6.2 | 30 | Feature-grammar finite language modeling | Choco, Z3, Alloy |
 | 9 | `gray-code/gray-4-balanced-temporal.cfr` | §7.1 | 41 | 16-state `--tl 16` temporal lasso FSM with indexed `b[4]`/`c[4]` | Z3, Alloy |
-| 10 | `sudoku/grid.cfr` + `book.cfr` (vs. `symbolic-grid.cfr`) | §8.1.1 | 34 / 12 | Indexed `r[9]`/`c[9]` 3×3 slices vs. reference-with-children | Choco, Z3 |
-| 11 | `zebra/cbmc-houses.cfr` | §8.2.3 | 56 | OO `abstract House` + `xor` attributes, zero quantifiers | Choco, Z3, Alloy |
+| 10 | `sudoku/sat-onehot.cfr` & `sudoku/grid.cfr` + `book.cfr` | §8.1.1 | 20 (+lib) / 34 | `Grid<9, 9, Cell>` + linear `one(...)` vs. indexed `r[9]`/`c[9]` | Choco, Z3, Alloy |
+| 11 | `numberlink/pcb-small-closure.cfr` & `zebra/cbmc-houses.cfr` | §§8.2, 8.8.2 | 17 / 56 | Relational `inverse`/`closure`/`rclosure` loop-free PCB & OO `House` | Choco, Z3, Alloy |
 | 12 | `queens/fundamental-12.cfr` | §8.4 | 62 | Indexed `q[8]` + declarative $D_4$ symmetry breaking (exact 12 orbits) | Choco, Z3, Alloy |
 | 13 | `weighing/four.cfr` | §8.9 | 2 (+base) | Disjoint pan references (Bachet's 4 weights) | Choco, Z3, Alloy |
 | 14 | `alphametics/nonzero-leading.cfr` | §8.10 | 1 (+base) | Cryptarithmetic with distinct digit references | Choco, Z3, Alloy |
@@ -475,8 +472,8 @@ and temporal lassos:
 | 18 | `committees/book.cfr` | §9.2 | 18 | Relational scheduling with disjoint membership | Choco, Z3, Alloy |
 | 19 | `register-allocation/allocation.cfr` + `optimize.cfr` | §9.4 | 116 | Presence-gated registers + `#live.dref.reg.dref = #live` + `<< minimize >>` | Choco, Z3 |
 | 20 | `vm-packing/minimum-servers.cfr` & `hosted-minimum-servers.cfr` | §10.3 | 59 / 55 | Filtered comprehension `sum ... where` & fast `hosted*` on both backends | Choco, Z3 |
-| 21 | `social-golfer/2-2-3.cfr` & `5-4-5-inverse.cfr` | Ch. 11 | 31 / 18 | Parameterized `Week<NumGroups, Size>` vs. inverse comprehension | Choco, Z3 |
+| 21 | `social-golfer/2-2-3.cfr` & `5-4-5-inverse.cfr` | Ch. 11 | 29 / 13 | Parameterized `Week<NumGroups, Size>` vs. `#308` `sum` + `#309` `count` | Choco, Z3 |
 | 22 | `strtodx/conversion-double.cfr` | §18.7 | 26 | Native IEEE 754 binary64 `double` verification | Z3 |
-| 23 | `crypto/simple-hash/simple-hash.cfr` + `hash-preimage-all16.cfr` | §19.2.7 | 9 | Native `bv64` cryptanalysis (all 16 preimages in `0.75s`) | Z3 |
+| 23 | `crypto/simple-hash/simple-hash.cfr` + `hash-preimage-all16.cfr` | §19.2.7 | 9 | Native `bv64` cryptanalysis (all 16 preimages in `0.62s`) | Z3 |
 | 24 | `cellular-automata/gol-still-20x20-sl2.cfr` & `package-manager/fm-base.cfr` | §§21–22 | 15 / 24 | Clamped 2D `c[20][20]` slices & sentinel-free optional feature models | Choco, Z3, Alloy |
 | 25 | `tiling/domino-4x4-matching.cfr` & `job-shop/idiomatic-3x3-opt.cfr` | §§22.7–8 | 1 (+lib) / 33 | 1-line `DominoGrid<4, 4>` reciprocal matching & OO scheduling | Choco, Z3, Alloy |

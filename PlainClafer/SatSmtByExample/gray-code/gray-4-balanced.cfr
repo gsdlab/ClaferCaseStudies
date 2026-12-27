@@ -1,13 +1,11 @@
 //# OPTIONS --minint=0 --maxint=20
-abstract Row
+r[16]
   b[4] ?
   ch[4] ?
   [ one ch ]
-r[16] : Row
 for i in 0..14
-  for j in 0..15
-    if j > i
-      [ (r[i].b[0] && no r[j].b[0]) || (no r[i].b[0] && r[j].b[0]) || (r[i].b[1] && no r[j].b[1]) || (no r[i].b[1] && r[j].b[1]) || (r[i].b[2] && no r[j].b[2]) || (no r[i].b[2] && r[j].b[2]) || (r[i].b[3] && no r[j].b[3]) || (no r[i].b[3] && r[j].b[3]) ]
+  for j in (i + 1)..15
+    [ some bit in 0..3 | (r[i].b[bit] && no r[j].b[bit]) || (no r[i].b[bit] && r[j].b[bit]) ]
 for row in 0..15
   for bit in 0..3
     [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % 16].b[bit]) || (no r[row].b[bit] && r[(row + 1) % 16].b[bit])) ]

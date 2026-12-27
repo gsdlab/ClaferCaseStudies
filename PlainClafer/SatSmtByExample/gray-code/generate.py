@@ -44,28 +44,22 @@ def render_gray_values(bits, changes_max=None, fix_zero=False, optimize=False):
 
 
 def render_gray_bitwise(bits, changes_max, fix_zero=False):
-    """Pure-Boolean bitwise encoding faithful to gray_code/SMT/gray.py using indexed sequences."""
+    """Pure-Boolean bitwise encoding faithful to gray_code/SMT/gray.py using indexed sequences & #308 folds."""
     rows = 1 << bits
     maxint = max(rows + 2, 20)
-    diff_clause = ' || '.join(
-        f'(r[i].b[{b}] && no r[j].b[{b}]) || (no r[i].b[{b}] && r[j].b[{b}])'
-        for b in range(bits)
-    )
     lines = [
         f'//# OPTIONS --minint=0 --maxint={maxint}',
-        'abstract Row',
+        f'r[{rows}]',
         f'  b[{bits}] ?',
         f'  ch[{bits}] ?',
         '  [ one ch ]',
-        f'r[{rows}] : Row',
     ]
     if fix_zero:
         lines.append('[ no r[0].b ]')
     lines += [
         f'for i in 0..{rows - 2}',
-        f'  for j in 0..{rows - 1}',
-        '    if j > i',
-        f'      [ {diff_clause} ]',
+        f'  for j in (i + 1)..{rows - 1}',
+        f'    [ some bit in 0..{bits - 1} | (r[i].b[bit] && no r[j].b[bit]) || (no r[i].b[bit] && r[j].b[bit]) ]',
         f'for row in 0..{rows - 1}',
         f'  for bit in 0..{bits - 1}',
         f'    [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % {rows}].b[bit]) || (no r[row].b[bit] && r[(row + 1) % {rows}].b[bit])) ]',

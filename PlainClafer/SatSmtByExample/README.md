@@ -2,13 +2,14 @@
 
 Clafer encodings of problems from Dennis Yurichev's **SAT/SMT by Example**,
 edition **April 21, 2026**, checked with **Clafer Java `0.6.2`** (`release-0-6-2`,
-using native `bv<N>` bitvectors, compile-time indexed sequences & parameterized
-abstractions, and filtered comprehension aggregates) across Choco, Z3, and Alloy.
+using native `bv<N>` bitvectors, compile-time indexed sequences, index folds &
+parameterized abstractions, filtered `sum`/`count` comprehensions, and relational
+`inverse`/`closure`/`rclosure`) across Choco, Z3, and Alloy.
 Each example documents its constraints, source correspondence, and correctness
 checks. See [FINDINGS.md](FINDINGS.md) for the full synthesis report, refreshed
 zero-contention 3-way idiomatic vs. solver-tuned vs. native benchmarks, profiled
 bottlenecks, merged upstream tool fixes, and updated Clafer roadmap
-(`gsdlab/chocosolver` issues `#187`–`#198`, `#292`, `#294`, `#295`), and
+(`gsdlab/chocosolver` issues `#187`–`#198`, `#292`–`#321`), and
 [`lib/README.md`](lib/README.md) for the shared `--import` library modules
 (`lib/bits.cfr`, `lib/graph.cfr`, `lib/domains.cfr`) reused across 8 topic
 directories.
@@ -86,7 +87,7 @@ modeling mistakes and resource-limited trials distinct.
 | Pipe puzzle, §§8.3.1–8.3.2, pp.239–254 | [4×4 no-dangling invariant](pipe/gen-4x4.cfr), [8×16 solver](pipe/solve-8x16.cfr) | Models `gen_pipe_puzzle.c`'s post-`remove_danglings()` invariant and enumerates both exact 8×16 solutions across all three backends. |
 | Eight queens variants, §§8.4.1–8.4.4, pp.255–261 | [fixed rows](queens/book.cfr), [`popcnt1` one-hot](queens/one-hot.cfr), [SAT 64-cell](queens/sat-grid.cfr), [bijection 92](queens/bijection-92.cfr), [$D_4$ fundamental 12](queens/fundamental-12.cfr) | Compares integer, SAT, and bijection encodings (all 92 boards) plus declarative $D_4$ lexicographic symmetry breaking enumerating the exact 12 fundamental solutions (which exposed the Choco `DuplicateConstraints` bug fixed in PR #180). |
 | Rubik's Cube 2×2×2 & 3×3×3 one-face, §§8.5–8.7, pp.262–272 | [2×2×2 `rdur` SMT](rubik/pocket-rdur-4.cfr), [2×2×2 SAT](rubik/pocket-rdur-sat4.cfr), [2×2×2 temporal](rubik/pocket-rdur-temporal.cfr), [3×3×3 one-face 8-step](rubik/cube3-8step.cfr), [3×3×3 temporal](rubik/cube3-temporal.cfr) | Exact 18-turn facelet permutations: proves 3-turn `rdur` UNSAT, enumerates both commuting 4-turn `rdur` solutions statically and temporally (`--tl 5`), and solves the book's exact 8-step 3×3×3 one-face scramble on Z3 and Alloy. |
-| Numberlink / Flow Free, §§8.8.1–8.8.2, pp.272–277 | [7×7 Z3](numberlink/z3-7x7.cfr), [4×4 PCB MaxSAT](numberlink/pcb-small-maxsat.cfr), [10×10 PCB SAT](numberlink/pcb-10x10-sat.cfr), [10×10 PCB MaxSAT](numberlink/pcb-10x10-maxsat.cfr) | Certifies the unique 7×7 solution, proves `<< maximize #EmptyCell >>` eliminates spurious disconnected SAT loops on 4×4, and checks 10×10 PCB routing SAT feasibility (while tracking 10×10 optimization honestly as `inconclusive`). |
+| Numberlink / Flow Free, §§8.8.1–8.8.2, pp.272–277 | [7×7 Z3](numberlink/z3-7x7.cfr), [4×4 PCB closure](numberlink/pcb-small-closure.cfr), [4×4 PCB MaxSAT](numberlink/pcb-small-maxsat.cfr), [10×10 PCB SAT](numberlink/pcb-10x10-sat.cfr), [10×10 PCB MaxSAT](numberlink/pcb-10x10-maxsat.cfr) | Certifies the unique 7×7 solution, proves both `<< maximize #EmptyCell >>` and a 17-LOC pure-relational `inverse`/`closure`/`rclosure` model eliminate spurious disconnected SAT loops on 4×4 (without MaxSAT), and checks 10×10 PCB routing SAT feasibility (while tracking 10×10 optimization honestly as `inconclusive`). |
 | Europe map coloring MaxSMT, §9.1.1, p.318 | [max/min red](map-coloring/europe-max-red.cfr), [decision bounds](map-coloring/europe-red-ge22.cfr) | 45-country Europe 4-coloring optimizing `#RedMark`: certifies exact max = 22 red and min = 3 red on both Choco and Z3, plus exact `>=23`/`<=2` UNSAT bounds. |
 | Popsicles SMT-LIB 2.x, §10.1.1, p.328 | [zero-extended 16-bit](popsicles/smtlib-bv16.cfr), [16-bit wrap contrast](popsicles/smtlib-bv16-wrap.cfr) | Certifies the unique zero-extended optimum `(0, 1, 2) -> 13` and demonstrates why `popsicles.smt` zero-extends to 32 bits to block modular wraparound (`box3=32772 -> 65544 == 8 mod 2^16`). |
 | Three mutually orthogonal Latin squares, §12.2.4, p.345 | [3-MOLS(3..8)](orthogonal-latin/mols3-4.cfr) | Proves 3-MOLS(3) UNSAT, enumerates both normalized 3-MOLS(4) triples, synthesizes 3-MOLS(5), and validates the book's published `3-MOLS7.txt` and `3-MOLS8.txt` witnesses on Choco and Z3. |

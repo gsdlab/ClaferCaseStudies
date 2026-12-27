@@ -111,7 +111,7 @@ def _crc64_ecma_model(
 
 
 def _bv_hex(width: int, val: int) -> str:
-    return f"bv{width}(0x{val:0{width // 4}X})"
+    return f"0x{val:0{width // 4}X}"
 
 
 def _crc_cracker_static_model(
@@ -142,7 +142,7 @@ def _crc_cracker_static_model(
         ref_var = "reflectOut" if tied else f"reflectOut{si}"
         steps = len(sample) * 8
         lines.append(f"    s{si}[{steps + 1}] -> bv{width}")
-        lines.append(f"    [ s{si}[0] = (if {init_var} then {_bv_hex(width, all_ones)} else bv{width}(0)) ]")
+        lines.append(f"    [ s{si}[0] = if {init_var} then {_bv_hex(width, all_ones)} else 0 ]")
         for bi, byte in enumerate(sample):
             rev_b = bitrev(8, byte)
             base = bi * 8
@@ -165,7 +165,7 @@ def _crc_cracker_static_model(
             else _bv_hex(width, target)
         )
         lines.append(
-            f"    [ s{si}[{steps}] = {t_expr} ^ (if {xor_var} then {_bv_hex(width, all_ones)} else bv{width}(0)) ]"
+            f"    [ (s{si}[{steps}] ^ (if {xor_var} then {_bv_hex(width, all_ones)} else 0)) = {t_expr} ]"
         )
 
     return "\n".join(lines) + "\n"
@@ -203,12 +203,12 @@ def _crc_cracker_16_temporal_model(
     for si, (byte, target) in enumerate(zip(samples, must_be)):
         rev_b = bitrev(8, byte)
         rev_t = bitrev(16, target)
-        in_expr = f"(if reflectIn then bv16(0x{byte:04X}) else bv16(0x{rev_b:04X}))"
-        t_expr = f"(if reflectOut then bv16(0x{target:04X}) else bv16(0x{rev_t:04X}))"
+        in_expr = f"if reflectIn then 0x{byte:04X} else 0x{rev_b:04X}"
+        t_expr = f"if reflectOut then 0x{target:04X} else 0x{rev_t:04X}"
         lines += [
             f"final S{si} : Crc16Lane",
-            f"    [ tick.t0 => s = (if initOnes then bv16(0xFFFF) else bv16(0)) ^ {in_expr} ]",
-            f"    [ tick.t8 => s = {t_expr} ^ (if xorOut then bv16(0xFFFF) else bv16(0)) ]",
+            f"    [ tick.t0 => (s ^ (if initOnes then 0xFFFF else 0)) = {in_expr} ]",
+            f"    [ tick.t8 => (s ^ (if xorOut then 0xFFFF else 0)) = {t_expr} ]",
         ]
     return "\n".join(lines) + "\n"
 

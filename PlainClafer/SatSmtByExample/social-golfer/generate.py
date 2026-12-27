@@ -16,8 +16,8 @@ def model(groups, players, weeks, symmetry=True):
         'abstract Golfer',
         '  rank -> integer',
         f'p[{size}] : Golfer',
-        f'for i in 0..{size - 1}',
-        '  [ p[i].rank = i + 1 ]',
+        f'for i in 1..{size}',
+        '  [ p[i - 1].rank = i ]',
         '',
         'abstract Group<Size>',
         '  s[Size] -> Golfer',
@@ -35,9 +35,8 @@ def model(groups, players, weeks, symmetry=True):
         '  index -> integer',
         '  g[NumGroups] : Group<Size>',
         '  for i in 0..(NumGroups - 2)',
-        '    for j in 0..(NumGroups - 1)',
-        '      if j > i',
-        '        [ no (g[i].members.dref ** g[j].members.dref) ]',
+        '    for j in (i + 1)..(NumGroups - 1)',
+        '      [ no (g[i].members.dref ** g[j].members.dref) ]',
     ]
     if symmetry:
         lines += [
@@ -52,11 +51,10 @@ def model(groups, players, weeks, symmetry=True):
         '',
         '// Groups in different weeks share at most one golfer.',
         f'for a in 0..{weeks - 2}',
-        f'  for b in 0..{weeks - 1}',
-        '    if b > a',
-        f'      for i in 0..{groups - 1}',
-        f'        for j in 0..{groups - 1}',
-        '          [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]',
+        f'  for b in (a + 1)..{weeks - 1}',
+        f'    for i in 0..{groups - 1}',
+        f'      for j in 0..{groups - 1}',
+        '        [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]',
     ]
     if symmetry:
         lines += [

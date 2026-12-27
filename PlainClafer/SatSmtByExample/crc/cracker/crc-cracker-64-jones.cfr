@@ -6,18 +6,18 @@ Problem
     xorOut ?
     reflectOut ?
     s0[9] -> bv64
-    [ s0[0] = (if initOnes then bv64(0xFFFFFFFFFFFFFFFF) else bv64(0)) ]
+    [ s0[0] = if initOnes then 0xFFFFFFFFFFFFFFFF else 0 ]
     for r in 0..7
         if r = 0
-            [ let x = s0[0] ^ (if reflectIn then bv64(0x0000000000000001) else bv64(0x0000000000000080)) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+            [ let x = s0[0] ^ (if reflectIn then 0x0000000000000001 else 0x0000000000000080) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
-    [ s0[8] = (if reflectOut then bv64(0x7AD870C830358979) else bv64(0x9E91AC0C130E1B5E)) ^ (if xorOut then bv64(0xFFFFFFFFFFFFFFFF) else bv64(0)) ]
+    [ (s0[8] ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0)) = (if reflectOut then 0x7AD870C830358979 else 0x9E91AC0C130E1B5E) ]
     s1[9] -> bv64
-    [ s1[0] = (if initOnes then bv64(0xFFFFFFFFFFFFFFFF) else bv64(0)) ]
+    [ s1[0] = if initOnes then 0xFFFFFFFFFFFFFFFF else 0 ]
     for r in 0..7
         if r = 0
-            [ let x = s1[0] ^ (if reflectIn then bv64(0x0000000000000002) else bv64(0x0000000000000040)) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+            [ let x = s1[0] ^ (if reflectIn then 0x0000000000000002 else 0x0000000000000040) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s1[0 + r + 1] = (s1[0 + r] >>> 1) ^ ((-(s1[0 + r] & 1)) & poly) ]
-    [ s1[8] = (if reflectOut then bv64(0xF5B0E190606B12F2) else bv64(0x4F48D60609870DAF)) ^ (if xorOut then bv64(0xFFFFFFFFFFFFFFFF) else bv64(0)) ]
+    [ (s1[8] ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0)) = (if reflectOut then 0xF5B0E190606B12F2 else 0x4F48D60609870DAF) ]

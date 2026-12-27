@@ -1,13 +1,11 @@
 //# OPTIONS --minint=0 --maxint=34
-abstract Row
+r[32]
   b[5] ?
   ch[5] ?
   [ one ch ]
-r[32] : Row
 for i in 0..30
-  for j in 0..31
-    if j > i
-      [ (r[i].b[0] && no r[j].b[0]) || (no r[i].b[0] && r[j].b[0]) || (r[i].b[1] && no r[j].b[1]) || (no r[i].b[1] && r[j].b[1]) || (r[i].b[2] && no r[j].b[2]) || (no r[i].b[2] && r[j].b[2]) || (r[i].b[3] && no r[j].b[3]) || (no r[i].b[3] && r[j].b[3]) || (r[i].b[4] && no r[j].b[4]) || (no r[i].b[4] && r[j].b[4]) ]
+  for j in (i + 1)..31
+    [ some bit in 0..4 | (r[i].b[bit] && no r[j].b[bit]) || (no r[i].b[bit] && r[j].b[bit]) ]
 for row in 0..31
   for bit in 0..4
     [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % 32].b[bit]) || (no r[row].b[bit] && r[(row + 1) % 32].b[bit])) ]

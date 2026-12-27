@@ -6,18 +6,18 @@ Problem
     xorOut ?
     reflectOut ?
     s0[9] -> bv32
-    [ s0[0] = (if initOnes then bv32(0xFFFFFFFF) else bv32(0)) ]
+    [ s0[0] = if initOnes then 0xFFFFFFFF else 0 ]
     for r in 0..7
         if r = 0
-            [ let x = s0[0] ^ (if reflectIn then bv32(0x00000030) else bv32(0x0000000C)) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+            [ let x = s0[0] ^ (if reflectIn then 0x00000030 else 0x0000000C) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
-    [ s0[8] = (if reflectOut then bv32(0xF4DBDF21) else bv32(0x84FBDB2F)) ^ (if xorOut then bv32(0xFFFFFFFF) else bv32(0)) ]
+    [ (s0[8] ^ (if xorOut then 0xFFFFFFFF else 0)) = (if reflectOut then 0xF4DBDF21 else 0x84FBDB2F) ]
     s1[9] -> bv32
-    [ s1[0] = (if initOnes then bv32(0xFFFFFFFF) else bv32(0)) ]
+    [ s1[0] = if initOnes then 0xFFFFFFFF else 0 ]
     for r in 0..7
         if r = 0
-            [ let x = s1[0] ^ (if reflectIn then bv32(0x00000031) else bv32(0x0000008C)) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+            [ let x = s1[0] ^ (if reflectIn then 0x00000031 else 0x0000008C) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s1[0 + r + 1] = (s1[0 + r] >>> 1) ^ ((-(s1[0 + r] & 1)) & poly) ]
-    [ s1[8] = (if reflectOut then bv32(0x83DCEFB7) else bv32(0xEDF73BC1)) ^ (if xorOut then bv32(0xFFFFFFFF) else bv32(0)) ]
+    [ (s1[8] ^ (if xorOut then 0xFFFFFFFF else 0)) = (if reflectOut then 0x83DCEFB7 else 0xEDF73BC1) ]

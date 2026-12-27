@@ -3210,10 +3210,10 @@
       "resource_limited": {
         "alloy": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "checks": {
-        "choco": "Passed parameterized Week<5,4> Social Golfer workload on 0.6.2+550f3331 (2.72s).",
-        "z3": "Passed parameterized Week<5,4> Social Golfer workload on 0.6.2+550f3331 (25.14s; PR #222 fixed prior >60s timeout)."
+        "choco": "Passed parameterized Week<5,4> Social Golfer workload on 0.6.2+1069b85 (2.72s).",
+        "z3": "Passed parameterized Week<5,4> Social Golfer workload on 0.6.2+1069b85 (2.01s; 1..20 rank form triggers PR #277)."
       }
     },
     {
@@ -10675,11 +10675,11 @@
       ],
       "status": "checked",
       "semantic_relation": "1D wrapped CA Rule 90 (palindromic: bitrev8(90)=90), width 15, STATES=4 (period 3), non-empty/non-full; complete enumeration of all 63 cyclic traces plus printed selected.txt witness.",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+1069b85",
       "checks": {
-        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.74s).",
-        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.44s).",
-        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.73s)."
+        "choco": "Passed #308 all-fold 1D CA Rule 90 static workload on 0.6.2+1069b85 (1.84s).",
+        "z3": "Passed #308 all-fold 1D CA Rule 90 static workload on 0.6.2+1069b85 (1.49s).",
+        "alloy": "Passed #308 all-fold 1D CA Rule 90 static workload on 0.6.2+1069b85 (2.64s)."
       }
     },
     {
@@ -10712,11 +10712,11 @@
       ],
       "status": "checked",
       "semantic_relation": "Temporal lasso encoding (--tl 3, cyclic 3-tick counter forcing loop=0) of Rule 90 width-15 period-3 oscillators; complete enumeration of all 63 traces plus printed witness.",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+1069b85",
       "checks": {
         "choco": "unsupported: No temporal Choco backend",
-        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.56s).",
-        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (10.55s)."
+        "z3": "Passed #308 all-fold 1D CA Rule 90 temporal workload on 0.6.2+1069b85 (1.58s).",
+        "alloy": "Passed #308 all-fold 1D CA Rule 90 temporal workload on 0.6.2+1069b85 (11.88s)."
       }
     },
     {
@@ -10911,11 +10911,11 @@
       "status": "checked",
       "semantic_relation": "Complete 3-bit cyclic Gray code starting at 000 (12 codes) with negative <=2 balance impossibility check.",
       "checks": {
-        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (1.38s).",
-        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (1.30s).",
-        "alloy": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (6.68s)."
+        "choco": "Passed inline #308 fold 3-bit Gray code workload on 0.6.2+1069b85 (1.40s).",
+        "z3": "Passed inline #308 fold 3-bit Gray code workload on 0.6.2+1069b85 (1.32s).",
+        "alloy": "Passed inline #308 fold 3-bit Gray code workload on 0.6.2+1069b85 (11.06s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "gray-4-balanced",
@@ -10935,11 +10935,11 @@
       "status": "checked",
       "semantic_relation": "Pure-Boolean bitwise 4-bit balanced Gray code (CHANGES_MAX=4) matching gray.py, with exact printed pp. 206-207 table witness and impossible col0<=2 check.",
       "checks": {
-        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (4.12s).",
-        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (3.45s).",
+        "choco": "Passed inline #308 fold 4-bit balanced Gray code workload on 0.6.2+1069b85 (4.28s).",
+        "z3": "Passed inline #308 fold 4-bit balanced Gray code workload on 0.6.2+1069b85 (3.52s).",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (64.77s); no semantic conclusion."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+1069b85",
       "resource_limited": {
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (64.77s); no semantic conclusion."
       }
@@ -11066,10 +11066,10 @@
       "semantic_relation": "Pure-Boolean bitwise 5-bit balanced Gray code (BITS=5, CHANGES_MAX=8) faithful to gray.py, with published 5.txt witness validation and impossible zero-change column check.",
       "checks": {
         "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.10s); no semantic conclusion.",
-        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (5.72s).",
+        "z3": "Passed inline #308 fold 5-bit balanced Gray code workload on 0.6.2+1069b85 (5.69s).",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (80.02s); no semantic conclusion."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+1069b85",
       "resource_limited": {
         "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.10s); no semantic conclusion.",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (80.02s); no semantic conclusion."
@@ -11527,11 +11527,11 @@
       "status": "checked",
       "semantic_relation": "Unlabeled degree-class Vertex reference realization of (3,2,1,1,1,1,1): exact complete non-isomorphic enumeration (2 graphs) on Z3, witness + self-loop rejection on Choco/Alloy.",
       "checks": {
-        "choco": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (0.99s).",
-        "z3": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (1.43s).",
-        "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (7.09s)."
+        "choco": "Passed degree-sequence workload on 0.6.2+1069b85 (1.06s).",
+        "z3": "Passed degree-sequence workload on 0.6.2+1069b85 (1.44s).",
+        "alloy": "Passed degree-sequence workload on 0.6.2+1069b85 (7.39s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "synth-deg-pearls-labeled",
@@ -11551,11 +11551,11 @@
       "status": "checked",
       "semantic_relation": "Labeled optional-edge matrix realization of (3,2,1,1,1,1,1): complete enumeration of all 40 labeled simple graphs across Choco, Z3, and Alloy.",
       "checks": {
-        "choco": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (0.99s).",
-        "z3": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (0.54s).",
-        "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (0.83s)."
+        "choco": "Passed labeled degree-sequence workload on 0.6.2+1069b85 (0.59s).",
+        "z3": "Passed labeled degree-sequence workload on 0.6.2+1069b85 (0.56s).",
+        "alloy": "Passed labeled degree-sequence workload on 0.6.2+1069b85 (0.85s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "synth-deg-wiki-iso",
@@ -11623,11 +11623,11 @@
       "status": "checked",
       "semantic_relation": "Active default 12-vertex, 27-edge sequence (8,8,7,7,6,6,4,3,2,1,1,1) from seq.py: witness synthesis and degree-constraint negative check.",
       "checks": {
-        "choco": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (1.22s).",
-        "z3": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (3.88s).",
-        "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (53.43s)."
+        "choco": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2+1069b85 (1.21s).",
+        "z3": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2+1069b85 (2.25s).",
+        "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2+1069b85 (57.47s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "verif-add-overflow",
@@ -11942,10 +11942,10 @@
       "semantic_relation": "Direct end-to-end 32-bit HAKMEM casting-out-63 equivalence over all 2^32 bv32 inputs (using native urem 63 directly against 32-bit SWAR popcount, replacing the former compositional bits+mod63 lemma split), with consistency and mutated-constant checks.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (9.44s).",
+        "z3": "Passed direct 32-bit HAKMEM % 63 bv32 workload on 0.6.2+1069b85 (4.21s; PR #296 cut redundant unsatCore re-solve).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "verif-popcount-kernighan-8",
@@ -12345,10 +12345,10 @@
       "semantic_relation": "Corrected CRC-16 parameter recovery with init, XORout, and ReflectOut tied consistently across both samples ['\\x01','\\x02'] -> [0xC0C1,0xC181]: complete enumeration proves unique (poly=0xa001, init=0, ReflectIn=True, XORout=0, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.78s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.67s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12372,10 +12372,10 @@
       "semantic_relation": "Faithful literal-source reproduction of CRC_cracker.py lines 123 & 136-140 where init and (XORout, ReflectOut) are untied across samples: complete enumeration recovers all 9 printed p. 363 polynomials and shows 8 are spurious cross-sample mode mismatches.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.78s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.82s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12407,11 +12407,11 @@
       "status": "checked",
       "semantic_relation": "Temporal bv16 LFSR CRC-16 cracker using shared abstract final Crc16Lane (--tl 18) recovering the unique 0xA001 polynomial and parameters across both samples.",
       "checks": {
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (1.16s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (1.66s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
         "choco": "unsupported: Temporal model using native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "crc-cracker-16-modbus",
@@ -12431,10 +12431,10 @@
       "semantic_relation": "CRC-16 (Modbus) parameter recovery on ['\\x01','\\x02'] -> [0x807E,0x813E]: complete enumeration proves unique (poly=0xa001, init=0xffff, ReflectIn=True, XORout=0, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.79s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.68s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12457,10 +12457,10 @@
       "semantic_relation": "Active default CRC_cracker.py knob (IEEE 802.3 CRC-32 on ['\\x01','\\x02'] -> [0xA505DF1B,0x3C0C8EA1]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.74s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.69s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12483,10 +12483,10 @@
       "semantic_relation": "Commented CRC-32 ASCII knob (['0','1'] -> [0xf4dbdf21,0x83dcefb7]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.68s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.67s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12510,10 +12510,10 @@
       "semantic_relation": "CRC-64-Jones (Redis) knob on ['\\x01','\\x02'] -> [0x7ad870c830358979,0xf5b0e190606b12f2]: complete enumeration recovers both valid parameterizations including reflected Redis poly 0x95ac9329ac4bc9b5.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.83s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.70s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12537,10 +12537,10 @@
       "semantic_relation": "CRC-64-XZ knob on ['\\x01','\\x02'] -> [0xac83edcd67c06036,0xeb299724cc279f02]: complete enumeration recovers both valid parameterizations including 0xc96c5795d7870f42 (init=-1, XORout=-1).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (1.30s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.70s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12564,10 +12564,10 @@
       "semantic_relation": "CRC-64-ISO 2-sample knob on ['\\x01','\\x02'] -> [0x01B0000000000000,0x0360000000000000]: complete enumeration recovers both valid parameterizations including 0xd800000000000000.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.85s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.84s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12591,10 +12591,10 @@
       "semantic_relation": "CRC-64-ISO 1-sample underdetermined knob on ['\\x01'] -> [0x01B0000000000000]: complete enumeration recovers all 21 parameter tuples printed on book p. 364.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (2.03s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (1.69s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12617,10 +12617,10 @@
       "semantic_relation": "CRC-64-ECMA-182 knob on ['\\x01','\\x02'] -> [0x42f0e1eba9ea3693,0x85e1c3d753d46d26]: complete enumeration proves unique non-reflected parameterization (reflected poly=0xc96c5795d7870f42, init=0, ReflectIn=False, XORout=0, ReflectOut=False).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.76s).",
+        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.81s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12806,11 +12806,11 @@
       "status": "checked",
       "semantic_relation": "Native bv31/bv32 OpenWatcom LCG (s' = s * 1103515245 + 12345, 21 LOC across 3 models down from 5,400+ LOC bit-blasted): complete enumeration recovers BOTH 31-bit seeds {11223344, 1874369009} matching 2 outputs (4583, 16304), proves 11223344 unique with 3rd output 14440, and proves bit-31 unobservability over all 2^32 seeds UNSAT.",
       "checks": {
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (5.42s).",
+        "z3": "Passed native bv31/bv32 LCG seed recovery and bit-31 invariance workload on 0.6.2+1069b85 (5.50s; PR #296 fixed nested UNSAT definedness timeout).",
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -13936,11 +13936,11 @@
       "status": "checked",
       "semantic_relation": "Unbounded LIA Z3 encoding of \u00a73.7's 32-bit Z3Py listing: proves (0x1234567*3)*m == 0x1234567 (mod 2^32) uniquely yields m=0xAAAAAAAB (because 0x1234567 is odd) and proves divisor 10 UNSAT.",
       "checks": {
-        "z3": "Passed native bv<N> workload on 0.6.2+550f3331 (0.95s).",
+        "z3": "Passed native uncast bv32 modinv workload on 0.6.2+1069b85 (1.00s; PR #293 contextual constant coercion).",
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+550f3331"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "eq-klee-paths",
@@ -14625,12 +14625,10 @@
       "status": "checked",
       "semantic_relation": "Full 10x10 (100-task) SAS Job-Shop benchmark feasibility at makespan = 842 (matching r2.txt).",
       "checks": {
-        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.17s)."
+        "z3": "Passed 10x10 Job-Shop SAS workload on 0.6.2+1069b85 (1.99s).",
+        "choco": "Passed 10x10 Job-Shop SAS workload on 0.6.2+1069b85 (3.19s; PR #311 fixed prior >60s timeout)."
       },
-      "resource_limited": {
-        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.08s total)."
-      },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "sudoku-array-source",
@@ -14729,9 +14727,9 @@
       "status": "checked",
       "semantic_relation": "Pure-Boolean 9-bit one-hot mask OR == 0x3FE encoding mirroring klee_sudoku_or1.c/or2.c; certifies Inkala's unique solution with zero integers.",
       "checks": {
-        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.99s)."
+        "z3": "Passed 20-LOC Grid<9,9,Cell> KLEE bitmask Sudoku on 0.6.2+1069b85 (4.45s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+1069b85",
       "resource_limited": {
         "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.10s total).",
         "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.27s total)."
@@ -14753,13 +14751,13 @@
         "https://smt.st/current_tree/puzzles/sudoku/SAT/sudoku_SAT.py"
       ],
       "status": "checked",
-      "semantic_relation": "Indexed Grid<9, 9, Cell> + static for-loop pairwise CNF encoding (120 LOC including lib/graph.cfr, down from 9,107 LOC); proves unique Inkala solution across Choco, Z3, and Alloy.",
+      "semantic_relation": "20-LOC Grid<9, 9, Cell> + d[9] one-hot SAT encoding using direct one(...) unit constraints lowered linearly across Choco (#297), Z3, and Alloy; proves unique Inkala solution in 1.07s-2.41s across all 3 backends.",
       "checks": {
-        "choco": "Passed indexed Grid<9,9,Cell> one-hot Sudoku workload on 0.6.2+550f3331 (3.33s).",
-        "z3": "Passed indexed Grid<9,9,Cell> one-hot Sudoku workload on 0.6.2+550f3331 (2.17s).",
-        "alloy": "Passed indexed Grid<9,9,Cell> one-hot Sudoku workload on 0.6.2+550f3331 (6.73s; fixed prior >60s timeout)."
+        "choco": "Passed 20-LOC one(...) Grid<9,9,Cell> one-hot Sudoku on 0.6.2+1069b85 (1.98s; PR #297 linear cardinality).",
+        "z3": "Passed 20-LOC one(...) Grid<9,9,Cell> one-hot Sudoku on 0.6.2+1069b85 (1.07s).",
+        "alloy": "Passed 20-LOC one(...) Grid<9,9,Cell> one-hot Sudoku on 0.6.2+1069b85 (2.41s)."
       },
-      "checked_baseline": "0.6.2+550f3331"
+      "checked_baseline": "0.6.2+1069b85"
     },
     {
       "id": "zebra-smt",
@@ -15201,6 +15199,34 @@
         "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.37s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "numberlink-pcb-closure",
+      "section": "subsection.8.8.2",
+      "model": "numberlink/pcb-small-closure.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "numberlink-pcb-closure",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/numberlink_WBO.py",
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/results_MaxSAT.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure relational 4x4 PCB router (17 code LOC) using Clafer 0.6.2 inverse(adj), closure(adj), and rclosure(adj) (#315) to enforce exact terminal connectivity and forbid disconnected loops declaratively without MaxSAT across Choco, Z3, and Alloy.",
+      "checks": {
+        "choco": "Passed relational inverse/closure/rclosure 4x4 PCB router (SAT + loop-UNSAT) on 0.6.2+1069b85 (1.74s).",
+        "z3": "Passed relational inverse/closure/rclosure 4x4 PCB router (SAT + loop-UNSAT) on 0.6.2+1069b85 (19.60s).",
+        "alloy": "SAT synthesis passes in 1.03s on 0.6.2+1069b85; forced-loop UNSAT check exceeded 60s on stock Alloy MiniSatProver."
+      },
+      "checked_baseline": "0.6.2+1069b85",
+      "resource_limited": {
+        "alloy": "SAT synthesis passes in 1.03s on 0.6.2+1069b85; forced-loop UNSAT check exceeded 60s on stock Alloy MiniSatProver."
+      }
     },
     {
       "id": "numberlink-pcb-10x10-opt",
@@ -18320,7 +18346,7 @@
         "z3"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+1069b85",
       "workload": "idiomatic_study",
       "idiomatic_case": "jobshop-10x10-idiomatic",
       "sources": [
@@ -18329,11 +18355,8 @@
       ],
       "semantic_relation": "Idiomatic OO Clafer alternative to jobshop-10x10-sas (231 LOC vs 745 LOC, -69%): replaces all 450 manual disjunctive pairs with one quantified invariant over abstract Op.",
       "checks": {
-        "choco": "inconclusive: exceeds 60s solver limit on 100-task SAS job-shop.",
-        "z3": "Synthesizes and strictly validates a complete 100-task SAS 10x10 schedule at makespan = 842 using a single quantified non-overlap invariant (9.89s)."
-      },
-      "resource_limited": {
-        "choco": "Exceeds the 60-second solver limit on the 100-task SAS 10x10 job-shop benchmark; no semantic conclusion."
+        "choco": "Passed idiomatic 10x10 Job-Shop workload on 0.6.2+1069b85 (3.92s; PR #311 fixed prior >60s timeout).",
+        "z3": "Passed idiomatic 10x10 Job-Shop workload on 0.6.2+1069b85 (2.35s)."
       }
     },
     {
@@ -18444,7 +18467,7 @@
         "z3"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "workload": "idiomatic_study",
       "idiomatic_case": "golf-5-4-5-idiomatic",
       "sources": [
@@ -18452,8 +18475,8 @@
       ],
       "semantic_relation": "Idiomatic Clafer multiplicity alternative to golf-5-4-5 (66 LOC vs 116 LOC, -43%): replaces numbered `g1..g5` and 25 cross-week intersection lines with `groups : Group 5` and a single quantified invariant.",
       "checks": {
-        "choco": "Passed idiomatic Group<4> Social Golfer workload on 0.6.2+550f3331 (20.51s).",
-        "z3": "Passed idiomatic Group<4> Social Golfer workload on 0.6.2+550f3331 (1.33s; PR #222 fixed prior >60s timeout)."
+        "choco": "Passed idiomatic Group<4> Social Golfer workload on 0.6.2+1069b85 (20.59s).",
+        "z3": "Passed idiomatic Group<4> Social Golfer workload on 0.6.2+1069b85 (1.42s)."
       }
     },
     {
@@ -18466,16 +18489,16 @@
         "z3"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+1069b85",
       "workload": "idiomatic_study",
       "idiomatic_case": "golf-5-4-5-inverse",
       "sources": [
         "https://smt.st/current_tree/SGP/gen.py"
       ],
-      "semantic_relation": "Solver-tuned inverse encoding using indexed w[5] and filtered comprehension (sum p : Golfer where p.w[wk] = g | 1) = 4 (18 LOC, down from 66 LOC); solves 5-4-5 in ~1.0s on both Choco and Z3.",
+      "semantic_relation": "Solver-tuned inverse encoding using indexed w[5], #308 static sum fold (sum wk in 0..4 | ...), and #309 contextual count comprehension ((count p : Golfer where p.w[wk] = g) = 4) in 13 code LOC; solves 5-4-5 in ~1.1s on both Choco and Z3.",
       "checks": {
-        "choco": "Passed inverse comprehension Social Golfer workload on 0.6.2+550f3331 (1.06s).",
-        "z3": "Passed inverse comprehension Social Golfer workload on 0.6.2+550f3331 (0.98s)."
+        "choco": "Passed 13-LOC inverse fold+count Social Golfer workload on 0.6.2+1069b85 (1.10s).",
+        "z3": "Passed 13-LOC inverse fold+count Social Golfer workload on 0.6.2+1069b85 (1.07s)."
       }
     },
     {

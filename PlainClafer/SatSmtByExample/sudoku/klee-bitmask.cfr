@@ -2,67 +2,21 @@
 // SSBE 8.1.5 (klee_sudoku_or1.c / klee_sudoku_or2.c): 9-bit one-hot mask OR == 0x3FE.
 abstract Cell
     xor val
-        d1
-        d2
-        d3
-        d4
-        d5
-        d6
-        d7
-        d8
-        d9
+        d[9]
 Board : Grid<9, 9, Cell>
-    for r in 0..8
-        [ some c[r][*].val.d1 ]
-        [ some c[r][*].val.d2 ]
-        [ some c[r][*].val.d3 ]
-        [ some c[r][*].val.d4 ]
-        [ some c[r][*].val.d5 ]
-        [ some c[r][*].val.d6 ]
-        [ some c[r][*].val.d7 ]
-        [ some c[r][*].val.d8 ]
-        [ some c[r][*].val.d9 ]
-    for col in 0..8
-        [ some c[*][col].val.d1 ]
-        [ some c[*][col].val.d2 ]
-        [ some c[*][col].val.d3 ]
-        [ some c[*][col].val.d4 ]
-        [ some c[*][col].val.d5 ]
-        [ some c[*][col].val.d6 ]
-        [ some c[*][col].val.d7 ]
-        [ some c[*][col].val.d8 ]
-        [ some c[*][col].val.d9 ]
-    for br in 0..2
-        for bc in 0..2
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d1 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d2 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d3 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d4 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d5 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d6 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d7 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d8 ]
-            [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d9 ]
-    [ c[0][2].val.d5 ]
-    [ c[0][3].val.d3 ]
-    [ c[1][0].val.d8 ]
-    [ c[1][7].val.d2 ]
-    [ c[2][1].val.d7 ]
-    [ c[2][4].val.d1 ]
-    [ c[2][6].val.d5 ]
-    [ c[3][0].val.d4 ]
-    [ c[3][5].val.d5 ]
-    [ c[3][6].val.d3 ]
-    [ c[4][1].val.d1 ]
-    [ c[4][4].val.d7 ]
-    [ c[4][8].val.d6 ]
-    [ c[5][2].val.d3 ]
-    [ c[5][3].val.d2 ]
-    [ c[5][7].val.d8 ]
-    [ c[6][1].val.d6 ]
-    [ c[6][3].val.d5 ]
-    [ c[6][8].val.d9 ]
-    [ c[7][2].val.d4 ]
-    [ c[7][7].val.d3 ]
-    [ c[8][5].val.d9 ]
-    [ c[8][6].val.d7 ]
+    for d in 0..8
+        for i in 0..8
+            [ some c[i][*].val.d[d] ]
+            [ some c[*][i].val.d[d] ]
+        for br in 0..2
+            for bc in 0..2
+                [ some c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d[d] ]
+    [ c[0][2].val.d[4] && c[0][3].val.d[2] ]
+    [ c[1][0].val.d[7] && c[1][7].val.d[1] ]
+    [ c[2][1].val.d[6] && c[2][4].val.d[0] && c[2][6].val.d[4] ]
+    [ c[3][0].val.d[3] && c[3][5].val.d[4] && c[3][6].val.d[2] ]
+    [ c[4][1].val.d[0] && c[4][4].val.d[6] && c[4][8].val.d[5] ]
+    [ c[5][2].val.d[2] && c[5][3].val.d[1] && c[5][7].val.d[7] ]
+    [ c[6][1].val.d[5] && c[6][3].val.d[4] && c[6][8].val.d[8] ]
+    [ c[7][2].val.d[3] && c[7][7].val.d[2] ]
+    [ c[8][5].val.d[8] && c[8][6].val.d[6] ]

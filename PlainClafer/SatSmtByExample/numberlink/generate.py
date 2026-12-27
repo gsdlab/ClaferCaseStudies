@@ -127,6 +127,40 @@ def render_small_with_spurious_loop() -> str:
     return base + extra
 
 
+def render_small_closure(force_loop: bool = False) -> str:
+    """Pure relational 4x4 PCB router using #315 inverse/closure/rclosure (no MaxSAT needed)."""
+    hdr = (
+        "// SSBE 8.8.2: relational transitive-closure 4x4 PCB router rejects a forced 2x2 disconnected loop (UNSAT)."
+        if force_loop
+        else "// SSBE 8.8.2: relational 4x4 PCB router using inverse/closure/rclosure to forbid disconnected loops (no MaxSAT needed)."
+    )
+    lines = [
+        hdr,
+        "abstract Cell",
+        "    adj -> Cell 0..2",
+        "    [ !(this in adj.dref) ]",
+        "    [ this.inverse(adj) = adj.dref ]",
+        "c[4][4] : Cell",
+        "for r in 0..3",
+        "    for col in 0..3",
+        "        [ c[r][col].adj.dref in (c[(if r > 0 then r - 1 else 0)..(if r < 3 then r + 1 else 3)][col] ++ c[r][(if col > 0 then col - 1 else 0)..(if col < 3 then col + 1 else 3)]) ]",
+        "// Terminals (0,0)-(0,3) and (3,0)-(3,3) have degree 1; interior cells have degree 0 or 2.",
+        "[ one c[0][0].adj && one c[0][3].adj && one c[3][0].adj && one c[3][3].adj ]",
+        "for r in 0..3",
+        "    for col in 0..3",
+        "        if !((r = 0 || r = 3) && (col = 0 || col = 3))",
+        "            [ no c[r][col].adj || !lone c[r][col].adj ]",
+        "// Exact terminal connectivity, pair separation, and zero disconnected loops via closure/rclosure (#315).",
+        "[ c[0][3] in c[0][0].closure(adj) ]",
+        "[ c[3][3] in c[3][0].closure(adj) ]",
+        "[ !(c[3][0] in c[0][0].closure(adj)) ]",
+        "[ all x : Cell | some x.adj => x in (c[0][0] ++ c[3][0]).rclosure(adj) ]",
+    ]
+    if force_loop:
+        lines.append("[ c[1][2] in c[1][1].adj && c[2][2] in c[1][2].adj && c[2][1] in c[2][2].adj && c[1][1] in c[2][1].adj ]")
+    return "\n".join(lines) + "\n"
+
+
 def generate_all(out_dir: Path | None = None) -> dict[str, str]:
     files = {
         "z3-7x7.cfr": _render_grid(
@@ -138,6 +172,8 @@ def generate_all(out_dir: Path | None = None) -> dict[str, str]:
             PUZZLE_SMALL, True, True, "PCB",
             "SSBE 8.8.2 (MaxSAT): 4x4 PCB router maximizing #EmptyCell eliminates spurious loops.",
         ),
+        "pcb-small-closure.cfr": render_small_closure(False),
+        "pcb-small-closure-loop-unsat.cfr": render_small_closure(True),
         "pcb-10x10-sat.cfr": _render_grid(
             PUZZLE_10X10, True, False, "PCB10",
             "SSBE 8.8.2 (numberlink_WBO.py SAT mode): exact 10x10 9-pair PCB routing grid.",

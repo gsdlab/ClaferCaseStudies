@@ -165,7 +165,7 @@ def render_ca1d_static(wolfram_rule, steps, width=15, shifted=0):
         f's[{num_states}]',
         f'  c[{width}] ?',
         '  [ some c ]',
-        '  [ !(' + ' && '.join(f'c[{i}]' for i in range(width)) + ') ]',
+        f'  [ !(all i in 0..{width - 1} | c[i]) ]',
         f'for t in 0..{steps - 1}',
         f'  for i in 0..{width - 1}',
         f'    [ s[{nxt_expr}].c[i] <=> ({rhs}) ]',
@@ -199,7 +199,7 @@ def render_ca1d_temporal(wolfram_rule, period, width=15):
         'final tape',
         f'  c[{width}] ?',
         '[ some tape.c ]',
-        '[ !(' + ' && '.join(f'tape.c[{i}]' for i in range(width)) + ') ]',
+        f'[ !(all i in 0..{width - 1} | tape.c[i]) ]',
         f'for i in 0..{width - 1}',
         f'  [ X tape.c[i] <=> ({rhs}) ]',
     ]

@@ -6,6 +6,6 @@ xor tick
 final tape
   c[15] ?
 [ some tape.c ]
-[ !(tape.c[0] && tape.c[1] && tape.c[2] && tape.c[3] && tape.c[4] && tape.c[5] && tape.c[6] && tape.c[7] && tape.c[8] && tape.c[9] && tape.c[10] && tape.c[11] && tape.c[12] && tape.c[13] && tape.c[14]) ]
+[ !(all i in 0..14 | tape.c[i]) ]
 for i in 0..14
   [ X tape.c[i] <=> ((no tape.c[(i + 14) % 15] && no tape.c[i] && tape.c[(i + 1) % 15]) || (no tape.c[(i + 14) % 15] && tape.c[i] && tape.c[(i + 1) % 15]) || (tape.c[(i + 14) % 15] && no tape.c[i] && no tape.c[(i + 1) % 15]) || (tape.c[(i + 14) % 15] && tape.c[i] && no tape.c[(i + 1) % 15])) ]

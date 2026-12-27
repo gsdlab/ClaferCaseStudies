@@ -2356,6 +2356,7 @@
       "status": "pilot-checked",
       "encodings": [
         "numberlink-pcb-maxsat",
+        "numberlink-pcb-closure",
         "numberlink-pcb-10x10-opt"
       ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"

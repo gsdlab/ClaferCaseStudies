@@ -15,15 +15,10 @@ for wk in 1..4
   for g in 0..4
     [ p[4 * g].w[wk] = g ]
 
-// Every pair of golfers plays together in at most one week.
-[ all disj a; b : Golfer |
-    (if a.w[0] = b.w[0] then 1 else 0)
-  + (if a.w[1] = b.w[1] then 1 else 0)
-  + (if a.w[2] = b.w[2] then 1 else 0)
-  + (if a.w[3] = b.w[3] then 1 else 0)
-  + (if a.w[4] = b.w[4] then 1 else 0) <= 1 ]
+// Every pair of golfers plays together in at most one week (#308 static sum fold).
+[ all disj a; b : Golfer | (sum wk in 0..4 | if a.w[wk] = b.w[wk] then 1 else 0) <= 1 ]
 
-// Exact group size 4 in every week 1..4 and group 0..4 via filtered comprehension (#230).
+// Exact group size 4 in every week 1..4 and group 0..4 via contextual count comprehension (#309).
 for wk in 1..4
   for g in 0..4
-    [ (sum p : Golfer where p.w[wk] = g | 1) = 4 ]
+    [ (count p : Golfer where p.w[wk] = g) = 4 ]

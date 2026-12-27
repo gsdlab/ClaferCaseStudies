@@ -4,8 +4,8 @@ abstract Golfer
   rank -> integer
 
 p[20] : Golfer
-for i in 0..19
-  [ p[i].rank = i + 1 ]
+for i in 1..20
+  [ p[i - 1].rank = i ]
 
 abstract Group<S>
   members -> Golfer S
@@ -20,6 +20,5 @@ for wk in 0..4
   [ w[wk].index = wk ]
 
 for a in 0..3
-  for b in 0..4
-    if b > a
-      [ all x : w[a].groups | all y : w[b].groups | #(x.members.dref ** y.members.dref) <= 1 ]
+  for b in (a + 1)..4
+    [ all x : w[a].groups | all y : w[b].groups | #(x.members.dref ** y.members.dref) <= 1 ]

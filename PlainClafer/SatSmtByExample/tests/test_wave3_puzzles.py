@@ -11,6 +11,7 @@ from harness.problems.puzzles_extra import (
     ZEBRA_UNIQUE,
     decode_mk85_ops,
     decode_numberlink,
+    decode_numberlink_closure,
     decode_pipe_8x16,
     decode_queens_bool,
     decode_queens_int,
@@ -117,6 +118,8 @@ class TestWave3OraclesAndStrictDecoders(unittest.TestCase):
             decode_mk85_ops({"elements": [{"ident": "Expr7Z", "elements": []}]}, "Expr7Z")
         with self.assertRaises(ValueError):
             decode_numberlink({"elements": []}, "Numberlink", ["1 1"], False)
+        with self.assertRaises(ValueError):
+            decode_numberlink_closure({"elements": []})
         pipe_mod = _load("pipe/generate.py", "pipe_gen_test2")
         with self.assertRaises(ValueError):
             decode_pipe_8x16({"elements": [{"ident": "Pipe8x16", "elements": []}]},

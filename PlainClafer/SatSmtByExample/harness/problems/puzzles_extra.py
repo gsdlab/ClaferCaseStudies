@@ -290,8 +290,8 @@ def decode_sudoku_bool(inst: dict) -> tuple[tuple[int, ...], ...]:
             require(key in e, f"Missing cell {key}")
             ce = named(e[key].get("elements", []))
             ch = _xor_choice(ce, "val")
-            require(ch.startswith("d") and ch[1:].isdigit(), f"Bad digit choice {ch}")
-            row.append(int(ch[1:]))
+            require(ch.startswith("d_") and ch[2:].isdigit(), f"Bad digit choice {ch}")
+            row.append(int(ch[2:]) + 1)
         rows.append(tuple(row))
     grid = tuple(rows)
     verify_sudoku_grid(grid)
@@ -393,6 +393,53 @@ def decode_numberlink(inst: dict, root_name: str, puzzle: list[str], allow_empty
         marked = sum(1 for r in range(H) for c in range(W) if puzzle[r][c] == " " and _plain_bit(e, f"e_{r}_{c}"))
         require(marked == empty, f"EmptyCell marker count {marked} != actual empty {empty}")
     return colors, h_edges, v_edges, empty
+
+
+def decode_numberlink_closure(inst: dict) -> tuple[dict[tuple[int, int], set[tuple[int, int]]], int]:
+    """Decode and validate 4x4 relational-closure PCB routing (symmetric orthogonal edges, zero loops)."""
+    roots = named(inst.get("elements", []))
+    expected = {f"c_{r}_{c}" for r in range(4) for c in range(4)}
+    require(set(roots) == expected, f"PCB closure cell population changed: {set(roots) ^ expected}")
+    by_uid = {}
+    for r in range(4):
+        for c in range(4):
+            node = roots[f"c_{r}_{c}"]
+            uid = node.get("uid")
+            require(isinstance(uid, str), f"Missing uid on c_{r}_{c}")
+            by_uid[uid] = (r, c)
+    require(len(by_uid) == 16, "Duplicate cell uids in PCB closure instance")
+    adj: dict[tuple[int, int], set[tuple[int, int]]] = {(r, c): set() for r in range(4) for c in range(4)}
+    for r in range(4):
+        for c in range(4):
+            for el in roots[f"c_{r}_{c}"].get("elements", []):
+                require(el.get("ident") == "adj" and el.get("value") in by_uid, f"Invalid adj on c_{r}_{c}: {el}")
+                nr, nc = by_uid[el["value"]]
+                require(abs(nr - r) + abs(nc - c) == 1, f"Non-orthogonal edge {(r, c)} -> {(nr, nc)}")
+                adj[(r, c)].add((nr, nc))
+    terminals = {(0, 0), (0, 3), (3, 0), (3, 3)}
+    for u, nbrs in adj.items():
+        for v in nbrs:
+            require(u in adj[v], f"Asymmetric adjacency {u} -> {v}")
+        if u in terminals:
+            require(len(nbrs) == 1, f"Terminal {u} degree {len(nbrs)} != 1")
+        else:
+            require(len(nbrs) in (0, 2), f"Interior {u} degree {len(nbrs)} not in {{0, 2}}")
+
+    def comp(start: tuple[int, int]) -> set[tuple[int, int]]:
+        seen, stack = {start}, [start]
+        while stack:
+            cur = stack.pop()
+            for nb in adj[cur]:
+                if nb not in seen:
+                    seen.add(nb)
+                    stack.append(nb)
+        return seen
+
+    c1, c2 = comp((0, 0)), comp((3, 0))
+    require((0, 3) in c1 and (3, 3) in c2 and c1.isdisjoint(c2), "PCB terminal paths invalid or merged")
+    active = {u for u, nbrs in adj.items() if nbrs}
+    require(active == c1 | c2, f"Disconnected loop cells detected: {active - (c1 | c2)}")
+    return adj, 16 - len(active)
 
 
 def decode_mk85_ops(inst: dict, root_name: str) -> tuple[str, ...]:
@@ -689,6 +736,14 @@ def check_case(encoding: dict, root: Path, temporary, run) -> None:
         w10 = run(ndir / "pcb-10x10-sat.cfr", "pcb10-sat", 1, False)
         require(len(w10) == 1, "Expected valid SAT routing for book 10x10 PCB grid")
         decode_numberlink(w10[0], "PCB10", mod.PUZZLE_10X10, True)
+
+    elif case == "numberlink-pcb-closure":
+        ndir = root / "numberlink"
+        w = run(ndir / "pcb-small-closure.cfr", "small-closure", 1, False)
+        require(len(w) == 1, "Expected valid loop-free 4x4 relational closure PCB routing")
+        decode_numberlink_closure(w[0])
+        unsat = run(ndir / "pcb-small-closure-loop-unsat.cfr", "small-closure-loop", 1, True)
+        require(unsat == [], "Transitive closure must reject forced 2x2 disconnected loop (UNSAT)")
 
     elif case == "numberlink-pcb-10x10-opt":
         ndir = root / "numberlink"

@@ -3,8 +3,8 @@
 abstract Golfer
   rank -> integer
 p[50] : Golfer
-for i in 0..49
-  [ p[i].rank = i + 1 ]
+for i in 1..50
+  [ p[i - 1].rank = i ]
 
 abstract Group<Size>
   s[Size] -> Golfer
@@ -17,9 +17,8 @@ abstract Week<NumGroups, Size>
   index -> integer
   g[NumGroups] : Group<Size>
   for i in 0..(NumGroups - 2)
-    for j in 0..(NumGroups - 1)
-      if j > i
-        [ no (g[i].members.dref ** g[j].members.dref) ]
+    for j in (i + 1)..(NumGroups - 1)
+      [ no (g[i].members.dref ** g[j].members.dref) ]
   for i in 0..(NumGroups - 2)
     [ g[i].s[0].rank < g[i + 1].s[0].rank ]
 
@@ -29,11 +28,10 @@ for wk in 0..6
 
 // Groups in different weeks share at most one golfer.
 for a in 0..5
-  for b in 0..6
-    if b > a
-      for i in 0..9
-        for j in 0..9
-          [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]
+  for b in (a + 1)..6
+    for i in 0..9
+      for j in 0..9
+        [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]
 // Native week ordering: second player of the group containing player 1.
 for a in 0..5
   [ w[a].g[0].s[1].rank < w[a + 1].g[0].s[1].rank ]
