@@ -12,7 +12,7 @@ Problem
             [ let x = s0[0] ^ (if reflectIn then 0x0000000000000001 else 0x0000000000000080) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
-    [ (s0[8] ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0)) = (if reflectOut then 0x42F0E1EBA9EA3693 else 0xC96C5795D7870F42) ]
+    [ s0[8] = (if reflectOut then 0x42F0E1EBA9EA3693 else 0xC96C5795D7870F42) ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0) ]
     s1[9] -> bv64
     [ s1[0] = if initOnes then 0xFFFFFFFFFFFFFFFF else 0 ]
     for r in 0..7
@@ -20,4 +20,4 @@ Problem
             [ let x = s1[0] ^ (if reflectIn then 0x0000000000000002 else 0x0000000000000040) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
         else
             [ s1[0 + r + 1] = (s1[0 + r] >>> 1) ^ ((-(s1[0 + r] & 1)) & poly) ]
-    [ (s1[8] ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0)) = (if reflectOut then 0x85E1C3D753D46D26 else 0x64B62BCAEBC387A1) ]
+    [ s1[8] = (if reflectOut then 0x85E1C3D753D46D26 else 0x64B62BCAEBC387A1) ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0) ]

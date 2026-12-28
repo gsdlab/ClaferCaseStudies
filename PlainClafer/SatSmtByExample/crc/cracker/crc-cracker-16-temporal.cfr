@@ -19,8 +19,8 @@ abstract final Crc16Lane
     [ !tick.t8 => (let cur = s.dref in X (s = (cur >>> 1) ^ ((-(cur & 1)) & poly))) ]
     [ tick.t8 => (let cur = s.dref in X (s = cur)) ]
 final S0 : Crc16Lane
-    [ tick.t0 => (s ^ (if initOnes then 0xFFFF else 0)) = if reflectIn then 0x0001 else 0x0080 ]
-    [ tick.t8 => (s ^ (if xorOut then 0xFFFF else 0)) = if reflectOut then 0xC0C1 else 0x8303 ]
+    [ tick.t0 => s = (if reflectIn then 0x0001 else 0x0080) ^ (if initOnes then 0xFFFF else 0) ]
+    [ tick.t8 => s = (if reflectOut then 0xC0C1 else 0x8303) ^ (if xorOut then 0xFFFF else 0) ]
 final S1 : Crc16Lane
-    [ tick.t0 => (s ^ (if initOnes then 0xFFFF else 0)) = if reflectIn then 0x0002 else 0x0040 ]
-    [ tick.t8 => (s ^ (if xorOut then 0xFFFF else 0)) = if reflectOut then 0xC181 else 0x8183 ]
+    [ tick.t0 => s = (if reflectIn then 0x0002 else 0x0040) ^ (if initOnes then 0xFFFF else 0) ]
+    [ tick.t8 => s = (if reflectOut then 0xC181 else 0x8183) ^ (if xorOut then 0xFFFF else 0) ]

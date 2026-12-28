@@ -165,7 +165,7 @@ def _crc_cracker_static_model(
             else _bv_hex(width, target)
         )
         lines.append(
-            f"    [ (s{si}[{steps}] ^ (if {xor_var} then {_bv_hex(width, all_ones)} else 0)) = {t_expr} ]"
+            f"    [ s{si}[{steps}] = {t_expr} ^ (if {xor_var} then {_bv_hex(width, all_ones)} else 0) ]"
         )
 
     return "\n".join(lines) + "\n"
@@ -203,12 +203,12 @@ def _crc_cracker_16_temporal_model(
     for si, (byte, target) in enumerate(zip(samples, must_be)):
         rev_b = bitrev(8, byte)
         rev_t = bitrev(16, target)
-        in_expr = f"if reflectIn then 0x{byte:04X} else 0x{rev_b:04X}"
-        t_expr = f"if reflectOut then 0x{target:04X} else 0x{rev_t:04X}"
+        in_expr = f"(if reflectIn then 0x{byte:04X} else 0x{rev_b:04X})"
+        t_expr = f"(if reflectOut then 0x{target:04X} else 0x{rev_t:04X})"
         lines += [
             f"final S{si} : Crc16Lane",
-            f"    [ tick.t0 => (s ^ (if initOnes then 0xFFFF else 0)) = {in_expr} ]",
-            f"    [ tick.t8 => (s ^ (if xorOut then 0xFFFF else 0)) = {t_expr} ]",
+            f"    [ tick.t0 => s = {in_expr} ^ (if initOnes then 0xFFFF else 0) ]",
+            f"    [ tick.t8 => s = {t_expr} ^ (if xorOut then 0xFFFF else 0) ]",
         ]
     return "\n".join(lines) + "\n"
 

@@ -76,7 +76,7 @@ def ascii_load_model(
     for j in range(32):
         lines += [f"  k{j} ?", f"  v{j} ?"]
     for j in range(33):
-        lines += [f"  bk{j} ?", f"  bv{j} ?"]
+        lines += [f"  bk{j} ?", f"  brv{j} ?"]
     lines.append("")
 
     for s in range(steps):
@@ -90,14 +90,14 @@ def ascii_load_model(
                 bit_terms = [("" if (bv >> bit) & 1 else "no ") + f"byte{byte_idx}.b{bit}" for bit in range(8)]
                 lines.append("  [ " + " && ".join(bit_terms) + " ]")
         # Borrow-in at bit 0 for SUB is always known 0
-        lines.append("  [ bk0 && no bv0 ]")
+        lines.append("  [ bk0 && no brv0 ]")
         for j in range(32):
             imm_bit = f"byte{j // 8}.b{j % 8}"
             if s == 0:
                 # Before s0, every bit is unknown (pk = false, pv unused)
                 lines.append(f"  [ op.opAnd => (k{j} <=> !{imm_bit}) && (no v{j}) ]")
                 lines.append(f"  [ op.opXor => (no k{j} && no v{j}) ]")
-                lines.append(f"  [ op.opSub => (no k{j} && no v{j} && no bk{j+1} && no bv{j+1}) ]")
+                lines.append(f"  [ op.opSub => (no k{j} && no v{j} && no bk{j+1} && no brv{j+1}) ]")
             else:
                 pk = f"s{s-1}.k{j}"
                 pv = f"s{s-1}.v{j}"
@@ -113,9 +113,9 @@ def ascii_load_model(
                 #   otherwise bout is known iff pk && bk_j!
                 lines.append(
                     f"  [ op.opSub => (k{j} <=> ({pk} && bk{j})) "
-                    f"&& (v{j} <=> ({pk} && bk{j} && (({pv} <=> {imm_bit}) <=> bv{j}))) "
+                    f"&& (v{j} <=> ({pk} && bk{j} && (({pv} <=> {imm_bit}) <=> brv{j}))) "
                     f"&& (bk{j+1} <=> (({pk} && bk{j}) || ({pk} && !{pv} && {imm_bit}) || ({pk} && {pv} && !{imm_bit}))) "
-                    f"&& (bv{j+1} <=> (({pk} && !{pv} && {imm_bit}) || ({pk} && bk{j} && ((!{pv} && bv{j}) || ({imm_bit} && bv{j}))))) ]"
+                    f"&& (brv{j+1} <=> (({pk} && !{pv} && {imm_bit}) || ({pk} && bk{j} && ((!{pv} && brv{j}) || ({imm_bit} && brv{j}))))) ]"
                 )
         lines.append("")
 

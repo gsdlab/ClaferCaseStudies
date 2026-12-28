@@ -2085,10 +2085,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2+50058287",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
-        "z3": "passed on 0.6.2+50058287 (155.36s)"
+        "z3": "Passed complete dorm-prose optimization workload on 0.6.2+8be8d8c (21.22s; 7.3x faster than 155.36s on 50058287)."
       }
     },
     {
@@ -2111,10 +2111,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2+50058287",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
-        "z3": "passed on 0.6.2+50058287 (184.33s)"
+        "z3": "Passed complete dorm-dummy optimization workload on 0.6.2+8be8d8c (32.37s; 5.7x faster than 184.33s on 50058287)."
       }
     },
     {
@@ -2137,10 +2137,10 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.2+50058287",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses.",
-        "z3": "passed on 0.6.2+50058287 (201.16s)"
+        "z3": "Passed complete dorm-source optimization workload on 0.6.2+8be8d8c (21.59s; 9.3x faster than 201.16s on 50058287)."
       }
     },
     {
@@ -10490,9 +10490,9 @@
       ],
       "status": "checked",
       "semantic_relation": "Exact 10x13 Space Invader target and zero-border rule from reverse2.py; witness synthesis validated by independent forward GoL step.",
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
-        "choco": "Passed indexed GoL Space Invader reversal on 0.6.2+550f3331 (7.60s).",
+        "choco": "Passed 10x13 Space Invader predecessor workload on 0.6.2+8be8d8c (3.53s; 2.2x faster than 7.60s on 627ce7be).",
         "z3": "Passed indexed GoL Space Invader reversal on 0.6.2+550f3331 (1.95s).",
         "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (13.53s)."
       }
@@ -11094,11 +11094,11 @@
       "status": "checked",
       "semantic_relation": "Integer-value alternative (all disj a; b : Row | a.val != b.val) for 5-bit balanced Gray code (BITS=5, CHANGES_MAX=8), contrasting CP integer propagation against SAT/SMT bitwise distinctness.",
       "checks": {
-        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (11.85s).",
+        "choco": "Passed 5-bit value-domain balanced Gray workload on 0.6.2+8be8d8c (4.24s; 2.8x faster than 11.85s on 627ce7be).",
         "z3": "Passed indexed 5-bit balanced Gray code (values) on 0.6.2+550f3331 (32.45s).",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.11s); no semantic conclusion."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+8be8d8c",
       "resource_limited": {
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.11s); no semantic conclusion."
       }
@@ -12345,10 +12345,10 @@
       "semantic_relation": "Corrected CRC-16 parameter recovery with init, XORout, and ReflectOut tied consistently across both samples ['\\x01','\\x02'] -> [0xC0C1,0xC181]: complete enumeration proves unique (poly=0xa001, init=0, ReflectIn=True, XORout=0, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.67s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.91s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12372,10 +12372,10 @@
       "semantic_relation": "Faithful literal-source reproduction of CRC_cracker.py lines 123 & 136-140 where init and (XORout, ReflectOut) are untied across samples: complete enumeration recovers all 9 printed p. 363 polynomials and shows 8 are spurious cross-sample mode mismatches.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.82s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.85s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12407,11 +12407,11 @@
       "status": "checked",
       "semantic_relation": "Temporal bv16 LFSR CRC-16 cracker using shared abstract final Crc16Lane (--tl 18) recovering the unique 0xA001 polynomial and parameters across both samples.",
       "checks": {
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (1.66s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (1.68s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
         "choco": "unsupported: Temporal model using native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85"
+      "checked_baseline": "0.6.2+8be8d8c"
     },
     {
       "id": "crc-cracker-16-modbus",
@@ -12431,10 +12431,10 @@
       "semantic_relation": "CRC-16 (Modbus) parameter recovery on ['\\x01','\\x02'] -> [0x807E,0x813E]: complete enumeration proves unique (poly=0xa001, init=0xffff, ReflectIn=True, XORout=0, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.68s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.84s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12457,10 +12457,10 @@
       "semantic_relation": "Active default CRC_cracker.py knob (IEEE 802.3 CRC-32 on ['\\x01','\\x02'] -> [0xA505DF1B,0x3C0C8EA1]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.69s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.79s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12483,10 +12483,10 @@
       "semantic_relation": "Commented CRC-32 ASCII knob (['0','1'] -> [0xf4dbdf21,0x83dcefb7]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.67s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (1.04s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12510,10 +12510,10 @@
       "semantic_relation": "CRC-64-Jones (Redis) knob on ['\\x01','\\x02'] -> [0x7ad870c830358979,0xf5b0e190606b12f2]: complete enumeration recovers both valid parameterizations including reflected Redis poly 0x95ac9329ac4bc9b5.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.70s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.86s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12537,10 +12537,10 @@
       "semantic_relation": "CRC-64-XZ knob on ['\\x01','\\x02'] -> [0xac83edcd67c06036,0xeb299724cc279f02]: complete enumeration recovers both valid parameterizations including 0xc96c5795d7870f42 (init=-1, XORout=-1).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.70s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (1.09s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12564,10 +12564,10 @@
       "semantic_relation": "CRC-64-ISO 2-sample knob on ['\\x01','\\x02'] -> [0x01B0000000000000,0x0360000000000000]: complete enumeration recovers both valid parameterizations including 0xd800000000000000.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.84s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.96s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12591,10 +12591,10 @@
       "semantic_relation": "CRC-64-ISO 1-sample underdetermined knob on ['\\x01'] -> [0x01B0000000000000]: complete enumeration recovers all 21 parameter tuples printed on book p. 364.",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (1.69s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (1.99s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -12617,10 +12617,10 @@
       "semantic_relation": "CRC-64-ECMA-182 knob on ['\\x01','\\x02'] -> [0x42f0e1eba9ea3693,0x85e1c3d753d46d26]: complete enumeration proves unique non-reflected parameterization (reflected poly=0xc96c5795d7870f42, init=0, ReflectIn=False, XORout=0, ReflectOut=False).",
       "checks": {
         "choco": "unsupported: Uses native bv<N> bitvectors (Z3 backend only).",
-        "z3": "Passed uncast bv<N> + unparenthesized if CRC cracker workload on 0.6.2+1069b85 (0.81s).",
+        "z3": "Passed uncast bv<N> + RHS conditional-XOR (#329) CRC cracker workload on 0.6.2+8be8d8c (0.78s).",
         "alloy": "unsupported: Uses native bv<N> bitvectors (Z3 backend only)."
       },
-      "checked_baseline": "0.6.2+1069b85",
+      "checked_baseline": "0.6.2+8be8d8c",
       "unsupported": {
         "choco": "Uses native bv<N> bitvectors (Z3 backend only).",
         "alloy": "Uses native bv<N> bitvectors (Z3 backend only)."
@@ -15925,9 +15925,9 @@
       "checks": {
         "choco": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (5.52s).",
         "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (3.45s).",
-        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (73.15s)."
+        "alloy": "Passed 20x20 GoL still-life workload on 0.6.2+8be8d8c (16.55s; 4.4x faster than 73.15s on 627ce7be)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+8be8d8c"
     },
     {
       "id": "ca-1d-unwrapped-periods",
@@ -16963,10 +16963,10 @@
       "golfer_case": "6-6-3",
       "golfer_mode": "witness",
       "semantic_relation": "6 groups of 6 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-6-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
         "choco": "Supplied 6-6-3 schedule validated against full generic Social Golfer constraints with native symmetry (1.31s).",
-        "z3": "Supplied 6-6-3 schedule validated against full generic Social Golfer constraints with native symmetry (50.74s)."
+        "z3": "Passed 6-6-3 supplied schedule validation on 0.6.2+8be8d8c (1.40s; 36x faster than 50.74s on 627ce7be)."
       },
       "backend_options": {
         "z3": [
@@ -17797,9 +17797,9 @@
       "golfer_case": "9-9-3",
       "golfer_mode": "free",
       "semantic_relation": "9 groups of 9 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/9-9-3.solution schedule).",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+8be8d8c",
       "checks": {
-        "choco": "Free synthesis found and independently validated a 9-9-3 schedule with native symmetry (12.45s)."
+        "choco": "Passed 9-9-3 free Social Golfer synthesis on 0.6.2+8be8d8c (2.96s; 4.2x faster than 12.45s on 627ce7be)."
       },
       "resource_limited": {
         "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
@@ -18050,11 +18050,11 @@
       ],
       "status": "checked",
       "workload": "wave7_extra",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+8be8d8c",
       "semantic_relation": "Universal 32-bit known-bit abstract semantics for {AND, XOR, SUB} with printable ASCII (0x21..0x7e) or alphanumeric (0-9A-Za-z) immediates across all 2^32 initial EAX values; synthesizes universal 4-step 0x0badf00d/0x12345678 and 2-step alphanumeric 0x0 loaders, proves 3-step 0x0badf00d UNSAT, validates 5-step 0xf3c37766, and proves the p. 432 8-step alphabetic sequence is not universal (UNSAT).",
       "checks": {
-        "choco": "All 4 universal synthesis/witness checks and both UNSAT proofs passed (17.24s).",
-        "z3": "All 4 universal synthesis/witness checks and both UNSAT proofs passed (10.27s)."
+        "choco": "Passed universal 32-bit ASCII constant-load workload (renamed brv0..brv32 for 0.6.2 bv<N> keywords) on 0.6.2+8be8d8c (11.27s).",
+        "z3": "Passed universal 32-bit ASCII constant-load workload (renamed brv0..brv32 for 0.6.2 bv<N> keywords) on 0.6.2+8be8d8c (6.78s)."
       },
       "resource_limited": {
         "alloy": "Multi-scenario 32-bit known-bit workload exceeded the 60-second check limit; no semantic conclusion."
