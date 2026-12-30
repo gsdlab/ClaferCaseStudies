@@ -1,4 +1,4 @@
-// SSBE 3.17 (equations/surd/surd.smt): Find x, y in 2..7 with x^y = 19487171 (unique: x=11, y=7).
+// SSBE 3.17 (equations/surd/surd.smt): Find x >= 0, y in 2..7 with x^y = 19487171 (unique: x=11, y=7).
 // Models bvmul_no_overflow(x, ..., x) for y in 2..7 without 32-bit wraparound.
 surd
   x -> integer

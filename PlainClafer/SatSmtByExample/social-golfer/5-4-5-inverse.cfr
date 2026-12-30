@@ -10,7 +10,9 @@ p[20] : Golfer
 for i in 0..19
   [ p[i].w[0] = i / 4 ]
 
-// Break week-k group label symmetry by pinning each week-0 block leader (p[0], p[4], p[8], p[12], p[16]).
+// Restrict search to schedules keeping the 5 week-0 block leaders (p[0], p[4], p[8], p[12], p[16])
+// in fixed distinct groups every week. Note: this strengthens the problem (those 5 players never
+// meet in any week) rather than merely breaking group-label symmetry.
 for wk in 1..4
   for g in 0..4
     [ p[4 * g].w[wk] = g ]

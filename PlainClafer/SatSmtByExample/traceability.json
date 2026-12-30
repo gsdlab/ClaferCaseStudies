@@ -6878,7 +6878,7 @@
         "strtodx-conversion-double"
       ],
       "source_entry": "https://smt.st/current_tree/KLEE/strtodx.c",
-      "review_notes": "Verified on Z3 (0.6.2-dev+627ce7be) via both exact rational synthesis (strtodx-conversion-real, 4.52s) and direct IEEE 754 binary64 evaluation (strtodx-conversion-double, 0.60s), cross-checked bit-for-bit against compiled native strtodx.c: covers non-standard exponent markers (S/s/F/f/D/d/L/l), fractional scaling, truncation toward zero, in-bounds powersOf10 int32 overflow UB on main()'s return cast, and empty-mantissa marker reset."
+      "review_notes": "Verified on Z3 (0.6.2-dev+627ce7be) via exact-rational parser synthesis (strtodx-conversion-real, 4.52s) and 5 constant IEEE 754 binary64 scaling/int32-range arithmetic spot-checks (strtodx-conversion-double, 0.60s; no free inputs), cross-checked bit-for-bit against compiled native strtodx.c: covers non-standard exponent markers (S/s/F/f/D/d/L/l), fractional scaling, truncation toward zero, in-bounds powersOf10 int32 overflow UB on main()'s return cast, and empty-mantissa marker reset."
     },
     {
       "id": "problem.18.6.minimum",

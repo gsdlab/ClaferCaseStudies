@@ -390,9 +390,10 @@ def _div_by_mult_64(divisor: int, magic: int, shift: int, mode: str) -> str:
 
 
 def _div_mult_source_smt_bug() -> str:
-    """Reproduces div_by_mult10_unsigned.s.smt bug: shifting a 64-bit product right by 64 yields 0."""
+    """Illustrates div_by_mult10_unsigned.s.smt bug by encoding the shifted-by-64 truncated q_trunc = 0 at x = 10."""
     return "\n".join([
-        "// Ch16 §16.4.1 source SMT bug: 64-bit bvmul shifted right by 64 always yields 0 != x / 10",
+        "// Ch16 §16.4.1 source SMT bug illustration: hardcodes the shifted-by-64 truncated result q_trunc = 0",
+        "// at x = 10 to witness 10 / 10 != 0 (does not compute 64-bit (x * magic) >>> 64 inside the model).",
         "Problem",
         "    x -> integer",
         "    [ x >= 0 && x <= 100 ]",

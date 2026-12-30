@@ -13011,7 +13011,7 @@
         "https://smt.st/current_tree/toy_decompiler/6_tests.tex"
       ],
       "status": "checked",
-      "semantic_relation": "Exact unbounded-integer Euclidean division proofs over ALL 2^64 unsigned 64-bit inputs for /10 (0xcccccccccccccccd>>67), /17 (0xf0f0f0f0f0f0f0f1>>68, solving \u00a716.6.2 / Z3 #514 where 128-bit BitVec timed out!), and /1234 (0x6a37991a23aead6f>>73), with magic-1 mutations and source 64-bit shift-truncation bug witness.",
+      "semantic_relation": "Exact unbounded-integer Euclidean division proofs over ALL 2^64 unsigned 64-bit inputs for /10 (0xcccccccccccccccd>>67), /17 (0xf0f0f0f0f0f0f0f1>>68, solving \u00a716.6.2 / Z3 #514 where 128-bit BitVec timed out!), and /1234 (0x6a37991a23aead6f>>73), with magic-1 mutations and an illustrative shift-truncation witness (div-mult-10-source-smt-bug.cfr hardcoding q_trunc = 0 at x = 10).",
       "checks": {
         "z3": "Passed complete Chapter 16 Toy Decompiler workload on 0.6.2-dev+627ce7be (5.20s)."
       },
@@ -17923,7 +17923,7 @@
       ],
       "status": "checked",
       "workload": "wave6c_extra",
-      "semantic_relation": "Direct IEEE 754 binary64 (Z3 double) evaluation of strtodx.c powersOf10[0..5] scaling and main() int32 range classification across five canonical outcomes (4.2d1 -> 42.0, -3.9 -> -3.9, 1e10 -> 1e10 overflow UB, 3l-1 -> 0.3, 1s-2 -> 0.01), bit-exact against compiled C strtodx.c.",
+      "semantic_relation": "Constant IEEE 754 binary64 (Z3 double) arithmetic spot-checks of 5 fixed strtodx.c powersOf10[0..5] scaling and main() int32 range outcomes (no free inputs; strtodx/conversion.cfr models the parser): 4.2d1 -> 42.0, -3.9 -> -3.9, 1e10 -> 1e10 overflow UB, 3l-1 -> 0.3, 1s-2 -> 0.01, matching compiled C strtodx.c bit-for-bit.",
       "checked_baseline": "0.6.2-dev+627ce7be",
       "checks": {
         "z3": "All 5 IEEE 754 binary64 scaling and int32-range outcomes matched compiled C strtodx.c bit-for-bit (0.60s)."
@@ -18495,7 +18495,7 @@
       "sources": [
         "https://smt.st/current_tree/SGP/gen.py"
       ],
-      "semantic_relation": "Solver-tuned inverse encoding using indexed w[5], #308 static sum fold (sum wk in 0..4 | ...), and #309 contextual count comprehension ((count p : Golfer where p.w[wk] = g) = 4) in 13 code LOC; solves 5-4-5 in ~1.1s on both Choco and Z3.",
+      "semantic_relation": "Inverse encoding using indexed w[5], #308 static sum fold (sum wk in 0..4 | ...), and #309 contextual count comprehension ((count p : Golfer where p.w[wk] = g) = 4) in 13 code LOC; pinning p[4*g].w[wk] = g restricts the search to valid 5-4-5 schedules where those 5 players never meet (not pure group-label symmetry breaking), solving in ~1.1s on both Choco and Z3.",
       "checks": {
         "choco": "Passed 13-LOC inverse fold+count Social Golfer workload on 0.6.2+1069b85 (1.10s).",
         "z3": "Passed 13-LOC inverse fold+count Social Golfer workload on 0.6.2+1069b85 (1.07s)."

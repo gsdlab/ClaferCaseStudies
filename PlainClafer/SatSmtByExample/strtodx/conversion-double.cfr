@@ -1,5 +1,5 @@
-// SSBE 18.7 (KLEE/strtodx.c): Direct IEEE 754 binary64 ('double') evaluation
-// of strtodx's powersOf10[0..5] scaling and main()'s int32 return range on Z3.
+// SSBE 18.7 (KLEE/strtodx.c): Constant IEEE 754 binary64 ('double') arithmetic spot-checks
+// of 5 fixed strtodx scaling and int32-range outcomes (no free inputs; strtodx/conversion.cfr models the parser).
 
 case42
   result -> double = 4.2e1 * 1.0e0

@@ -157,8 +157,8 @@ def conversion_double_model() -> str:
     # 3. "1e10"  -> 1 * (1e2 * 1e8) -> 1e10 (in-bounds powersOf10[0..5], int32 overflow UB!)
     # 4. "3l-1"  -> 3 / 10 -> 0.3 (non-standard 'l' marker, IEEE 754 binary64 rounding)
     # 5. "1s-2"  -> 1 / 100 -> 0.01 (non-standard 's' marker, IEEE 754 binary64)
-    return """// SSBE 18.7 (KLEE/strtodx.c): Direct IEEE 754 binary64 ('double') evaluation
-// of strtodx's powersOf10[0..5] scaling and main()'s int32 return range on Z3.
+    return """// SSBE 18.7 (KLEE/strtodx.c): Constant IEEE 754 binary64 ('double') arithmetic spot-checks
+// of 5 fixed strtodx scaling and int32-range outcomes (no free inputs; strtodx/conversion.cfr models the parser).
 
 case42
   result -> double = 4.2e1 * 1.0e0

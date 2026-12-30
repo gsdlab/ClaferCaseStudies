@@ -61,7 +61,7 @@ modCube
 
 def generated() -> dict[str, str]:
     return {
-        "surd-19487171.cfr": surd_model(19487171, "Find x, y in 2..7 with x^y = 19487171 (unique: x=11, y=7)."),
+        "surd-19487171.cfr": surd_model(19487171, "Find x >= 0, y in 2..7 with x^y = 19487171 (unique: x=11, y=7)."),
         "surd-no-root-unsat.cfr": surd_model(19487172, "Negative check: 19487172 has no integer root x^y for y in 2..7."),
         "surd-mod32-wrap.cfr": surd_mod32_wrap_model(),
     }

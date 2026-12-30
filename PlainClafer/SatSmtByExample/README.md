@@ -131,7 +131,7 @@ modeling mistakes and resource-limited trials distinct.
 | Program & bit-trick synthesis, §§15.2.1, 15.2.3, pp.415–428 | [mult 12](synthesis/program/mult-12-3.cfr), [mult 123](synthesis/program/mult-123-4.cfr), [UTF-8 AShr](synthesis/program/utf8-ashr.cfr), [UTF-8 LShR](synthesis/program/utf8-lshr.cfr) | Shift-add-sub program synthesis with UNSAT step minimality (`12` in 3 ops, `123` in 4 ops) and TAOCP 7.1.3 Ex 198 22-bit UTF-8 sketching enumerating all 8 `AShr` solutions while proving unsigned `LShR` UNSAT. |
 | DFA synthesis, §§15.3.1–2, pp.433–443 | [`001` complete](synthesis/dfa/dfa-001-4.cfr), [`001` source](synthesis/dfa/dfa-001-source-4.cfr), [div-3 split](synthesis/dfa/dfa-div3-4-split.cfr), [div-3 shared](synthesis/dfa/dfa-div3-3-shared.cfr), [div-5 shared](synthesis/dfa/dfa-div5-5-shared.cfr) | Prefix-trie `State` object references synthesize minimal DFAs with `(n-1)`-state UNSAT proofs and independent verification on strings/integers `0..1023`, preserving the `DFA/1.py` leading-zero `"01"` false-acceptance discrepancy. |
 | Degree-sequence graph realization, §15.4.1, pp.444–448 | [Pearls unlabeled](synthesis/degree-sequence/pearls-3211111-iso.cfr), [Pearls labeled](synthesis/degree-sequence/pearls-3211111-labeled.cfr), [Wikipedia unlabeled](synthesis/degree-sequence/wiki-32222111-iso.cfr), [non-graphic](synthesis/degree-sequence/nongraphic-66664330.cfr), [default 12-vertex](synthesis/degree-sequence/se-12.cfr) | Unlabeled degree-class `Vertex` references enumerate exact non-isomorphic graph sets on Z3 (2 for `(3,2,1,1,1,1,1)`, 12 for Wikipedia `(3,2,2,2,2,1,1,1)`), alongside all 40 labeled realizations, non-graphic UNSAT, and the 12-vertex `seq.py` default. |
-| Toy decompiler reductions & proofs, §§16.3–6, pp.452–475 | [Fahr–Celsius](toy-decompiler/simple/fahr-inverse-100.cfr), [`align2grain`](toy-decompiler/simple/align2grain-equiv.cfr), [`mul31`/opts](toy-decompiler/opts/opt-mul31-gcc.cfr), [64-bit `div_by_mult`](toy-decompiler/div-mult/div-mult-17-equiv.cfr), [deobf/`aha!`](toy-decompiler/deobf/deobf-aha-nop-and-add2.cfr), [rewrite temporal](toy-decompiler/deobf/rewrite-temporal-equiv.cfr), [`t5_obf`](toy-decompiler/tests-equiv/t5-obf-bits32-equiv.cfr), [`aha!` boundary](toy-decompiler/tests-equiv/aha-boundary-neg16.cfr) | Proves 16/32-bit compiler optimization and `aha!` deobfuscation rules on Z3 & Alloy (plus `--tl 4` temporal rewrite invariance), solves full 64-bit unsigned division-by-multiplication (`/10`, `/17` [Z3 #514], `/1234`) in ~5.2s on Z3 LIA while exposing the 64-bit shift-truncation bug in `div_by_mult*.s.smt`, and isolates the 2 boundary counterexamples `{0, 0x8000}` of `(-x == x)`. |
+| Toy decompiler reductions & proofs, §§16.3–6, pp.452–475 | [Fahr–Celsius](toy-decompiler/simple/fahr-inverse-100.cfr), [`align2grain`](toy-decompiler/simple/align2grain-equiv.cfr), [`mul31`/opts](toy-decompiler/opts/opt-mul31-gcc.cfr), [64-bit `div_by_mult`](toy-decompiler/div-mult/div-mult-17-equiv.cfr), [deobf/`aha!`](toy-decompiler/deobf/deobf-aha-nop-and-add2.cfr), [rewrite temporal](toy-decompiler/deobf/rewrite-temporal-equiv.cfr), [`t5_obf`](toy-decompiler/tests-equiv/t5-obf-bits32-equiv.cfr), [`aha!` boundary](toy-decompiler/tests-equiv/aha-boundary-neg16.cfr) | Proves 16/32-bit compiler optimization and `aha!` deobfuscation rules on Z3 & Alloy (plus `--tl 4` temporal rewrite invariance), solves full 64-bit unsigned division-by-multiplication (`/10`, `/17` [Z3 #514], `/1234`) in ~5.2s on Z3 LIA (with `div-mult-10-source-smt-bug.cfr` illustrating the `div_by_mult*.s.smt` shift-by-64 truncation bug by hardcoding `q_trunc = 0` at `x = 10`), and isolates the 2 boundary counterexamples `{0, 0x8000}` of `(-x == x)`. |
 | Symbolic execution, §§17.1.1–8, pp.479–497 | [XOR swap](symbolic/xor-swap/xor-swap-equiv.cfr), [XOR temporal](symbolic/xor-swap/xor-swap-temporal-equiv.cfr), [endian swap](symbolic/endian-swap/endian-swap-equiv.cfr), [FFT-4/8 real](symbolic/fft/fft8-equiv.cfr), [CRC-32 table](symbolic/crc32-sym/crc32-sym-diff-equiv.cfr), [LCG seed](symbolic/lcg/lcg-3outputs.cfr), [TGIF paths](symbolic/tgif/tgif2-party-min.cfr), [div-by-zero](symbolic/div-by-zero/div-by-zero-bounded.cfr), [merge sort](symbolic/merge-sort/merge-sort-sorted-equiv.cfr) | Verifies static & `--tl 4` temporal XOR swap (plus aliasing bug), 32-bit x86 endianness swap, exact algebraic-real 4- and 8-point radix-2 FFT == DFT over `C^4`/`R^8`, all 256 entries of `4_CRC/1byte_tbl.txt` across all 3 backends, OpenWatcom 31-bit LCG seed recovery (exposing the 2-output collision `{11223344, 1874369009}` and bit-31 unobservability), TGIF 3-path constraints (noting `path.tex` line 321's duplicate `TGIF_CBMC1.c` listing), division-by-zero inputs of death, and 6-element stable merge sort. |
 | RGB representation, §18.2, pp.499–501 | [nibble decomposition](html-color/nibbles.cfr), [divisibility](html-color/divisibility.cfr) | Preserve all byte triples, the source's four recognized names and their priority over short hexadecimal form. Separate printed witnesses, branch witnesses and full-domain mismatch queries. |
 | Custom string comparison, §18.3, pp.502–503 | [bounded source driver](c-strcmp/source.cfr) | Preserve one lowercase letter followed by NUL in each input. Compare all input pairs and the custom function's exact return value; broader strings are outside this driver. |
@@ -139,7 +139,7 @@ modeling mistakes and resource-limited trials distinct.
 | UNIX date/time, §18.4, pp.503–508 | [ordinal epoch day](unix-time/calendar.cfr), [split epoch day](unix-time/split-calendar.cfr), [inverse date](unix-time/day.cfr), [inverse instant](unix-time/instant.cfr) | Preserve every unsigned 32-bit timestamp. Distinguish the faulty month calculation from the correction, stop at the first invalid table read, and retain free clock values in the date-only query. |
 | Source calculator, §18.8 | [binary expressions](calculator/binary.cfr), [division errors](calculator/division.cfr), [remainder errors](calculator/remainder.cfr), [full 4-byte LL(1) parser](calculator/general.cfr) | Complete three-token binary sublanguage plus faithful full 4-byte `calc.c` scanner/parser verified on Choco and Z3 against compiled C: unary minus, parentheses, whitespace, dead trailing-junk acceptance, `^` ADD_OP infinite loop, missing `')'` error, signed-char `isdigit(ch<-1)` UB, and `--d` UNSAT. |
 | Inverse LZSS decompression, §18.6 | [stream semantics](lzss/stream.cfr), [15-byte source](lzss/input-15.cfr), [16-byte source](lzss/input-16.cfr), [14-byte attempt](lzss/input-14.cfr), [memory-error faults](lzss/memory-errors.cfr) | Preserve flags, token boundaries, initialized ring reads and incomplete tails (64 and 32 inverse inputs, minimum safe size 15), plus exact 14-token memory-error model synthesizing line-36 literal OOB, line-46 copy OOB, and line-45 uninitialized `text_buf[4078..4095]` reads on both 15-byte and 16-byte (`input[11]=='u'`) drivers. |
-| Truncated `strtodx` power table & conversion, §18.7 | [ASCII parser](strtodx/parser.cfr), [entry-6/7/8 faults](strtodx/fault-6.cfr), [power-table classifier](strtodx/access.cfr), [exact rational conversion](strtodx/conversion.cfr), [IEEE 754 `double`](strtodx/conversion-double.cfr) | Preserve the full seven-byte NUL-terminated radix-ten driver up to `powersOf10[6..8]` faults, exhaustively classify exponents `0..307`, and verify in-bounds conversion (`|exp|<=63`) via Z3 `real` synthesis and native IEEE 754 binary64 `double` evaluation against compiled `strtodx.c` (non-standard `S/s/F/f/D/d/L/l` markers, fractional truncation toward zero, and `main()` int32 overflow UB). |
+| Truncated `strtodx` power table & conversion, §18.7 | [ASCII parser](strtodx/parser.cfr), [entry-6/7/8 faults](strtodx/fault-6.cfr), [power-table classifier](strtodx/access.cfr), [exact rational conversion](strtodx/conversion.cfr), [IEEE 754 `double` spot-checks](strtodx/conversion-double.cfr) | Preserve the full seven-byte NUL-terminated radix-ten driver up to `powersOf10[6..8]` faults, exhaustively classify exponents `0..307`, verify in-bounds parser conversion (`|exp|<=63`) via Z3 `real` synthesis (`conversion.cfr`), and run 5 constant IEEE 754 binary64 `double` scaling/overflow spot-checks (`conversion-double.cfr`) against compiled `strtodx.c` (non-standard `S/s/F/f/D/d/L/l` markers, fractional truncation toward zero, and `main()` int32 overflow UB). |
 | Boolean quantifiers, §20.1, p.536 | [presence strategies](quantified-logic/presence-aee.cfr), [explicit truth domain](quantified-logic/prefix-aee.cfr) | Both encodings cover all eight universal/existential prefixes; compare with exhaustive quantifier evaluation and complete winning strategies. |
 | Boolean identities, §20.2, p.537 | [presence counterexamples](quantified-logic/counterexamples-a.cfr), [universal identity](quantified-logic/identity-a.cfr) | Optional variables test counterexamples; an explicit truth domain supports direct universal quantification. The first identity is false; the other two hold. |
 | Game of Life reversal and Garden of Eden, §21.1.1, pp.539–545 | [diamond static](cellular-automata/gol-reverse-diamond.cfr), [diamond temporal](cellular-automata/gol-reverse-diamond-temporal.cfr), [Space Invader](cellular-automata/gol-reverse-invader.cfr), [Eden source](cellular-automata/gol-eden-source.cfr), [Eden infinite](cellular-automata/gol-eden-infinite.cfr) | Optional cell features and neighbor cardinalities model B3/S23. Compare all 6 diamond predecessors (static and two-state temporal), synthesize a 10×13 Space Invader predecessor, and prove the 9×11 Steven Eker Garden of Eden UNSAT (both source zero-border and unconstrained 11×13 outer ring) after checking consistency targets. |
@@ -149,11 +149,11 @@ modeling mistakes and resource-limited trials distinct.
 | Dependency order, §22.4, pp.577–580 | [prerequisite references](dependency-order/order.cfr) | Refinements specify each task's prerequisites; distinct positions order the tasks. Compare every topological order with the native assertions and an independent search. |
 | Stable marriage, §22.6, pp.596–598 | [pair presence](stable-marriage/presence.cfr), [spouse references](stable-marriage/references.cfr) | Compare exclusive pair choices with reciprocal references and derived ranks. Both preserve the source preferences and exclude every blocking pair. |
 | Toy-level SAT/SMT solvers, §§23.1–3, pp.605–627 | [`POPCNT4` CNF](solvers/popcnt4/popcnt4-cnf.cfr), [8-bit factor](solvers/sat-wl/factor8-221.cfr), [MK85 4-bit adder](solvers/mk85/adder4-bvadd4.cfr), [MK85 GCD](solvers/mk85/gcd-optimize.cfr), [MK85 barrel shifter](solvers/mk85/shifter-shl-masked.cfr), [Poor Man's MaxSMT](solvers/mk85/maxsmt-step-b0-final.cfr), [`binsearch` temporal](solvers/mk85/binsearch-temporal-equiv.cfr) | Complete multi-backend enumeration of all 70 `POPCNT4.cnf` models (vs `4..4` group cardinality), 8-bit factorization (`221`, all 7 pairs of `210`, prime `251` UNSAT), Tseitin 4-bit adder (all 16 models), `GCD[861,3969,840] = 21`, MK85 32-bit barrel shifter (proving SMT `bvshl` unique `(0x02468acf, 3)` while prose `a>>b` is UNSAT), bit-by-bit MaxSMT popsicles steps, and `--tl 6` temporal `binsearch.c` verification over all 32 sorted indices. |
-| Chapter 4 Proofs, §§4.1–7, §§4.9–13, pp.102–125 | [64-bit bizarre XOR](proofs/xor/bizarre-64-equiv.cfr), [8-bit mul miter](proofs/xor/mul8-equiv.cfr), [quantified 4-bit](proofs/xor/quantified-4bit-valid.cfr), [64-bit unsigned Dietz](proofs/dietz/unsigned-64-equiv.cfr), [ADD/SUB swap](proofs/swap/addsub-bv32-equiv.cfr), [simplify](proofs/simplify/hexrays-int-equiv.cfr), [64-bit bitrev](proofs/bitrev/bitrev64-involutory.cfr), [ITE](proofs/ite/ite-equiv.cfr), [branchless `abs`](proofs/abs/abs32-equiv.cfr), [branchless `min`/`max`](proofs/minmax/minmax32-signed-equiv.cfr), [`haszero`](proofs/haszero/haszero32-converse-dir.cfr), [`bvashr`](proofs/bvashr/bvashr32-equiv.cfr) | Complete 32/64-bit equivalence proofs across Z3 (14/14), Alloy (10/12), and Choco (7/13), exposing four source bugs/subtleties: `XOR_SAT` prose sign typo, `Dietz_EN.tex` Aha! `>>s` vs `LShR`, `xor_swap_Z3_check.py`'s weak XOR invariant, and `nozerobytes.smt`'s omitted soundness converse (plus a real-domain companion to `simplify.py` showing why `6 < x < 7` requires integer `x`). |
+| Chapter 4 Proofs, §§4.1–7, §§4.9–13, pp.102–125 | [64-bit bizarre XOR](proofs/xor/bizarre-64-equiv.cfr), [8-bit mul miter](proofs/xor/mul8-equiv.cfr), [quantified 4-bit](proofs/xor/quantified-4bit-valid.cfr), [64-bit unsigned Dietz](proofs/dietz/unsigned-64-equiv.cfr), [ADD/SUB swap](proofs/swap/addsub-bv32-equiv.cfr), [simplify](proofs/simplify/hexrays-int-equiv.cfr), [64-bit bitrev](proofs/bitrev/bitrev64-involutory.cfr), [ITE](proofs/ite/ite-equiv.cfr), [branchless `abs`](proofs/abs/abs32-equiv.cfr), [branchless `min`/`max`](proofs/minmax/minmax32-signed-equiv.cfr), [`haszero`](proofs/haszero/haszero32-converse-dir.cfr), [`bvashr`](proofs/bvashr/bvashr32-equiv.cfr) | Complete 32/64-bit equivalence proofs on Z3 (14/14, including 10 native `bv<N>` proofs and 1 `real` proof) plus the non-`bv` integer/Boolean subset on Choco (4) and Alloy (2), exposing four source bugs/subtleties: `XOR_SAT` prose sign typo, `Dietz_EN.tex` Aha! `>>s` vs `LShR`, `xor_swap_Z3_check.py`'s weak XOR invariant, and `nozerobytes.smt`'s omitted soundness converse (plus a real-domain companion to `simplify.py` showing why `6 < x < 7` requires integer `x`). |
 | MaxSAT/MaxSMT remaining, §§14.3–4, pp.377–379 | [fanout fault optimize](circuit-tests/fanout-optimize.cfr), [`s->q=1` undetectable](circuit-tests/fanout-sq1-undetectable.cfr), [GCD(14,8)](gcd-lcm/gcd-14-8-optimize.cfr), [GCD(300,333,900)](gcd-lcm/gcd-300-optimize.cfr), [LCM(4,6)](gcd-lcm/lcm-4-6-optimize.cfr) | Full 50-wire/branch single-stuck-at fault model of Knuth TAOCP 7.2.2.2 Fig. 40 symbolically proving `(s->q=1)` undetectable (masked by `p=1`) and certifying Knuth's exact minimum of 5 test vectors, plus GCD and LCM MaxSMT objectives. |
-| Equations remaining, §§3.2–18, pp.49–100 | [XKCD BV16](menu/smt-bv16.cfr), [16/32-bit `modinv`](modinv/modinv-16-true-inv3.cfr), [KLEE C paths](school-equations/klee-eq1-paths.cfr), [Knuth 114(a)](minesweeper/knuth114a-stage3.cfr), [spreadsheet & unsat core](spreadsheet/circular-diag-one.cfr), [Black Box 4×4 & 8×8](tomography/black-box-4x4.cfr), [TAOCP Ex 15](taocp-ex15/ex15-4bit.cfr), [32-bit `LZCNT`](de-bruijn/leading32-lookup-equiv.cfr), [Chekhov cloth](chekhov-cloth/cloth.cfr) | Completes every eligible Chapter 3 problem: exposes `modinv.smt`'s MSB-mask bug selecting `0x2AAB` (`3*0x2AAB == 0x8001 != 1`) over true inverse `0xAAAB`, reproduces Knuth 114(a)'s exact 3-stage deduction (`28 -> 8 -> 1`) without fake borders, adds Eric Solomon Black Box ray-tracing reconstruction & 8×8 temporal physics, all 128 TAOCP 7.1.3 Ex 15 pairs, full 32-bit `LZCNT` over all three backends, and Chekhov's cloth problem `(63, 75)`. |
+| Equations remaining, §§3.2–18, pp.49–100 | [XKCD BV16](menu/smt-bv16.cfr), [16/32-bit `modinv`](modinv/modinv-16-true-inv3.cfr), [KLEE C paths](school-equations/klee-eq1-paths.cfr), [Knuth 114(a)](minesweeper/knuth114a-stage3.cfr), [spreadsheet & unsat core](spreadsheet/circular-diag-one.cfr), [Black Box 4×4 & 8×8](tomography/black-box-4x4.cfr), [TAOCP Ex 15](taocp-ex15/ex15-4bit.cfr), [32-bit `LZCNT`](de-bruijn/leading32-lookup-equiv.cfr), [Chekhov cloth](chekhov-cloth/cloth.cfr) | Completes every eligible Chapter 3 problem: exposes `modinv.smt`'s MSB-mask bug selecting `0x2AAB` (`3*0x2AAB == 0x8001 != 1`) over true inverse `0xAAAB`, reproduces Knuth 114(a)'s exact 3-stage deduction (`28 -> 8 -> 1`) without fake borders, adds Eric Solomon Black Box ray-tracing reconstruction & 8×8 temporal physics, all 128 TAOCP 7.1.3 Ex 15 pairs, full 32-bit `LZCNT` on Z3 (using native `bv32`), and Chekhov's cloth problem `(63, 75)`. |
 | Everything Else remaining, §§22.1–8, pp.570–610 | [Knuth MUS/MCS](mus/muser2-8-unsat.cfr), [regex backrefs & factorization](regex-sat/factor-15.cfr), [MK85 4-bit `tsort`](dependency-order/mk85-4bit-unsigned.cfr), [Z3 & feature-model pkg mgr](package-manager/fm-p1-p7-opt.cfr), [SAT `mux` pkg mgr](package-manager/sat-test1-opt.cfr), [pentomino 8×8 & mutilated board](tiling/pentomino-8x8-hole.cfr), [Kangaroo 5-part packing](tiling/kangaroo-5-7x8-sat.cfr), [Job-Shop 3×3 & 10×10 SAS](job-shop/jobshop-10x10-m842.cfr) | Completes Chapter 22 across Z3, Alloy, and Choco: proves MUSer2's 8-clause MUS irreducible + all 7 single-clause MCSs, models `^(11+?)\1+$` regex factorization across all 3 backends (`15`, `91`, prime `17` UNSAT), resolves MK85's 4-bit unsigned comparison semantics, exposes `dependency.py`'s `999`-sentinel flaw via an idiomatic optional-feature Clafer model, factors 12-pentomino exact cover, and solves the 100-task 10×10 SAS job-shop on Z3 in 2.17s. |
-| Surd, CPU/shellcode synthesis & hash cryptanalysis, §§3.17, 15.2.2, 15.2.5, 19.2, 19.2.7 | [surd `x^y=19487171`](surd/surd-19487171.cfr), [Rockey 4-reg CPU](synthesis/rockey/rockey-3step.cfr), [universal ASCII const load](synthesis/ascii-load/load-0badf00d-4step.cfr), [`megahash` collision & rank](crypto/megahash/megahash-4round-collision.cfr), [64-bit simple hash](crypto/simple-hash/hash-preimage-all16.cfr) | Proves `(11,7)` unique under `bvmul_no_overflow` vs spurious modular `2^32` cube root; synthesizes Rockey 3-step program + 2-step UNSAT + 4/5/6-step witnesses; universally proves `{AND,XOR,SUB}` ASCII constant loaders over all `2^32` initial `EAX` values (exposing that the book's p. 432 8-step alphabetic sequence for `0x0` is overfitted); proves `crypto/1.c` `megahash` has GF(2) rank 87/128 (9-LOC `bv32`, book target UNSAT; synthesizes 128-bit collision); and enumerates all 16 exact 64-bit preimages of `crypto/hash/3.py` plus `4.py`/`5.py` via a 9-LOC native `bv64` model in `0.75s` on Z3. |
+| Surd, CPU/shellcode synthesis & hash cryptanalysis, §§3.17, 15.2.2, 15.2.5, 19.2, 19.2.7 | [surd `x^y=19487171`](surd/surd-19487171.cfr), [Rockey 4-reg CPU](synthesis/rockey/rockey-3step.cfr), [universal ASCII const load](synthesis/ascii-load/load-0badf00d-4step.cfr), [`megahash` collision & rank](crypto/megahash/megahash-4round-collision.cfr), [64-bit simple hash](crypto/simple-hash/hash-preimage-all16.cfr) | Proves `(11,7)` unique under `bvmul_no_overflow` vs spurious modular `2^32` cube root; synthesizes Rockey 3-step program + 2-step UNSAT + 4/5/6-step witnesses; models `{AND,XOR,SUB}` ASCII constant loaders in a sound 32-bit known-bit abstract domain (synthesizing universal loaders over all `2^32` initial `EAX` values and rejecting the book's p. 432 8-step alphabetic sequence for `0x0`, which returns `0x40404040` on `EAX=0`); proves `crypto/1.c` `megahash` has GF(2) rank 87/128 (9-LOC `bv32`, book target UNSAT; synthesizes 128-bit collision); and enumerates all 16 exact 64-bit preimages of `crypto/hash/3.py` plus `4.py`/`5.py` via a 9-LOC native `bv64` model in `0.75s` on Z3. |
 
 The encoding manifest links the exact source files for every model. These
 programs are references, and the independent checks guard against
@@ -461,9 +461,10 @@ exhausts Java heap on the 13-bit parser scope (`--maxint=4000`) and times out on
 `strtodx()` parser with `cc`, guarding `powTab[i]` before any out-of-bounds read
 at `i >= 6`, and confirms exact `endPosition` and `invalidRead` agreement across
 351 inputs covering all 308 magnitudes, all 10 exponent markers and high-bit
-bytes (0.19s). Separate `strtodx/conversion.cfr` (Z3 `real`) and
-`strtodx/conversion-double.cfr` (native IEEE 754 binary64 `double`) profiles
-verify in-bounds floating-point conversion end-to-end against compiled C.
+bytes (0.19s). Separate `strtodx/conversion.cfr` (Z3 `real` parser model) and
+`strtodx/conversion-double.cfr` (5 constant IEEE 754 binary64 `double` scaling
+and int32-range arithmetic spot-checks, with no free inputs) check in-bounds
+conversion outcomes against compiled C.
 
 **Source calculator.** The [source interpreter](https://smt.st/current_tree/KLEE/calc.c)
 uses integer arithmetic, despite its introductory floating-point comment.
@@ -841,7 +842,7 @@ selected projections are circle `{5}`, square `{2, 2147483650}`, and the two
 square/triangle pairs `{(2, 1), (2147483650, 2147483649)}`. Each 32-bit word is
 decoded from its four little-endian array bytes. Unconstrained array indices
 are outside the projection. These exports already fix circle to 5; separate
-path models (`school-equations/klee-eq1-paths.cfr`, `klee-eq2-paths.cfr`)
+path models (`school-equations/klee-eq1-paths.cfr`, `school-equations/klee-eq2-assume.cfr`)
 reproduce the C path constraints directly.
 
 The direct integer encodings use explicit modulo `2^32` and require Z3's
@@ -1388,7 +1389,8 @@ The three-angle native check substitutes only the vectors printed in the
 [book source](https://smt.st/current_tree/equations/tomo/main_EN.tex) into
 `solve.py`; it does not claim to execute that missing file. The separate Black
 Box ray-tracing exercise is modeled in `tomography/black-box-4x4.cfr` and
-`tomography/black-box-8x8-temporal.cfr`.
+`tomography/black-box-8x8-temporal-base.cfr` (with scenario wrappers
+`black-box-8x8-hit.cfr`, `black-box-8x8-deflect.cfr`, and `black-box-8x8-uturn.cfr`).
 
 **Crossword generation.** The [source](https://smt.st/current_tree/puzzles/cross/cross_Z3.py)
 contains an active 15-by-15 grid and two commented grids. All are retained with
@@ -1489,7 +1491,8 @@ python3 PlainClafer/SatSmtByExample/verify_expressions.py --jar /path/to/clafers
 The family checker compares complete decoded assignments for every shape,
 including shapes with no solutions. It retains per-case results as it runs.
 The separate seven-leaf 8-bit MK85 listing is modeled in
-`missing-operators/mk85-7leaf-target13.cfr` and `mk85-7leaf-target52-wrap.cfr`.
+`missing-operators/mk85-7leaf-mod256.cfr` (`mk85-7leaf-z.cfr`) and
+`missing-operators/mk85-wrap-mod256.cfr` (`mk85-wrap-z.cfr`).
 
 **Dorm rooms.** Each room references three distinct students. Its score adds
 the cardinalities of the three pairwise shared-interest intersections; a hobby
@@ -1583,9 +1586,11 @@ declare optional variables and constrain the identity to be false. An empty
 solution set establishes the identity; a solution supplies a counterexample.
 This reverses the SAT interpretation of the enum-based universal constraint.
 
-**Verification (Chapter 5).** Twenty encodings verify all four families of
-Chapter 5 (20/20 pass on Z3 on Clafer `0.6.2` with merged PR #178, 13/14 on Alloy,
-8/12 on Choco, plus 4/4 native Z3Py/`cc` replays):
+**Verification (Chapter 5).** Twenty-two encodings verify all four families of
+Chapter 5 (22/22 pass on Z3 on Clafer `0.6.2` with merged PR #178, plus the
+non-`bv` string-search subset on Alloy 8/8 and Choco 6/6, and 4/4 native
+Z3Py/`cc` replays; after migrating §§5.1–5.2 to native `bv<N>`, those 14
+bitvector encodings run on Z3 only):
 
 - *Integer overflow (`§5.1`)*: Signed 32-bit vs 64-bit addition
   ([`1.py`](https://smt.st/current_tree/verif/int_over/1.py)), arithmetic mean,
@@ -1594,7 +1599,8 @@ Chapter 5 (20/20 pass on Z3 on Clafer `0.6.2` with merged PR #178, 13/14 on Allo
   Two semantic subtleties emerge from the original sources: (1) Dietz's
   overflow-free formula `((a ^ b) >> 1) + (a & b)` equals `floor((a + b) / 2)`
   (and 64-bit Dietz) across all `2^64` signed 32-bit pairs (proved UNSAT on Z3
-  in 3.13s and Alloy in 11.84s via 32-bit optional bits), whereas C/Z3
+  via native `bv32`/`bv64`, `2.19s` for the full `verif-mean-dietz` workload),
+  whereas C/Z3
   `(a + b) / 2` truncates toward zero and therefore disagrees with Dietz on
   negative odd sums such as `(-1, -2)` (SAT counterexample) while agreeing on
   all nonnegative pairs (UNSAT); (2) `1.py` line 45 prints `m[out32]` instead
@@ -1607,20 +1613,22 @@ Chapter 5 (20/20 pass on Z3 on Clafer `0.6.2` with merged PR #178, 13/14 on Allo
   branch-wrap encoding passes on `0.6.2-dev` (2.09s) and
   [PR #178](https://github.com/gsdlab/chocosolver/pull/178) fixes the
   multiplicative form (0.56s).
-- *Population count (`§5.2`)*: Proves full 64-bit bitwise equivalences over all
+- *Population count (`§5.2`)*: Native `bv<N>` models prove full 64-bit bitwise
+  equivalences on Z3 over all
   `2^64` inputs matching [`1.c`](https://smt.st/current_tree/verif/popcount/files/1.c):
-  `popcount64a == popcount64b` (Z3 4.23s, Alloy 94.37s),
-  `popcount64b == popcount64c` (`(x * h01) >> 56`, Z3 4.44s), and
-  `popcount64a == popcount64_table` (16-nibble LUT, Z3 3.76s, Alloy 53.31s), each
-  with consistency and 1-bit/table mutation checks; 16-bit SWAR vs `#Bit`
-  passes all 3 backends (Choco 3.21s, Z3 11.26s, Alloy 13.83s). For HAKMEM 169
-  (`% 63`, which took CBMC ~163s), Z3 proves both a monolithic 12-bit end-to-end
-  `val % 63 == #Bit` check and a compositional full 32-bit proof (32-bit octal
-  extraction == `popcount32a` over all `2^32` inputs plus the base-64 mod-63
-  arithmetic lemma) in 6.00s total. Kernighan's `x &= x - 1` is verified both as
-  an 8-bit unrolled circuit (all 3 backends, reproducing the p. 146 truncated
-  mutation failing uniquely on `0xFF`) and as a `--tl 10` temporal lasso proving
-  termination and count equality on Z3 (3.38s) and Alloy (11.48s).
+  `popcount64a == popcount64b` (Z3 3.64s full workload),
+  `popcount64b == popcount64c` (`(x * h01) >> 56`, Z3 6.17s full workload), and
+  `popcount64a == popcount64_table` (16-nibble LUT, Z3 9.96s full workload), each
+  with consistency and 1-bit/table mutation checks, alongside 16-bit SWAR vs
+  bit-sum (`bv16`, Z3 1.67s). For HAKMEM 169
+  (`% 63`, which took CBMC ~163s), native `bv32` enables a direct end-to-end
+  32-bit proof (`popcount32-hakmem-equiv.cfr`, 7 LOC, `urem 63`, Z3 1.54s on
+  `f5ea47c` / 4.21s full workload on `1069b85`) without splitting into separate
+  compositional lemmas. Kernighan's `x &= x - 1` is verified on Z3 both as an
+  8-bit unrolled `bv8` circuit (1.92s, reproducing the p. 146 truncated mutation
+  failing uniquely on `0xFF`) and as a `--tl 10` temporal `bv8` lasso proving
+  termination and count equality (1.62s). Choco and Alloy do not currently
+  support `bv<N>`.
 - *KMP & Boyer-Moore string search (`§§5.3–5.4`)*: Exact alphabet bisimulations
   (matching `1.tex` p. 160) pass Choco, Z3 and Alloy across `ok.c`,
   `kmp_eel2.c` (synthesizing unique `"eeel"`), all four CBMC stages of
@@ -1727,7 +1735,7 @@ backends enumerate all 12 labeled 3×3 boards (5 D4 orbits matching the five
 printed RLE files) and all 83 labeled 4×4 boards, while Choco and Z3 maximize
 `#Live` to find all 3 optimal 4×4 boards (8 cells) and an optimal 5×5 board
 (16 cells, rejecting `> 16`, in ~1.4–1.5s). Larger 20×20 `SL2.py`/`SL3.py`
-still-life models (`gol-still-20x20-sl2.cfr`, `gol-still-20x20-sl3-border.cfr`)
+still-life models (`gol-still-20x20-sl2.cfr`, `gol-still-20x20-sl3.cfr`)
 are also included and checked on Z3 and Alloy.
 
 In the 1D cellular automaton script
@@ -1792,11 +1800,11 @@ the reference encoding's Alloy queries exceeded the deadline despite successful
 complete enumeration of the base model.
 
 **Chapter 4 Proofs, Chapter 14 remaining, and Chapter 3 remaining.** Completing the remaining sections of Chapters 4, 14, and 3 surfaced several subtle source properties and discrepancies:
-- `proofs/nozerobytes.smt` asserts `HasZeroByte && out == 0` UNSAT (completeness only) and omits the converse `!HasZeroByte && out != 0` (soundness); our `proof-haszero-32` proves both directions across Choco, Z3, and Alloy and demonstrates that dropping `& ~v` still passes the source query while emitting false positives.
+- `proofs/nozerobytes.smt` asserts `HasZeroByte && out == 0` UNSAT (completeness only) and omits the converse `!HasZeroByte && out != 0` (soundness); our `proof-haszero-32` proves both directions on Z3 (using native `bv32`) and demonstrates that dropping `& ~v` still passes the source query while emitting false positives.
 - `proofs/xor_swap_Z3_check.py` checks `init_X ^ init_Y != X ^ Y`, which a broken no-op swap also satisfies whenever `x1 != y1`; `proofs/XOR_SAT/main_EN.tex` has a prose sign typo `(x&y)*2 - (x+y)` (the negation `-(x^y)`); `proofs/Dietz_EN.tex` quotes Aha!'s arithmetic `>>s` output (from a signed `int` `userfun`) while proving unsigned `bvlshr`; and `proofs/simplify.py` itself is valid over `Int` (`Z^2`), while our real-domain companion illustrates that the prose rewrite `x < 6 || x > 7` → `x != 6 && x != 7` requires integer `x` (failing for `6 < x < 7`).
 - In §14.3's broader fanout fault model (`section.14.3.fanout`), modeling all 50 wires (primary inputs, sub-stems, gate outputs, and 28 fanout branches) of Knuth TAOCP 7.2.2.2 Fig. 40 symbolically proves that `(s->q stuck at 1)` is locally activated yet always masked by `p=1` (undetectable), while covering the remaining 99 detectable faults certifies Knuth's exact minimum of 5 test vectors on Choco and Z3.
 - In §3.7 (`equations/modinv/modinv.smt`), picking an even multiple `0x1236 = 3 * 0x0612` loses bit 15 and forces `(m & 0x8000) == 0`, selecting `0x2AAB` where `3 * 0x2AAB ≡ 0x8001 ≠ 1 (mod 2^16)` instead of the true inverse `0xAAAB`. By contrast, the 32-bit Z3Py script uses odd `0x1234567`, uniquely isolating `0xAAAAAAAB`.
-- In §3.10 Knuth Exercise 114(a), constraining only the 45 interior clues whose 8-neighborhoods lie strictly inside `1..9 × 21..30` reproduces the exact three-stage deduction (`28 -> 8 -> 1`) without inventing any artificial board boundary. In §3.11, `test_circular` is UNSAT over integers (with declarative minimal conflict core `{C0, C1}`) yet uniquely solvable over exact reals (`C0 = -123/122`, `C1 = -15129/122`). In §3.16 (`problem.3.16.leading32`), all three backends prove the 5-step shift-OR saturation and `0x04BADF0D` multiply-and-table lookup over all `2^32` 32-bit inputs.
+- In §3.10 Knuth Exercise 114(a), constraining only the 45 interior clues whose 8-neighborhoods lie strictly inside `1..9 × 21..30` reproduces the exact three-stage deduction (`28 -> 8 -> 1`) without inventing any artificial board boundary. In §3.11, `test_circular` is UNSAT over integers (with declarative minimal conflict core `{C0, C1}`) yet uniquely solvable over exact reals (`C0 = -123/122`, `C1 = -15129/122`). In §3.16 (`problem.3.16.leading32`), Z3 proves (using native `bv32`) the 5-step shift-OR saturation and `0x04BADF0D` multiply-and-table lookup over all `2^32` 32-bit inputs.
 
 **Chapter 22 remaining (Everything Else).** Completing Chapter 22 (15/15 Z3, 9/9 Alloy, 14/15 Choco) produced three especially instructive modeling lessons:
 - In §22.5.1 (`other/dep/dependency.py`), using sentinel `999` to mean "not installed" lets an uninstalled library spuriously satisfy `libA >= 6 && libC >= 11` whenever `programA` does not pin `libA`. Replacing sentinels with Clafer optional features (`libA : InstalledLib ?`) fixes this bug structurally, while multi-objective Pareto optimization (`minimize #InstalledLib`, `maximize sum InstalledLib.ver`) cleanly exposes the two-point Pareto front `(3 libs, sum=17, no libD)` vs `(4 libs, sum=27, libD=10)`.
@@ -1824,7 +1832,11 @@ for bottleneck triage alongside JAR hashes
 (`study_status.py --verify-report ... --native-report ...`), writing JSON
 reports to your system temp directory by default (override with `--report`).
 
-The runner checks Choco and Z3 by default. Use `--backends choco,z3,alloy` to
+The runner checks Choco and Z3 by default (a full sequential run across all
+693 encodings takes several hours, and a small subset of high-resource
+encodings such as `transversal-mates-*`, `crossword-british`, and
+`mols-arithmetic-7-normalized` requires raising `--timeout` above the 60-second
+default; use `--filter` for targeted checks). Use `--backends choco,z3,alloy` to
 include Alloy, `--timeout` to change the per-process deadline (automatically
 forwarded in milliseconds to `clafersg --timeout` on Z3), `--heap` (default
 `4g`) and `--stack` (default `16m`) to tune JVM memory, and `--z3-max-slots`

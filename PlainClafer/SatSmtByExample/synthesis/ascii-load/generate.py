@@ -5,8 +5,10 @@ immediates (0x21..0x7e per byte, or alphanumeric 0-9A-Za-z) that load an arbitra
 32-bit target constant into EAX regardless of its unknown initial value.
 
 Upgrades the book's 30 random test chains (answering p. 433's "Further work: use
-ForAll quantifier") via exact 32-bit known-bit abstract interpretation, guaranteeing
-universal correctness across all 2^32 initial EAX values.
+ForAll quantifier") via sound 32-bit known-bit abstract interpretation, guaranteeing
+universal correctness of any synthesized program across all 2^32 initial EAX values
+(note: the SUB transfer rule is sound rather than complete, so UNSAT establishes no
+solution in the known-bit abstract domain rather than general impossibility).
 """
 from __future__ import annotations
 
@@ -49,11 +51,11 @@ def ascii_load_model(
         f"//# OPTIONS --minint=0 --maxint={maxint}",
         f"// SSBE 15.2.5 (synth/pgm/load/load_const.py): {comment}",
         f"// Target CONST = 0x{target:08x}, {steps} steps, universal over ALL 2^32 initial EAX values.",
-        "// Exact 32-bit known-bit abstract semantics for AND, XOR, SUB:",
+        "// Sound 32-bit known-bit abstract semantics for AND, XOR, SUB:",
         "// - Step 0: every bit is unknown (no k_j).",
         "// - AND imm: bit j with imm_j=0 becomes known-0; imm_j=1 preserves (k_j, v_j).",
         "// - XOR imm: preserves k_j; flips v_j when imm_j=1.",
-        "// - SUB imm: exact ripple-borrow subtraction; bit j is known iff prev k_j and incoming borrow known.",
+        "// - SUB imm: sound ripple-borrow subtraction (may lose a known borrow when prev bit/borrow are correlated).",
         "",
         "abstract AsciiByte",
     ]
@@ -137,7 +139,7 @@ def generated() -> dict[str, str]:
             4, 0x12345678, comment="Synthesize universal 4-step printable-ASCII loader for 0x12345678."
         ),
         "load-0badf00d-3step-unsat.cfr": ascii_load_model(
-            3, 0x0BADF00D, comment="Minimality proof: 3 printable-ASCII {AND,XOR,SUB} steps cannot universally load 0x0badf00d."
+            3, 0x0BADF00D, comment="Abstract-domain minimality check: no 3-step printable-ASCII {AND,XOR,SUB} sequence loads 0x0badf00d in the known-bit domain."
         ),
         "load-f3c37766-5step-witness.cfr": ascii_load_model(
             5,

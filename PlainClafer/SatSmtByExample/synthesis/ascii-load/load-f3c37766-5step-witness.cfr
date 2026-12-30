@@ -1,11 +1,11 @@
 //# OPTIONS --minint=0 --maxint=4
 // SSBE 15.2.5 (synth/pgm/load/load_const.py): Validate the book's printed 5-step sequence for 0xf3c37766 (p. 432) universally over all 2^32 inputs.
 // Target CONST = 0xf3c37766, 5 steps, universal over ALL 2^32 initial EAX values.
-// Exact 32-bit known-bit abstract semantics for AND, XOR, SUB:
+// Sound 32-bit known-bit abstract semantics for AND, XOR, SUB:
 // - Step 0: every bit is unknown (no k_j).
 // - AND imm: bit j with imm_j=0 becomes known-0; imm_j=1 preserves (k_j, v_j).
 // - XOR imm: preserves k_j; flips v_j when imm_j=1.
-// - SUB imm: exact ripple-borrow subtraction; bit j is known iff prev k_j and incoming borrow known.
+// - SUB imm: sound ripple-borrow subtraction (may lose a known borrow when prev bit/borrow are correlated).
 
 abstract AsciiByte
   b0 ?
