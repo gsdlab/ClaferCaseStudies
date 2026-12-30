@@ -3423,9 +3423,9 @@
         "summary": "The corrected Choco build validates the published witness and all negative scenarios, but full-grid free synthesis exceeds the deadline."
       },
       "baseline_061_note": "Choco blocked on 0.6.1 by PR #166 (merged in 0.6.2): Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.",
-      "checked_baseline": "0.6.2+50058287",
+      "checked_baseline": "0.6.2+f5ea47c",
       "checks": {
-        "choco": "passed on 0.6.2+50058287 (166.27s)"
+        "choco": "Passed full 15x15 British crossword synthesis on 0.6.2+f5ea47c (161.31s; PR #355 fixed #352)."
       }
     },
     {
@@ -3519,9 +3519,9 @@
         "summary": "The corrected Choco build returns a fully validated fill."
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #166): {\"choco\": \"Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.\"}",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+f5ea47c",
       "checks": {
-        "choco": "Valid synthesized fill on 0.6.2-dev+627ce7be (13.10s; previously blocked on 0.6.1 by PR #166).",
+        "choco": "Passed full-dictionary Khachbar-4 crossword workload on 0.6.2+f5ea47c (11.63s workload / 11.17s solo; PR #355 fixed #352).",
         "z3": "inconclusive: Full-dictionary free synthesis exceeded the 60-second check limit.",
         "alloy": "unsupported: Alloy backend does not implement string values and concatenation constraints."
       }
@@ -6543,9 +6543,9 @@
       "de_bruijn_case": "weighted",
       "semantic_relation": "Preserve all 64 positions and the original zero-padded six-bit windows. Input bits use optional features; references form a fixed successor chain. Free synthesis is checked as a witness workload, not complete enumeration.",
       "checks": {
-        "choco": "A freely synthesized full 64-bit word passes independent window, chain and bit-position lookup checks; zero and high-sign-bit inputs are rejected. This is not complete enumeration."
+        "choco": "Passed full 64-bit de Bruijn weighted workload on 0.6.2+f5ea47c (3.37s workload / 1.24s solo; PR #356 fixed #350)."
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+f5ea47c",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -6570,9 +6570,9 @@
       "de_bruijn_case": "recursive",
       "semantic_relation": "Preserve all 64 positions and the original zero-padded six-bit windows. Input bits use optional features; references form a fixed successor chain. Free synthesis is checked as a witness workload, not complete enumeration.",
       "checks": {
-        "choco": "A freely synthesized full 64-bit word passes independent window, chain and bit-position lookup checks; zero and high-sign-bit inputs are rejected. This is not complete enumeration."
+        "choco": "Passed full 64-bit de Bruijn recursive workload on 0.6.2+f5ea47c (4.04s workload / 0.98s solo; PR #356 fixed #351, 40x faster than original 39.65s)."
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+f5ea47c",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -9998,11 +9998,11 @@
       "enumeration_cap": 256,
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u.",
       "checks": {
-        "choco": "Complete source-input enumeration agrees with the independent oracle (64 fifteen-byte or 32 restricted sixteen-byte inputs). The corresponding overflow or missing-u negative scenario is rejected.",
+        "choco": "Complete 16-byte LZSS enumeration (32 inputs) passed on 0.6.2+f5ea47c (18.18s solo; 4.35x faster than 79.11s on 8be8d8c via PR #356).",
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+f5ea47c",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
@@ -10965,11 +10965,11 @@
       "status": "checked",
       "semantic_relation": "Minimax optimization (<< minimize maxChanges >>) for 4-bit Gray code starting at 000, correcting the \u00a77.2 gray_MaxSAT.py discrepancy (total transitions are invariant 2^n and soft EQ(ch,XOR)=False leaves ch unconstrained).",
       "checks": {
-        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.57s).",
+        "choco": "Passed 4-bit minimax Gray optimization workload on 0.6.2+f5ea47c (0.99s first optimum / 2.12s all 384 optima; PR #356 fixed #334).",
         "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.92s).",
         "alloy": "unsupported: No objective optimization in Alloy backend"
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+f5ea47c"
     },
     {
       "id": "gray-4-balanced-temporal",
@@ -11123,10 +11123,10 @@
       "semantic_relation": "Pure-Boolean bitwise 6-bit balanced Gray code (BITS=6, CHANGES_MAX=12, 64 rows, 2016 pairwise clauses) faithful to gray.py, with published 6.txt witness validation and impossible zero-change column check.",
       "checks": {
         "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.15s); no semantic conclusion.",
-        "z3": "Passed indexed 14-LOC 6-bit balanced Gray code workload on 0.6.2+550f3331 (37.19s).",
+        "z3": "Passed 12-LOC inline #308-fold 6-bit balanced Gray workload on 0.6.2+f5ea47c (10.41s solo synthesis).",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.12s); no semantic conclusion."
       },
-      "checked_baseline": "0.6.2+550f3331",
+      "checked_baseline": "0.6.2+f5ea47c",
       "resource_limited": {
         "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.15s); no semantic conclusion.",
         "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.12s); no semantic conclusion."
