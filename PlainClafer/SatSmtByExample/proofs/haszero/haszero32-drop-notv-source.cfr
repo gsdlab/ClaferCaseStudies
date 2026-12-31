@@ -1,0 +1,8 @@
+// SSBE 4.12 mutation (dropping ~v): still passes nozerobytes.smt's one-way check (UNSAT, native bv32).
+proof
+  v -> bv32
+  hasZero ?
+  outNonZero ?
+  [ hasZero <=> (extract(v, 7, 0) = 0 || extract(v, 15, 8) = 0 || extract(v, 23, 16) = 0 || extract(v, 31, 24) = 0) ]
+  [ outNonZero <=> (((v - 0x01010101) & 0x80808080) != 0) ]
+  [ hasZero && !outNonZero ]

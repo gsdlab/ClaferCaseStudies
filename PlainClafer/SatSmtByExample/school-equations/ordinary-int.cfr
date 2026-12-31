@@ -1,0 +1,7 @@
+// SSBE 2.2.2: mathematical integers, without 32-bit wraparound.
+circle -> integer
+square -> integer
+triangle -> integer
+[ circle + circle = 10 ]
+[ circle * square + square = 12 ]
+[ circle * square - triangle * circle = circle ]

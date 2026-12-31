@@ -1,0 +1,25 @@
+//# OPTIONS --minint=0 --maxint=16
+// A finite plan is extended by stuttering at the goal to form a lasso.
+abstract final Pouring
+    a -> integer := 8
+        [ this >= 0 && this <= 8 ]
+    b -> integer := 0
+        [ this >= 0 && this <= 5 ]
+    c -> integer := 0
+        [ this >= 0 && this <= 3 ]
+    [ a + b + c = 8 ]
+    [ let oldA = a.dref in let oldB = b.dref in let oldC = c.dref in
+        (if oldA = 4 && oldB = 4 && oldC = 0 then
+            X (a = oldA && b = oldB && c = oldC)
+        else (
+            (oldA > 0 && oldB < 5 && X (b = (if oldA + oldB < 5 then oldA + oldB else 5) && a = oldA + oldB - b && c = oldC)) ||
+            (oldA > 0 && oldC < 3 && X (c = (if oldA + oldC < 3 then oldA + oldC else 3) && a = oldA + oldC - c && b = oldB)) ||
+            (oldB > 0 && X (a = oldA + oldB && b = 0 && c = oldC)) ||
+            (oldB > 0 && oldC < 3 && X (c = (if oldB + oldC < 3 then oldB + oldC else 3) && b = oldB + oldC - c && a = oldA)) ||
+            (oldC > 0 && X (a = oldA + oldC && c = 0 && b = oldB)) ||
+            (oldC > 0 && oldB < 5 && X (b = (if oldB + oldC < 5 then oldB + oldC else 5) && c = oldB + oldC - b && a = oldA))
+        ))
+    ]
+    [ initially (sometime (a = 4 && b = 4 && c = 0)) ]
+
+problem : Pouring

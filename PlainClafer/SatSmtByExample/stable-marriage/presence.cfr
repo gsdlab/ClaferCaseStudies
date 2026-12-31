@@ -1,0 +1,286 @@
+//# OPTIONS --minint=0 --maxint=10
+// A selected pair is a feature under the man who chooses it.
+xor abe
+  abi
+  eve
+  cath
+  ivy
+  jan
+  dee
+  fay
+  bea
+  hope
+  gay
+xor bob
+  cath
+  hope
+  abi
+  dee
+  eve
+  fay
+  bea
+  jan
+  ivy
+  gay
+xor col
+  hope
+  eve
+  abi
+  dee
+  bea
+  fay
+  ivy
+  gay
+  cath
+  jan
+xor dan
+  ivy
+  fay
+  dee
+  gay
+  hope
+  eve
+  jan
+  bea
+  cath
+  abi
+xor ed
+  jan
+  dee
+  bea
+  cath
+  fay
+  eve
+  abi
+  ivy
+  hope
+  gay
+xor fred
+  bea
+  abi
+  dee
+  gay
+  eve
+  ivy
+  cath
+  jan
+  hope
+  fay
+xor gav
+  gay
+  eve
+  ivy
+  bea
+  cath
+  abi
+  dee
+  hope
+  jan
+  fay
+xor hal
+  abi
+  eve
+  hope
+  fay
+  ivy
+  cath
+  jan
+  bea
+  gay
+  dee
+xor ian
+  hope
+  cath
+  dee
+  gay
+  bea
+  abi
+  fay
+  ivy
+  jan
+  eve
+xor jon
+  abi
+  fay
+  jan
+  gay
+  eve
+  bea
+  dee
+  cath
+  ivy
+  hope
+
+// Exactly one selected pair involves each woman.
+[ one (abe.abi ++ bob.abi ++ col.abi ++ dan.abi ++ ed.abi ++ fred.abi ++ gav.abi ++ hal.abi ++ ian.abi ++ jon.abi) ]
+[ one (abe.bea ++ bob.bea ++ col.bea ++ dan.bea ++ ed.bea ++ fred.bea ++ gav.bea ++ hal.bea ++ ian.bea ++ jon.bea) ]
+[ one (abe.cath ++ bob.cath ++ col.cath ++ dan.cath ++ ed.cath ++ fred.cath ++ gav.cath ++ hal.cath ++ ian.cath ++ jon.cath) ]
+[ one (abe.dee ++ bob.dee ++ col.dee ++ dan.dee ++ ed.dee ++ fred.dee ++ gav.dee ++ hal.dee ++ ian.dee ++ jon.dee) ]
+[ one (abe.eve ++ bob.eve ++ col.eve ++ dan.eve ++ ed.eve ++ fred.eve ++ gav.eve ++ hal.eve ++ ian.eve ++ jon.eve) ]
+[ one (abe.fay ++ bob.fay ++ col.fay ++ dan.fay ++ ed.fay ++ fred.fay ++ gav.fay ++ hal.fay ++ ian.fay ++ jon.fay) ]
+[ one (abe.gay ++ bob.gay ++ col.gay ++ dan.gay ++ ed.gay ++ fred.gay ++ gav.gay ++ hal.gay ++ ian.gay ++ jon.gay) ]
+[ one (abe.hope ++ bob.hope ++ col.hope ++ dan.hope ++ ed.hope ++ fred.hope ++ gav.hope ++ hal.hope ++ ian.hope ++ jon.hope) ]
+[ one (abe.ivy ++ bob.ivy ++ col.ivy ++ dan.ivy ++ ed.ivy ++ fred.ivy ++ gav.ivy ++ hal.ivy ++ ian.ivy ++ jon.ivy) ]
+[ one (abe.jan ++ bob.jan ++ col.jan ++ dan.jan ++ ed.jan ++ fred.jan ++ gav.jan ++ hal.jan ++ ian.jan ++ jon.jan) ]
+
+// A blocking pair would mean that both selected partners rank lower.
+// abe and abi
+[ !((abe.eve || abe.cath || abe.ivy || abe.jan || abe.dee || abe.fay || abe.bea || abe.hope || abe.gay) && (dan.abi || ed.abi || col.abi || hal.abi)) ]
+// abe and bea
+[ !((abe.hope || abe.gay) && (col.bea || fred.bea || gav.bea || dan.bea || ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// abe and cath
+[ !((abe.ivy || abe.jan || abe.dee || abe.fay || abe.bea || abe.hope || abe.gay) && (dan.cath || jon.cath)) ]
+// abe and dee
+[ !((abe.fay || abe.bea || abe.hope || abe.gay) && (ian.dee || hal.dee || gav.dee || dan.dee || bob.dee || ed.dee)) ]
+// abe and eve
+[ !((abe.cath || abe.ivy || abe.jan || abe.dee || abe.fay || abe.bea || abe.hope || abe.gay) && (gav.eve || col.eve || ed.eve || ian.eve || bob.eve)) ]
+// abe and fay
+[ !((abe.bea || abe.hope || abe.gay) && (ed.fay || ian.fay || jon.fay || dan.fay || fred.fay || gav.fay || col.fay || hal.fay)) ]
+// abe and hope
+[ !((abe.gay) && (ian.hope || dan.hope || hal.hope || ed.hope || col.hope || fred.hope)) ]
+// abe and ivy
+[ !((abe.jan || abe.dee || abe.fay || abe.bea || abe.hope || abe.gay) && (ed.ivy || jon.ivy || dan.ivy)) ]
+// abe and jan
+[ !((abe.dee || abe.fay || abe.bea || abe.hope || abe.gay) && (bob.jan || jon.jan || col.jan || ian.jan || fred.jan || dan.jan)) ]
+// bob and abi
+[ !((bob.dee || bob.eve || bob.fay || bob.bea || bob.jan || bob.ivy || bob.gay) && (fred.abi || jon.abi || gav.abi || ian.abi || abe.abi || dan.abi || ed.abi || col.abi || hal.abi)) ]
+// bob and bea
+[ !((bob.jan || bob.ivy || bob.gay) && (abe.bea || col.bea || fred.bea || gav.bea || dan.bea || ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// bob and cath
+[ !((bob.hope || bob.abi || bob.dee || bob.eve || bob.fay || bob.bea || bob.jan || bob.ivy || bob.gay) && (ed.cath || gav.cath || hal.cath || col.cath || ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// bob and dee
+[ !((bob.eve || bob.fay || bob.bea || bob.jan || bob.ivy || bob.gay) && (ed.dee)) ]
+// bob and fay
+[ !((bob.bea || bob.jan || bob.ivy || bob.gay) && (abe.fay || ed.fay || ian.fay || jon.fay || dan.fay || fred.fay || gav.fay || col.fay || hal.fay)) ]
+// bob and hope
+[ !((bob.abi || bob.dee || bob.eve || bob.fay || bob.bea || bob.jan || bob.ivy || bob.gay) && (abe.hope || ian.hope || dan.hope || hal.hope || ed.hope || col.hope || fred.hope)) ]
+// bob and ivy
+[ !((bob.gay) && (abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// bob and jan
+[ !((bob.ivy || bob.gay) && (jon.jan || col.jan || ian.jan || fred.jan || dan.jan)) ]
+// col and abi
+[ !((col.dee || col.bea || col.fay || col.ivy || col.gay || col.cath || col.jan) && (hal.abi)) ]
+// col and bea
+[ !((col.fay || col.ivy || col.gay || col.cath || col.jan) && (fred.bea || gav.bea || dan.bea || ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// col and cath
+[ !((col.jan) && (ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// col and dee
+[ !((col.bea || col.fay || col.ivy || col.gay || col.cath || col.jan) && (abe.dee || ian.dee || hal.dee || gav.dee || dan.dee || bob.dee || ed.dee)) ]
+// col and eve
+[ !((col.abi || col.dee || col.bea || col.fay || col.ivy || col.gay || col.cath || col.jan) && (ed.eve || ian.eve || bob.eve)) ]
+// col and fay
+[ !((col.ivy || col.gay || col.cath || col.jan) && (hal.fay)) ]
+// col and gay
+[ !((col.cath || col.jan) && (ed.gay || dan.gay || ian.gay)) ]
+// col and hope
+[ !((col.eve || col.abi || col.dee || col.bea || col.fay || col.ivy || col.gay || col.cath || col.jan) && (fred.hope)) ]
+// col and ivy
+[ !((col.gay || col.cath || col.jan) && (hal.ivy || gav.ivy || fred.ivy || bob.ivy || abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// dan and bea
+[ !((dan.cath || dan.abi) && (ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// dan and cath
+[ !((dan.abi) && (jon.cath)) ]
+// dan and dee
+[ !((dan.gay || dan.hope || dan.eve || dan.jan || dan.bea || dan.cath || dan.abi) && (bob.dee || ed.dee)) ]
+// dan and eve
+[ !((dan.jan || dan.bea || dan.cath || dan.abi) && (abe.eve || gav.eve || col.eve || ed.eve || ian.eve || bob.eve)) ]
+// dan and fay
+[ !((dan.dee || dan.gay || dan.hope || dan.eve || dan.jan || dan.bea || dan.cath || dan.abi) && (fred.fay || gav.fay || col.fay || hal.fay)) ]
+// dan and gay
+[ !((dan.hope || dan.eve || dan.jan || dan.bea || dan.cath || dan.abi) && (ian.gay)) ]
+// dan and hope
+[ !((dan.eve || dan.jan || dan.bea || dan.cath || dan.abi) && (hal.hope || ed.hope || col.hope || fred.hope)) ]
+// ed and abi
+[ !((ed.ivy || ed.hope || ed.gay) && (col.abi || hal.abi)) ]
+// ed and bea
+[ !((ed.cath || ed.fay || ed.eve || ed.abi || ed.ivy || ed.hope || ed.gay) && (jon.bea || hal.bea)) ]
+// ed and cath
+[ !((ed.fay || ed.eve || ed.abi || ed.ivy || ed.hope || ed.gay) && (gav.cath || hal.cath || col.cath || ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// ed and eve
+[ !((ed.abi || ed.ivy || ed.hope || ed.gay) && (ian.eve || bob.eve)) ]
+// ed and fay
+[ !((ed.eve || ed.abi || ed.ivy || ed.hope || ed.gay) && (ian.fay || jon.fay || dan.fay || fred.fay || gav.fay || col.fay || hal.fay)) ]
+// ed and hope
+[ !((ed.gay) && (col.hope || fred.hope)) ]
+// ed and ivy
+[ !((ed.hope || ed.gay) && (jon.ivy || dan.ivy)) ]
+// ed and jan
+[ !((ed.dee || ed.bea || ed.cath || ed.fay || ed.eve || ed.abi || ed.ivy || ed.hope || ed.gay) && (hal.jan || gav.jan || abe.jan || bob.jan || jon.jan || col.jan || ian.jan || fred.jan || dan.jan)) ]
+// fred and abi
+[ !((fred.dee || fred.gay || fred.eve || fred.ivy || fred.cath || fred.jan || fred.hope || fred.fay) && (jon.abi || gav.abi || ian.abi || abe.abi || dan.abi || ed.abi || col.abi || hal.abi)) ]
+// fred and bea
+[ !((fred.abi || fred.dee || fred.gay || fred.eve || fred.ivy || fred.cath || fred.jan || fred.hope || fred.fay) && (gav.bea || dan.bea || ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// fred and cath
+[ !((fred.jan || fred.hope || fred.fay) && (bob.cath || ed.cath || gav.cath || hal.cath || col.cath || ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// fred and dee
+[ !((fred.gay || fred.eve || fred.ivy || fred.cath || fred.jan || fred.hope || fred.fay) && (jon.dee || col.dee || abe.dee || ian.dee || hal.dee || gav.dee || dan.dee || bob.dee || ed.dee)) ]
+// fred and eve
+[ !((fred.ivy || fred.cath || fred.jan || fred.hope || fred.fay) && (dan.eve || abe.eve || gav.eve || col.eve || ed.eve || ian.eve || bob.eve)) ]
+// fred and gay
+[ !((fred.eve || fred.ivy || fred.cath || fred.jan || fred.hope || fred.fay) && (bob.gay || abe.gay || col.gay || ed.gay || dan.gay || ian.gay)) ]
+// fred and ivy
+[ !((fred.cath || fred.jan || fred.hope || fred.fay) && (bob.ivy || abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// fred and jan
+[ !((fred.hope || fred.fay) && (dan.jan)) ]
+// gav and abi
+[ !((gav.dee || gav.hope || gav.jan || gav.fay) && (ian.abi || abe.abi || dan.abi || ed.abi || col.abi || hal.abi)) ]
+// gav and bea
+[ !((gav.cath || gav.abi || gav.dee || gav.hope || gav.jan || gav.fay) && (dan.bea || ian.bea || ed.bea || jon.bea || hal.bea)) ]
+// gav and cath
+[ !((gav.abi || gav.dee || gav.hope || gav.jan || gav.fay) && (hal.cath || col.cath || ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// gav and dee
+[ !((gav.hope || gav.jan || gav.fay) && (dan.dee || bob.dee || ed.dee)) ]
+// gav and eve
+[ !((gav.ivy || gav.bea || gav.cath || gav.abi || gav.dee || gav.hope || gav.jan || gav.fay) && (col.eve || ed.eve || ian.eve || bob.eve)) ]
+// gav and gay
+[ !((gav.eve || gav.ivy || gav.bea || gav.cath || gav.abi || gav.dee || gav.hope || gav.jan || gav.fay) && (hal.gay || fred.gay || bob.gay || abe.gay || col.gay || ed.gay || dan.gay || ian.gay)) ]
+// gav and hope
+[ !((gav.jan || gav.fay) && (jon.hope || bob.hope || abe.hope || ian.hope || dan.hope || hal.hope || ed.hope || col.hope || fred.hope)) ]
+// gav and ivy
+[ !((gav.bea || gav.cath || gav.abi || gav.dee || gav.hope || gav.jan || gav.fay) && (fred.ivy || bob.ivy || abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// gav and jan
+[ !((gav.fay) && (abe.jan || bob.jan || jon.jan || col.jan || ian.jan || fred.jan || dan.jan)) ]
+// hal and cath
+[ !((hal.jan || hal.bea || hal.gay || hal.dee) && (col.cath || ian.cath || abe.cath || dan.cath || jon.cath)) ]
+// hal and eve
+[ !((hal.hope || hal.fay || hal.ivy || hal.cath || hal.jan || hal.bea || hal.gay || hal.dee) && (fred.eve || dan.eve || abe.eve || gav.eve || col.eve || ed.eve || ian.eve || bob.eve)) ]
+// hal and gay
+[ !((hal.dee) && (fred.gay || bob.gay || abe.gay || col.gay || ed.gay || dan.gay || ian.gay)) ]
+// hal and hope
+[ !((hal.fay || hal.ivy || hal.cath || hal.jan || hal.bea || hal.gay || hal.dee) && (ed.hope || col.hope || fred.hope)) ]
+// hal and ivy
+[ !((hal.cath || hal.jan || hal.bea || hal.gay || hal.dee) && (gav.ivy || fred.ivy || bob.ivy || abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// hal and jan
+[ !((hal.bea || hal.gay || hal.dee) && (gav.jan || abe.jan || bob.jan || jon.jan || col.jan || ian.jan || fred.jan || dan.jan)) ]
+// ian and abi
+[ !((ian.fay || ian.ivy || ian.jan || ian.eve) && (abe.abi || dan.abi || ed.abi || col.abi || hal.abi)) ]
+// ian and bea
+[ !((ian.abi || ian.fay || ian.ivy || ian.jan || ian.eve) && (ed.bea || jon.bea || hal.bea)) ]
+// ian and cath
+[ !((ian.dee || ian.gay || ian.bea || ian.abi || ian.fay || ian.ivy || ian.jan || ian.eve) && (abe.cath || dan.cath || jon.cath)) ]
+// ian and dee
+[ !((ian.gay || ian.bea || ian.abi || ian.fay || ian.ivy || ian.jan || ian.eve) && (hal.dee || gav.dee || dan.dee || bob.dee || ed.dee)) ]
+// ian and fay
+[ !((ian.ivy || ian.jan || ian.eve) && (jon.fay || dan.fay || fred.fay || gav.fay || col.fay || hal.fay)) ]
+// ian and hope
+[ !((ian.cath || ian.dee || ian.gay || ian.bea || ian.abi || ian.fay || ian.ivy || ian.jan || ian.eve) && (dan.hope || hal.hope || ed.hope || col.hope || fred.hope)) ]
+// ian and ivy
+[ !((ian.jan || ian.eve) && (col.ivy || hal.ivy || gav.ivy || fred.ivy || bob.ivy || abe.ivy || ed.ivy || jon.ivy || dan.ivy)) ]
+// ian and jan
+[ !((ian.eve) && (fred.jan || dan.jan)) ]
+// jon and abi
+[ !((jon.fay || jon.jan || jon.gay || jon.eve || jon.bea || jon.dee || jon.cath || jon.ivy || jon.hope) && (gav.abi || ian.abi || abe.abi || dan.abi || ed.abi || col.abi || hal.abi)) ]
+// jon and bea
+[ !((jon.dee || jon.cath || jon.ivy || jon.hope) && (hal.bea)) ]
+// jon and dee
+[ !((jon.cath || jon.ivy || jon.hope) && (col.dee || abe.dee || ian.dee || hal.dee || gav.dee || dan.dee || bob.dee || ed.dee)) ]
+// jon and eve
+[ !((jon.bea || jon.dee || jon.cath || jon.ivy || jon.hope) && (hal.eve || fred.eve || dan.eve || abe.eve || gav.eve || col.eve || ed.eve || ian.eve || bob.eve)) ]
+// jon and fay
+[ !((jon.jan || jon.gay || jon.eve || jon.bea || jon.dee || jon.cath || jon.ivy || jon.hope) && (dan.fay || fred.fay || gav.fay || col.fay || hal.fay)) ]
+// jon and gay
+[ !((jon.eve || jon.bea || jon.dee || jon.cath || jon.ivy || jon.hope) && (gav.gay || hal.gay || fred.gay || bob.gay || abe.gay || col.gay || ed.gay || dan.gay || ian.gay)) ]
+// jon and ivy
+[ !((jon.hope) && (dan.ivy)) ]
+// jon and jan
+[ !((jon.gay || jon.eve || jon.bea || jon.dee || jon.cath || jon.ivy || jon.hope) && (col.jan || ian.jan || fred.jan || dan.jan)) ]

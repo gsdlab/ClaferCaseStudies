@@ -1,0 +1,9 @@
+// Chapter 5.1.3: Chunk allocation a * 1024 overflow (upper-only, native bv32/bv64)
+// Source: verif/int_over/2.py & main.tex
+Problem
+  a32 -> bv32
+  out32 -> bv32
+  out64 -> bv64
+  [ out32 = a32 * 1024 ]
+  [ out64 = sext(a32, 64) * 1024 ]
+  [ bvslt(a32, 100) && sext(out32, 64) != out64 ]

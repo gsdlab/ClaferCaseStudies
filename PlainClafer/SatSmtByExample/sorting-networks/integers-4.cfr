@@ -1,0 +1,31 @@
+// SSBE 4.8: ascending compare-and-swap; repeated inputs are allowed.
+// Every input is unconstrained; each comparator defines both outputs.
+abstract Wires
+  x0 -> integer
+  x1 -> integer
+  x2 -> integer
+  x3 -> integer
+abstract Comparator
+  low -> integer
+  high -> integer
+inputs : Wires
+gate0 : Comparator
+  [ low.dref = (if inputs.x0.dref < inputs.x2.dref then inputs.x0.dref else inputs.x2.dref) ]
+  [ high.dref = (if inputs.x0.dref > inputs.x2.dref then inputs.x0.dref else inputs.x2.dref) ]
+gate1 : Comparator
+  [ low.dref = (if inputs.x1.dref < inputs.x3.dref then inputs.x1.dref else inputs.x3.dref) ]
+  [ high.dref = (if inputs.x1.dref > inputs.x3.dref then inputs.x1.dref else inputs.x3.dref) ]
+gate2 : Comparator
+  [ low.dref = (if gate0.low.dref < gate1.low.dref then gate0.low.dref else gate1.low.dref) ]
+  [ high.dref = (if gate0.low.dref > gate1.low.dref then gate0.low.dref else gate1.low.dref) ]
+gate3 : Comparator
+  [ low.dref = (if gate0.high.dref < gate1.high.dref then gate0.high.dref else gate1.high.dref) ]
+  [ high.dref = (if gate0.high.dref > gate1.high.dref then gate0.high.dref else gate1.high.dref) ]
+gate4 : Comparator
+  [ low.dref = (if gate2.high.dref < gate3.low.dref then gate2.high.dref else gate3.low.dref) ]
+  [ high.dref = (if gate2.high.dref > gate3.low.dref then gate2.high.dref else gate3.low.dref) ]
+outputs : Wires
+  [ x0 = gate2.low ]
+  [ x1 = gate4.low ]
+  [ x2 = gate4.high ]
+  [ x3 = gate3.high ]

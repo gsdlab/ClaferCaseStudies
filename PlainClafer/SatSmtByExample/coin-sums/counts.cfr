@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=1600
+// SSBE 3.14 / Project Euler 31: counts of the eight supplied denominations.
+// Nonnegative counts imply these individual bounds; every intermediate sum fits.
+p1 -> integer
+  [ this >= 0 && this <= 200 ]
+p2 -> integer
+  [ this >= 0 && this <= 100 ]
+p5 -> integer
+  [ this >= 0 && this <= 40 ]
+p10 -> integer
+  [ this >= 0 && this <= 20 ]
+p20 -> integer
+  [ this >= 0 && this <= 10 ]
+p50 -> integer
+  [ this >= 0 && this <= 4 ]
+p100 -> integer
+  [ this >= 0 && this <= 2 ]
+p200 -> integer
+  [ this >= 0 && this <= 1 ]
+[ p1 + 2*p2 + 5*p5 + 10*p10 + 20*p20 + 50*p50 + 100*p100 + 200*p200 = 200 ]

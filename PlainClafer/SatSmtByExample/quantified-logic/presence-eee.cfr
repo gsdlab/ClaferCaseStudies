@@ -1,0 +1,9 @@
+// SSBE 20.1: EEE as a tree of presence choices.
+// A branches contain both choices; E branches choose after their ancestors.
+xChoice
+  x ?
+  yChoice
+    y ?
+    zChoice
+      z ?
+      [ (parent.parent.x || parent.y) && (!parent.parent.x || z) && (parent.y || !z) ]

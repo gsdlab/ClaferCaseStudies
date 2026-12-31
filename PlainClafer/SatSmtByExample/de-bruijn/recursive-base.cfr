@@ -1,0 +1,4 @@
+//# OPTIONS --import=structure.cfr
+// Drop the successor window's highest bit, shift left, and insert this bit.
+[ all p : Position | (some p.successor => p.window.dref = (#p.bit + 2 * (p.successor.window.dref % 32))) ]
+[ all p : Position | (no p.successor => p.window.dref = #p.bit) ]

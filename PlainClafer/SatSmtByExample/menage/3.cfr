@@ -1,0 +1,21 @@
+//# OPTIONS --minint=0 --maxint=3
+// SSBE 22.3: 3 couples; the first seat is occupied by a man.
+// Rotations and reflections remain distinct, as in the source.
+abstract Couple
+c0 : Couple
+c1 : Couple
+c2 : Couple
+
+abstract Place
+  man -> Couple
+  woman -> Couple
+  following -> Place
+  [ woman != man && woman != following.man ]
+p0 : Place
+  [ following = p1 ]
+p1 : Place
+  [ following = p2 ]
+p2 : Place
+  [ following = p0 ]
+[ #Place.man.dref = #Couple ]
+[ #Place.woman.dref = #Couple ]

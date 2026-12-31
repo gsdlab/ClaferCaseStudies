@@ -1,0 +1,5 @@
+// SSBE 4.2 (XOR_SAT.py chk2): 64-bit (-(x & y) << 1) + x + y != (x ^ y) miter (UNSAT, native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  [ ((-(x & y)) << 1) + x + y != (x ^ y) ]

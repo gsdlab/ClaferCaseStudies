@@ -1,0 +1,54 @@
+// Ch23 §23.3.1 MK85 4-bit Tseitin ripple-carry full adder (bvadd4)
+Problem
+    a0 ?
+    b0 ?
+    xor1_0 ?
+    sum0 ?
+    and1_0 ?
+    and2_0 ?
+    cout0 ?
+    a1 ?
+    b1 ?
+    xor1_1 ?
+    sum1 ?
+    and1_1 ?
+    and2_1 ?
+    cout1 ?
+    a2 ?
+    b2 ?
+    xor1_2 ?
+    sum2 ?
+    and1_2 ?
+    and2_2 ?
+    cout2 ?
+    a3 ?
+    b3 ?
+    xor1_3 ?
+    sum3 ?
+    and1_3 ?
+    and2_3 ?
+    cout3 ?
+    [ xor1_0 <=> (a0 <=> !b0) ]
+    [ sum0 <=> xor1_0 ]
+    [ !and1_0 ]
+    [ and2_0 <=> (a0 && b0) ]
+    [ cout0 <=> (and1_0 || and2_0) ]
+    [ xor1_1 <=> (a1 <=> !b1) ]
+    [ sum1 <=> (xor1_1 <=> !cout0) ]
+    [ and1_1 <=> (xor1_1 && cout0) ]
+    [ and2_1 <=> (a1 && b1) ]
+    [ cout1 <=> (and1_1 || and2_1) ]
+    [ xor1_2 <=> (a2 <=> !b2) ]
+    [ sum2 <=> (xor1_2 <=> !cout1) ]
+    [ and1_2 <=> (xor1_2 && cout1) ]
+    [ and2_2 <=> (a2 && b2) ]
+    [ cout2 <=> (and1_2 || and2_2) ]
+    [ xor1_3 <=> (a3 <=> !b3) ]
+    [ sum3 <=> (xor1_3 <=> !cout2) ]
+    [ and1_3 <=> (xor1_3 && cout2) ]
+    [ and2_3 <=> (a3 && b3) ]
+    [ cout3 <=> (and1_3 || and2_3) ]
+    [ !sum0 ]
+    [ !sum1 ]
+    [ sum2 ]
+    [ !sum3 ]

@@ -1,0 +1,28 @@
+abstract Wire
+  t0 ?
+  t1 ?
+  t2 ?
+  t3 ?
+w0 : Wire
+  [ no t0 ]
+  [ no t1 ]
+  [ t2 ]
+  [ t3 ]
+w1 : Wire
+  [ no t0 ]
+  [ t1 ]
+  [ no t2 ]
+  [ t3 ]
+w2 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1) ]
+  [ t0 <=> (!op1.t0 && op2.t0) ]
+  [ t1 <=> (!op1.t1 && op2.t1) ]
+  [ t2 <=> (!op1.t2 && op2.t2) ]
+  [ t3 <=> (!op1.t3 && op2.t3) ]
+[ no w2.t0 ]
+[ no w2.t1 ]
+[ no w2.t2 ]
+[ w2.t3 ]

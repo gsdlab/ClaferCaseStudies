@@ -1,0 +1,4 @@
+//# OPTIONS --import=digits.cfr
+// SSBE 8.15: the Python source and stated three-digit puzzle.
+[ (100*a + 10*b + c) % 4 = 0 ]
+[ (100*c + 10*b + a) % 4 = 0 ]

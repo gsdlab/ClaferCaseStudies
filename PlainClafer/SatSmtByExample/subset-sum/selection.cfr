@@ -1,0 +1,18 @@
+//# OPTIONS --minint=-32 --maxint=32
+// SSBE 3.5: nonempty zero-sum subset of {-7,-3,-2,5,8}.
+abstract Item
+    value -> integer
+negativeSeven : Item
+    [ value = -7 ]
+negativeThree : Item
+    [ value = -3 ]
+negativeTwo : Item
+    [ value = -2 ]
+positiveFive : Item
+    [ value = 5 ]
+positiveEight : Item
+    [ value = 8 ]
+
+// A set reference chooses each input item at most once.
+selected -> Item 1..5
+[ sum selected.value = 0 ]

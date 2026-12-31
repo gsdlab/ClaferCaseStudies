@@ -1,0 +1,15 @@
+// SSBE 6.2.5: (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec).
+xor month
+    jan
+    feb
+    mar
+    apr
+    may
+    jun
+    jul
+    aug
+    sep
+    oct
+    nov
+    dec
+word -> string = (if month.jan then "Jan" else (if month.feb then "Feb" else (if month.mar then "Mar" else (if month.apr then "Apr" else (if month.may then "May" else (if month.jun then "Jun" else (if month.jul then "Jul" else (if month.aug then "Aug" else (if month.sep then "Sep" else (if month.oct then "Oct" else (if month.nov then "Nov" else "Dec")))))))))))

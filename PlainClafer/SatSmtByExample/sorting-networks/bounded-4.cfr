@@ -1,0 +1,6 @@
+//# OPTIONS --import=integers-4.cfr --minint=-2 --maxint=2
+// Explicit bounds give every backend the same input domain.
+[ inputs.x0 >= -2 && inputs.x0 <= 2 ]
+[ inputs.x1 >= -2 && inputs.x1 <= 2 ]
+[ inputs.x2 >= -2 && inputs.x2 <= 2 ]
+[ inputs.x3 >= -2 && inputs.x3 <= 2 ]

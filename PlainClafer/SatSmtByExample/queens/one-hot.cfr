@@ -1,0 +1,31 @@
+// SSBE 8.4.1 (8queens/popcnt1.cnf): 5-variable make_one_hot CNF vs Clafer xor.
+OneHot
+    v1 ?
+    v2 ?
+    v3 ?
+    v4 ?
+    v5 ?
+    // Exact 11 clauses of popcnt1.cnf
+    [ !v2 || !v5 ]
+    [ !v2 || !v4 ]
+    [ !v4 || !v5 ]
+    [ !v2 || !v3 ]
+    [ !v1 || !v4 ]
+    [ !v1 || !v5 ]
+    [ !v1 || !v2 ]
+    [ !v1 || !v3 ]
+    [ !v3 || !v4 ]
+    [ !v3 || !v5 ]
+    [ v1 || v2 || v3 || v4 || v5 ]
+    xor native
+        n1
+        n2
+        n3
+        n4
+        n5
+    [ v1 <=> native.n1 ]
+    [ v2 <=> native.n2 ]
+    [ v3 <=> native.n3 ]
+    [ v4 <=> native.n4 ]
+    [ v5 <=> native.n5 ]
+    assert [ (v1 && !v2 && !v3 && !v4 && !v5) || (!v1 && v2 && !v3 && !v4 && !v5) || (!v1 && !v2 && v3 && !v4 && !v5) || (!v1 && !v2 && !v3 && v4 && !v5) || (!v1 && !v2 && !v3 && !v4 && v5) ]

@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=4
+// SSBE 22.5.2 (dep/picosat/files/test6): transitive conflict p1->p0:2014 vs p2->p0:2011.
+abstract DropReq
+Repo
+  mux p0
+    v2011
+    v2014
+  mux p1
+    v2018
+  mux p2
+    v2015
+  drop1 : DropReq ?
+  drop2 : DropReq ?
+  [ (no drop1) => p1.v2018 ]
+  [ (no drop2) => p2.v2015 ]
+  [ p1.v2018 => p0.v2014 ]
+  [ p2.v2015 => p0.v2011 ]

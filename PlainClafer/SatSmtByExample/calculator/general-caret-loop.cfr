@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize an input triggering the '^' ADD_OP infinite loop (calc.c:116 & 252-266).
+[ calc.outcome.caretLoop ]

@@ -1,0 +1,12 @@
+//# OPTIONS --minint=0 --maxint=80
+// Bachet: choose the weights and supply every required weighing.
+abstract Weight
+  mass -> integer
+    [ this >= 1 && this <= 40 ]
+w0 : Weight
+w1 : Weight
+w2 : Weight
+w3 : Weight
+[ w0.mass < w1.mass && w1.mass < w2.mass && w2.mass < w3.mass ]
+// Forty positive differences saturate all four-weight signed choices.
+[ sum Weight.mass = 40 ]

@@ -1,0 +1,5 @@
+// SSBE 3.7 (Z3Py 32-bit listing in native bv32): (0x1234567 * 3) * m == 0x1234567 (mod 2^32).
+// Because 0x1234567 is odd, the solution is unique: m = 0xAAAAAAAB.
+Problem
+  m -> bv32
+  [ (0x01234567 * 3) * m = 0x01234567 ]

@@ -1,0 +1,9 @@
+// Chapter 5.2: Full 64-bit popcount64a vs popcount64b (consistency, native bv64)
+// Source: verif/popcount/files/1.c (active assert line 169)
+Problem
+  x -> bv64
+  outA -> bv64
+  outB -> bv64
+  [ let a1 = (x & 0x5555555555555555) + ((x >>> 1) & 0x5555555555555555) in let a2 = (a1 & 0x3333333333333333) + ((a1 >>> 2) & 0x3333333333333333) in let a3 = (a2 & 0x0F0F0F0F0F0F0F0F) + ((a2 >>> 4) & 0x0F0F0F0F0F0F0F0F) in let a4 = (a3 & 0x00FF00FF00FF00FF) + ((a3 >>> 8) & 0x00FF00FF00FF00FF) in let a5 = (a4 & 0x0000FFFF0000FFFF) + ((a4 >>> 16) & 0x0000FFFF0000FFFF) in outA = (a5 & 0x00000000FFFFFFFF) + ((a5 >>> 32) & 0x00000000FFFFFFFF) ]
+  [ let b1 = x - ((x >>> 1) & 0x5555555555555555) in let b2 = (b1 & 0x3333333333333333) + ((b1 >>> 2) & 0x3333333333333333) in let b3 = (b2 + (b2 >>> 4)) & 0x0F0F0F0F0F0F0F0F in let b4 = b3 + (b3 >>> 8) in let b5 = b4 + (b4 >>> 16) in outB = (b5 + (b5 >>> 32)) & 0x7F ]
+  [ x = 0x123456789ABCDEF0 && outA = outB ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=memory-errors.cfr
+// klee_lzss2.c (srclen=16, input[11]=='u'): first fault is line 46 copy OOB.
+[ run.srclen = 16 && run.b11.val = 117 && run.firstFault = 2 ]

@@ -1,0 +1,20 @@
+// SSBE 3.17 (equations/surd/surd.smt): Negative check: 19487172 has no integer root x^y for y in 2..7.
+// Models bvmul_no_overflow(x, ..., x) for y in 2..7 without 32-bit wraparound.
+surd
+  x -> integer
+    [ this >= 0 && this <= 65535 ]
+  y -> integer
+    [ this >= 2 && this <= 7 ]
+  [ y = 3 => x <= 1625 ]
+  [ y = 4 => x <= 255 ]
+  [ y = 5 => x <= 84 ]
+  [ y = 6 => x <= 40 ]
+  [ y = 7 => x <= 23 ]
+  p2 -> integer = x * x
+  p3 -> integer = (if y >= 3 then p2 * x else 0)
+  p4 -> integer = (if y >= 4 then p3 * x else 0)
+  p5 -> integer = (if y >= 5 then p4 * x else 0)
+  p6 -> integer = (if y >= 6 then p5 * x else 0)
+  p7 -> integer = (if y = 7 then p6 * x else 0)
+  out -> integer = (if y = 2 then p2 else (if y = 3 then p3 else (if y = 4 then p4 else (if y = 5 then p5 else (if y = 6 then p6 else p7)))))
+  [ out = 19487172 ]

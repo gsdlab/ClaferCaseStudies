@@ -1,0 +1,4 @@
+//# OPTIONS --import=add-base.cfr
+// SSBE 4.14, exercise 1: preserve both modular inequalities from the source.
+[ total.whole.dref != (x.whole.dref + y.whole.dref) % 256 ]
+[ total.ceilingWhole.dref != (x.ceilingWhole.dref + y.ceilingWhole.dref) % 256 ]

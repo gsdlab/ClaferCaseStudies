@@ -1,0 +1,33 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 22.8.1 (job.py): 3x3 job-shop with 4-clause non-overlap at makespan = 11 (SAT).
+Schedule
+  makespan -> integer
+  [ makespan = 11 ]
+  j0_s0 -> integer
+  j0_s1 -> integer
+  j0_s2 -> integer
+  j1_s0 -> integer
+  j1_s1 -> integer
+  j1_s2 -> integer
+  j2_s0 -> integer
+  j2_s1 -> integer
+  [ j0_s0 >= 0 && j0_s0 <= makespan && j0_s0 + 3 <= makespan ]
+  [ j0_s1 >= 0 && j0_s1 <= makespan && j0_s1 + 2 <= makespan ]
+  [ j0_s1 >= j0_s0 + 3 ]
+  [ j0_s2 >= 0 && j0_s2 <= makespan && j0_s2 + 2 <= makespan ]
+  [ j0_s2 >= j0_s1 + 2 ]
+  [ j1_s0 >= 0 && j1_s0 <= makespan && j1_s0 + 2 <= makespan ]
+  [ j1_s1 >= 0 && j1_s1 <= makespan && j1_s1 + 1 <= makespan ]
+  [ j1_s1 >= j1_s0 + 2 ]
+  [ j1_s2 >= 0 && j1_s2 <= makespan && j1_s2 + 4 <= makespan ]
+  [ j1_s2 >= j1_s1 + 1 ]
+  [ j2_s0 >= 0 && j2_s0 <= makespan && j2_s0 + 4 <= makespan ]
+  [ j2_s1 >= 0 && j2_s1 <= makespan && j2_s1 + 3 <= makespan ]
+  [ j2_s1 >= j2_s0 + 4 ]
+  [ (j1_s0 >= j0_s0 + 3 || j1_s0 < j0_s0) && (j1_s0 + 2 > j0_s0 + 3 || j1_s0 + 2 <= j0_s0) && (j0_s0 >= j1_s0 + 2 || j0_s0 < j1_s0) && (j0_s0 + 3 > j1_s0 + 2 || j0_s0 + 3 <= j1_s0) ]
+  [ (j1_s2 >= j0_s1 + 2 || j1_s2 < j0_s1) && (j1_s2 + 4 > j0_s1 + 2 || j1_s2 + 4 <= j0_s1) && (j0_s1 >= j1_s2 + 4 || j0_s1 < j1_s2) && (j0_s1 + 2 > j1_s2 + 4 || j0_s1 + 2 <= j1_s2) ]
+  [ (j2_s0 >= j0_s1 + 2 || j2_s0 < j0_s1) && (j2_s0 + 4 > j0_s1 + 2 || j2_s0 + 4 <= j0_s1) && (j0_s1 >= j2_s0 + 4 || j0_s1 < j2_s0) && (j0_s1 + 2 > j2_s0 + 4 || j0_s1 + 2 <= j2_s0) ]
+  [ (j2_s0 >= j1_s2 + 4 || j2_s0 < j1_s2) && (j2_s0 + 4 > j1_s2 + 4 || j2_s0 + 4 <= j1_s2) && (j1_s2 >= j2_s0 + 4 || j1_s2 < j2_s0) && (j1_s2 + 4 > j2_s0 + 4 || j1_s2 + 4 <= j2_s0) ]
+  [ (j1_s1 >= j0_s2 + 2 || j1_s1 < j0_s2) && (j1_s1 + 1 > j0_s2 + 2 || j1_s1 + 1 <= j0_s2) && (j0_s2 >= j1_s1 + 1 || j0_s2 < j1_s1) && (j0_s2 + 2 > j1_s1 + 1 || j0_s2 + 2 <= j1_s1) ]
+  [ (j2_s1 >= j0_s2 + 2 || j2_s1 < j0_s2) && (j2_s1 + 3 > j0_s2 + 2 || j2_s1 + 3 <= j0_s2) && (j0_s2 >= j2_s1 + 3 || j0_s2 < j2_s1) && (j0_s2 + 2 > j2_s1 + 3 || j0_s2 + 2 <= j2_s1) ]
+  [ (j2_s1 >= j1_s1 + 1 || j2_s1 < j1_s1) && (j2_s1 + 3 > j1_s1 + 1 || j2_s1 + 3 <= j1_s1) && (j1_s1 >= j2_s1 + 3 || j1_s1 < j2_s1) && (j1_s1 + 1 > j2_s1 + 3 || j1_s1 + 1 <= j2_s1) ]

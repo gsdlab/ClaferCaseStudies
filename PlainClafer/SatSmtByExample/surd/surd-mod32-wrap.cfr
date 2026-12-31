@@ -1,0 +1,14 @@
+// SSBE 3.17 contrast: 32-bit modular bvmul (without bvmul_no_overflow)
+// admits a spurious cube root x^3 == 19487171 (mod 2^32) at x = 679114427 (0x287a76bb),
+// even though 19487171 = 11^7 has no integer cube root.
+modCube
+  two32 -> integer = 65536 * 65536
+  x -> integer = 10362 * 65536 + 30395
+  q1 -> integer
+    [ this >= 0 ]
+  p2 -> integer
+    [ this >= 0 && this < two32 ]
+  [ x * x = q1 * two32 + p2 ]
+  q2 -> integer
+    [ this >= 0 ]
+  [ p2 * x = q2 * two32 + 19487171 ]

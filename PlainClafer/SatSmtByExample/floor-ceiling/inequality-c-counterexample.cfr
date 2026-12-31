@@ -1,0 +1,3 @@
+//# OPTIONS --import=inequalities.cfr
+// Exercise 3(c): search for a counterexample to the printed equivalence.
+[ !((n.dref <= x.floorValue.dref) <=> (n.dref <= x.value.dref)) ]

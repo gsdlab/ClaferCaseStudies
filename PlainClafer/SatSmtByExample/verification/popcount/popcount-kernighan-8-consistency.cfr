@@ -1,0 +1,16 @@
+// Chapter 5.2: 8-bit unrolled Kernighan popcount (consistency, steps=8, native bv8)
+// Source: verif/popcount/files/1.c (popcount64d_unrolled)
+Problem
+  x[9] -> bv8
+  cnt[9] -> bv8
+  [ cnt[0] = 0 ]
+  for st in 0..7
+    [ x[st + 1] = x[st] & (x[st] - 1) ]
+    [ cnt[st + 1] = cnt[st] + (if x[st] != 0 then bv8(1) else bv8(0)) ]
+  finalNonZero ?
+  [ finalNonZero <=> (x[8] != 0) ]
+  naive -> bv8
+  fast -> bv8
+  [ naive = zext(extract(x[0], 0, 0), 8) + zext(extract(x[0], 1, 1), 8) + zext(extract(x[0], 2, 2), 8) + zext(extract(x[0], 3, 3), 8) + zext(extract(x[0], 4, 4), 8) + zext(extract(x[0], 5, 5), 8) + zext(extract(x[0], 6, 6), 8) + zext(extract(x[0], 7, 7), 8) ]
+  [ fast = cnt[8] ]
+  [ x[0] = 0xB5 && !finalNonZero && fast = naive ]

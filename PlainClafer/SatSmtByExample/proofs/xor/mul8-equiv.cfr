@@ -1,0 +1,5 @@
+// SSBE 4.2 (XOR_SAT.py chk1): 8-bit multiplier miter != XOR (UNSAT, native bv8).
+proof
+  x -> bv8
+  y -> bv8
+  [ ((x & y) * 0xFE) + x + y != (x ^ y) ]

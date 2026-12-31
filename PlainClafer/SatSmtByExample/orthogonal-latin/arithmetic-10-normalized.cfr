@@ -1,0 +1,4 @@
+//# OPTIONS --import=arithmetic-10.cfr
+// The source reduces the first square and fixes only the mate's first column.
+for i in 0..9
+  [ first.r[0].c[i] = i && first.r[i].c[0] = i && mate.r[i].c[0] = i ]

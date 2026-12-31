@@ -1,0 +1,4 @@
+//# OPTIONS --import=integers-8.cfr
+// Reduction is an explicit restriction, not part of the unrestricted problem.
+for i in 0..7
+  [ r[0].c[i] = i && r[i].c[0] = i ]

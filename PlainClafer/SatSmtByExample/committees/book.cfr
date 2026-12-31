@@ -1,0 +1,22 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 9.2: membership determines which meetings may overlap.
+enum Person = p1 | p2 | p3 | p4 | p5 | p6 | p7
+
+abstract Committee
+    members -> Person 3
+    hour -> integer
+        [ this >= 0 && this <= 2 ]
+s1 : Committee
+    [ members.dref = p1 ++ p2 ++ p3 ]
+s2 : Committee
+    [ members.dref = p2 ++ p3 ++ p4 ]
+s3 : Committee
+    [ members.dref = p3 ++ p4 ++ p5 ]
+s4 : Committee
+    [ members.dref = p4 ++ p5 ++ p6 ]
+s5 : Committee
+    [ members.dref = p5 ++ p6 ++ p7 ]
+s6 : Committee
+    [ members.dref = p1 ++ p6 ++ p7 ]
+
+[ all disj a; b : Committee | (some (a.members.dref ** b.members.dref)) => a.hour != b.hour ]

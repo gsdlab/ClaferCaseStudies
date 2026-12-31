@@ -1,0 +1,8 @@
+//# OPTIONS --import=common.cfr
+input : Encoded
+  // Bag references allow equal byte values at different suffix positions.
+  suffix ->> integer 8
+    [ 0 <= this && this <= 255 ]
+    position -> integer
+    [ 0 <= position && position <= 7 ]
+  [ all disj a; b : suffix | a.position != b.position ]

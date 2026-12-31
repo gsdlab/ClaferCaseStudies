@@ -1,0 +1,3 @@
+//# OPTIONS --import=circular-diag-base.cfr
+// Keeping both C0 and C1 active stays UNSAT even if all 10 other cells are dropped!
+[ no Sheet.drop_C0 && no Sheet.drop_C1 ]

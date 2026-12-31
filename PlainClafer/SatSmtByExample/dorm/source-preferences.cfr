@@ -1,0 +1,18 @@
+//# OPTIONS --import=structure.cfr
+// Literal SAT helper lookup: selector bits are read in reverse of printed student IDs.
+[ s0.likes.dref = i2 ++ i7 ]
+[ s1.likes.dref = i6 ]
+[ s2.likes.dref = i0 ++ i3 ]
+[ s3.likes.dref = i1 ]
+[ s4.likes.dref = i1 ]
+[ s5.likes.dref = i0 ++ i7 ]
+[ s6.likes.dref = i2 ]
+[ s7.likes.dref = i1 ++ i6 ]
+[ s8.likes.dref = i0 ++ i6 ]
+[ s9.likes.dref = i2 ]
+[ s10.likes.dref = i3 ++ i5 ]
+[ s11.likes.dref = i0 ++ i6 ]
+[ s12.likes.dref = i0 ++ i6 ]
+[ s13.likes.dref = i3 ]
+[ s14.likes.dref = i0 ++ i1 ]
+[ no s15.likes ]

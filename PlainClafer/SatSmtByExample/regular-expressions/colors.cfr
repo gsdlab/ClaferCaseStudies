@@ -1,0 +1,10 @@
+// SSBE 6.2.4: (dark|light)?(red|green|blue)(ish)?.
+mux shade
+    dark
+    light
+xor base
+    red
+    green
+    blue
+ish ?
+word -> string = (if shade.dark then "dark" else (if shade.light then "light" else "")) + (if base.red then "red" else (if base.green then "green" else "blue")) + (if ish then "ish" else "")

@@ -1,0 +1,153 @@
+//# OPTIONS --minint=0 --maxint=512
+// SSBE 15.2.4 (TAOCP 7.1.3 Ex 203 sketching): synthesize byte-uniform (c, d_row4, e) over all 16 nibbles.
+MorSketch
+    cByte -> integer
+        [ this >= 0 && this <= 255 ]
+    dRow4 -> integer
+        [ this >= 0 && this <= 255 ]
+    eByte -> integer
+        [ this >= 0 && this <= 255 ]
+    t_0 -> integer
+        [ this = 0 + cByte && this <= 255 ]
+    q_0 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_0 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_0 ?
+    [ t_0 = 32 * q_0 + (if bit4_0 then 16 else 0) + lo_0 ]
+    [ t_0 + eByte + (if bit4_0 then dRow4 else 0) = 48 ]
+    t_1 -> integer
+        [ this = 1 + cByte && this <= 255 ]
+    q_1 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_1 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_1 ?
+    [ t_1 = 32 * q_1 + (if bit4_1 then 16 else 0) + lo_1 ]
+    [ t_1 + eByte + (if bit4_1 then dRow4 else 0) = 49 ]
+    t_2 -> integer
+        [ this = 2 + cByte && this <= 255 ]
+    q_2 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_2 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_2 ?
+    [ t_2 = 32 * q_2 + (if bit4_2 then 16 else 0) + lo_2 ]
+    [ t_2 + eByte + (if bit4_2 then dRow4 else 0) = 50 ]
+    t_3 -> integer
+        [ this = 3 + cByte && this <= 255 ]
+    q_3 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_3 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_3 ?
+    [ t_3 = 32 * q_3 + (if bit4_3 then 16 else 0) + lo_3 ]
+    [ t_3 + eByte + (if bit4_3 then dRow4 else 0) = 51 ]
+    t_4 -> integer
+        [ this = 4 + cByte && this <= 255 ]
+    q_4 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_4 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_4 ?
+    [ t_4 = 32 * q_4 + (if bit4_4 then 16 else 0) + lo_4 ]
+    [ t_4 + eByte + (if bit4_4 then dRow4 else 0) = 52 ]
+    t_5 -> integer
+        [ this = 5 + cByte && this <= 255 ]
+    q_5 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_5 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_5 ?
+    [ t_5 = 32 * q_5 + (if bit4_5 then 16 else 0) + lo_5 ]
+    [ t_5 + eByte + (if bit4_5 then dRow4 else 0) = 53 ]
+    t_6 -> integer
+        [ this = 6 + cByte && this <= 255 ]
+    q_6 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_6 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_6 ?
+    [ t_6 = 32 * q_6 + (if bit4_6 then 16 else 0) + lo_6 ]
+    [ t_6 + eByte + (if bit4_6 then dRow4 else 0) = 54 ]
+    t_7 -> integer
+        [ this = 7 + cByte && this <= 255 ]
+    q_7 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_7 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_7 ?
+    [ t_7 = 32 * q_7 + (if bit4_7 then 16 else 0) + lo_7 ]
+    [ t_7 + eByte + (if bit4_7 then dRow4 else 0) = 55 ]
+    t_8 -> integer
+        [ this = 8 + cByte && this <= 255 ]
+    q_8 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_8 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_8 ?
+    [ t_8 = 32 * q_8 + (if bit4_8 then 16 else 0) + lo_8 ]
+    [ t_8 + eByte + (if bit4_8 then dRow4 else 0) = 56 ]
+    t_9 -> integer
+        [ this = 9 + cByte && this <= 255 ]
+    q_9 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_9 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_9 ?
+    [ t_9 = 32 * q_9 + (if bit4_9 then 16 else 0) + lo_9 ]
+    [ t_9 + eByte + (if bit4_9 then dRow4 else 0) = 57 ]
+    t_10 -> integer
+        [ this = 10 + cByte && this <= 255 ]
+    q_10 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_10 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_10 ?
+    [ t_10 = 32 * q_10 + (if bit4_10 then 16 else 0) + lo_10 ]
+    [ t_10 + eByte + (if bit4_10 then dRow4 else 0) = 97 ]
+    t_11 -> integer
+        [ this = 11 + cByte && this <= 255 ]
+    q_11 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_11 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_11 ?
+    [ t_11 = 32 * q_11 + (if bit4_11 then 16 else 0) + lo_11 ]
+    [ t_11 + eByte + (if bit4_11 then dRow4 else 0) = 98 ]
+    t_12 -> integer
+        [ this = 12 + cByte && this <= 255 ]
+    q_12 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_12 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_12 ?
+    [ t_12 = 32 * q_12 + (if bit4_12 then 16 else 0) + lo_12 ]
+    [ t_12 + eByte + (if bit4_12 then dRow4 else 0) = 99 ]
+    t_13 -> integer
+        [ this = 13 + cByte && this <= 255 ]
+    q_13 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_13 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_13 ?
+    [ t_13 = 32 * q_13 + (if bit4_13 then 16 else 0) + lo_13 ]
+    [ t_13 + eByte + (if bit4_13 then dRow4 else 0) = 100 ]
+    t_14 -> integer
+        [ this = 14 + cByte && this <= 255 ]
+    q_14 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_14 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_14 ?
+    [ t_14 = 32 * q_14 + (if bit4_14 then 16 else 0) + lo_14 ]
+    [ t_14 + eByte + (if bit4_14 then dRow4 else 0) = 101 ]
+    t_15 -> integer
+        [ this = 15 + cByte && this <= 255 ]
+    q_15 -> integer
+        [ this >= 0 && this <= 7 ]
+    lo_15 -> integer
+        [ this >= 0 && this <= 15 ]
+    bit4_15 ?
+    [ t_15 = 32 * q_15 + (if bit4_15 then 16 else 0) + lo_15 ]
+    [ t_15 + eByte + (if bit4_15 then dRow4 else 0) = 102 ]

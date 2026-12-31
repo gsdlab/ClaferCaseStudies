@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=96
+// input[31] = NUL bounds the alphabet prefix to 0..31 bytes.
+prefixLength -> integer
+  [ 0 <= this && this <= 31 ]
+// Exact source length expression after its four-symbol loop.
+returned -> integer = ((prefixLength + 3) / 4) * 3 - ((4 - (prefixLength % 4)) % 4)
+// The function also writes a terminating NUL, even for an empty result.
+written -> integer = returned + 1
+overflow ?
+[ overflow <=> written > 17 ]

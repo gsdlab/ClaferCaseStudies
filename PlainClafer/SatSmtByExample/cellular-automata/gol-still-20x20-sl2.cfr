@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 21.1.2 (SL2.py): 20x20 Game of Life still life with every row and column non-empty.
+StillLife
+    c[20][20] ?
+    for r in 0..19
+        for col in 0..19
+            [ c[r][col] => (#c[(if r > 0 then r - 1 else 0)..(if r + 1 < 20 then r + 1 else 19)][(if col > 0 then col - 1 else 0)..(if col + 1 < 20 then col + 1 else 19)] = 3 || #c[(if r > 0 then r - 1 else 0)..(if r + 1 < 20 then r + 1 else 19)][(if col > 0 then col - 1 else 0)..(if col + 1 < 20 then col + 1 else 19)] = 4) ]
+            [ !c[r][col] => #c[(if r > 0 then r - 1 else 0)..(if r + 1 < 20 then r + 1 else 19)][(if col > 0 then col - 1 else 0)..(if col + 1 < 20 then col + 1 else 19)] != 3 ]
+    for k in 0..17
+        [ !(c[0][k] && c[0][k + 1] && c[0][k + 2]) ]
+        [ !(c[19][k] && c[19][k + 1] && c[19][k + 2]) ]
+        [ !(c[k][0] && c[k + 1][0] && c[k + 2][0]) ]
+        [ !(c[k][19] && c[k + 1][19] && c[k + 2][19]) ]
+    for r in 0..19
+        [ some c[r][*] ]
+    for col in 0..19
+        [ some c[*][col] ]

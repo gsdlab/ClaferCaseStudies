@@ -1,0 +1,13 @@
+// SSBE 3.15: prove 4-bit identity predicate <=> Knuth closed form
+// (a0 => !b1 && !b2) && (!a0 && a1 => !b2) (UNSAT, native bv4).
+Problem
+  a -> bv4
+  b -> bv4
+  ok[16] ?
+  for x in 0..15
+    [ ok[x] <=> ((((bv4(x) + a) ^ b) - a) = (((bv4(x) - a) ^ b) + a)) ]
+  allOk ?
+  [ allOk <=> (ok[0] && ok[1] && ok[2] && ok[3] && ok[4] && ok[5] && ok[6] && ok[7] && ok[8] && ok[9] && ok[10] && ok[11] && ok[12] && ok[13] && ok[14] && ok[15]) ]
+  closed ?
+  [ closed <=> (((extract(a, 0, 0) = 1) => (extract(b, 1, 1) = 0 && extract(b, 2, 2) = 0)) && ((extract(a, 0, 0) = 0 && extract(a, 1, 1) = 1) => (extract(b, 2, 2) = 0))) ]
+  [ allOk xor closed ]

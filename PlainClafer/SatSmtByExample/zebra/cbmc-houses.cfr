@@ -1,0 +1,65 @@
+// SSBE 8.2.3 (CBMC_zebra.c): Clafer structural House class model with xor attributes.
+// Mirrors CBMC_zebra.c's 0x3E bitmask bijection structurally across five ordered houses.
+abstract House
+    xor color
+        Yellow
+        Blue
+        Red
+        Ivory
+        Green
+    xor nation
+        Norwegian
+        Ukrainian
+        Englishman
+        Spaniard
+        Japanese
+    xor drink
+        Water
+        Tea
+        Milk
+        OrangeJuice
+        Coffee
+    xor smoke
+        Kools
+        Chesterfield
+        OldGold
+        LuckyStrike
+        Parliament
+    xor pet
+        Fox
+        Horse
+        Snails
+        Dog
+        ZebraPet
+
+    // Same-house clues expressed directly in House context (no quantifiers!).
+    [ nation.Englishman <=> color.Red ]
+    [ nation.Spaniard <=> pet.Dog ]
+    [ drink.Coffee <=> color.Green ]
+    [ nation.Ukrainian <=> drink.Tea ]
+    [ smoke.OldGold <=> pet.Snails ]
+    [ smoke.Kools <=> color.Yellow ]
+    [ smoke.LuckyStrike <=> drink.OrangeJuice ]
+    [ nation.Japanese <=> smoke.Parliament ]
+
+Street
+    h1 : House
+    h2 : House
+    h3 : House
+    h4 : House
+    h5 : House
+
+    // Bitmask 0x3E bijection: each attribute value appears in exactly one house.
+    [ one House.color.Yellow && one House.color.Blue && one House.color.Red && one House.color.Ivory && one House.color.Green ]
+    [ one House.nation.Norwegian && one House.nation.Ukrainian && one House.nation.Englishman && one House.nation.Spaniard && one House.nation.Japanese ]
+    [ one House.drink.Water && one House.drink.Tea && one House.drink.Milk && one House.drink.OrangeJuice && one House.drink.Coffee ]
+    [ one House.smoke.Kools && one House.smoke.Chesterfield && one House.smoke.OldGold && one House.smoke.LuckyStrike && one House.smoke.Parliament ]
+    [ one House.pet.Fox && one House.pet.Horse && one House.pet.Snails && one House.pet.Dog && one House.pet.ZebraPet ]
+
+    // Positional and adjacency clues.
+    [ h3.drink.Milk ]
+    [ h1.nation.Norwegian ]
+    [ (h1.color.Ivory && h2.color.Green) || (h2.color.Ivory && h3.color.Green) || (h3.color.Ivory && h4.color.Green) || (h4.color.Ivory && h5.color.Green) ]
+    [ (h1.smoke.Chesterfield && h2.pet.Fox) || (h2.smoke.Chesterfield && (h1.pet.Fox || h3.pet.Fox)) || (h3.smoke.Chesterfield && (h2.pet.Fox || h4.pet.Fox)) || (h4.smoke.Chesterfield && (h3.pet.Fox || h5.pet.Fox)) || (h5.smoke.Chesterfield && h4.pet.Fox) ]
+    [ (h1.smoke.Kools && h2.pet.Horse) || (h2.smoke.Kools && (h1.pet.Horse || h3.pet.Horse)) || (h3.smoke.Kools && (h2.pet.Horse || h4.pet.Horse)) || (h4.smoke.Kools && (h3.pet.Horse || h5.pet.Horse)) || (h5.smoke.Kools && h4.pet.Horse) ]
+    [ (h1.nation.Norwegian && h2.color.Blue) || (h2.nation.Norwegian && (h1.color.Blue || h3.color.Blue)) || (h3.nation.Norwegian && (h2.color.Blue || h4.color.Blue)) || (h4.nation.Norwegian && (h3.color.Blue || h5.color.Blue)) || (h5.nation.Norwegian && h4.color.Blue) ]

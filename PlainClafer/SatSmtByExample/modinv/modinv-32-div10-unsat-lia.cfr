@@ -1,0 +1,4 @@
+// SSBE 3.7: 10 has no modular inverse modulo 2^32 (UNSAT).
+Problem
+  m -> bv32
+  [ 10 * m = 1 ]

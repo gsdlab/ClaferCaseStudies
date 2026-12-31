@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 12.1: all symbols are 0..order-1; compile-time indexed row and column sequences.
+abstract Cell -> integer
+  [ 0 <= this && this < 8 ]
+abstract Row
+  c[8] : Cell
+  [ #c.dref = 8 ]
+r[8] : Row
+for col in 0..7
+  [ #Row.c[col].dref = 8 ]

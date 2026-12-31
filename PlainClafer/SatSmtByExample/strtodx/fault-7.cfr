@@ -1,0 +1,2 @@
+//# OPTIONS --import=parser.cfr
+[ input.outcome.number.invalidRead = 7 ]

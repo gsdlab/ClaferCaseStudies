@@ -1,0 +1,69 @@
+//# OPTIONS --import=word.cfr
+circle : Word
+doubleCircle
+  carry0 ?
+  carry1 ?
+  carry2 ?
+  carry3 ?
+  carry4 ?
+  carry5 ?
+  carry6 ?
+  carry7 ?
+  carry8 ?
+  carry9 ?
+  carry10 ?
+  carry11 ?
+  carry12 ?
+  carry13 ?
+  carry14 ?
+  carry15 ?
+  carry16 ?
+  carry17 ?
+  carry18 ?
+  carry19 ?
+  carry20 ?
+  carry21 ?
+  carry22 ?
+  carry23 ?
+  carry24 ?
+  carry25 ?
+  carry26 ?
+  carry27 ?
+  carry28 ?
+  carry29 ?
+  carry30 ?
+  carry31 ?
+  carry32 ?
+  [ no carry0 ]
+  [ #circle.b0 + #circle.b0 + #carry0 = 0 + 2*#carry1 ]
+  [ #circle.b1 + #circle.b1 + #carry1 = 1 + 2*#carry2 ]
+  [ #circle.b2 + #circle.b2 + #carry2 = 0 + 2*#carry3 ]
+  [ #circle.b3 + #circle.b3 + #carry3 = 1 + 2*#carry4 ]
+  [ #circle.b4 + #circle.b4 + #carry4 = 0 + 2*#carry5 ]
+  [ #circle.b5 + #circle.b5 + #carry5 = 0 + 2*#carry6 ]
+  [ #circle.b6 + #circle.b6 + #carry6 = 0 + 2*#carry7 ]
+  [ #circle.b7 + #circle.b7 + #carry7 = 0 + 2*#carry8 ]
+  [ #circle.b8 + #circle.b8 + #carry8 = 0 + 2*#carry9 ]
+  [ #circle.b9 + #circle.b9 + #carry9 = 0 + 2*#carry10 ]
+  [ #circle.b10 + #circle.b10 + #carry10 = 0 + 2*#carry11 ]
+  [ #circle.b11 + #circle.b11 + #carry11 = 0 + 2*#carry12 ]
+  [ #circle.b12 + #circle.b12 + #carry12 = 0 + 2*#carry13 ]
+  [ #circle.b13 + #circle.b13 + #carry13 = 0 + 2*#carry14 ]
+  [ #circle.b14 + #circle.b14 + #carry14 = 0 + 2*#carry15 ]
+  [ #circle.b15 + #circle.b15 + #carry15 = 0 + 2*#carry16 ]
+  [ #circle.b16 + #circle.b16 + #carry16 = 0 + 2*#carry17 ]
+  [ #circle.b17 + #circle.b17 + #carry17 = 0 + 2*#carry18 ]
+  [ #circle.b18 + #circle.b18 + #carry18 = 0 + 2*#carry19 ]
+  [ #circle.b19 + #circle.b19 + #carry19 = 0 + 2*#carry20 ]
+  [ #circle.b20 + #circle.b20 + #carry20 = 0 + 2*#carry21 ]
+  [ #circle.b21 + #circle.b21 + #carry21 = 0 + 2*#carry22 ]
+  [ #circle.b22 + #circle.b22 + #carry22 = 0 + 2*#carry23 ]
+  [ #circle.b23 + #circle.b23 + #carry23 = 0 + 2*#carry24 ]
+  [ #circle.b24 + #circle.b24 + #carry24 = 0 + 2*#carry25 ]
+  [ #circle.b25 + #circle.b25 + #carry25 = 0 + 2*#carry26 ]
+  [ #circle.b26 + #circle.b26 + #carry26 = 0 + 2*#carry27 ]
+  [ #circle.b27 + #circle.b27 + #carry27 = 0 + 2*#carry28 ]
+  [ #circle.b28 + #circle.b28 + #carry28 = 0 + 2*#carry29 ]
+  [ #circle.b29 + #circle.b29 + #carry29 = 0 + 2*#carry30 ]
+  [ #circle.b30 + #circle.b30 + #carry30 = 0 + 2*#carry31 ]
+  [ #circle.b31 + #circle.b31 + #carry31 = 0 + 2*#carry32 ]

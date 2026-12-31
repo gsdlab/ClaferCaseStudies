@@ -1,0 +1,16 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 8.1.1: rows own their cells; positions are explicit data.
+abstract Row
+    index -> integer
+        [ this >= 0 && this <= 8 ]
+    // A set reference makes the nine column indices distinct per row.
+    cell -> integer 9
+        [ this >= 0 && this <= 8 ]
+        digit -> integer
+            [ this >= 1 && this <= 9 ]
+    [ all disj a; b : cell | a.digit != b.digit ]
+
+row : Row 9
+[ all disj a; b : row | a.index != b.index ]
+[ all disj a; b : row.cell | (a.dref = b.dref) => (a.digit != b.digit) ]
+[ all disj a; b : row.cell | ((a.parent.index / 3 = b.parent.index / 3) && (a.dref / 3 = b.dref / 3)) => (a.digit != b.digit) ]

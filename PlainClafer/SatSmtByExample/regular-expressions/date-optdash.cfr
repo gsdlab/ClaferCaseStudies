@@ -1,0 +1,29 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 6.2.10: [0123][0-9]-?(Jan|...|Dec)-?(19|20)[0-9]{2}.
+Date
+    dayTens -> integer
+        [ this >= 0 && this <= 3 ]
+    dayOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    xor month
+        jan
+        feb
+        mar
+        apr
+        may
+        jun
+        jul
+        aug
+        sep
+        oct
+        nov
+        dec
+    xor century
+        c19
+        c20
+    yearTens -> integer
+        [ this >= 0 && this <= 9 ]
+    yearOnes -> integer
+        [ this >= 0 && this <= 9 ]
+    dash1 ?
+    dash2 ?

@@ -1,0 +1,24 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 12.2.4 (MOLS3_par.py --size 4 --normalize): exact 2 normalized 3-MOLS(4) triples.
+MOLS3
+    a[4][4] -> integer
+        [ this >= 0 && this <= 3 ]
+    b[4][4] -> integer
+        [ this >= 0 && this <= 3 ]
+    c[4][4] -> integer
+        [ this >= 0 && this <= 3 ]
+    ab[4][4] -> integer
+    ac[4][4] -> integer
+    bc[4][4] -> integer
+    for r in 0..3
+        for col in 0..3
+            [ ab[r][col] = a[r][col] * 4 + b[r][col] ]
+            [ ac[r][col] = a[r][col] * 4 + c[r][col] ]
+            [ bc[r][col] = b[r][col] * 4 + c[r][col] ]
+    for i in 0..3
+        [ #a[i][*].dref = 4 && #a[*][i].dref = 4 ]
+        [ #b[i][*].dref = 4 && #b[*][i].dref = 4 ]
+        [ #c[i][*].dref = 4 && #c[*][i].dref = 4 ]
+    [ #ab[*][*].dref = 16 && #ac[*][*].dref = 16 && #bc[*][*].dref = 16 ]
+    for i in 0..3
+        [ a[0][i] = i && a[i][0] = i && b[i][0] = i && c[i][0] = i ]

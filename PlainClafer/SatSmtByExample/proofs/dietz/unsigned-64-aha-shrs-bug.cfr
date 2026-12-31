@@ -1,0 +1,9 @@
+// SSBE 4.3 Aha! discrepancy: arithmetic >>s in Dietz formula fails unsigned 64-bit average (SAT, native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  exact -> bv64
+  dietz -> bv64
+  [ exact = extract((zext(x, 65) + zext(y, 65)) >>> 1, 63, 0) ]
+  [ dietz = (x & y) + ((x ^ y) >> 1) ]
+  [ exact != dietz ]

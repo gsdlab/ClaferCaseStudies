@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 14.4.1: common divisors of 14 and 8 (x * g = 14, y * g = 8).
+Problem
+  x -> integer
+  y -> integer
+  g -> integer
+  [ g >= 1 && g <= 14 ]
+  [ x >= 1 && x <= 14 ]
+  [ y >= 1 && y <= 8 ]
+  [ x * g = 14 && y * g = 8 ]

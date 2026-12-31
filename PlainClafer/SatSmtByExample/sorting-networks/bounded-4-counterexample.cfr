@@ -1,0 +1,2 @@
+//# OPTIONS --import=bounded-4.cfr
+[ (outputs.x0 > outputs.x1) || (outputs.x1 > outputs.x2) || (outputs.x2 > outputs.x3) ]

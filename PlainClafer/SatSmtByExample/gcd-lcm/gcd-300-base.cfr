@@ -1,0 +1,12 @@
+//# OPTIONS --minint=0 --maxint=1000
+// SSBE 14.4.1: common divisors of 300, 333, 900.
+Problem
+  x -> integer
+  y -> integer
+  z -> integer
+  g -> integer
+  [ g >= 1 && g <= 300 ]
+  [ x >= 1 && x <= 300 ]
+  [ y >= 1 && y <= 333 ]
+  [ z >= 1 && z <= 900 ]
+  [ x * g = 300 && y * g = 333 && z * g = 900 ]

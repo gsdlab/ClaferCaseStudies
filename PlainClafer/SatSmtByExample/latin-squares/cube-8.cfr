@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 12.1: all symbols are 0..order-1; compile-time indexed row and column sequences.
+// One chosen symbol per cell is the first one-hot axis.
+abstract xor Cell
+  v[8]
+abstract Row
+  c[8] : Cell
+  for val in 0..7
+    [ one c[*].v[val] ]
+r[8] : Row
+for col in 0..7
+  for val in 0..7
+    [ one Row.c[col].v[val] ]

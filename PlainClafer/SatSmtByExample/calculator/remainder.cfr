@@ -1,0 +1,2 @@
+//# OPTIONS --import=binary.cfr
+[ expression.operator.remainder && expression.outcome.zeroDivisor ]

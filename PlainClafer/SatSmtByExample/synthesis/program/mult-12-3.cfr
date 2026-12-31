@@ -1,0 +1,54 @@
+//# OPTIONS --minint=-512 --maxint=512
+abstract Reg
+  val -> integer
+r0 : Reg
+  [ val = 1 ]
+r1 : Reg
+  op1 -> Reg
+  [ op1.dref in (r0) ]
+  xor kind
+    add
+      op2 -> Reg
+      [ op2.dref in (r0) ]
+      [ parent.parent.val = parent.parent.op1.val + op2.val ]
+    sub
+      op2 -> Reg
+      [ op2.dref in (r0) ]
+      [ parent.parent.val = parent.parent.op1.val - op2.val ]
+    shl
+      shift -> integer
+      [ shift >= 1 && shift <= 8 ]
+      [ parent.parent.val = parent.parent.op1.val * (if shift = 1 then 2 else (if shift = 2 then 4 else (if shift = 3 then 8 else (if shift = 4 then 16 else (if shift = 5 then 32 else (if shift = 6 then 64 else (if shift = 7 then 128 else 256))))))) ]
+r2 : Reg
+  op1 -> Reg
+  [ op1.dref in (r0 ++ r1) ]
+  xor kind
+    add
+      op2 -> Reg
+      [ op2.dref in (r0 ++ r1) ]
+      [ parent.parent.val = parent.parent.op1.val + op2.val ]
+    sub
+      op2 -> Reg
+      [ op2.dref in (r0 ++ r1) ]
+      [ parent.parent.val = parent.parent.op1.val - op2.val ]
+    shl
+      shift -> integer
+      [ shift >= 1 && shift <= 8 ]
+      [ parent.parent.val = parent.parent.op1.val * (if shift = 1 then 2 else (if shift = 2 then 4 else (if shift = 3 then 8 else (if shift = 4 then 16 else (if shift = 5 then 32 else (if shift = 6 then 64 else (if shift = 7 then 128 else 256))))))) ]
+r3 : Reg
+  op1 -> Reg
+  [ op1.dref in (r0 ++ r1 ++ r2) ]
+  xor kind
+    add
+      op2 -> Reg
+      [ op2.dref in (r0 ++ r1 ++ r2) ]
+      [ parent.parent.val = parent.parent.op1.val + op2.val ]
+    sub
+      op2 -> Reg
+      [ op2.dref in (r0 ++ r1 ++ r2) ]
+      [ parent.parent.val = parent.parent.op1.val - op2.val ]
+    shl
+      shift -> integer
+      [ shift >= 1 && shift <= 8 ]
+      [ parent.parent.val = parent.parent.op1.val * (if shift = 1 then 2 else (if shift = 2 then 4 else (if shift = 3 then 8 else (if shift = 4 then 16 else (if shift = 5 then 32 else (if shift = 6 then 64 else (if shift = 7 then 128 else 256))))))) ]
+[ r3.val = 12 ]

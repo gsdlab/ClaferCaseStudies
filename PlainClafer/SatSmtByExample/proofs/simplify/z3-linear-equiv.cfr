@@ -1,0 +1,6 @@
+//# OPTIONS --minint=-30 --maxint=30
+// SSBE 4.5 (simp.py): linear simplifications counterexample search (UNSAT).
+check
+  x -> integer
+  y -> integer
+  [ (x + y + 2 * x + 3 != 3 + 3 * x + y) || !((x < y + x + 2) <=> !(y <= -2)) ]

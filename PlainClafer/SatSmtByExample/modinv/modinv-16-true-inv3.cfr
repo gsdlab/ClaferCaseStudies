@@ -1,0 +1,4 @@
+// SSBE 3.7 true 16-bit inverse: 3 * m == 1 (mod 2^16) uniquely selects m = 0xAAAB (43691).
+Problem
+  m -> bv16
+  [ 3 * m = 1 ]

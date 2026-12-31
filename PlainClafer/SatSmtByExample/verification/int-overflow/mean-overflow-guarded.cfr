@@ -1,0 +1,10 @@
+// Chapter 5.1.2: 32-bit signed arithmetic mean (a+b)/2 overflow (no-overflow-guard, native bv32/bv64)
+// Source: verif/int_over/main.tex
+Problem
+  a32 -> bv32
+  b32 -> bv32
+  out32 -> bv32
+  out64 -> bv64
+  [ out32 = bvsdiv(a32 + b32, 2) ]
+  [ out64 = bvsdiv(sext(a32, 64) + sext(b32, 64), 2) ]
+  [ bvsge(a32, 0) && bvsge(b32, 0) && bvsle(a32, 1073741823) && bvsle(b32, 1073741823) && sext(out32, 64) != out64 ]

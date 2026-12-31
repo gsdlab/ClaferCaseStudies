@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=15
+// SSBE 3.2.2 (xkcd287.smt): faithful 16-bit BV uniform-bound formulation (0 <= a..f < 16).
+// Max sum is 15 * (215 + 275 + 335 + 355 + 420 + 580) = 32700 < 65536, so no 16-bit wrap occurs.
+Order
+  a -> integer
+  b -> integer
+  c -> integer
+  d -> integer
+  e -> integer
+  f -> integer
+  [ a >= 0 && a < 16 ]
+  [ b >= 0 && b < 16 ]
+  [ c >= 0 && c < 16 ]
+  [ d >= 0 && d < 16 ]
+  [ e >= 0 && e < 16 ]
+  [ f >= 0 && f < 16 ]
+  [ 215 * a + 275 * b + 335 * c + 355 * d + 420 * e + 580 * f = 1505 ]

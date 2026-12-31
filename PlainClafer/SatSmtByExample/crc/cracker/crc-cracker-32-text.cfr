@@ -1,0 +1,23 @@
+// Ch13 §13.3 CRC-32 ASCII samples '0','1' (unique poly=0xedb88320)
+Problem
+    poly -> bv32
+    reflectIn ?
+    initOnes ?
+    xorOut ?
+    reflectOut ?
+    s0[9] -> bv32
+    [ s0[0] = if initOnes then 0xFFFFFFFF else 0 ]
+    for r in 0..7
+        if r = 0
+            [ let x = s0[0] ^ (if reflectIn then 0x00000030 else 0x0000000C) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+        else
+            [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
+    [ s0[8] = (if reflectOut then 0xF4DBDF21 else 0x84FBDB2F) ^ (if xorOut then 0xFFFFFFFF else 0) ]
+    s1[9] -> bv32
+    [ s1[0] = if initOnes then 0xFFFFFFFF else 0 ]
+    for r in 0..7
+        if r = 0
+            [ let x = s1[0] ^ (if reflectIn then 0x00000031 else 0x0000008C) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+        else
+            [ s1[0 + r + 1] = (s1[0 + r] >>> 1) ^ ((-(s1[0 + r] & 1)) & poly) ]
+    [ s1[8] = (if reflectOut then 0x83DCEFB7 else 0xEDF73BC1) ^ (if xorOut then 0xFFFFFFFF else 0) ]

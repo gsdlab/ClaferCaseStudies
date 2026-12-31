@@ -1,0 +1,19 @@
+//# OPTIONS --import=jump.cfr
+abstract Block
+  body -> integer
+  start -> integer
+  target -> Block
+  jump : RelativeJump
+    [ start = parent.start + parent.body ]
+    [ destination = parent.target.start ]
+b1 : Block
+  [ body = 64 && start = 0 && target = b3 ]
+b2 : Block
+  [ body = 81 && start = b1.start + b1.body + b1.jump.size && target = b5 ]
+b3 : Block
+  [ body = 12 && start = b2.start + b2.body + b2.jump.size && target = b2 ]
+b4 : Block
+  [ body = 50 && start = b3.start + b3.body + b3.jump.size && target = b1 ]
+b5 : Block
+  [ body = 60 && start = b4.start + b4.body + b4.jump.size && target = b3 ]
+totalSize -> integer = sum Block.jump.size

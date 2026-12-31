@@ -1,0 +1,994 @@
+// SSBE 4.8: ascending compare-and-swap; repeated inputs are allowed.
+// Every input is unconstrained; each comparator defines both outputs.
+abstract Wires
+  x0 -> integer
+  x1 -> integer
+  x2 -> integer
+  x3 -> integer
+  x4 -> integer
+  x5 -> integer
+  x6 -> integer
+  x7 -> integer
+  x8 -> integer
+  x9 -> integer
+  x10 -> integer
+  x11 -> integer
+  x12 -> integer
+  x13 -> integer
+  x14 -> integer
+  x15 -> integer
+  x16 -> integer
+  x17 -> integer
+  x18 -> integer
+  x19 -> integer
+  x20 -> integer
+  x21 -> integer
+  x22 -> integer
+  x23 -> integer
+  x24 -> integer
+  x25 -> integer
+  x26 -> integer
+  x27 -> integer
+  x28 -> integer
+  x29 -> integer
+  x30 -> integer
+  x31 -> integer
+inputs : Wires
+gate0
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x0.dref < inputs.x1.dref then inputs.x0.dref else inputs.x1.dref) ]
+  [ high.dref = (if inputs.x0.dref > inputs.x1.dref then inputs.x0.dref else inputs.x1.dref) ]
+gate1
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x2.dref < inputs.x3.dref then inputs.x2.dref else inputs.x3.dref) ]
+  [ high.dref = (if inputs.x2.dref > inputs.x3.dref then inputs.x2.dref else inputs.x3.dref) ]
+gate2
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x4.dref < inputs.x5.dref then inputs.x4.dref else inputs.x5.dref) ]
+  [ high.dref = (if inputs.x4.dref > inputs.x5.dref then inputs.x4.dref else inputs.x5.dref) ]
+gate3
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x6.dref < inputs.x7.dref then inputs.x6.dref else inputs.x7.dref) ]
+  [ high.dref = (if inputs.x6.dref > inputs.x7.dref then inputs.x6.dref else inputs.x7.dref) ]
+gate4
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x8.dref < inputs.x9.dref then inputs.x8.dref else inputs.x9.dref) ]
+  [ high.dref = (if inputs.x8.dref > inputs.x9.dref then inputs.x8.dref else inputs.x9.dref) ]
+gate5
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x10.dref < inputs.x11.dref then inputs.x10.dref else inputs.x11.dref) ]
+  [ high.dref = (if inputs.x10.dref > inputs.x11.dref then inputs.x10.dref else inputs.x11.dref) ]
+gate6
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x12.dref < inputs.x13.dref then inputs.x12.dref else inputs.x13.dref) ]
+  [ high.dref = (if inputs.x12.dref > inputs.x13.dref then inputs.x12.dref else inputs.x13.dref) ]
+gate7
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x14.dref < inputs.x15.dref then inputs.x14.dref else inputs.x15.dref) ]
+  [ high.dref = (if inputs.x14.dref > inputs.x15.dref then inputs.x14.dref else inputs.x15.dref) ]
+gate8
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x16.dref < inputs.x17.dref then inputs.x16.dref else inputs.x17.dref) ]
+  [ high.dref = (if inputs.x16.dref > inputs.x17.dref then inputs.x16.dref else inputs.x17.dref) ]
+gate9
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x18.dref < inputs.x19.dref then inputs.x18.dref else inputs.x19.dref) ]
+  [ high.dref = (if inputs.x18.dref > inputs.x19.dref then inputs.x18.dref else inputs.x19.dref) ]
+gate10
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x20.dref < inputs.x21.dref then inputs.x20.dref else inputs.x21.dref) ]
+  [ high.dref = (if inputs.x20.dref > inputs.x21.dref then inputs.x20.dref else inputs.x21.dref) ]
+gate11
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x22.dref < inputs.x23.dref then inputs.x22.dref else inputs.x23.dref) ]
+  [ high.dref = (if inputs.x22.dref > inputs.x23.dref then inputs.x22.dref else inputs.x23.dref) ]
+gate12
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x24.dref < inputs.x25.dref then inputs.x24.dref else inputs.x25.dref) ]
+  [ high.dref = (if inputs.x24.dref > inputs.x25.dref then inputs.x24.dref else inputs.x25.dref) ]
+gate13
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x26.dref < inputs.x27.dref then inputs.x26.dref else inputs.x27.dref) ]
+  [ high.dref = (if inputs.x26.dref > inputs.x27.dref then inputs.x26.dref else inputs.x27.dref) ]
+gate14
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x28.dref < inputs.x29.dref then inputs.x28.dref else inputs.x29.dref) ]
+  [ high.dref = (if inputs.x28.dref > inputs.x29.dref then inputs.x28.dref else inputs.x29.dref) ]
+gate15
+  low -> integer
+  high -> integer
+  [ low.dref = (if inputs.x30.dref < inputs.x31.dref then inputs.x30.dref else inputs.x31.dref) ]
+  [ high.dref = (if inputs.x30.dref > inputs.x31.dref then inputs.x30.dref else inputs.x31.dref) ]
+gate16
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate0.low.dref < gate1.low.dref then gate0.low.dref else gate1.low.dref) ]
+  [ high.dref = (if gate0.low.dref > gate1.low.dref then gate0.low.dref else gate1.low.dref) ]
+gate17
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate0.high.dref < gate1.high.dref then gate0.high.dref else gate1.high.dref) ]
+  [ high.dref = (if gate0.high.dref > gate1.high.dref then gate0.high.dref else gate1.high.dref) ]
+gate18
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate2.low.dref < gate3.low.dref then gate2.low.dref else gate3.low.dref) ]
+  [ high.dref = (if gate2.low.dref > gate3.low.dref then gate2.low.dref else gate3.low.dref) ]
+gate19
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate2.high.dref < gate3.high.dref then gate2.high.dref else gate3.high.dref) ]
+  [ high.dref = (if gate2.high.dref > gate3.high.dref then gate2.high.dref else gate3.high.dref) ]
+gate20
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate4.low.dref < gate5.low.dref then gate4.low.dref else gate5.low.dref) ]
+  [ high.dref = (if gate4.low.dref > gate5.low.dref then gate4.low.dref else gate5.low.dref) ]
+gate21
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate4.high.dref < gate5.high.dref then gate4.high.dref else gate5.high.dref) ]
+  [ high.dref = (if gate4.high.dref > gate5.high.dref then gate4.high.dref else gate5.high.dref) ]
+gate22
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate6.low.dref < gate7.low.dref then gate6.low.dref else gate7.low.dref) ]
+  [ high.dref = (if gate6.low.dref > gate7.low.dref then gate6.low.dref else gate7.low.dref) ]
+gate23
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate6.high.dref < gate7.high.dref then gate6.high.dref else gate7.high.dref) ]
+  [ high.dref = (if gate6.high.dref > gate7.high.dref then gate6.high.dref else gate7.high.dref) ]
+gate24
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate8.low.dref < gate9.low.dref then gate8.low.dref else gate9.low.dref) ]
+  [ high.dref = (if gate8.low.dref > gate9.low.dref then gate8.low.dref else gate9.low.dref) ]
+gate25
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate8.high.dref < gate9.high.dref then gate8.high.dref else gate9.high.dref) ]
+  [ high.dref = (if gate8.high.dref > gate9.high.dref then gate8.high.dref else gate9.high.dref) ]
+gate26
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate10.low.dref < gate11.low.dref then gate10.low.dref else gate11.low.dref) ]
+  [ high.dref = (if gate10.low.dref > gate11.low.dref then gate10.low.dref else gate11.low.dref) ]
+gate27
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate10.high.dref < gate11.high.dref then gate10.high.dref else gate11.high.dref) ]
+  [ high.dref = (if gate10.high.dref > gate11.high.dref then gate10.high.dref else gate11.high.dref) ]
+gate28
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate12.low.dref < gate13.low.dref then gate12.low.dref else gate13.low.dref) ]
+  [ high.dref = (if gate12.low.dref > gate13.low.dref then gate12.low.dref else gate13.low.dref) ]
+gate29
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate12.high.dref < gate13.high.dref then gate12.high.dref else gate13.high.dref) ]
+  [ high.dref = (if gate12.high.dref > gate13.high.dref then gate12.high.dref else gate13.high.dref) ]
+gate30
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate14.low.dref < gate15.low.dref then gate14.low.dref else gate15.low.dref) ]
+  [ high.dref = (if gate14.low.dref > gate15.low.dref then gate14.low.dref else gate15.low.dref) ]
+gate31
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate14.high.dref < gate15.high.dref then gate14.high.dref else gate15.high.dref) ]
+  [ high.dref = (if gate14.high.dref > gate15.high.dref then gate14.high.dref else gate15.high.dref) ]
+gate32
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate16.low.dref < gate18.low.dref then gate16.low.dref else gate18.low.dref) ]
+  [ high.dref = (if gate16.low.dref > gate18.low.dref then gate16.low.dref else gate18.low.dref) ]
+gate33
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate17.low.dref < gate19.low.dref then gate17.low.dref else gate19.low.dref) ]
+  [ high.dref = (if gate17.low.dref > gate19.low.dref then gate17.low.dref else gate19.low.dref) ]
+gate34
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate16.high.dref < gate18.high.dref then gate16.high.dref else gate18.high.dref) ]
+  [ high.dref = (if gate16.high.dref > gate18.high.dref then gate16.high.dref else gate18.high.dref) ]
+gate35
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate17.high.dref < gate19.high.dref then gate17.high.dref else gate19.high.dref) ]
+  [ high.dref = (if gate17.high.dref > gate19.high.dref then gate17.high.dref else gate19.high.dref) ]
+gate36
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate20.low.dref < gate22.low.dref then gate20.low.dref else gate22.low.dref) ]
+  [ high.dref = (if gate20.low.dref > gate22.low.dref then gate20.low.dref else gate22.low.dref) ]
+gate37
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate21.low.dref < gate23.low.dref then gate21.low.dref else gate23.low.dref) ]
+  [ high.dref = (if gate21.low.dref > gate23.low.dref then gate21.low.dref else gate23.low.dref) ]
+gate38
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate20.high.dref < gate22.high.dref then gate20.high.dref else gate22.high.dref) ]
+  [ high.dref = (if gate20.high.dref > gate22.high.dref then gate20.high.dref else gate22.high.dref) ]
+gate39
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate21.high.dref < gate23.high.dref then gate21.high.dref else gate23.high.dref) ]
+  [ high.dref = (if gate21.high.dref > gate23.high.dref then gate21.high.dref else gate23.high.dref) ]
+gate40
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate24.low.dref < gate26.low.dref then gate24.low.dref else gate26.low.dref) ]
+  [ high.dref = (if gate24.low.dref > gate26.low.dref then gate24.low.dref else gate26.low.dref) ]
+gate41
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate25.low.dref < gate27.low.dref then gate25.low.dref else gate27.low.dref) ]
+  [ high.dref = (if gate25.low.dref > gate27.low.dref then gate25.low.dref else gate27.low.dref) ]
+gate42
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate24.high.dref < gate26.high.dref then gate24.high.dref else gate26.high.dref) ]
+  [ high.dref = (if gate24.high.dref > gate26.high.dref then gate24.high.dref else gate26.high.dref) ]
+gate43
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate25.high.dref < gate27.high.dref then gate25.high.dref else gate27.high.dref) ]
+  [ high.dref = (if gate25.high.dref > gate27.high.dref then gate25.high.dref else gate27.high.dref) ]
+gate44
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate28.low.dref < gate30.low.dref then gate28.low.dref else gate30.low.dref) ]
+  [ high.dref = (if gate28.low.dref > gate30.low.dref then gate28.low.dref else gate30.low.dref) ]
+gate45
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate29.low.dref < gate31.low.dref then gate29.low.dref else gate31.low.dref) ]
+  [ high.dref = (if gate29.low.dref > gate31.low.dref then gate29.low.dref else gate31.low.dref) ]
+gate46
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate28.high.dref < gate30.high.dref then gate28.high.dref else gate30.high.dref) ]
+  [ high.dref = (if gate28.high.dref > gate30.high.dref then gate28.high.dref else gate30.high.dref) ]
+gate47
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate29.high.dref < gate31.high.dref then gate29.high.dref else gate31.high.dref) ]
+  [ high.dref = (if gate29.high.dref > gate31.high.dref then gate29.high.dref else gate31.high.dref) ]
+gate48
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate32.low.dref < gate36.low.dref then gate32.low.dref else gate36.low.dref) ]
+  [ high.dref = (if gate32.low.dref > gate36.low.dref then gate32.low.dref else gate36.low.dref) ]
+gate49
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate33.low.dref < gate37.low.dref then gate33.low.dref else gate37.low.dref) ]
+  [ high.dref = (if gate33.low.dref > gate37.low.dref then gate33.low.dref else gate37.low.dref) ]
+gate50
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate34.low.dref < gate38.low.dref then gate34.low.dref else gate38.low.dref) ]
+  [ high.dref = (if gate34.low.dref > gate38.low.dref then gate34.low.dref else gate38.low.dref) ]
+gate51
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate35.low.dref < gate39.low.dref then gate35.low.dref else gate39.low.dref) ]
+  [ high.dref = (if gate35.low.dref > gate39.low.dref then gate35.low.dref else gate39.low.dref) ]
+gate52
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate32.high.dref < gate36.high.dref then gate32.high.dref else gate36.high.dref) ]
+  [ high.dref = (if gate32.high.dref > gate36.high.dref then gate32.high.dref else gate36.high.dref) ]
+gate53
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate33.high.dref < gate37.high.dref then gate33.high.dref else gate37.high.dref) ]
+  [ high.dref = (if gate33.high.dref > gate37.high.dref then gate33.high.dref else gate37.high.dref) ]
+gate54
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate34.high.dref < gate38.high.dref then gate34.high.dref else gate38.high.dref) ]
+  [ high.dref = (if gate34.high.dref > gate38.high.dref then gate34.high.dref else gate38.high.dref) ]
+gate55
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate35.high.dref < gate39.high.dref then gate35.high.dref else gate39.high.dref) ]
+  [ high.dref = (if gate35.high.dref > gate39.high.dref then gate35.high.dref else gate39.high.dref) ]
+gate56
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate40.low.dref < gate44.low.dref then gate40.low.dref else gate44.low.dref) ]
+  [ high.dref = (if gate40.low.dref > gate44.low.dref then gate40.low.dref else gate44.low.dref) ]
+gate57
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate41.low.dref < gate45.low.dref then gate41.low.dref else gate45.low.dref) ]
+  [ high.dref = (if gate41.low.dref > gate45.low.dref then gate41.low.dref else gate45.low.dref) ]
+gate58
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate42.low.dref < gate46.low.dref then gate42.low.dref else gate46.low.dref) ]
+  [ high.dref = (if gate42.low.dref > gate46.low.dref then gate42.low.dref else gate46.low.dref) ]
+gate59
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate43.low.dref < gate47.low.dref then gate43.low.dref else gate47.low.dref) ]
+  [ high.dref = (if gate43.low.dref > gate47.low.dref then gate43.low.dref else gate47.low.dref) ]
+gate60
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate40.high.dref < gate44.high.dref then gate40.high.dref else gate44.high.dref) ]
+  [ high.dref = (if gate40.high.dref > gate44.high.dref then gate40.high.dref else gate44.high.dref) ]
+gate61
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate41.high.dref < gate45.high.dref then gate41.high.dref else gate45.high.dref) ]
+  [ high.dref = (if gate41.high.dref > gate45.high.dref then gate41.high.dref else gate45.high.dref) ]
+gate62
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate42.high.dref < gate46.high.dref then gate42.high.dref else gate46.high.dref) ]
+  [ high.dref = (if gate42.high.dref > gate46.high.dref then gate42.high.dref else gate46.high.dref) ]
+gate63
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate43.high.dref < gate47.high.dref then gate43.high.dref else gate47.high.dref) ]
+  [ high.dref = (if gate43.high.dref > gate47.high.dref then gate43.high.dref else gate47.high.dref) ]
+gate64
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate48.low.dref < gate56.low.dref then gate48.low.dref else gate56.low.dref) ]
+  [ high.dref = (if gate48.low.dref > gate56.low.dref then gate48.low.dref else gate56.low.dref) ]
+gate65
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate49.low.dref < gate48.high.dref then gate49.low.dref else gate48.high.dref) ]
+  [ high.dref = (if gate49.low.dref > gate48.high.dref then gate49.low.dref else gate48.high.dref) ]
+gate66
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate50.low.dref < gate52.low.dref then gate50.low.dref else gate52.low.dref) ]
+  [ high.dref = (if gate50.low.dref > gate52.low.dref then gate50.low.dref else gate52.low.dref) ]
+gate67
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate51.low.dref < gate52.high.dref then gate51.low.dref else gate52.high.dref) ]
+  [ high.dref = (if gate51.low.dref > gate52.high.dref then gate51.low.dref else gate52.high.dref) ]
+gate68
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate53.low.dref < gate50.high.dref then gate53.low.dref else gate50.high.dref) ]
+  [ high.dref = (if gate53.low.dref > gate50.high.dref then gate53.low.dref else gate50.high.dref) ]
+gate69
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate54.low.dref < gate49.high.dref then gate54.low.dref else gate49.high.dref) ]
+  [ high.dref = (if gate54.low.dref > gate49.high.dref then gate54.low.dref else gate49.high.dref) ]
+gate70
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate55.low.dref < gate54.high.dref then gate55.low.dref else gate54.high.dref) ]
+  [ high.dref = (if gate55.low.dref > gate54.high.dref then gate55.low.dref else gate54.high.dref) ]
+gate71
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate51.high.dref < gate53.high.dref then gate51.high.dref else gate53.high.dref) ]
+  [ high.dref = (if gate51.high.dref > gate53.high.dref then gate51.high.dref else gate53.high.dref) ]
+gate72
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate55.high.dref < gate63.high.dref then gate55.high.dref else gate63.high.dref) ]
+  [ high.dref = (if gate55.high.dref > gate63.high.dref then gate55.high.dref else gate63.high.dref) ]
+gate73
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate57.low.dref < gate56.high.dref then gate57.low.dref else gate56.high.dref) ]
+  [ high.dref = (if gate57.low.dref > gate56.high.dref then gate57.low.dref else gate56.high.dref) ]
+gate74
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate58.low.dref < gate60.low.dref then gate58.low.dref else gate60.low.dref) ]
+  [ high.dref = (if gate58.low.dref > gate60.low.dref then gate58.low.dref else gate60.low.dref) ]
+gate75
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate59.low.dref < gate60.high.dref then gate59.low.dref else gate60.high.dref) ]
+  [ high.dref = (if gate59.low.dref > gate60.high.dref then gate59.low.dref else gate60.high.dref) ]
+gate76
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate61.low.dref < gate58.high.dref then gate61.low.dref else gate58.high.dref) ]
+  [ high.dref = (if gate61.low.dref > gate58.high.dref then gate61.low.dref else gate58.high.dref) ]
+gate77
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate62.low.dref < gate57.high.dref then gate62.low.dref else gate57.high.dref) ]
+  [ high.dref = (if gate62.low.dref > gate57.high.dref then gate62.low.dref else gate57.high.dref) ]
+gate78
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate63.low.dref < gate62.high.dref then gate63.low.dref else gate62.high.dref) ]
+  [ high.dref = (if gate63.low.dref > gate62.high.dref then gate63.low.dref else gate62.high.dref) ]
+gate79
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate59.high.dref < gate61.high.dref then gate59.high.dref else gate61.high.dref) ]
+  [ high.dref = (if gate59.high.dref > gate61.high.dref then gate59.high.dref else gate61.high.dref) ]
+gate80
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate65.low.dref < gate66.low.dref then gate65.low.dref else gate66.low.dref) ]
+  [ high.dref = (if gate65.low.dref > gate66.low.dref then gate65.low.dref else gate66.low.dref) ]
+gate81
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate67.low.dref < gate68.low.dref then gate67.low.dref else gate68.low.dref) ]
+  [ high.dref = (if gate67.low.dref > gate68.low.dref then gate67.low.dref else gate68.low.dref) ]
+gate82
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate66.high.dref < gate65.high.dref then gate66.high.dref else gate65.high.dref) ]
+  [ high.dref = (if gate66.high.dref > gate65.high.dref then gate66.high.dref else gate65.high.dref) ]
+gate83
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate69.low.dref < gate77.low.dref then gate69.low.dref else gate77.low.dref) ]
+  [ high.dref = (if gate69.low.dref > gate77.low.dref then gate69.low.dref else gate77.low.dref) ]
+gate84
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate70.low.dref < gate71.low.dref then gate70.low.dref else gate71.low.dref) ]
+  [ high.dref = (if gate70.low.dref > gate71.low.dref then gate70.low.dref else gate71.low.dref) ]
+gate85
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate69.high.dref < gate77.high.dref then gate69.high.dref else gate77.high.dref) ]
+  [ high.dref = (if gate69.high.dref > gate77.high.dref then gate69.high.dref else gate77.high.dref) ]
+gate86
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate68.high.dref < gate67.high.dref then gate68.high.dref else gate67.high.dref) ]
+  [ high.dref = (if gate68.high.dref > gate67.high.dref then gate68.high.dref else gate67.high.dref) ]
+gate87
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate71.high.dref < gate70.high.dref then gate71.high.dref else gate70.high.dref) ]
+  [ high.dref = (if gate71.high.dref > gate70.high.dref then gate71.high.dref else gate70.high.dref) ]
+gate88
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate73.low.dref < gate74.low.dref then gate73.low.dref else gate74.low.dref) ]
+  [ high.dref = (if gate73.low.dref > gate74.low.dref then gate73.low.dref else gate74.low.dref) ]
+gate89
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate75.low.dref < gate76.low.dref then gate75.low.dref else gate76.low.dref) ]
+  [ high.dref = (if gate75.low.dref > gate76.low.dref then gate75.low.dref else gate76.low.dref) ]
+gate90
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate74.high.dref < gate73.high.dref then gate74.high.dref else gate73.high.dref) ]
+  [ high.dref = (if gate74.high.dref > gate73.high.dref then gate74.high.dref else gate73.high.dref) ]
+gate91
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate78.low.dref < gate79.low.dref then gate78.low.dref else gate79.low.dref) ]
+  [ high.dref = (if gate78.low.dref > gate79.low.dref then gate78.low.dref else gate79.low.dref) ]
+gate92
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate76.high.dref < gate75.high.dref then gate76.high.dref else gate75.high.dref) ]
+  [ high.dref = (if gate76.high.dref > gate75.high.dref then gate76.high.dref else gate75.high.dref) ]
+gate93
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate79.high.dref < gate78.high.dref then gate79.high.dref else gate78.high.dref) ]
+  [ high.dref = (if gate79.high.dref > gate78.high.dref then gate79.high.dref else gate78.high.dref) ]
+gate94
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate80.low.dref < gate88.low.dref then gate80.low.dref else gate88.low.dref) ]
+  [ high.dref = (if gate80.low.dref > gate88.low.dref then gate80.low.dref else gate88.low.dref) ]
+gate95
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate80.high.dref < gate88.high.dref then gate80.high.dref else gate88.high.dref) ]
+  [ high.dref = (if gate80.high.dref > gate88.high.dref then gate80.high.dref else gate88.high.dref) ]
+gate96
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate81.low.dref < gate89.low.dref then gate81.low.dref else gate89.low.dref) ]
+  [ high.dref = (if gate81.low.dref > gate89.low.dref then gate81.low.dref else gate89.low.dref) ]
+gate97
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate82.low.dref < gate90.low.dref then gate82.low.dref else gate90.low.dref) ]
+  [ high.dref = (if gate82.low.dref > gate90.low.dref then gate82.low.dref else gate90.low.dref) ]
+gate98
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate81.high.dref < gate86.low.dref then gate81.high.dref else gate86.low.dref) ]
+  [ high.dref = (if gate81.high.dref > gate86.low.dref then gate81.high.dref else gate86.low.dref) ]
+gate99
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate84.low.dref < gate91.low.dref then gate84.low.dref else gate91.low.dref) ]
+  [ high.dref = (if gate84.low.dref > gate91.low.dref then gate84.low.dref else gate91.low.dref) ]
+gate100
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate82.high.dref < gate90.high.dref then gate82.high.dref else gate90.high.dref) ]
+  [ high.dref = (if gate82.high.dref > gate90.high.dref then gate82.high.dref else gate90.high.dref) ]
+gate101
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate84.high.dref < gate91.high.dref then gate84.high.dref else gate91.high.dref) ]
+  [ high.dref = (if gate84.high.dref > gate91.high.dref then gate84.high.dref else gate91.high.dref) ]
+gate102
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate86.high.dref < gate92.high.dref then gate86.high.dref else gate92.high.dref) ]
+  [ high.dref = (if gate86.high.dref > gate92.high.dref then gate86.high.dref else gate92.high.dref) ]
+gate103
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate87.low.dref < gate93.low.dref then gate87.low.dref else gate93.low.dref) ]
+  [ high.dref = (if gate87.low.dref > gate93.low.dref then gate87.low.dref else gate93.low.dref) ]
+gate104
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate87.high.dref < gate93.high.dref then gate87.high.dref else gate93.high.dref) ]
+  [ high.dref = (if gate87.high.dref > gate93.high.dref then gate87.high.dref else gate93.high.dref) ]
+gate105
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate89.high.dref < gate92.low.dref then gate89.high.dref else gate92.low.dref) ]
+  [ high.dref = (if gate89.high.dref > gate92.low.dref then gate89.high.dref else gate92.low.dref) ]
+gate106
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate96.low.dref < gate94.high.dref then gate96.low.dref else gate94.high.dref) ]
+  [ high.dref = (if gate96.low.dref > gate94.high.dref then gate96.low.dref else gate94.high.dref) ]
+gate107
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate97.low.dref < gate64.high.dref then gate97.low.dref else gate64.high.dref) ]
+  [ high.dref = (if gate97.low.dref > gate64.high.dref then gate97.low.dref else gate64.high.dref) ]
+gate108
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate98.low.dref < gate105.low.dref then gate98.low.dref else gate105.low.dref) ]
+  [ high.dref = (if gate98.low.dref > gate105.low.dref then gate98.low.dref else gate105.low.dref) ]
+gate109
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate83.low.dref < gate95.high.dref then gate83.low.dref else gate95.high.dref) ]
+  [ high.dref = (if gate83.low.dref > gate95.high.dref then gate83.low.dref else gate95.high.dref) ]
+gate110
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate99.low.dref < gate85.low.dref then gate99.low.dref else gate85.low.dref) ]
+  [ high.dref = (if gate99.low.dref > gate85.low.dref then gate99.low.dref else gate85.low.dref) ]
+gate111
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate100.low.dref < gate97.high.dref then gate100.low.dref else gate97.high.dref) ]
+  [ high.dref = (if gate100.low.dref > gate97.high.dref then gate100.low.dref else gate97.high.dref) ]
+gate112
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate98.high.dref < gate105.high.dref then gate98.high.dref else gate105.high.dref) ]
+  [ high.dref = (if gate98.high.dref > gate105.high.dref then gate98.high.dref else gate105.high.dref) ]
+gate113
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate101.low.dref < gate99.high.dref then gate101.low.dref else gate99.high.dref) ]
+  [ high.dref = (if gate101.low.dref > gate99.high.dref then gate101.low.dref else gate99.high.dref) ]
+gate114
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate103.low.dref < gate85.high.dref then gate103.low.dref else gate85.high.dref) ]
+  [ high.dref = (if gate103.low.dref > gate85.high.dref then gate103.low.dref else gate85.high.dref) ]
+gate115
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate104.low.dref < gate102.high.dref then gate104.low.dref else gate102.high.dref) ]
+  [ high.dref = (if gate104.low.dref > gate102.high.dref then gate104.low.dref else gate102.high.dref) ]
+gate116
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate72.low.dref < gate101.high.dref then gate72.low.dref else gate101.high.dref) ]
+  [ high.dref = (if gate72.low.dref > gate101.high.dref then gate72.low.dref else gate101.high.dref) ]
+gate117
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate83.high.dref < gate100.high.dref then gate83.high.dref else gate100.high.dref) ]
+  [ high.dref = (if gate83.high.dref > gate100.high.dref then gate83.high.dref else gate100.high.dref) ]
+gate118
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate94.low.dref < gate107.low.dref then gate94.low.dref else gate107.low.dref) ]
+  [ high.dref = (if gate94.low.dref > gate107.low.dref then gate94.low.dref else gate107.low.dref) ]
+gate119
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate106.low.dref < gate111.low.dref then gate106.low.dref else gate111.low.dref) ]
+  [ high.dref = (if gate106.low.dref > gate111.low.dref then gate106.low.dref else gate111.low.dref) ]
+gate120
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate108.low.dref < gate107.high.dref then gate108.low.dref else gate107.high.dref) ]
+  [ high.dref = (if gate108.low.dref > gate107.high.dref then gate108.low.dref else gate107.high.dref) ]
+gate121
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate110.low.dref < gate106.high.dref then gate110.low.dref else gate106.high.dref) ]
+  [ high.dref = (if gate110.low.dref > gate106.high.dref then gate110.low.dref else gate106.high.dref) ]
+gate122
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate110.high.dref < gate108.high.dref then gate110.high.dref else gate108.high.dref) ]
+  [ high.dref = (if gate110.high.dref > gate108.high.dref then gate110.high.dref else gate108.high.dref) ]
+gate123
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate112.low.dref < gate117.low.dref then gate112.low.dref else gate117.low.dref) ]
+  [ high.dref = (if gate112.low.dref > gate117.low.dref then gate112.low.dref else gate117.low.dref) ]
+gate124
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate113.low.dref < gate96.high.dref then gate113.low.dref else gate96.high.dref) ]
+  [ high.dref = (if gate113.low.dref > gate96.high.dref then gate113.low.dref else gate96.high.dref) ]
+gate125
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate102.low.dref < gate111.high.dref then gate102.low.dref else gate111.high.dref) ]
+  [ high.dref = (if gate102.low.dref > gate111.high.dref then gate102.low.dref else gate111.high.dref) ]
+gate126
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate115.low.dref < gate117.high.dref then gate115.low.dref else gate117.high.dref) ]
+  [ high.dref = (if gate115.low.dref > gate117.high.dref then gate115.low.dref else gate117.high.dref) ]
+gate127
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate116.low.dref < gate112.high.dref then gate116.low.dref else gate112.high.dref) ]
+  [ high.dref = (if gate116.low.dref > gate112.high.dref then gate116.low.dref else gate112.high.dref) ]
+gate128
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate113.high.dref < gate115.high.dref then gate113.high.dref else gate115.high.dref) ]
+  [ high.dref = (if gate113.high.dref > gate115.high.dref then gate113.high.dref else gate115.high.dref) ]
+gate129
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate116.high.dref < gate104.high.dref then gate116.high.dref else gate104.high.dref) ]
+  [ high.dref = (if gate116.high.dref > gate104.high.dref then gate116.high.dref else gate104.high.dref) ]
+gate130
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate95.low.dref < gate120.low.dref then gate95.low.dref else gate120.low.dref) ]
+  [ high.dref = (if gate95.low.dref > gate120.low.dref then gate95.low.dref else gate120.low.dref) ]
+gate131
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate121.low.dref < gate119.high.dref then gate121.low.dref else gate119.high.dref) ]
+  [ high.dref = (if gate121.low.dref > gate119.high.dref then gate121.low.dref else gate119.high.dref) ]
+gate132
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate122.low.dref < gate109.high.dref then gate122.low.dref else gate109.high.dref) ]
+  [ high.dref = (if gate122.low.dref > gate109.high.dref then gate122.low.dref else gate109.high.dref) ]
+gate133
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate124.low.dref < gate121.high.dref then gate124.low.dref else gate121.high.dref) ]
+  [ high.dref = (if gate124.low.dref > gate121.high.dref then gate124.low.dref else gate121.high.dref) ]
+gate134
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate125.low.dref < gate120.high.dref then gate125.low.dref else gate120.high.dref) ]
+  [ high.dref = (if gate125.low.dref > gate120.high.dref then gate125.low.dref else gate120.high.dref) ]
+gate135
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate114.low.dref < gate123.high.dref then gate114.low.dref else gate123.high.dref) ]
+  [ high.dref = (if gate114.low.dref > gate123.high.dref then gate114.low.dref else gate123.high.dref) ]
+gate136
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate126.low.dref < gate125.high.dref then gate126.low.dref else gate125.high.dref) ]
+  [ high.dref = (if gate126.low.dref > gate125.high.dref then gate126.low.dref else gate125.high.dref) ]
+gate137
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate127.low.dref < gate124.high.dref then gate127.low.dref else gate124.high.dref) ]
+  [ high.dref = (if gate127.low.dref > gate124.high.dref then gate127.low.dref else gate124.high.dref) ]
+gate138
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate128.low.dref < gate126.high.dref then gate128.low.dref else gate126.high.dref) ]
+  [ high.dref = (if gate128.low.dref > gate126.high.dref then gate128.low.dref else gate126.high.dref) ]
+gate139
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate127.high.dref < gate103.high.dref then gate127.high.dref else gate103.high.dref) ]
+  [ high.dref = (if gate127.high.dref > gate103.high.dref then gate127.high.dref else gate103.high.dref) ]
+gate140
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate130.low.dref < gate118.high.dref then gate130.low.dref else gate118.high.dref) ]
+  [ high.dref = (if gate130.low.dref > gate118.high.dref then gate130.low.dref else gate118.high.dref) ]
+gate141
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate109.low.dref < gate134.low.dref then gate109.low.dref else gate134.low.dref) ]
+  [ high.dref = (if gate109.low.dref > gate134.low.dref then gate109.low.dref else gate134.low.dref) ]
+gate142
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate132.low.dref < gate134.high.dref then gate132.low.dref else gate134.high.dref) ]
+  [ high.dref = (if gate132.low.dref > gate134.high.dref then gate132.low.dref else gate134.high.dref) ]
+gate143
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate123.low.dref < gate133.low.dref then gate123.low.dref else gate133.low.dref) ]
+  [ high.dref = (if gate123.low.dref > gate133.low.dref then gate123.low.dref else gate133.low.dref) ]
+gate144
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate135.low.dref < gate133.high.dref then gate135.low.dref else gate133.high.dref) ]
+  [ high.dref = (if gate135.low.dref > gate133.high.dref then gate135.low.dref else gate133.high.dref) ]
+gate145
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate136.low.dref < gate132.high.dref then gate136.low.dref else gate132.high.dref) ]
+  [ high.dref = (if gate136.low.dref > gate132.high.dref then gate136.low.dref else gate132.high.dref) ]
+gate146
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate137.low.dref < gate135.high.dref then gate137.low.dref else gate135.high.dref) ]
+  [ high.dref = (if gate137.low.dref > gate135.high.dref then gate137.low.dref else gate135.high.dref) ]
+gate147
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate137.high.dref < gate114.high.dref then gate137.high.dref else gate114.high.dref) ]
+  [ high.dref = (if gate137.high.dref > gate114.high.dref then gate137.high.dref else gate114.high.dref) ]
+gate148
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate136.high.dref < gate122.high.dref then gate136.high.dref else gate122.high.dref) ]
+  [ high.dref = (if gate136.high.dref > gate122.high.dref then gate136.high.dref else gate122.high.dref) ]
+gate149
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate129.low.dref < gate139.high.dref then gate129.low.dref else gate139.high.dref) ]
+  [ high.dref = (if gate129.low.dref > gate139.high.dref then gate129.low.dref else gate139.high.dref) ]
+gate150
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate130.high.dref < gate141.low.dref then gate130.high.dref else gate141.low.dref) ]
+  [ high.dref = (if gate130.high.dref > gate141.low.dref then gate130.high.dref else gate141.low.dref) ]
+gate151
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate131.high.dref < gate141.high.dref then gate131.high.dref else gate141.high.dref) ]
+  [ high.dref = (if gate131.high.dref > gate141.high.dref then gate131.high.dref else gate141.high.dref) ]
+gate152
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate142.low.dref < gate143.low.dref then gate142.low.dref else gate143.low.dref) ]
+  [ high.dref = (if gate142.low.dref > gate143.low.dref then gate142.low.dref else gate143.low.dref) ]
+gate153
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate143.high.dref < gate144.low.dref then gate143.high.dref else gate144.low.dref) ]
+  [ high.dref = (if gate143.high.dref > gate144.low.dref then gate143.high.dref else gate144.low.dref) ]
+gate154
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate145.low.dref < gate142.high.dref then gate145.low.dref else gate142.high.dref) ]
+  [ high.dref = (if gate145.low.dref > gate142.high.dref then gate145.low.dref else gate142.high.dref) ]
+gate155
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate146.low.dref < gate144.high.dref then gate146.low.dref else gate144.high.dref) ]
+  [ high.dref = (if gate146.low.dref > gate144.high.dref then gate146.low.dref else gate144.high.dref) ]
+gate156
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate145.high.dref < gate148.low.dref then gate145.high.dref else gate148.low.dref) ]
+  [ high.dref = (if gate145.high.dref > gate148.low.dref then gate145.high.dref else gate148.low.dref) ]
+gate157
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate147.low.dref < gate138.low.dref then gate147.low.dref else gate138.low.dref) ]
+  [ high.dref = (if gate147.low.dref > gate138.low.dref then gate147.low.dref else gate138.low.dref) ]
+gate158
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate148.high.dref < gate146.high.dref then gate148.high.dref else gate146.high.dref) ]
+  [ high.dref = (if gate148.high.dref > gate146.high.dref then gate148.high.dref else gate146.high.dref) ]
+gate159
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate147.high.dref < gate139.low.dref then gate147.high.dref else gate139.low.dref) ]
+  [ high.dref = (if gate147.high.dref > gate139.low.dref then gate147.high.dref else gate139.low.dref) ]
+gate160
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate119.low.dref < gate150.low.dref then gate119.low.dref else gate150.low.dref) ]
+  [ high.dref = (if gate119.low.dref > gate150.low.dref then gate119.low.dref else gate150.low.dref) ]
+gate161
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate150.high.dref < gate131.low.dref then gate150.high.dref else gate131.low.dref) ]
+  [ high.dref = (if gate150.high.dref > gate131.low.dref then gate150.high.dref else gate131.low.dref) ]
+gate162
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate151.low.dref < gate152.low.dref then gate151.low.dref else gate152.low.dref) ]
+  [ high.dref = (if gate151.low.dref > gate152.low.dref then gate151.low.dref else gate152.low.dref) ]
+gate163
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate152.high.dref < gate151.high.dref then gate152.high.dref else gate151.high.dref) ]
+  [ high.dref = (if gate152.high.dref > gate151.high.dref then gate152.high.dref else gate151.high.dref) ]
+gate164
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate153.low.dref < gate154.low.dref then gate153.low.dref else gate154.low.dref) ]
+  [ high.dref = (if gate153.low.dref > gate154.low.dref then gate153.low.dref else gate154.low.dref) ]
+gate165
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate153.high.dref < gate154.high.dref then gate153.high.dref else gate154.high.dref) ]
+  [ high.dref = (if gate153.high.dref > gate154.high.dref then gate153.high.dref else gate154.high.dref) ]
+gate166
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate155.low.dref < gate156.low.dref then gate155.low.dref else gate156.low.dref) ]
+  [ high.dref = (if gate155.low.dref > gate156.low.dref then gate155.low.dref else gate156.low.dref) ]
+gate167
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate155.high.dref < gate156.high.dref then gate155.high.dref else gate156.high.dref) ]
+  [ high.dref = (if gate155.high.dref > gate156.high.dref then gate155.high.dref else gate156.high.dref) ]
+gate168
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate157.low.dref < gate158.low.dref then gate157.low.dref else gate158.low.dref) ]
+  [ high.dref = (if gate157.low.dref > gate158.low.dref then gate157.low.dref else gate158.low.dref) ]
+gate169
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate158.high.dref < gate157.high.dref then gate158.high.dref else gate157.high.dref) ]
+  [ high.dref = (if gate158.high.dref > gate157.high.dref then gate158.high.dref else gate157.high.dref) ]
+gate170
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate138.high.dref < gate159.low.dref then gate138.high.dref else gate159.low.dref) ]
+  [ high.dref = (if gate138.high.dref > gate159.low.dref then gate138.high.dref else gate159.low.dref) ]
+gate171
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate159.high.dref < gate128.high.dref then gate159.high.dref else gate128.high.dref) ]
+  [ high.dref = (if gate159.high.dref > gate128.high.dref then gate159.high.dref else gate128.high.dref) ]
+gate172
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate160.low.dref < gate140.high.dref then gate160.low.dref else gate140.high.dref) ]
+  [ high.dref = (if gate160.low.dref > gate140.high.dref then gate160.low.dref else gate140.high.dref) ]
+gate173
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate160.high.dref < gate161.low.dref then gate160.high.dref else gate161.low.dref) ]
+  [ high.dref = (if gate160.high.dref > gate161.low.dref then gate160.high.dref else gate161.low.dref) ]
+gate174
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate161.high.dref < gate162.low.dref then gate161.high.dref else gate162.low.dref) ]
+  [ high.dref = (if gate161.high.dref > gate162.low.dref then gate161.high.dref else gate162.low.dref) ]
+gate175
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate162.high.dref < gate163.low.dref then gate162.high.dref else gate163.low.dref) ]
+  [ high.dref = (if gate162.high.dref > gate163.low.dref then gate162.high.dref else gate163.low.dref) ]
+gate176
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate164.low.dref < gate163.high.dref then gate164.low.dref else gate163.high.dref) ]
+  [ high.dref = (if gate164.low.dref > gate163.high.dref then gate164.low.dref else gate163.high.dref) ]
+gate177
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate165.low.dref < gate164.high.dref then gate165.low.dref else gate164.high.dref) ]
+  [ high.dref = (if gate165.low.dref > gate164.high.dref then gate165.low.dref else gate164.high.dref) ]
+gate178
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate166.low.dref < gate165.high.dref then gate166.low.dref else gate165.high.dref) ]
+  [ high.dref = (if gate166.low.dref > gate165.high.dref then gate166.low.dref else gate165.high.dref) ]
+gate179
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate167.low.dref < gate166.high.dref then gate167.low.dref else gate166.high.dref) ]
+  [ high.dref = (if gate167.low.dref > gate166.high.dref then gate167.low.dref else gate166.high.dref) ]
+gate180
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate168.low.dref < gate167.high.dref then gate168.low.dref else gate167.high.dref) ]
+  [ high.dref = (if gate168.low.dref > gate167.high.dref then gate168.low.dref else gate167.high.dref) ]
+gate181
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate168.high.dref < gate169.low.dref then gate168.high.dref else gate169.low.dref) ]
+  [ high.dref = (if gate168.high.dref > gate169.low.dref then gate168.high.dref else gate169.low.dref) ]
+gate182
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate169.high.dref < gate170.low.dref then gate169.high.dref else gate170.low.dref) ]
+  [ high.dref = (if gate169.high.dref > gate170.low.dref then gate169.high.dref else gate170.low.dref) ]
+gate183
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate170.high.dref < gate171.low.dref then gate170.high.dref else gate171.low.dref) ]
+  [ high.dref = (if gate170.high.dref > gate171.low.dref then gate170.high.dref else gate171.low.dref) ]
+gate184
+  low -> integer
+  high -> integer
+  [ low.dref = (if gate149.low.dref < gate171.high.dref then gate149.low.dref else gate171.high.dref) ]
+  [ high.dref = (if gate149.low.dref > gate171.high.dref then gate149.low.dref else gate171.high.dref) ]
+outputs : Wires
+  [ x0 = gate64.low ]
+  [ x1 = gate118.low ]
+  [ x2 = gate140.low ]
+  [ x3 = gate172.low ]
+  [ x4 = gate172.high ]
+  [ x5 = gate173.low ]
+  [ x6 = gate173.high ]
+  [ x7 = gate174.low ]
+  [ x8 = gate174.high ]
+  [ x9 = gate175.low ]
+  [ x10 = gate175.high ]
+  [ x11 = gate176.low ]
+  [ x12 = gate176.high ]
+  [ x13 = gate177.low ]
+  [ x14 = gate177.high ]
+  [ x15 = gate178.low ]
+  [ x16 = gate178.high ]
+  [ x17 = gate179.low ]
+  [ x18 = gate179.high ]
+  [ x19 = gate180.low ]
+  [ x20 = gate180.high ]
+  [ x21 = gate181.low ]
+  [ x22 = gate181.high ]
+  [ x23 = gate182.low ]
+  [ x24 = gate182.high ]
+  [ x25 = gate183.low ]
+  [ x26 = gate183.high ]
+  [ x27 = gate184.low ]
+  [ x28 = gate184.high ]
+  [ x29 = gate149.high ]
+  [ x30 = gate129.high ]
+  [ x31 = gate72.high ]

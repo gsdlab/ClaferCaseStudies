@@ -1,0 +1,6 @@
+// SSBE 20.2: enumerate counterexamples to identity c.
+// No instances means the identity holds for every presence assignment.
+x ?
+y ?
+z ?
+[ !(((x xor y) || (y xor z)) <=> ((x xor z) || (y xor z))) ]

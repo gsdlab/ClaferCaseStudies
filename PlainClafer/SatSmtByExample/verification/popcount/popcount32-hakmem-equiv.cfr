@@ -1,0 +1,9 @@
+// Chapter 5.2: Full 32-bit end-to-end HAKMEM 169 (% 63 vs popcount32a) (comp32-equiv, native bv32)
+// Source: verif/popcount/files/1.c (hakmem169_32)
+Problem
+  x -> bv32
+  fast -> bv32
+  swar -> bv32
+  [ let t1 = x - ((x >>> 1) & 0xDB6DB6DB) - ((x >>> 2) & 0x49249249) in fast = ((t1 + (t1 >>> 3)) & 0xC71C71C7) % 63 ]
+  [ let a1 = (x & 0x55555555) + ((x >>> 1) & 0x55555555) in let a2 = (a1 & 0x33333333) + ((a1 >>> 2) & 0x33333333) in let a3 = (a2 & 0x0F0F0F0F) + ((a2 >>> 4) & 0x0F0F0F0F) in let a4 = (a3 & 0x00FF00FF) + ((a3 >>> 8) & 0x00FF00FF) in swar = (a4 & 0x0000FFFF) + ((a4 >>> 16) & 0x0000FFFF) ]
+  [ fast != swar ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=full-16-relax-base.cfr
+// Single-clause MCSs: dropping exactly 1 clause restores satisfiability.
+[ #Drop = 1 ]

@@ -1,0 +1,2 @@
+//# OPTIONS --import=backref-suffix3-base.cfr
+[ Word7.c0 = 3 && Word7.c1 = 15 && Word7.c2 = 3 && Word7.c3 = 15 && Word7.c4 = 14 && Word7.c5 = 21 && Word7.c6 = 20 ]

@@ -1,0 +1,4 @@
+//# OPTIONS --import=conversion.cfr
+// Synthesize an in-bounds powersOf10[0..5] input (|exp|<=63) that still triggers
+// signed 32-bit int overflow UB on main()'s `return strtodx(buf, NULL, 10);`.
+[ eval.int32OverflowUB && eval.usedNonStdExpMark ]

@@ -1,0 +1,9 @@
+// Ch16 §16.4.1 source SMT bug illustration: hardcodes the shifted-by-64 truncated result q_trunc = 0
+// at x = 10 to witness 10 / 10 != 0 (does not compute 64-bit (x * magic) >>> 64 inside the model).
+Problem
+    x -> integer
+    [ x >= 0 && x <= 100 ]
+    q_div -> integer = x / 10
+    q_trunc -> integer = 0
+    [ q_div != q_trunc ]
+    [ x = 10 ]

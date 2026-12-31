@@ -1,0 +1,6 @@
+// SSBE 4.7: 64-bit CADO-NFS bitrev64 consistency witness (native bv64).
+proof
+  x -> bv64
+  rev -> bv64
+  [ x = 0x0123456789ABCDEF ]
+  [ let a1 = (x >>> 32) ^ (x << 32) in let a2 = ((a1 >>> 16) & 0x0000FFFF0000FFFF) ^ ((a1 << 16) & 0xFFFF0000FFFF0000) in let a3 = ((a2 >>> 8) & 0x00FF00FF00FF00FF) ^ ((a2 << 8) & 0xFF00FF00FF00FF00) in let a4 = ((a3 >>> 4) & 0x0F0F0F0F0F0F0F0F) ^ ((a3 << 4) & 0xF0F0F0F0F0F0F0F0) in let a5 = ((a4 >>> 2) & 0x3333333333333333) ^ ((a4 << 2) & 0xCCCCCCCCCCCCCCCC) in rev = ((a5 >>> 1) & 0x5555555555555555) ^ ((a5 << 1) & 0xAAAAAAAAAAAAAAAA) ]

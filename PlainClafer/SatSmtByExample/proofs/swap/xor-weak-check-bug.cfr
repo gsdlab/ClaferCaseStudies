@@ -1,0 +1,10 @@
+// SSBE 4.4 discrepancy: xor_swap_Z3_check.py checks only (init_X^init_Y == X^Y),
+// which a broken no-op swap (xout=x1, yout=y1) passes whenever x1 != y1 (SAT, native bv32).
+proof
+  x1 -> bv32
+  y1 -> bv32
+  xout -> bv32
+  yout -> bv32
+  [ xout = x1 && yout = y1 ]
+  [ (x1 ^ y1) = (xout ^ yout) ]
+  [ xout != y1 || yout != x1 ]

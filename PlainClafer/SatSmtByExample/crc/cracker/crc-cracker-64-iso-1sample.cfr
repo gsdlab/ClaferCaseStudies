@@ -1,0 +1,15 @@
+// Ch13 §13.3 CRC-64-ISO 1-sample (all 21 book p. 364 solutions)
+Problem
+    poly -> bv64
+    reflectIn ?
+    initOnes ?
+    xorOut ?
+    reflectOut ?
+    s0[9] -> bv64
+    [ s0[0] = if initOnes then 0xFFFFFFFFFFFFFFFF else 0 ]
+    for r in 0..7
+        if r = 0
+            [ let x = s0[0] ^ (if reflectIn then 0x0000000000000001 else 0x0000000000000080) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+        else
+            [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
+    [ s0[8] = (if reflectOut then 0x01B0000000000000 else 0x0000000000000D80) ^ (if xorOut then 0xFFFFFFFFFFFFFFFF else 0) ]

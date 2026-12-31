@@ -1,0 +1,5 @@
+//# OPTIONS --import=word.cfr
+// Derived complete characterization; add-equivalence.cfr checks the relation.
+x : Word
+y : Word
+[ x.fraction.dref + y.fraction.dref = 256 ]

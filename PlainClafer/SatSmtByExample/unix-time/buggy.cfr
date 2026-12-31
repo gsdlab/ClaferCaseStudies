@@ -1,0 +1,3 @@
+//# OPTIONS --import=calendar.cfr
+conversion : Calendar
+  [ monthYear = year - 1900 ]

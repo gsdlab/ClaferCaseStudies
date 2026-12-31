@@ -1,0 +1,10 @@
+// SSBE 22.4.mk85 (tsort_MK85.py): 4-bit unsigned BitVec topological sort (150 orders, native bv4).
+Sort
+  o[8] -> bv4
+  for i in 0..7
+    [ o[i] < 8 ]
+  for i in 0..6
+    for j in 0..7
+      if j > i
+        [ o[i] != o[j] ]
+  [ o[5] < o[1] && o[3] < o[4] && o[3] < o[0] && o[7] < o[0] && o[7] < o[1] && o[1] < o[2] && o[1] < o[4] && o[1] < o[6] && o[0] < o[6] ]

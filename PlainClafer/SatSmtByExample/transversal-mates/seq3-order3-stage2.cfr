@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=10
+// SSBE 12.3: Sequential 3-MOLS(3) Stage 2: find mate of Z_3 Latin square.
+// Order 3, 3 candidate transversals; select 3 disjoint transversals covering all 9 cells.
+3..3 cover
+  // Columns: 0 1 2
+  t0
+  // Columns: 1 2 0
+  t1
+  // Columns: 2 0 1
+  t2
+
+[ one (cover.t0) ]
+[ one (cover.t1) ]
+[ one (cover.t2) ]
+[ one (cover.t2) ]
+[ one (cover.t0) ]
+[ one (cover.t1) ]
+[ one (cover.t1) ]
+[ one (cover.t2) ]
+[ one (cover.t0) ]

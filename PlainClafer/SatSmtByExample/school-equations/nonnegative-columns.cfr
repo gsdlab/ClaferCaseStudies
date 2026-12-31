@@ -1,0 +1,3 @@
+//# OPTIONS --import=unsigned-columns.cfr
+// CBMC eq2 adds nonnegativity under signed interpretation.
+[ no circle.b31 && no square.b31 && no triangle.b31 ]

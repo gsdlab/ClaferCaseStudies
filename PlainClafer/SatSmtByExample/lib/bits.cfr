@@ -1,0 +1,45 @@
+// Reusable combinational Boolean logic building blocks for SatSmtByExample.
+// Intentionally omits --keep-unused so importing models let Alloy prune unused
+// abstract clafers (pass -k on the CLI when compiling this file standalone).
+
+abstract HalfAdder
+  a ?
+  b ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> (a xor b) ]
+  [ carryOut <=> (a && b) ]
+
+abstract FullAdder
+  a ?
+  b ?
+  carryIn ?
+  sumOut ?
+  carryOut ?
+  [ sumOut <=> ((a xor b) xor carryIn) ]
+  [ carryOut <=> ((a && b) || (carryIn && (a xor b))) ]
+
+abstract Mux2
+  sel ?
+  d0 ?
+  d1 ?
+  out ?
+  [ out <=> ((sel && d1) || (!sel && d0)) ]
+
+abstract Word<N>
+  b[N] ?
+
+abstract RippleAdder<N>
+  a : Word<N>
+  b : Word<N>
+  out : Word<N>
+  carryOut ?
+  stage[N] : FullAdder
+  [ !stage[0].carryIn ]
+  for i in 0..(N - 1)
+    [ stage[i].a <=> a.b[i] ]
+    [ stage[i].b <=> b.b[i] ]
+    [ out.b[i] <=> stage[i].sumOut ]
+  for i in 1..(N - 1)
+    [ stage[i].carryIn <=> stage[i - 1].carryOut ]
+  [ carryOut <=> stage[N - 1].carryOut ]

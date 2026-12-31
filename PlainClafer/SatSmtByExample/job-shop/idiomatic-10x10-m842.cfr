@@ -1,0 +1,231 @@
+//# OPTIONS --minint=0 --maxint=850
+// SSBE 22.8 idiomatic Clafer: 100-task SAS 10x10 with zero manual pairwise non-overlap clauses.
+abstract Machine
+m0 : Machine
+m1 : Machine
+m2 : Machine
+m3 : Machine
+m4 : Machine
+m5 : Machine
+m6 : Machine
+m7 : Machine
+m8 : Machine
+m9 : Machine
+Schedule
+  makespan -> integer = 842
+abstract Op
+  machine -> Machine
+  start -> integer
+  duration -> integer
+  [ start >= 0 && start + duration <= Schedule.makespan ]
+Job0
+  s0 : Op
+    [ machine = m2 && duration = 44 ]
+  s1 : Op
+    [ machine = m3 && duration = 5 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m5 && duration = 58 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m4 && duration = 97 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m0 && duration = 9 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m7 && duration = 84 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m8 && duration = 77 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m9 && duration = 96 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m1 && duration = 58 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m6 && duration = 89 && start >= s8.start + s8.duration ]
+Job1
+  s0 : Op
+    [ machine = m4 && duration = 15 ]
+  s1 : Op
+    [ machine = m7 && duration = 31 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m1 && duration = 87 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m8 && duration = 57 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m0 && duration = 77 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m3 && duration = 85 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m2 && duration = 81 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m5 && duration = 39 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m9 && duration = 73 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m6 && duration = 21 && start >= s8.start + s8.duration ]
+Job2
+  s0 : Op
+    [ machine = m9 && duration = 82 ]
+  s1 : Op
+    [ machine = m6 && duration = 22 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m4 && duration = 10 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m3 && duration = 70 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m1 && duration = 49 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m0 && duration = 40 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m8 && duration = 34 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m2 && duration = 48 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m7 && duration = 80 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m5 && duration = 71 && start >= s8.start + s8.duration ]
+Job3
+  s0 : Op
+    [ machine = m1 && duration = 91 ]
+  s1 : Op
+    [ machine = m2 && duration = 17 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m7 && duration = 62 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m5 && duration = 75 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m8 && duration = 47 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m4 && duration = 11 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m3 && duration = 7 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m6 && duration = 72 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m9 && duration = 35 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m0 && duration = 55 && start >= s8.start + s8.duration ]
+Job4
+  s0 : Op
+    [ machine = m6 && duration = 71 ]
+  s1 : Op
+    [ machine = m1 && duration = 90 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m3 && duration = 75 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m0 && duration = 64 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m2 && duration = 94 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m8 && duration = 15 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m4 && duration = 12 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m7 && duration = 67 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m9 && duration = 20 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m5 && duration = 50 && start >= s8.start + s8.duration ]
+Job5
+  s0 : Op
+    [ machine = m7 && duration = 70 ]
+  s1 : Op
+    [ machine = m5 && duration = 93 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m8 && duration = 77 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m2 && duration = 29 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m4 && duration = 58 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m6 && duration = 93 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m3 && duration = 68 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m1 && duration = 57 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m9 && duration = 7 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m0 && duration = 52 && start >= s8.start + s8.duration ]
+Job6
+  s0 : Op
+    [ machine = m6 && duration = 87 ]
+  s1 : Op
+    [ machine = m1 && duration = 63 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m4 && duration = 26 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m5 && duration = 6 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m2 && duration = 82 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m3 && duration = 27 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m7 && duration = 56 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m8 && duration = 48 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m9 && duration = 36 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m0 && duration = 95 && start >= s8.start + s8.duration ]
+Job7
+  s0 : Op
+    [ machine = m0 && duration = 36 ]
+  s1 : Op
+    [ machine = m5 && duration = 15 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m8 && duration = 41 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m9 && duration = 78 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m3 && duration = 76 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m6 && duration = 84 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m4 && duration = 30 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m7 && duration = 76 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m2 && duration = 36 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m1 && duration = 8 && start >= s8.start + s8.duration ]
+Job8
+  s0 : Op
+    [ machine = m5 && duration = 88 ]
+  s1 : Op
+    [ machine = m2 && duration = 81 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m3 && duration = 13 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m6 && duration = 82 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m4 && duration = 54 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m7 && duration = 13 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m8 && duration = 29 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m9 && duration = 40 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m1 && duration = 78 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m0 && duration = 75 && start >= s8.start + s8.duration ]
+Job9
+  s0 : Op
+    [ machine = m9 && duration = 88 ]
+  s1 : Op
+    [ machine = m4 && duration = 54 && start >= s0.start + s0.duration ]
+  s2 : Op
+    [ machine = m6 && duration = 64 && start >= s1.start + s1.duration ]
+  s3 : Op
+    [ machine = m7 && duration = 32 && start >= s2.start + s2.duration ]
+  s4 : Op
+    [ machine = m0 && duration = 52 && start >= s3.start + s3.duration ]
+  s5 : Op
+    [ machine = m2 && duration = 6 && start >= s4.start + s4.duration ]
+  s6 : Op
+    [ machine = m8 && duration = 54 && start >= s5.start + s5.duration ]
+  s7 : Op
+    [ machine = m5 && duration = 82 && start >= s6.start + s6.duration ]
+  s8 : Op
+    [ machine = m3 && duration = 6 && start >= s7.start + s7.duration ]
+  s9 : Op
+    [ machine = m1 && duration = 26 && start >= s8.start + s8.duration ]
+[ all disj a; b : Op | a.machine = b.machine => (a.start >= b.start + b.duration || b.start >= a.start + a.duration) ]

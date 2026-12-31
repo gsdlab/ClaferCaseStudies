@@ -1,0 +1,12 @@
+// Chapter 5.1.2: 32-bit bit-precise Dietz mean ((a^b)>>1)+(a&b) (equiv-sdiv-nonneg, native bv32/bv33)
+// Source: verif/int_over/main.tex
+Problem
+  a -> bv32
+  b -> bv32
+  d -> bv32
+  fl -> bv32
+  tr -> bv32
+  [ d = ((a ^ b) >> 1) + (a & b) ]
+  [ fl = extract((sext(a, 33) + sext(b, 33)) >> 1, 31, 0) ]
+  [ tr = extract(bvsdiv(sext(a, 33) + sext(b, 33), 2), 31, 0) ]
+  [ bvsge(a, 0) && bvsge(b, 0) && d != tr ]

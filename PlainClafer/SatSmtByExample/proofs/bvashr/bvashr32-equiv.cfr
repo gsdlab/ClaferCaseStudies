@@ -1,0 +1,6 @@
+// SSBE 4.13 (bvashr.smt): bvashr != unsigned-shift hack for n in 0..31 (UNSAT, native bv32).
+proof
+  x -> bv32
+  n -> bv32
+  [ n <= 31 ]
+  [ (x >> n) != (((x + 0x80000000) >>> n) - (bv32(0x80000000) >>> n)) ]

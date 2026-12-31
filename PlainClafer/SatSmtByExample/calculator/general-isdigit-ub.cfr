@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize a signed-char input violating the C isdigit(ch >= -1) contract.
+[ calc.outcome.isdigitUB ]

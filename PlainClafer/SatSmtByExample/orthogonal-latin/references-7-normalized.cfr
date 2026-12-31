@@ -1,0 +1,4 @@
+//# OPTIONS --import=references-7.cfr
+// The source reduces the first square and fixes only the mate's first column.
+for i in 0..6
+  [ r[0].c[i].dref.first.dref = s[i] && r[i].c[0].dref.first.dref = s[i] && r[i].c[0].dref.second.dref = s[i] ]

@@ -1,0 +1,17 @@
+// SSBE 8.4.2 (8queens/8queens.py): 64-cell Boolean SAT board.
+abstract xor QRow
+    c[8]
+Board
+    r[8] : QRow
+    for col in 0..7
+        for r1 in 0..6
+            for r2 in 0..7
+                if r2 > r1
+                    [ !(r[r1].c[col] && r[r2].c[col]) ]
+    for r1 in 0..6
+        for r2 in 0..7
+            if r2 > r1
+                for c1 in 0..7
+                    for c2 in 0..7
+                        if r1 - c1 = r2 - c2 || r1 + c1 = r2 + c2
+                            [ !(r[r1].c[c1] && r[r2].c[c2]) ]

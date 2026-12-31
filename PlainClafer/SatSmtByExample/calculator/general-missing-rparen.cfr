@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize an input triggering error("missing ')'") (calc.c:198).
+[ calc.outcome.missingRightParen ]

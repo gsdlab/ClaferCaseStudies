@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=65544
+// SSBE 10.1.1 overflow contrast: WITHOUT zero_extend 16, 16-bit modular arithmetic
+// admits wrapping solutions with cost_total == 8 (mod 65536) and pop_total > 13,
+// e.g. box1=0, box3=32772, box5=0 => 2*32772 = 65544 == 8 (mod 65536), pop=32780.
+PopsiclesWrap16
+    box1pop -> integer
+        [ this >= 0 && this <= 65535 ]
+    box3pop -> integer
+        [ this >= 0 && this <= 65535 ]
+    box5pop -> integer
+        [ this >= 0 && this <= 65535 ]
+    pop_total -> integer
+        [ this >= 0 && this <= 65535 ]
+    xor pop_wrap
+        w1
+        w2
+    [ box1pop + 2 * box3pop + 3 * box5pop = 65544 ]
+    [ pop_wrap.w1 => (box1pop + 3 * box3pop + 5 * box5pop = pop_total + 65536) ]
+    [ pop_wrap.w2 => (box1pop + 3 * box3pop + 5 * box5pop = pop_total + 131072) ]
+    [ pop_total > 13 ]

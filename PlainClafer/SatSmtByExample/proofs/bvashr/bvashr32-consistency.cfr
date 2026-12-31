@@ -1,0 +1,10 @@
+// SSBE 4.13 (bvashr.smt): consistency at x=0x80000010, n=4 -> 0xF8000001 (native bv32).
+proof
+  x -> bv32
+  n -> bv32
+  r1 -> bv32
+  r2 -> bv32
+  [ x = 0x80000010 && n = 4 ]
+  [ r1 = (x >> n) ]
+  [ r2 = ((x + 0x80000000) >>> n) - (bv32(0x80000000) >>> n) ]
+  [ r1 = r2 ]

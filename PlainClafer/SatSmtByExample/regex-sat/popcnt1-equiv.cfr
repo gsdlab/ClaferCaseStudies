@@ -1,0 +1,12 @@
+// SSBE 22.2: prove popcnt1.cnf 11-clause encoding <=> idiomatic Clafer 1..1 group cardinality (UNSAT).
+opt Problem
+  x1
+  x2
+  x3
+  x4
+  x5
+  cnfOk
+  oneHot
+  [ cnfOk <=> ((!x2 || !x5) && (!x2 || !x4) && (!x4 || !x5) && (!x2 || !x3) && (!x1 || !x4) && (!x1 || !x5) && (!x1 || !x2) && (!x1 || !x3) && (!x3 || !x4) && (!x3 || !x5) && (x1 || x2 || x3 || x4 || x5)) ]
+  [ oneHot <=> ((x1 && !x2 && !x3 && !x4 && !x5) || (!x1 && x2 && !x3 && !x4 && !x5) || (!x1 && !x2 && x3 && !x4 && !x5) || (!x1 && !x2 && !x3 && x4 && !x5) || (!x1 && !x2 && !x3 && !x4 && x5)) ]
+  [ cnfOk xor oneHot ]

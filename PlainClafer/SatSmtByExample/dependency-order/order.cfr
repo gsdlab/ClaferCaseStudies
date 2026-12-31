@@ -1,0 +1,28 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 22.4: prerequisites precede each task in a complete ordering.
+abstract Task
+  abstract prerequisite -> Task *
+  position -> integer
+    [ this >= 0 && this <= 7 ]
+  [ all p : prerequisite | p.position < position ]
+t0 : Task
+  needs : prerequisite 2
+  [ needs.dref = t3 ++ t7 ]
+t1 : Task
+  needs : prerequisite 2
+  [ needs.dref = t5 ++ t7 ]
+t2 : Task
+  needs : prerequisite 1
+  [ needs.dref = t1 ]
+t3 : Task
+t4 : Task
+  needs : prerequisite 2
+  [ needs.dref = t3 ++ t1 ]
+t5 : Task
+t6 : Task
+  needs : prerequisite 2
+  [ needs.dref = t1 ++ t0 ]
+t7 : Task
+
+// Eight distinct bounded positions constitute a permutation.
+[ #Task.position.dref = #Task ]

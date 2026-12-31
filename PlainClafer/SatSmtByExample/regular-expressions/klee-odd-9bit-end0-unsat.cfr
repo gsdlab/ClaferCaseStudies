@@ -1,0 +1,101 @@
+// SSBE 6.1 (regexp/KLEE): 9-bit binary string under source ^(1(01*0)*1)*$ (end-zero).
+KleeRegex
+    b0 ?
+    b1 ?
+    b2 ?
+    b3 ?
+    b4 ?
+    b5 ?
+    b6 ?
+    b7 ?
+    b8 ?
+    xor st0
+        s0
+        s1
+        s2
+        dead
+    xor st1
+        s0
+        s1
+        s2
+        dead
+    xor st2
+        s0
+        s1
+        s2
+        dead
+    xor st3
+        s0
+        s1
+        s2
+        dead
+    xor st4
+        s0
+        s1
+        s2
+        dead
+    xor st5
+        s0
+        s1
+        s2
+        dead
+    xor st6
+        s0
+        s1
+        s2
+        dead
+    xor st7
+        s0
+        s1
+        s2
+        dead
+    xor st8
+        s0
+        s1
+        s2
+        dead
+    xor st9
+        s0
+        s1
+        s2
+        dead
+    [ st0.s0 ]
+    [ st9.s0 ]
+    [ st0.s0 => (( !b0 => st1.dead ) && ( b0 => st1.s1 )) ]
+    [ st0.dead => st1.dead ]
+    [ st0.s1 => (( !b0 => st1.s2 ) && ( b0 => st1.s0 )) ]
+    [ st0.s2 => (( !b0 => st1.s1 ) && ( b0 => st1.s2 )) ]
+    [ st1.s0 => (( !b1 => st2.dead ) && ( b1 => st2.s1 )) ]
+    [ st1.dead => st2.dead ]
+    [ st1.s1 => (( !b1 => st2.s2 ) && ( b1 => st2.s0 )) ]
+    [ st1.s2 => (( !b1 => st2.s1 ) && ( b1 => st2.s2 )) ]
+    [ st2.s0 => (( !b2 => st3.dead ) && ( b2 => st3.s1 )) ]
+    [ st2.dead => st3.dead ]
+    [ st2.s1 => (( !b2 => st3.s2 ) && ( b2 => st3.s0 )) ]
+    [ st2.s2 => (( !b2 => st3.s1 ) && ( b2 => st3.s2 )) ]
+    [ st3.s0 => (( !b3 => st4.dead ) && ( b3 => st4.s1 )) ]
+    [ st3.dead => st4.dead ]
+    [ st3.s1 => (( !b3 => st4.s2 ) && ( b3 => st4.s0 )) ]
+    [ st3.s2 => (( !b3 => st4.s1 ) && ( b3 => st4.s2 )) ]
+    [ st4.s0 => (( !b4 => st5.dead ) && ( b4 => st5.s1 )) ]
+    [ st4.dead => st5.dead ]
+    [ st4.s1 => (( !b4 => st5.s2 ) && ( b4 => st5.s0 )) ]
+    [ st4.s2 => (( !b4 => st5.s1 ) && ( b4 => st5.s2 )) ]
+    [ st5.s0 => (( !b5 => st6.dead ) && ( b5 => st6.s1 )) ]
+    [ st5.dead => st6.dead ]
+    [ st5.s1 => (( !b5 => st6.s2 ) && ( b5 => st6.s0 )) ]
+    [ st5.s2 => (( !b5 => st6.s1 ) && ( b5 => st6.s2 )) ]
+    [ st6.s0 => (( !b6 => st7.dead ) && ( b6 => st7.s1 )) ]
+    [ st6.dead => st7.dead ]
+    [ st6.s1 => (( !b6 => st7.s2 ) && ( b6 => st7.s0 )) ]
+    [ st6.s2 => (( !b6 => st7.s1 ) && ( b6 => st7.s2 )) ]
+    [ st7.s0 => (( !b7 => st8.dead ) && ( b7 => st8.s1 )) ]
+    [ st7.dead => st8.dead ]
+    [ st7.s1 => (( !b7 => st8.s2 ) && ( b7 => st8.s0 )) ]
+    [ st7.s2 => (( !b7 => st8.s1 ) && ( b7 => st8.s2 )) ]
+    [ st8.s0 => (( !b8 => st9.dead ) && ( b8 => st9.s1 )) ]
+    [ st8.dead => st9.dead ]
+    [ st8.s1 => (( !b8 => st9.s2 ) && ( b8 => st9.s0 )) ]
+    [ st8.s2 => (( !b8 => st9.s1 ) && ( b8 => st9.s2 )) ]
+    [ !b8 ]
+    [ b0 || b1 || b2 || b3 || b4 || b5 || b6 || b7 || b8 ]

@@ -1,0 +1,4 @@
+// SSBE 3.7: gcd(10, 2^16) = 2 > 1, so 10 * m == 1 (mod 2^16) is UNSAT.
+Problem
+  m -> bv16
+  [ 10 * m = 1 ]

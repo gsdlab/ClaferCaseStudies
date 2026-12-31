@@ -1,0 +1,55 @@
+abstract Wire
+  t0 ?
+  t1 ?
+  t2 ?
+  t3 ?
+w0 : Wire
+  [ no t0 ]
+  [ no t1 ]
+  [ t2 ]
+  [ t3 ]
+w1 : Wire
+  [ no t0 ]
+  [ t1 ]
+  [ no t2 ]
+  [ t3 ]
+w2 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1) ]
+  [ t0 <=> !(op1.t0 && op2.t0) ]
+  [ t1 <=> !(op1.t1 && op2.t1) ]
+  [ t2 <=> !(op1.t2 && op2.t2) ]
+  [ t3 <=> !(op1.t3 && op2.t3) ]
+w3 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2) ]
+  [ t0 <=> !(op1.t0 && op2.t0) ]
+  [ t1 <=> !(op1.t1 && op2.t1) ]
+  [ t2 <=> !(op1.t2 && op2.t2) ]
+  [ t3 <=> !(op1.t3 && op2.t3) ]
+w4 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2 ++ w3) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2 ++ w3) ]
+  [ t0 <=> !(op1.t0 && op2.t0) ]
+  [ t1 <=> !(op1.t1 && op2.t1) ]
+  [ t2 <=> !(op1.t2 && op2.t2) ]
+  [ t3 <=> !(op1.t3 && op2.t3) ]
+w5 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4) ]
+  [ t0 <=> !(op1.t0 && op2.t0) ]
+  [ t1 <=> !(op1.t1 && op2.t1) ]
+  [ t2 <=> !(op1.t2 && op2.t2) ]
+  [ t3 <=> !(op1.t3 && op2.t3) ]
+[ w5.t0 ]
+[ no w5.t1 ]
+[ no w5.t2 ]
+[ w5.t3 ]

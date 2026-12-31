@@ -1,0 +1,22 @@
+//# OPTIONS --import=../lib/graph.cfr
+// SSBE 8.1.6 (sudoku_SAT.py): 9x9x9 one-hot SAT encoding with popcnt=1 per unit.
+abstract Cell
+    xor val
+        d[9]
+Board : Grid<9, 9, Cell>
+    for d in 0..8
+        for i in 0..8
+            [ one c[i][*].val.d[d] ]
+            [ one c[*][i].val.d[d] ]
+        for br in 0..2
+            for bc in 0..2
+                [ one c[(3 * br)..(3 * br + 2)][(3 * bc)..(3 * bc + 2)].val.d[d] ]
+    [ c[0][2].val.d[4] && c[0][3].val.d[2] ]
+    [ c[1][0].val.d[7] && c[1][7].val.d[1] ]
+    [ c[2][1].val.d[6] && c[2][4].val.d[0] && c[2][6].val.d[4] ]
+    [ c[3][0].val.d[3] && c[3][5].val.d[4] && c[3][6].val.d[2] ]
+    [ c[4][1].val.d[0] && c[4][4].val.d[6] && c[4][8].val.d[5] ]
+    [ c[5][2].val.d[2] && c[5][3].val.d[1] && c[5][7].val.d[7] ]
+    [ c[6][1].val.d[5] && c[6][3].val.d[4] && c[6][8].val.d[8] ]
+    [ c[7][2].val.d[3] && c[7][7].val.d[2] ]
+    [ c[8][5].val.d[8] && c[8][6].val.d[6] ]

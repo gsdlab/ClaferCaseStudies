@@ -1,0 +1,8 @@
+//# OPTIONS --minint=-32768 --maxint=32767
+// Original Q8.8 source guards, expressed as signed 16-bit integer values.
+// 0x8000 denotes -32768 in the source signed comparison.
+// These assumptions already have no instance, before any property query.
+n -> integer
+[ -32768 <= n && n <= 32767 ]
+[ n % 256 = 0 ]
+[ n < -32768 ]

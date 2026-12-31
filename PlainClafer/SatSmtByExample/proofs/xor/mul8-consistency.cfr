@@ -1,0 +1,10 @@
+// SSBE 4.2 (XOR_SAT.py chk1): 8-bit multiplier XOR consistency witness (native bv8).
+proof
+  x -> bv8
+  y -> bv8
+  lhs -> bv8
+  rhs -> bv8
+  [ x = 0x5A && y = 0x3C ]
+  [ lhs = ((x & y) * 0xFE) + x + y ]
+  [ rhs = x ^ y ]
+  [ lhs = rhs ]

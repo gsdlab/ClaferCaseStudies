@@ -1,0 +1,6 @@
+//# OPTIONS --import=feasible.cfr
+// Additional study variant: trade off count and both resource totals.
+// Demands are fixed, so minimizing totals also minimizes unused resources.
+<< minimize #Server >>
+<< minimize totalRam >>
+<< minimize totalStorage >>

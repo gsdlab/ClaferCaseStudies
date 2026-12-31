@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=3
+// SSBE 12.1: all symbols are 0..order-1; compile-time indexed row and column sequences.
+abstract Cell -> integer
+  [ 0 <= this && this < 3 ]
+abstract Row
+  c[3] : Cell
+  [ #c.dref = 3 ]
+r[3] : Row
+for col in 0..2
+  [ #Row.c[col].dref = 3 ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=black-box-8x8-temporal-base.cfr
+[ initially (Ray.mode.moving && Ray.r = 3 && Ray.c = 7 && Ray.dir.west) ]
+[ initially (F Ray.mode.exited) ]

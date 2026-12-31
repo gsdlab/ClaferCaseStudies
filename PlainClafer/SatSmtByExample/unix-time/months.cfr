@@ -1,0 +1,56 @@
+//# OPTIONS --minint=0 --maxint=600
+// Gregorian month offsets before a possible leap day.
+abstract Month
+  number -> integer
+  start -> integer
+  length -> integer
+  afterFebruary ?
+  february ?
+jan : Month
+  [ number = 0 && start = 0 && length = 31 ]
+  [ no afterFebruary ]
+  [ no february ]
+feb : Month
+  [ number = 1 && start = 31 && length = 28 ]
+  [ no afterFebruary ]
+  [ february ]
+mar : Month
+  [ number = 2 && start = 59 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]
+apr : Month
+  [ number = 3 && start = 90 && length = 30 ]
+  [ afterFebruary ]
+  [ no february ]
+may : Month
+  [ number = 4 && start = 120 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]
+jun : Month
+  [ number = 5 && start = 151 && length = 30 ]
+  [ afterFebruary ]
+  [ no february ]
+jul : Month
+  [ number = 6 && start = 181 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]
+aug : Month
+  [ number = 7 && start = 212 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]
+sep : Month
+  [ number = 8 && start = 243 && length = 30 ]
+  [ afterFebruary ]
+  [ no february ]
+oct : Month
+  [ number = 9 && start = 273 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]
+nov : Month
+  [ number = 10 && start = 304 && length = 30 ]
+  [ afterFebruary ]
+  [ no february ]
+dec : Month
+  [ number = 11 && start = 334 && length = 31 ]
+  [ afterFebruary ]
+  [ no february ]

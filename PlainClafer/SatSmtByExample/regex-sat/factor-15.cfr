@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=17
+// SSBE 22.2.1: Regex backreference ^(11+?)\1+$ matching unary '1'*15.
+// Captured group has length groupLen >= 2 and repeats repeatCount >= 2 times.
+match
+  groupLen -> integer
+    [ this >= 2 && this <= 7 ]
+  repeatCount -> integer
+    [ this >= 2 && this <= 7 ]
+  [ groupLen * repeatCount = 15 ]
+  // Explicit position-to-capture-group correspondence for every character of '1'*n:
+  // position i belongs to copy (i / groupLen) and offset (i % groupLen),
+  // and the last copy ends exactly at position n-1.
+  [ (15 - 1) / groupLen = repeatCount - 1 && (15 - 1) % groupLen = groupLen - 1 ]

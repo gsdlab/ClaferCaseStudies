@@ -1,0 +1,67 @@
+// Ch17 §17.1.3 8-point radix-2 Cooley-Tukey FFT vs direct DFT (consistency)
+Problem
+    invSqrt2 -> real
+    [ invSqrt2 > 0.0 ]
+    [ 2.0 * invSqrt2 * invSqrt2 = 1.0 ]
+    x0 -> real
+    x1 -> real
+    x2 -> real
+    x3 -> real
+    x4 -> real
+    x5 -> real
+    x6 -> real
+    x7 -> real
+    [ x0 = 0.0 ]
+    [ x1 = 1.0 ]
+    [ x2 = 0.0 ]
+    [ x3 = 0.0 ]
+    [ x4 = 0.0 ]
+    [ x5 = 0.0 ]
+    [ x6 = 0.0 ]
+    [ x7 = 0.0 ]
+    e02p -> real = x0 + x4
+    e02m -> real = x0 - x4
+    e26p -> real = x2 + x6
+    e26m -> real = x2 - x6
+    o15p -> real = x1 + x5
+    o15m -> real = x1 - x5
+    o37p -> real = x3 + x7
+    o37m -> real = x3 - x7
+    // Butterfly outputs f0..f7 (real and imag parts)
+    f0r -> real = (e02p + e26p) + (o15p + o37p)
+    f0i -> real = 0.0
+    f4r -> real = (e02p + e26p) - (o15p + o37p)
+    f4i -> real = 0.0
+    t1r -> real = invSqrt2 * (o15m - o37m)
+    t1i -> real = -invSqrt2 * (o15m + o37m)
+    f1r -> real = e02m + t1r
+    f1i -> real = -e26m + t1i
+    f5r -> real = e02m - t1r
+    f5i -> real = -e26m - t1i
+    f2r -> real = e02p - e26p
+    f2i -> real = -(o15p - o37p)
+    f6r -> real = e02p - e26p
+    f6i -> real = o15p - o37p
+    t3r -> real = invSqrt2 * (-o15m + o37m)
+    t3i -> real = invSqrt2 * (-o15m - o37m)
+    f3r -> real = e02m + t3r
+    f3i -> real = e26m + t3i
+    f7r -> real = e02m - t3r
+    f7i -> real = e26m - t3i
+    // Direct 8-point DFT over all 8 bins
+    d0r -> real = x0 + x1 + x2 + x3 + x4 + x5 + x6 + x7
+    d0i -> real = 0.0
+    d1r -> real = x0 + invSqrt2 * x1 - invSqrt2 * x3 - x4 - invSqrt2 * x5 + invSqrt2 * x7
+    d1i -> real = -invSqrt2 * x1 - x2 - invSqrt2 * x3 + invSqrt2 * x5 + x6 + invSqrt2 * x7
+    d2r -> real = x0 - x2 + x4 - x6
+    d2i -> real = -x1 + x3 - x5 + x7
+    d3r -> real = x0 - invSqrt2 * x1 + invSqrt2 * x3 - x4 + invSqrt2 * x5 - invSqrt2 * x7
+    d3i -> real = -invSqrt2 * x1 + x2 - invSqrt2 * x3 + invSqrt2 * x5 - x6 + invSqrt2 * x7
+    d4r -> real = x0 - x1 + x2 - x3 + x4 - x5 + x6 - x7
+    d4i -> real = 0.0
+    d5r -> real = x0 - invSqrt2 * x1 + invSqrt2 * x3 - x4 + invSqrt2 * x5 - invSqrt2 * x7
+    d5i -> real = invSqrt2 * x1 - x2 + invSqrt2 * x3 - invSqrt2 * x5 + x6 - invSqrt2 * x7
+    d6r -> real = x0 - x2 + x4 - x6
+    d6i -> real = x1 - x3 + x5 - x7
+    d7r -> real = x0 + invSqrt2 * x1 - invSqrt2 * x3 - x4 - invSqrt2 * x5 + invSqrt2 * x7
+    d7i -> real = invSqrt2 * x1 + x2 + invSqrt2 * x3 - invSqrt2 * x5 - x6 - invSqrt2 * x7

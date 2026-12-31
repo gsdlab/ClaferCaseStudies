@@ -1,0 +1,2 @@
+//# OPTIONS --import=sat-test6-base.cfr
+[ #DropReq = 1 ]

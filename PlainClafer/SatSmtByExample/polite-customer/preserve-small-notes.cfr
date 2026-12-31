@@ -1,0 +1,3 @@
+//# OPTIONS --import=transaction.cfr
+// Native polite.py: weighted penalty on notes taken from the register.
+<< minimize cashierPenalty >>

@@ -1,0 +1,2 @@
+//# OPTIONS --import=gcd-14-8-base.cfr
+[ Problem.g > 2 ]

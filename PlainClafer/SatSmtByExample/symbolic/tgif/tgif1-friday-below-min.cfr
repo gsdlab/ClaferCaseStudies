@@ -1,0 +1,11 @@
+// Ch17 §17.1.6 TGIF Example 1 path constraints (friday-below-min)
+Problem
+    ts -> integer
+    dayno -> integer
+    wday -> integer
+    [ ts >= 0 && ts <= 4294967295 ]
+    [ dayno = ts / 86400 ]
+    [ wday = (dayno + 4) % 7 ]
+    [ ts > 0 ]
+    [ wday = 5 ]
+    [ ts < 86400 ]

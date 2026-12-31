@@ -1,0 +1,5 @@
+// SSBE 4.4.1 (XOR_swap2.smt): 32-bit wrapping ADD/SUB swap counterexample (UNSAT, native bv32).
+proof
+  x1 -> bv32
+  y1 -> bv32
+  [ let x2 = x1 + y1 in let y3 = x2 - y1 in let x4 = x2 - y3 in (x4 != y1 || y3 != x1) ]

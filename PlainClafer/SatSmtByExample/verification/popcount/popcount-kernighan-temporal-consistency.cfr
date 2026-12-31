@@ -1,0 +1,14 @@
+// Chapter 5.2: Temporal 8-bit Kernighan loop verification (consistency, native bv8)
+// Source: verif/popcount/files/1.c (popcount64d)
+final Init
+  final x0 -> bv8
+  final pop -> bv8
+  [ pop = zext(extract(x0, 0, 0), 8) + zext(extract(x0, 1, 1), 8) + zext(extract(x0, 2, 2), 8) + zext(extract(x0, 3, 3), 8) + zext(extract(x0, 4, 4), 8) + zext(extract(x0, 5, 5), 8) + zext(extract(x0, 6, 6), 8) + zext(extract(x0, 7, 7), 8) ]
+
+Reg
+  x -> bv8
+  c -> bv8
+  [ initially (x = Init.x0 && c = 0) ]
+  [ let cur = x.dref in let cc = c.dref in X (x = (cur & (cur - 1)) && c = (if cur != 0 then cc + 1 else cc)) ]
+[ Init.x0 = 0xB5 ]
+[ initially (F (Reg.x = 0 && Reg.c = 5)) ]

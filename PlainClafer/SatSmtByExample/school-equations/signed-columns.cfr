@@ -1,0 +1,2 @@
+//# OPTIONS --import=unsigned-columns.cfr
+// The same word equations; interpret each output as signed two's complement.

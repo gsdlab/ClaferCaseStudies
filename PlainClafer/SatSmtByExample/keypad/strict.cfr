@@ -1,0 +1,3 @@
+//# OPTIONS --import=source.cfr
+// Positive width and height: exclude point and line degeneracies.
+[ lt.row < br.row && lt.col < br.col ]

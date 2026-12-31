@@ -1,0 +1,3 @@
+//# OPTIONS --import=../lib/graph.cfr
+// SSBE 22.7.2 idiomatic Clafer: 4x4 domino tiling via parameterized DominoGrid<4, 4> (36 solutions).
+board : DominoGrid<4, 4>

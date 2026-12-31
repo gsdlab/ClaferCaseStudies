@@ -1,0 +1,13 @@
+// SSBE 2.3.2: the entire two-bit adder, with overflow discarded.
+abstract Word
+  low ?
+  high ?
+left : Word
+right : Word
+result : Word
+carry ?
+highXor ?
+[ result.low <=> (left.low xor right.low) ]
+[ carry <=> (left.low && right.low) ]
+[ highXor <=> (left.high xor right.high) ]
+[ result.high <=> (carry xor highXor) ]

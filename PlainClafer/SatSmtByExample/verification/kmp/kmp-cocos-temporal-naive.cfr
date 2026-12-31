@@ -1,0 +1,83 @@
+// Chapter 5.3.1/5.3.2: Temporal streaming 'cocos' KMP verification (stage=naive, equiv)
+// Source: verif/KMP/files_1/kmp_cocos.c & files_2/kmp.py
+xor ch
+  c
+  o
+  s
+  other
+
+xor p1
+  initial none
+  c
+  o
+  s
+  other
+
+xor p2
+  initial none
+  c
+  o
+  s
+  other
+
+xor p3
+  initial none
+  c
+  o
+  s
+  other
+
+xor p4
+  initial none
+  c
+  o
+  s
+  other
+
+[ ch.c --> p1.c ]
+[ ch.o --> p1.o ]
+[ ch.s --> p1.s ]
+[ ch.other --> p1.other ]
+[ p1.none --> p2.none ]
+[ p1.c --> p2.c ]
+[ p1.o --> p2.o ]
+[ p1.s --> p2.s ]
+[ p1.other --> p2.other ]
+[ p2.none --> p3.none ]
+[ p2.c --> p3.c ]
+[ p2.o --> p3.o ]
+[ p2.s --> p3.s ]
+[ p2.other --> p3.other ]
+[ p3.none --> p4.none ]
+[ p3.c --> p4.c ]
+[ p3.o --> p4.o ]
+[ p3.s --> p4.s ]
+[ p3.other --> p4.other ]
+
+xor brute
+  initial searching
+  found
+  [ searching -[ (p4.c && p3.o && p2.c && p1.o && ch.s) ]-> found ]
+  [ searching -[ !(p4.c && p3.o && p2.c && p1.o && ch.s) ]-> searching ]
+  [ found --> found ]
+
+xor dfa
+  initial s0
+  s1
+  s2
+  s3
+  s4
+  found
+  [ s0 -[ ch.c ]-> s1 ]
+  [ s0 -[ !ch.c ]-> s0 ]
+  [ s1 -[ ch.o ]-> s2 ]
+  [ s1 -[ !ch.o ]-> s0 ]
+  [ s2 -[ ch.c ]-> s3 ]
+  [ s2 -[ !ch.c ]-> s0 ]
+  [ s3 -[ ch.o ]-> s4 ]
+  [ s3 -[ !ch.o ]-> s0 ]
+  [ s4 -[ ch.s ]-> found ]
+  [ s4 -[ !ch.s ]-> s0 ]
+  [ found --> found ]
+
+[ initially (F (!(dfa.found <=> brute.found))) ]

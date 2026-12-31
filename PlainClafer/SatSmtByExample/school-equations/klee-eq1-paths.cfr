@@ -1,0 +1,18 @@
+//# OPTIONS --minint=-20 --maxint=20
+// SSBE problem.3.8.c-programs: 4-path control-flow model of klee_eq1.c (mathematical integers).
+Run
+  circle -> integer
+  square -> integer
+  triangle -> integer
+  [ circle >= -10 && circle <= 10 ]
+  [ square >= -10 && square <= 10 ]
+  [ triangle >= -10 && triangle <= 10 ]
+  xor outcome
+    ret1
+    ret2
+    ret3
+    assertFail
+  [ outcome.ret1 <=> (circle + circle != 10) ]
+  [ outcome.ret2 <=> (circle + circle = 10 && circle * square + square != 12) ]
+  [ outcome.ret3 <=> (circle + circle = 10 && circle * square + square = 12 && circle * square - triangle * circle != circle) ]
+  [ outcome.assertFail <=> (circle + circle = 10 && circle * square + square = 12 && circle * square - triangle * circle = circle) ]

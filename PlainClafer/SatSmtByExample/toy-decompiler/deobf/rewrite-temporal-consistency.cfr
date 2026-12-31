@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=511
+// Ch16 §16.5 Temporal 4-step rewrite trace for add_by_not_neg.s (consistency)
+final x -> integer
+[ x >= 0 && x <= 255 ]
+[ x = 255 ]
+xor stage
+    initial raw --> step1
+    step1 --> step2
+    step2 --> reduced
+    reduced --> reduced
+val -> integer
+// Two's complement 8-bit identity: (~a) = 255 - a; (-a) = (256 - a) % 256
+// raw:     -~(-~x)  evaluated step-by-step via modular negation/complement
+// step1:   -~((x + 1) % 256)
+// step2:   (((x + 1) % 256) + 1) % 256
+// reduced: (x + 2) % 256
+[ stage.raw => val = (256 - (255 - ((256 - (255 - x)) % 256))) % 256 ]
+[ stage.step1 => val = (256 - (255 - ((x + 1) % 256))) % 256 ]
+[ stage.step2 => val = (((x + 1) % 256) + 1) % 256 ]
+[ stage.reduced => val = (x + 2) % 256 ]

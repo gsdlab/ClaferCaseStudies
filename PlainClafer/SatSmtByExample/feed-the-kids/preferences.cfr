@@ -1,0 +1,14 @@
+// SSBE 8.20: one distinct liked fruit for each child.
+enum Fruit = apple | banana | cherry | date
+abstract Child
+  likes -> Fruit 2..3
+  food -> Fruit
+  [ food.dref in likes.dref ]
+erica : Child
+  [ likes.dref = cherry ++ date ]
+frank : Child
+  [ likes.dref = apple ++ cherry ]
+greg : Child
+  [ likes.dref = banana ++ cherry ]
+hank : Child
+[ #Child.food.dref = 4 ]

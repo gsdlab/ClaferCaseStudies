@@ -1,0 +1,26 @@
+// Ch13 §13.3 CRC-16 temporal 9-state LFSR parameter recovery (unique poly=0xa001)
+final poly -> bv16
+final reflectIn ?
+final initOnes ?
+final xorOut ?
+final reflectOut ?
+xor tick
+    initial t0 --> t1
+    t1 --> t2
+    t2 --> t3
+    t3 --> t4
+    t4 --> t5
+    t5 --> t6
+    t6 --> t7
+    t7 --> t8
+    t8 --> t8
+abstract final Crc16Lane
+    s -> bv16
+    [ !tick.t8 => (let cur = s.dref in X (s = (cur >>> 1) ^ ((-(cur & 1)) & poly))) ]
+    [ tick.t8 => (let cur = s.dref in X (s = cur)) ]
+final S0 : Crc16Lane
+    [ tick.t0 => s = (if reflectIn then 0x0001 else 0x0080) ^ (if initOnes then 0xFFFF else 0) ]
+    [ tick.t8 => s = (if reflectOut then 0xC0C1 else 0x8303) ^ (if xorOut then 0xFFFF else 0) ]
+final S1 : Crc16Lane
+    [ tick.t0 => s = (if reflectIn then 0x0002 else 0x0040) ^ (if initOnes then 0xFFFF else 0) ]
+    [ tick.t8 => s = (if reflectOut then 0xC181 else 0x8183) ^ (if xorOut then 0xFFFF else 0) ]

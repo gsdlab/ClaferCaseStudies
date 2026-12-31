@@ -1,0 +1,34 @@
+//# OPTIONS --minint=0 --maxint=3000
+// SSBE 14.7: counts transferred from each original inventory.
+abstract Note
+  denomination -> integer
+  penalty -> integer
+  cashAvailable -> integer
+  walletAvailable -> integer
+  cashCount -> integer
+  walletCount -> integer
+  [ cashCount >= 0 && cashCount <= cashAvailable ]
+  [ walletCount >= 0 && walletCount <= walletAvailable ]
+  cashValue -> integer = denomination * cashCount
+  walletValue -> integer = denomination * walletCount
+  cashPenalty -> integer = penalty * cashCount
+  count -> integer = cashCount + walletCount
+n1 : Note
+  [ denomination = 1 && penalty = 100 && cashAvailable = 1 && walletAvailable = 2 ]
+n3 : Note
+  [ denomination = 3 && penalty = 50 && cashAvailable = 0 && walletAvailable = 1 ]
+n5 : Note
+  [ denomination = 5 && penalty = 20 && cashAvailable = 2 && walletAvailable = 1 ]
+n10 : Note
+  [ denomination = 10 && penalty = 10 && cashAvailable = 2 && walletAvailable = 1 ]
+n25 : Note
+  [ denomination = 25 && penalty = 5 && cashAvailable = 0 && walletAvailable = 0 ]
+n50 : Note
+  [ denomination = 50 && penalty = 2 && cashAvailable = 12 && walletAvailable = 15 ]
+n100 : Note
+  [ denomination = 100 && penalty = 1 && cashAvailable = 10 && walletAvailable = 20 ]
+change -> integer = sum Note.cashValue
+payment -> integer = sum Note.walletValue
+[ payment = 2135 + change ]
+cashierPenalty -> integer = sum Note.cashPenalty
+banknoteCount -> integer = sum Note.count
