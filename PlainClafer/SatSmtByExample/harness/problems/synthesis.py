@@ -426,7 +426,7 @@ def check_case(encoding, root, temporary, run):
         seq = (3, 2, 1, 1, 1, 1, 1)
         _, expected_iso = all_degree_realizations(seq)
         require(len(expected_iso) == 2, 'Expected 2 non-isomorphic graphs for (3,2,1,1,1,1,1)')
-        if getattr(run, 'backend', None) == 'z3':
+        if getattr(run, 'backend', None) in ('choco', 'z3'):
             rows = run(model, 'complete-noniso', len(expected_iso) + 2, True)
             actual = {canonical_graph(seq, decode_degree_unlabeled(r, seq)) for r in rows}
             require(len(rows) == len(expected_iso) and actual == expected_iso, 'Non-isomorphic (3,2,1,1,1,1,1) set differs')
@@ -446,7 +446,7 @@ def check_case(encoding, root, temporary, run):
         seq = (3, 2, 2, 2, 2, 1, 1, 1)
         _, expected_iso = all_degree_realizations(seq)
         require(len(expected_iso) == 12, 'Expected 12 non-isomorphic graphs for (3,2,2,2,2,1,1,1)')
-        if getattr(run, 'backend', None) == 'z3':
+        if getattr(run, 'backend', None) in ('choco', 'z3'):
             rows = run(model, 'complete-noniso', len(expected_iso) + 2, True)
             actual = {canonical_graph(seq, decode_degree_unlabeled(r, seq)) for r in rows}
             require(len(rows) == len(expected_iso) and actual == expected_iso, 'Non-isomorphic (3,2,2,2,2,1,1,1) set differs')

@@ -104,11 +104,11 @@
       ],
       "status": "checked",
       "checks": {
-        "choco": "complete solution-set agreement and negative checks",
-        "z3": "complete solution-set agreement and negative checks",
-        "alloy": "timeout: 45-second process limit; correctness unverified"
+        "choco": "Complete solution-set agreement and negative checks on 0.6.2+fec0782 (1.78s).",
+        "z3": "Complete solution-set agreement and negative checks on 0.6.2+fec0782 (1.12s).",
+        "alloy": "Complete solution-set agreement and negative checks on 0.6.2+fec0782 (53.19s; indexed rewrite + PR #377 fixed prior 45s timeout)."
       },
-      "checked_baseline": "0.6.2-dev+d474a09e"
+      "checked_baseline": "0.6.2+fec0782"
     },
     {
       "id": "sudoku-symbolic",
@@ -917,6 +917,9 @@
       },
       "semantic_relation": "Shortest physical plans extended by a terminal self-loop. Completeness is checked at eight trace states, not for arbitrary-length plans.",
       "checked_baseline": "0.6.2-dev+d474a09e",
+      "resource_limited": {
+        "alloy": "Eight-state and seven-state Alloy temporal checks exceed the 90s process limit; no semantic conclusion."
+      },
       "checks": {
         "z3": "Complete eight-state trace agreement, terminal loop and stable identities checked; seven-state bound UNSAT.",
         "alloy": "Eight-state and seven-state checks timed out; no semantic conclusion."
@@ -1363,6 +1366,9 @@
       ],
       "semantic_relation": "Active 20-by-30 Wikipedia instance only. Ordered nonoverlapping integer intervals represent the source bit-vector runs without truncation.",
       "checked_baseline": "0.6.2-dev+d474a09e",
+      "resource_limited": {
+        "alloy": "Complete enumeration and shifted-row negative Alloy checks exceed the 90s process limit; no semantic conclusion."
+      },
       "checks": {
         "choco": "Unique bitmap agrees with independent pattern search and complete native source enumeration; shifted full-row scenario rejected.",
         "z3": "Unique bitmap agrees with independent pattern search and complete native source enumeration; shifted full-row scenario rejected.",
@@ -1384,6 +1390,9 @@
         "https://smt.st/current_tree/puzzles/nonogram/nonogram_solver.py"
       ],
       "semantic_relation": "Same intervals and cell agreement as nonogram-runs, with existential quantification over each line's run union.",
+      "resource_limited": {
+        "alloy": "Exceeded the 90s Alloy correctness-check limit; no semantic conclusion."
+      },
       "checks": {
         "choco": "Complete solution agreement and negative checks on 0.6.2-dev+627ce7be (2.19s; previously blocked on 0.6.1 by PR #163).",
         "z3": "Complete solution agreement and negative checks on 0.6.2-dev+627ce7be (2.68s; previously blocked on 0.6.1 by PR #163).",
@@ -4071,6 +4080,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
       "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded the 90s Alloy correctness-check limit."
+      },
       "checks": {
         "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (8.35s; previously blocked on 0.6.1 by PR #161).",
         "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.94s; previously blocked on 0.6.1 by PR #161).",
@@ -4122,6 +4134,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
       "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded the 90s Alloy correctness-check limit."
+      },
       "checks": {
         "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (7.55s; previously blocked on 0.6.1 by PR #161).",
         "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.69s; previously blocked on 0.6.1 by PR #161).",
@@ -4173,6 +4188,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
       "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded the 90s Alloy correctness-check limit."
+      },
       "checks": {
         "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (3.78s; previously blocked on 0.6.1 by PR #161).",
         "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.58s; previously blocked on 0.6.1 by PR #161).",
@@ -4265,11 +4283,11 @@
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+fec0782",
       "checks": {
-        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (5.69s; previously blocked on 0.6.1 by PR #161).",
-        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (1.50s; previously blocked on 0.6.1 by PR #161).",
-        "alloy": "inconclusive: Exceeded correctness-check limit."
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2+fec0782 (1.49s).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2+fec0782 (1.27s).",
+        "alloy": "Complete projected solution-set agreement and negative checks on 0.6.2+fec0782 (75.39s; PR #377 Tseitin elimination fixed prior timeout)."
       }
     },
     {
@@ -4317,6 +4335,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
       "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded the 90s Alloy correctness-check limit."
+      },
       "checks": {
         "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (6.35s; previously blocked on 0.6.1 by PR #161).",
         "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (3.10s; previously blocked on 0.6.1 by PR #161).",
@@ -6435,11 +6456,11 @@
       "xml_smt_case": "mutation",
       "consistency_model": "xml-digits/smt-mutation-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.2-dev+d474a09e",
+      "checked_baseline": "0.6.2+fec0782",
       "checks": {
-        "choco": "Complete input-counterexample enumeration returns only 3792 (0x0ED0), with every source flag checked.",
-        "z3": "Complete input-counterexample enumeration returns only 3792 (0x0ED0), with every source flag checked.",
-        "alloy": "Complete input-counterexample enumeration returns only 3792 (0x0ED0), with every source flag checked."
+        "choco": "Passed complete XML-SMT mutation workload on 0.6.2+fec0782 (2.23s).",
+        "z3": "Passed complete XML-SMT mutation workload on 0.6.2+fec0782 (1.64s).",
+        "alloy": "Passed complete XML-SMT mutation workload on 0.6.2+fec0782 (13.58s; 3.6x faster via PR #377)."
       }
     },
     {
@@ -11525,13 +11546,13 @@
         "https://smt.st/current_tree/synth/other/degree_seq/seq.py"
       ],
       "status": "checked",
-      "semantic_relation": "Unlabeled degree-class Vertex reference realization of (3,2,1,1,1,1,1): exact complete non-isomorphic enumeration (2 graphs) on Z3, witness + self-loop rejection on Choco/Alloy.",
+      "semantic_relation": "Unlabeled degree-class Vertex reference realization of (3,2,1,1,1,1,1): exact complete non-isomorphic enumeration (2 graphs) on both Choco (#373/#378/#380) and Z3, witness + self-loop rejection on Alloy.",
       "checks": {
-        "choco": "Passed degree-sequence workload on 0.6.2+1069b85 (1.06s).",
-        "z3": "Passed degree-sequence workload on 0.6.2+1069b85 (1.44s).",
-        "alloy": "Passed degree-sequence workload on 0.6.2+1069b85 (7.39s)."
+        "choco": "Passed exact complete non-isomorphic (2-graph) enumeration and self-loop check on 0.6.2+fec0782 (1.17s; PR #373/#378/#380).",
+        "z3": "Passed exact complete non-isomorphic (2-graph) enumeration and self-loop check on 0.6.2+fec0782 (1.46s).",
+        "alloy": "Passed witness and self-loop check on 0.6.2+fec0782 (7.38s)."
       },
-      "checked_baseline": "0.6.2+1069b85"
+      "checked_baseline": "0.6.2+fec0782"
     },
     {
       "id": "synth-deg-pearls-labeled",
@@ -11573,13 +11594,13 @@
         "https://smt.st/current_tree/synth/other/degree_seq/seq.py"
       ],
       "status": "checked",
-      "semantic_relation": "Unlabeled degree-class Vertex reference realization of Wikipedia (3,2,2,2,2,1,1,1): exact complete non-isomorphic enumeration (12 graphs) on Z3, directly addressing the p. 445 isomorphism remark.",
+      "semantic_relation": "Unlabeled degree-class Vertex reference realization of Wikipedia (3,2,2,2,2,1,1,1): exact complete non-isomorphic enumeration (12 graphs) on both Choco (#373/#378/#380) and Z3, directly addressing the p. 445 isomorphism remark.",
       "checks": {
-        "choco": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (1.19s).",
-        "z3": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (4.29s).",
-        "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (15.42s)."
+        "choco": "Passed exact complete non-isomorphic (12-graph) enumeration and self-loop check on 0.6.2+fec0782 (1.52s; PR #373/#378/#380).",
+        "z3": "Passed exact complete non-isomorphic (12-graph) enumeration and self-loop check on 0.6.2+fec0782 (3.34s).",
+        "alloy": "Passed witness and self-loop check on 0.6.2+fec0782 (14.13s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2+fec0782"
     },
     {
       "id": "synth-deg-nongraphic",
@@ -15105,10 +15126,10 @@
       "status": "checked",
       "semantic_relation": "Exact 54-facelet Boolean white/non-white 3x3x3 cube with all 18 moves from rubik3_z3.py: certifies 1-step UNSAT & 2-step SAT consistency plus an 8-step solution to the book's exact scramble.",
       "checks": {
-        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (15.23s).",
-        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (51.07s)."
+        "z3": "Passed complete 8-step 3x3x3 one-face Rubik workload on 0.6.2+fec0782 (13.79s).",
+        "alloy": "Passed complete 8-step 3x3x3 one-face Rubik workload on 0.6.2+fec0782 (47.82s; PR #377 fixed #353)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checked_baseline": "0.6.2+fec0782",
       "resource_limited": {
         "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (61.38s total)."
       }
