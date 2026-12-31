@@ -1,0 +1,24 @@
+//# OPTIONS --minint=0 --maxint=25
+// SSBE 12.2.4 (MOLS3_par.py --size 5 --normalize): normalized 3-MOLS(5) synthesis.
+MOLS3
+    a[5][5] -> integer
+        [ this >= 0 && this <= 4 ]
+    b[5][5] -> integer
+        [ this >= 0 && this <= 4 ]
+    c[5][5] -> integer
+        [ this >= 0 && this <= 4 ]
+    ab[5][5] -> integer
+    ac[5][5] -> integer
+    bc[5][5] -> integer
+    for r in 0..4
+        for col in 0..4
+            [ ab[r][col] = a[r][col] * 5 + b[r][col] ]
+            [ ac[r][col] = a[r][col] * 5 + c[r][col] ]
+            [ bc[r][col] = b[r][col] * 5 + c[r][col] ]
+    for i in 0..4
+        [ #a[i][*].dref = 5 && #a[*][i].dref = 5 ]
+        [ #b[i][*].dref = 5 && #b[*][i].dref = 5 ]
+        [ #c[i][*].dref = 5 && #c[*][i].dref = 5 ]
+    [ #ab[*][*].dref = 25 && #ac[*][*].dref = 25 && #bc[*][*].dref = 25 ]
+    for i in 0..4
+        [ a[0][i] = i && a[i][0] = i && b[i][0] = i && c[i][0] = i ]

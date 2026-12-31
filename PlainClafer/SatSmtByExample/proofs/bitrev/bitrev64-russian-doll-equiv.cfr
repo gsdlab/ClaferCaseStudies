@@ -1,0 +1,11 @@
+// SSBE 4.7: bitrev64(x) != bitrev64_unoptimized(x) (UNSAT, native bv64).
+proof
+  x -> bv64
+  cado -> bv64
+  [ let a1 = (x >>> 32) ^ (x << 32) in let a2 = ((a1 >>> 16) & 0x0000FFFF0000FFFF) ^ ((a1 << 16) & 0xFFFF0000FFFF0000) in let a3 = ((a2 >>> 8) & 0x00FF00FF00FF00FF) ^ ((a2 << 8) & 0xFF00FF00FF00FF00) in let a4 = ((a3 >>> 4) & 0x0F0F0F0F0F0F0F0F) ^ ((a3 << 4) & 0xF0F0F0F0F0F0F0F0) in let a5 = ((a4 >>> 2) & 0x3333333333333333) ^ ((a4 << 2) & 0xCCCCCCCCCCCCCCCC) in cado = ((a5 >>> 1) & 0x5555555555555555) ^ ((a5 << 1) & 0xAAAAAAAAAAAAAAAA) ]
+  b[8] -> bv8
+  for i in 0..7
+    [ let t0 = extract(x, 8 * i + 7, 8 * i) in let t1 = (t0 >>> 4) | (t0 << 4) in let t2 = ((t1 & 0xCC) >>> 2) | ((t1 & 0x33) << 2) in b[i] = ((t2 & 0xAA) >>> 1) | ((t2 & 0x55) << 1) ]
+  unopt -> bv64
+  [ unopt = bvconcat(b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]) ]
+  [ cado != unopt ]

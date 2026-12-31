@@ -1,0 +1,23 @@
+// Ch13 §13.3 CRC-16 with parameters tied across both samples (unique poly=0xa001)
+Problem
+    poly -> bv16
+    reflectIn ?
+    initOnes ?
+    xorOut ?
+    reflectOut ?
+    s0[9] -> bv16
+    [ s0[0] = if initOnes then 0xFFFF else 0 ]
+    for r in 0..7
+        if r = 0
+            [ let x = s0[0] ^ (if reflectIn then 0x0001 else 0x0080) in s0[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+        else
+            [ s0[0 + r + 1] = (s0[0 + r] >>> 1) ^ ((-(s0[0 + r] & 1)) & poly) ]
+    [ s0[8] = (if reflectOut then 0xC0C1 else 0x8303) ^ (if xorOut then 0xFFFF else 0) ]
+    s1[9] -> bv16
+    [ s1[0] = if initOnes then 0xFFFF else 0 ]
+    for r in 0..7
+        if r = 0
+            [ let x = s1[0] ^ (if reflectIn then 0x0002 else 0x0040) in s1[0 + 1] = (x >>> 1) ^ ((-(x & 1)) & poly) ]
+        else
+            [ s1[0 + r + 1] = (s1[0 + r] >>> 1) ^ ((-(s1[0 + r] & 1)) & poly) ]
+    [ s1[8] = (if reflectOut then 0xC181 else 0x8183) ^ (if xorOut then 0xFFFF else 0) ]

@@ -1,0 +1,26 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 11 solver-tuned Clafer: inverse Golfer -> group-index encoding with indexed weeks & #230 comprehensions.
+abstract Golfer
+  w[5] -> integer
+    [ this >= 0 && this <= 4 ]
+
+p[20] : Golfer
+
+// Week-0 symmetry breaking: fixed initial partition into 5 blocks of 4.
+for i in 0..19
+  [ p[i].w[0] = i / 4 ]
+
+// Restrict search to schedules keeping the 5 week-0 block leaders (p[0], p[4], p[8], p[12], p[16])
+// in fixed distinct groups every week. Note: this strengthens the problem (those 5 players never
+// meet in any week) rather than merely breaking group-label symmetry.
+for wk in 1..4
+  for g in 0..4
+    [ p[4 * g].w[wk] = g ]
+
+// Every pair of golfers plays together in at most one week (#308 static sum fold).
+[ all disj a; b : Golfer | (sum wk in 0..4 | if a.w[wk] = b.w[wk] then 1 else 0) <= 1 ]
+
+// Exact group size 4 in every week 1..4 and group 0..4 via contextual count comprehension (#309).
+for wk in 1..4
+  for g in 0..4
+    [ (count p : Golfer where p.w[wk] = g) = 4 ]

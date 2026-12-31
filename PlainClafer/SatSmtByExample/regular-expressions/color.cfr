@@ -1,0 +1,3 @@
+// SSBE 6.2.1: colou?r, full-string matching.
+british ?
+word -> string = "colo" + (if british then "u" else "") + "r"

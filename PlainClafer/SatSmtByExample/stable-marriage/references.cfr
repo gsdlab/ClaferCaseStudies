@@ -1,0 +1,174 @@
+//# OPTIONS --minint=0 --maxint=10
+// SSBE 22.6: reciprocal references define a perfect matching.
+abstract Man
+  wife -> Woman
+  rank -> integer
+    [ this >= 0 && this < 10 ]
+  [ wife.husband = this ]
+abstract Woman
+  husband -> Man
+  rank -> integer
+    [ this >= 0 && this < 10 ]
+  [ husband.wife = this ]
+
+abe : Man
+  [ rank = (if wife = abi then 0 else (if wife = eve then 1 else (if wife = cath then 2 else (if wife = ivy then 3 else (if wife = jan then 4 else (if wife = dee then 5 else (if wife = fay then 6 else (if wife = bea then 7 else (if wife = hope then 8 else (9)))))))))) ]
+
+bob : Man
+  [ rank = (if wife = cath then 0 else (if wife = hope then 1 else (if wife = abi then 2 else (if wife = dee then 3 else (if wife = eve then 4 else (if wife = fay then 5 else (if wife = bea then 6 else (if wife = jan then 7 else (if wife = ivy then 8 else (9)))))))))) ]
+
+col : Man
+  [ rank = (if wife = hope then 0 else (if wife = eve then 1 else (if wife = abi then 2 else (if wife = dee then 3 else (if wife = bea then 4 else (if wife = fay then 5 else (if wife = ivy then 6 else (if wife = gay then 7 else (if wife = cath then 8 else (9)))))))))) ]
+
+dan : Man
+  [ rank = (if wife = ivy then 0 else (if wife = fay then 1 else (if wife = dee then 2 else (if wife = gay then 3 else (if wife = hope then 4 else (if wife = eve then 5 else (if wife = jan then 6 else (if wife = bea then 7 else (if wife = cath then 8 else (9)))))))))) ]
+
+ed : Man
+  [ rank = (if wife = jan then 0 else (if wife = dee then 1 else (if wife = bea then 2 else (if wife = cath then 3 else (if wife = fay then 4 else (if wife = eve then 5 else (if wife = abi then 6 else (if wife = ivy then 7 else (if wife = hope then 8 else (9)))))))))) ]
+
+fred : Man
+  [ rank = (if wife = bea then 0 else (if wife = abi then 1 else (if wife = dee then 2 else (if wife = gay then 3 else (if wife = eve then 4 else (if wife = ivy then 5 else (if wife = cath then 6 else (if wife = jan then 7 else (if wife = hope then 8 else (9)))))))))) ]
+
+gav : Man
+  [ rank = (if wife = gay then 0 else (if wife = eve then 1 else (if wife = ivy then 2 else (if wife = bea then 3 else (if wife = cath then 4 else (if wife = abi then 5 else (if wife = dee then 6 else (if wife = hope then 7 else (if wife = jan then 8 else (9)))))))))) ]
+
+hal : Man
+  [ rank = (if wife = abi then 0 else (if wife = eve then 1 else (if wife = hope then 2 else (if wife = fay then 3 else (if wife = ivy then 4 else (if wife = cath then 5 else (if wife = jan then 6 else (if wife = bea then 7 else (if wife = gay then 8 else (9)))))))))) ]
+
+ian : Man
+  [ rank = (if wife = hope then 0 else (if wife = cath then 1 else (if wife = dee then 2 else (if wife = gay then 3 else (if wife = bea then 4 else (if wife = abi then 5 else (if wife = fay then 6 else (if wife = ivy then 7 else (if wife = jan then 8 else (9)))))))))) ]
+
+jon : Man
+  [ rank = (if wife = abi then 0 else (if wife = fay then 1 else (if wife = jan then 2 else (if wife = gay then 3 else (if wife = eve then 4 else (if wife = bea then 5 else (if wife = dee then 6 else (if wife = cath then 7 else (if wife = ivy then 8 else (9)))))))))) ]
+
+abi : Woman
+  [ rank = (if husband = bob then 0 else (if husband = fred then 1 else (if husband = jon then 2 else (if husband = gav then 3 else (if husband = ian then 4 else (if husband = abe then 5 else (if husband = dan then 6 else (if husband = ed then 7 else (if husband = col then 8 else (9)))))))))) ]
+
+bea : Woman
+  [ rank = (if husband = bob then 0 else (if husband = abe then 1 else (if husband = col then 2 else (if husband = fred then 3 else (if husband = gav then 4 else (if husband = dan then 5 else (if husband = ian then 6 else (if husband = ed then 7 else (if husband = jon then 8 else (9)))))))))) ]
+
+cath : Woman
+  [ rank = (if husband = fred then 0 else (if husband = bob then 1 else (if husband = ed then 2 else (if husband = gav then 3 else (if husband = hal then 4 else (if husband = col then 5 else (if husband = ian then 6 else (if husband = abe then 7 else (if husband = dan then 8 else (9)))))))))) ]
+
+dee : Woman
+  [ rank = (if husband = fred then 0 else (if husband = jon then 1 else (if husband = col then 2 else (if husband = abe then 3 else (if husband = ian then 4 else (if husband = hal then 5 else (if husband = gav then 6 else (if husband = dan then 7 else (if husband = bob then 8 else (9)))))))))) ]
+
+eve : Woman
+  [ rank = (if husband = jon then 0 else (if husband = hal then 1 else (if husband = fred then 2 else (if husband = dan then 3 else (if husband = abe then 4 else (if husband = gav then 5 else (if husband = col then 6 else (if husband = ed then 7 else (if husband = ian then 8 else (9)))))))))) ]
+
+fay : Woman
+  [ rank = (if husband = bob then 0 else (if husband = abe then 1 else (if husband = ed then 2 else (if husband = ian then 3 else (if husband = jon then 4 else (if husband = dan then 5 else (if husband = fred then 6 else (if husband = gav then 7 else (if husband = col then 8 else (9)))))))))) ]
+
+gay : Woman
+  [ rank = (if husband = jon then 0 else (if husband = gav then 1 else (if husband = hal then 2 else (if husband = fred then 3 else (if husband = bob then 4 else (if husband = abe then 5 else (if husband = col then 6 else (if husband = ed then 7 else (if husband = dan then 8 else (9)))))))))) ]
+
+hope : Woman
+  [ rank = (if husband = gav then 0 else (if husband = jon then 1 else (if husband = bob then 2 else (if husband = abe then 3 else (if husband = ian then 4 else (if husband = dan then 5 else (if husband = hal then 6 else (if husband = ed then 7 else (if husband = col then 8 else (9)))))))))) ]
+
+ivy : Woman
+  [ rank = (if husband = ian then 0 else (if husband = col then 1 else (if husband = hal then 2 else (if husband = gav then 3 else (if husband = fred then 4 else (if husband = bob then 5 else (if husband = abe then 6 else (if husband = ed then 7 else (if husband = jon then 8 else (9)))))))))) ]
+
+jan : Woman
+  [ rank = (if husband = ed then 0 else (if husband = hal then 1 else (if husband = gav then 2 else (if husband = abe then 3 else (if husband = bob then 4 else (if husband = jon then 5 else (if husband = col then 6 else (if husband = ian then 7 else (if husband = fred then 8 else (9)))))))))) ]
+
+// For every potential pair, at least one prefers the current partner.
+[ abe.rank <= 0 || abi.rank <= 5 ]
+[ abe.rank <= 7 || bea.rank <= 1 ]
+[ abe.rank <= 2 || cath.rank <= 7 ]
+[ abe.rank <= 5 || dee.rank <= 3 ]
+[ abe.rank <= 1 || eve.rank <= 4 ]
+[ abe.rank <= 6 || fay.rank <= 1 ]
+[ abe.rank <= 9 || gay.rank <= 5 ]
+[ abe.rank <= 8 || hope.rank <= 3 ]
+[ abe.rank <= 3 || ivy.rank <= 6 ]
+[ abe.rank <= 4 || jan.rank <= 3 ]
+[ bob.rank <= 2 || abi.rank <= 0 ]
+[ bob.rank <= 6 || bea.rank <= 0 ]
+[ bob.rank <= 0 || cath.rank <= 1 ]
+[ bob.rank <= 3 || dee.rank <= 8 ]
+[ bob.rank <= 4 || eve.rank <= 9 ]
+[ bob.rank <= 5 || fay.rank <= 0 ]
+[ bob.rank <= 9 || gay.rank <= 4 ]
+[ bob.rank <= 1 || hope.rank <= 2 ]
+[ bob.rank <= 8 || ivy.rank <= 5 ]
+[ bob.rank <= 7 || jan.rank <= 4 ]
+[ col.rank <= 2 || abi.rank <= 8 ]
+[ col.rank <= 4 || bea.rank <= 2 ]
+[ col.rank <= 8 || cath.rank <= 5 ]
+[ col.rank <= 3 || dee.rank <= 2 ]
+[ col.rank <= 1 || eve.rank <= 6 ]
+[ col.rank <= 5 || fay.rank <= 8 ]
+[ col.rank <= 7 || gay.rank <= 6 ]
+[ col.rank <= 0 || hope.rank <= 8 ]
+[ col.rank <= 6 || ivy.rank <= 1 ]
+[ col.rank <= 9 || jan.rank <= 6 ]
+[ dan.rank <= 9 || abi.rank <= 6 ]
+[ dan.rank <= 7 || bea.rank <= 5 ]
+[ dan.rank <= 8 || cath.rank <= 8 ]
+[ dan.rank <= 2 || dee.rank <= 7 ]
+[ dan.rank <= 5 || eve.rank <= 3 ]
+[ dan.rank <= 1 || fay.rank <= 5 ]
+[ dan.rank <= 3 || gay.rank <= 8 ]
+[ dan.rank <= 4 || hope.rank <= 5 ]
+[ dan.rank <= 0 || ivy.rank <= 9 ]
+[ dan.rank <= 6 || jan.rank <= 9 ]
+[ ed.rank <= 6 || abi.rank <= 7 ]
+[ ed.rank <= 2 || bea.rank <= 7 ]
+[ ed.rank <= 3 || cath.rank <= 2 ]
+[ ed.rank <= 1 || dee.rank <= 9 ]
+[ ed.rank <= 5 || eve.rank <= 7 ]
+[ ed.rank <= 4 || fay.rank <= 2 ]
+[ ed.rank <= 9 || gay.rank <= 7 ]
+[ ed.rank <= 8 || hope.rank <= 7 ]
+[ ed.rank <= 7 || ivy.rank <= 7 ]
+[ ed.rank <= 0 || jan.rank <= 0 ]
+[ fred.rank <= 1 || abi.rank <= 1 ]
+[ fred.rank <= 0 || bea.rank <= 3 ]
+[ fred.rank <= 6 || cath.rank <= 0 ]
+[ fred.rank <= 2 || dee.rank <= 0 ]
+[ fred.rank <= 4 || eve.rank <= 2 ]
+[ fred.rank <= 9 || fay.rank <= 6 ]
+[ fred.rank <= 3 || gay.rank <= 3 ]
+[ fred.rank <= 8 || hope.rank <= 9 ]
+[ fred.rank <= 5 || ivy.rank <= 4 ]
+[ fred.rank <= 7 || jan.rank <= 8 ]
+[ gav.rank <= 5 || abi.rank <= 3 ]
+[ gav.rank <= 3 || bea.rank <= 4 ]
+[ gav.rank <= 4 || cath.rank <= 3 ]
+[ gav.rank <= 6 || dee.rank <= 6 ]
+[ gav.rank <= 1 || eve.rank <= 5 ]
+[ gav.rank <= 9 || fay.rank <= 7 ]
+[ gav.rank <= 0 || gay.rank <= 1 ]
+[ gav.rank <= 7 || hope.rank <= 0 ]
+[ gav.rank <= 2 || ivy.rank <= 3 ]
+[ gav.rank <= 8 || jan.rank <= 2 ]
+[ hal.rank <= 0 || abi.rank <= 9 ]
+[ hal.rank <= 7 || bea.rank <= 9 ]
+[ hal.rank <= 5 || cath.rank <= 4 ]
+[ hal.rank <= 9 || dee.rank <= 5 ]
+[ hal.rank <= 1 || eve.rank <= 1 ]
+[ hal.rank <= 3 || fay.rank <= 9 ]
+[ hal.rank <= 8 || gay.rank <= 2 ]
+[ hal.rank <= 2 || hope.rank <= 6 ]
+[ hal.rank <= 4 || ivy.rank <= 2 ]
+[ hal.rank <= 6 || jan.rank <= 1 ]
+[ ian.rank <= 5 || abi.rank <= 4 ]
+[ ian.rank <= 4 || bea.rank <= 6 ]
+[ ian.rank <= 1 || cath.rank <= 6 ]
+[ ian.rank <= 2 || dee.rank <= 4 ]
+[ ian.rank <= 9 || eve.rank <= 8 ]
+[ ian.rank <= 6 || fay.rank <= 3 ]
+[ ian.rank <= 3 || gay.rank <= 9 ]
+[ ian.rank <= 0 || hope.rank <= 4 ]
+[ ian.rank <= 7 || ivy.rank <= 0 ]
+[ ian.rank <= 8 || jan.rank <= 7 ]
+[ jon.rank <= 0 || abi.rank <= 2 ]
+[ jon.rank <= 5 || bea.rank <= 8 ]
+[ jon.rank <= 7 || cath.rank <= 9 ]
+[ jon.rank <= 6 || dee.rank <= 1 ]
+[ jon.rank <= 4 || eve.rank <= 0 ]
+[ jon.rank <= 1 || fay.rank <= 4 ]
+[ jon.rank <= 3 || gay.rank <= 0 ]
+[ jon.rank <= 9 || hope.rank <= 1 ]
+[ jon.rank <= 8 || ivy.rank <= 8 ]
+[ jon.rank <= 2 || jan.rank <= 5 ]

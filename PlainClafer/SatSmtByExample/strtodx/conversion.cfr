@@ -1,0 +1,148 @@
+// SSBE 18.7 (KLEE/strtodx.c): Faithful 7-byte radix-10 conversion model (Z3 real).
+// Covers leading whitespace, sign, mantissa + optional '.', all 10 exponent markers
+// (E/e/S/s/F/f/D/d/L/l), exact scaling over in-bounds powersOf10[0..5] (|exp| <= 63),
+// and main()'s double-to-int return conversion (truncation toward zero & int32 overflow UB).
+
+abstract CharByte
+  idx -> integer
+  val -> integer
+    [ this >= 0 && this <= 255 ]
+  isSpace ?
+  isDigit ?
+  isExpMark ?
+  isNonStdExpMark ?
+  [ isSpace <=> (val = 32 || val = 9) ]
+  [ isDigit <=> (val >= 48 && val <= 57) ]
+  [ isNonStdExpMark <=> (val = 83 || val = 115 || val = 70 || val = 102 || val = 68 || val = 100 || val = 76 || val = 108) ]
+  [ isExpMark <=> (val = 69 || val = 101 || isNonStdExpMark) ]
+
+abstract StrtodxEval
+  b0 : CharByte
+    [ idx = 0 ]
+  b1 : CharByte
+    [ idx = 1 ]
+  b2 : CharByte
+    [ idx = 2 ]
+  b3 : CharByte
+    [ idx = 3 ]
+  b4 : CharByte
+    [ idx = 4 ]
+  b5 : CharByte
+    [ idx = 5 ]
+  b6 : CharByte
+    [ idx = 6 ]
+  [ b6.val = 0 ]
+
+  // Strip leading spaces/tabs
+  start -> integer
+    [ this >= 0 && this <= 6 ]
+  head -> CharByte
+    [ this.idx = start && !this.isSpace ]
+  [ all b : CharByte | b.idx < start => b.isSpace ]
+
+  negative ?
+  positive ?
+  [ negative <=> head.val = 45 ]
+  [ positive <=> head.val = 43 ]
+  mantStart -> integer
+    [ this = start + (if negative || positive then 1 else 0) ]
+  mantEnd -> integer
+    [ this >= parent.mantStart && this <= 6 ]
+  mantStop -> CharByte
+    [ this.idx = mantEnd && !this.isDigit ]
+  dot -> CharByte ?
+    [ this.val = 46 && this.idx >= mantStart && this.idx < mantEnd ]
+  [ all b : CharByte | (b.idx >= mantStart && b.idx < mantEnd) => (b.isDigit || b in dot.dref) ]
+  [ no dot => mantStop.val != 46 ]
+  fracDigits -> integer
+    [ this >= 0 && this <= 6 ]
+  [ all d : dot | fracDigits = mantEnd - d.idx - 1 ]
+  [ no dot => fracDigits = 0 ]
+  digits -> integer
+    [ this = mantEnd - mantStart - #dot ]
+
+  // Exact integer mantissa over bytes 0..5 (at most 6 digits -> <= 999999)
+  m0 -> integer = 0
+  m1 -> integer
+    [ this = (if (0 >= mantStart && 0 < mantEnd && b0.isDigit) then m0 * 10 + (b0.val - 48) else m0) ]
+  m2 -> integer
+    [ this = (if (1 >= mantStart && 1 < mantEnd && b1.isDigit) then m1 * 10 + (b1.val - 48) else m1) ]
+  m3 -> integer
+    [ this = (if (2 >= mantStart && 2 < mantEnd && b2.isDigit) then m2 * 10 + (b2.val - 48) else m2) ]
+  m4 -> integer
+    [ this = (if (3 >= mantStart && 3 < mantEnd && b3.isDigit) then m3 * 10 + (b3.val - 48) else m3) ]
+  m5 -> integer
+    [ this = (if (4 >= mantStart && 4 < mantEnd && b4.isDigit) then m4 * 10 + (b4.val - 48) else m4) ]
+  m6 -> integer
+    [ this = (if (5 >= mantStart && 5 < mantEnd && b5.isDigit) then m5 * 10 + (b5.val - 48) else m5) ]
+  mantVal -> integer
+    [ this = m6 ]
+
+  // Exponent field (only parsed when digits > 0 and mantStop is an exponent marker)
+  hasExp ?
+  [ hasExp <=> (digits > 0 && mantStop.isExpMark) ]
+  usedNonStdExpMark ?
+  [ usedNonStdExpMark <=> (digits > 0 && mantStop.isNonStdExpMark) ]
+  expFirst -> CharByte ?
+    [ this.idx = mantEnd + 1 ]
+  [ expFirst <=> hasExp ]
+  expNeg ?
+  expPos ?
+  [ all f : expFirst | expNeg <=> f.val = 45 ]
+  [ all f : expFirst | expPos <=> f.val = 43 ]
+  [ no expFirst => (no expNeg && no expPos) ]
+  expDigStart -> integer
+    [ this = (if hasExp then mantEnd + 1 + (if expNeg || expPos then 1 else 0) else 6) ]
+  expEnd -> integer
+    [ this >= parent.expDigStart && this <= 6 ]
+  expStop -> CharByte
+    [ this.idx = expEnd && !this.isDigit ]
+  [ all b : CharByte | (b.idx >= expDigStart && b.idx < expEnd) => b.isDigit ]
+  e0 -> integer = 0
+  e1 -> integer
+    [ this = (if (hasExp && 0 >= expDigStart && 0 < expEnd) then e0 * 10 + (b0.val - 48) else e0) ]
+  e2 -> integer
+    [ this = (if (hasExp && 1 >= expDigStart && 1 < expEnd) then e1 * 10 + (b1.val - 48) else e1) ]
+  e3 -> integer
+    [ this = (if (hasExp && 2 >= expDigStart && 2 < expEnd) then e2 * 10 + (b2.val - 48) else e2) ]
+  e4 -> integer
+    [ this = (if (hasExp && 3 >= expDigStart && 3 < expEnd) then e3 * 10 + (b3.val - 48) else e3) ]
+  e5 -> integer
+    [ this = (if (hasExp && 4 >= expDigStart && 4 < expEnd) then e4 * 10 + (b4.val - 48) else e4) ]
+  e6 -> integer
+    [ this = (if (hasExp && 5 >= expDigStart && 5 < expEnd) then e5 * 10 + (b5.val - 48) else e5) ]
+  expRaw -> integer
+    [ this = e6 ]
+  endPos -> integer
+    [ this = (if digits = 0 then 0 else (if hasExp then expEnd else mantEnd)) ]
+
+  // Effective signed exponent, restricted to in-bounds powersOf10[0..5] (|exp| <= 63)
+  signedExp -> integer
+    [ this = (if digits = 0 then 0 else (if hasExp then (if expNeg then 0 - fracDigits - expRaw else expRaw - fracDigits) else 0 - fracDigits)) ]
+  absExp -> integer
+    [ this = (if signedExp < 0 then 0 - signedExp else signedExp) ]
+  [ absExp <= 63 ]
+
+  // Exact rational powers of 10 matching strtodx.c powersOf10[0..5]
+  ten8 -> real = 100000000
+  ten16 -> real = ten8 * ten8
+  ten32 -> real = ten16 * ten16
+  p0 -> real = (if absExp % 2 = 1 then 10 else 1)
+  p1 -> real = (if (absExp / 2) % 2 = 1 then 100 else 1)
+  p2 -> real = (if (absExp / 4) % 2 = 1 then 10000 else 1)
+  p3 -> real = (if (absExp / 8) % 2 = 1 then ten8 else 1)
+  p4 -> real = (if (absExp / 16) % 2 = 1 then ten16 else 1)
+  p5 -> real = (if (absExp / 32) % 2 = 1 then ten32 else 1)
+  scale -> real = p0 * p1 * p2 * p3 * p4 * p5
+  absVal -> real = (if digits = 0 then 0 else (if signedExp < 0 then mantVal / scale else mantVal * scale))
+  resultVal -> real = (if digits = 0 then 0 else (if negative then 0 - absVal else absVal))
+
+  // Driver main() returns (int)strtodx(buf, NULL, 10): UB if |trunc(resultVal)| outside int32
+  int32OverflowUB ?
+  [ int32OverflowUB <=> (resultVal <= -2147483649 || resultVal >= 2147483648) ]
+  intReturn -> integer ?
+    [ resultVal >= 0 => (this <= resultVal && resultVal < this + 1) ]
+    [ resultVal < 0 => (this - 1 < resultVal && resultVal <= this) ]
+  [ intReturn <=> !int32OverflowUB ]
+
+eval : StrtodxEval

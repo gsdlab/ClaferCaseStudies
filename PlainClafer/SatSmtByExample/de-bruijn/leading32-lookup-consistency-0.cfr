@@ -1,0 +1,8 @@
+// SSBE 3.16 (leading32): multiply-and-table consistency for consistency-0 (native bv32/bv6).
+Problem
+  s -> bv32
+  idx -> bv6
+  [ (s & (s + 1)) = 0 ]
+  [ idx = extract((s * 0x04BADF0D) >>> 26, 5, 0) ]
+  [ s = 0xFFFFFFFF ]
+  [ (s = 0 && idx = 0) || (s = 0xFFFFFFFF && idx = 62) || (s = 0x7FFFFFFF && idx = 30) || (s = 0x3FFFFFFF && idx = 14) || (s = 0x1FFFFFFF && idx = 38) || (s = 0x0FFFFFFF && idx = 50) || (s = 0x07FFFFFF && idx = 24) || (s = 0x03FFFFFF && idx = 11) || (s = 0x01FFFFFF && idx = 5) || (s = 0x00FFFFFF && idx = 2) || (s = 0x007FFFFF && idx = 32) || (s = 0x003FFFFF && idx = 47) || (s = 0x001FFFFF && idx = 55) || (s = 0x000FFFFF && idx = 59) || (s = 0x0007FFFF && idx = 60) || (s = 0x0003FFFF && idx = 29) || (s = 0x0001FFFF && idx = 46) || (s = 0x0000FFFF && idx = 54) || (s = 0x00007FFF && idx = 26) || (s = 0x00003FFF && idx = 44) || (s = 0x00001FFF && idx = 21) || (s = 0x00000FFF && idx = 42) || (s = 0x000007FF && idx = 52) || (s = 0x000003FF && idx = 57) || (s = 0x000001FF && idx = 28) || (s = 0x000000FF && idx = 45) || (s = 0x0000007F && idx = 22) || (s = 0x0000003F && idx = 10) || (s = 0x0000001F && idx = 36) || (s = 0x0000000F && idx = 17) || (s = 0x00000007 && idx = 8) || (s = 0x00000003 && idx = 3) || (s = 0x00000001 && idx = 1) ]

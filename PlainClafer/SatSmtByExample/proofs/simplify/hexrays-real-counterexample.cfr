@@ -1,0 +1,5 @@
+// SSBE 4.6 domain subtlety: over real numbers, x in (6, 7) breaks the rewrite (SAT on Z3).
+check
+  x -> real
+  y -> real
+  [ !(((x != 7.0 || y != 0.0) && (x < 6.0 || x > 7.0)) <=> (x != 6.0 && x != 7.0)) ]

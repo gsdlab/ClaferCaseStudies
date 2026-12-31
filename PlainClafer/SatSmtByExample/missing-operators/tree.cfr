@@ -1,0 +1,60 @@
+//# OPTIONS --minint=-544320 --maxint=544320
+// SSBE 8.18: all ordered binary expression trees on leaves 1..9.
+// A branch's fixed split identifies the gap between its two leaf intervals.
+abstract Node
+  first -> integer
+  last -> integer
+  value -> integer
+  [ first >= 1 && first <= last && last <= 9 ]
+abstract Leaf : Node
+  [ first = last && value = first ]
+abstract Branch : Node
+  split -> integer
+  [ first <= split && split < last ]
+  left -> Node
+  right -> Node
+  [ left.first = first && left.last = split ]
+  [ right.first = split + 1 && right.last = last ]
+  xor operation
+    plus
+      [ value = left.value + right.value ]
+    minus
+      [ value = left.value - right.value ]
+    times
+      [ value = left.value * right.value ]
+l1 : Leaf
+  [ first = 1 ]
+l2 : Leaf
+  [ first = 2 ]
+l3 : Leaf
+  [ first = 3 ]
+l4 : Leaf
+  [ first = 4 ]
+l5 : Leaf
+  [ first = 5 ]
+l6 : Leaf
+  [ first = 6 ]
+l7 : Leaf
+  [ first = 7 ]
+l8 : Leaf
+  [ first = 8 ]
+l9 : Leaf
+  [ first = 9 ]
+b1 : Branch
+  [ split = 1 ]
+b2 : Branch
+  [ split = 2 ]
+b3 : Branch
+  [ split = 3 ]
+b4 : Branch
+  [ split = 4 ]
+b5 : Branch
+  [ split = 5 ]
+b6 : Branch
+  [ split = 6 ]
+b7 : Branch
+  [ split = 7 ]
+b8 : Branch
+  [ split = 8 ]
+expression -> Branch
+  [ first = 1 && last = 9 ]

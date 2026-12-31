@@ -1,0 +1,15 @@
+//# OPTIONS --minint=0 --maxint=4095
+// Ch23 §23.3.2 MK85 Combinatorial Optimization GCD[861, 3969, 840] (optimize)
+Problem
+    x -> integer
+    y -> integer
+    z -> integer
+    gcd -> integer
+    [ gcd >= 1 && gcd <= 840 ]
+    [ x >= 1 && x <= 861 ]
+    [ y >= 1 && y <= 3969 ]
+    [ z >= 1 && z <= 840 ]
+    [ x * gcd = 861 ]
+    [ y * gcd = 3969 ]
+    [ z * gcd = 840 ]
+<< maximize Problem.gcd >>

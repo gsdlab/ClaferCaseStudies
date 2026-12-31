@@ -1,0 +1,2 @@
+//# OPTIONS --import=smt-c-base.cfr
+[ flowDiff xor ((f1_c.high.dref < 15 || (f1_c.high.dref = 15 && f1_c.low.dref < 32)) && !original) ]

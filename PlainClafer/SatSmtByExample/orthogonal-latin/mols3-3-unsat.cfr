@@ -1,0 +1,24 @@
+//# OPTIONS --minint=0 --maxint=9
+// SSBE 12.2.4: 3-MOLS(3) is UNSAT (at most n-1 = 2 MOLS exist for order 3).
+MOLS3
+    a[3][3] -> integer
+        [ this >= 0 && this <= 2 ]
+    b[3][3] -> integer
+        [ this >= 0 && this <= 2 ]
+    c[3][3] -> integer
+        [ this >= 0 && this <= 2 ]
+    ab[3][3] -> integer
+    ac[3][3] -> integer
+    bc[3][3] -> integer
+    for r in 0..2
+        for col in 0..2
+            [ ab[r][col] = a[r][col] * 3 + b[r][col] ]
+            [ ac[r][col] = a[r][col] * 3 + c[r][col] ]
+            [ bc[r][col] = b[r][col] * 3 + c[r][col] ]
+    for i in 0..2
+        [ #a[i][*].dref = 3 && #a[*][i].dref = 3 ]
+        [ #b[i][*].dref = 3 && #b[*][i].dref = 3 ]
+        [ #c[i][*].dref = 3 && #c[*][i].dref = 3 ]
+    [ #ab[*][*].dref = 9 && #ac[*][*].dref = 9 && #bc[*][*].dref = 9 ]
+    for i in 0..2
+        [ a[0][i] = i && a[i][0] = i && b[i][0] = i && c[i][0] = i ]

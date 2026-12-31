@@ -1,0 +1,12 @@
+//# OPTIONS --minint=-32 --maxint=32
+// Scale the fractional equation by two. Exact elimination proves that the
+// unique real solution is integral and lies inside these input bounds.
+x -> integer
+  [ this >= -4 && this <= 4 ]
+y -> integer
+  [ this >= -4 && this <= 4 ]
+z -> integer
+  [ this >= -4 && this <= 4 ]
+[ 3*x + 2*y - z = 1 ]
+[ 2*x - 2*y + 4*z = -2 ]
+[ -2*x + y - 2*z = 0 ]

@@ -1,0 +1,10 @@
+// SSBE 4.3: 64-bit unsigned Dietz consistency witness on overflow-prone inputs (native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  exact -> bv64
+  dietz -> bv64
+  [ x = 0xFFFFFFFFFFFFFF00 && y = 0xFFFFFFFFFFFFFF80 ]
+  [ exact = extract((zext(x, 65) + zext(y, 65)) >>> 1, 63, 0) ]
+  [ dietz = (x & y) + ((x ^ y) >>> 1) ]
+  [ exact = dietz ]

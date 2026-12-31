@@ -1,0 +1,9 @@
+// SSBE 4.4.1 (XOR_swap2.smt): 32-bit wrapping ADD/SUB swap consistency (native bv32).
+proof
+  x1 -> bv32
+  y1 -> bv32
+  x4 -> bv32
+  y3 -> bv32
+  [ x1 = 0xDEADBEEF && y1 = 0xCAFEBABE ]
+  [ let x2 = x1 + y1 in y3 = x2 - y1 && x4 = x2 - y3 ]
+  [ x4 = y1 && y3 = x1 ]

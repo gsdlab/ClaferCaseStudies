@@ -1,0 +1,24 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 11 idiomatic Clafer: parameterized Group<S> and Week<NumGroups, S> with indexed sequences.
+abstract Golfer
+  rank -> integer
+
+p[20] : Golfer
+for i in 1..20
+  [ p[i - 1].rank = i ]
+
+abstract Group<S>
+  members -> Golfer S
+
+abstract Week<NumGroups, S>
+  index -> integer
+  groups : Group<S> NumGroups
+  [ all disj x; y : groups | no (x.members.dref ** y.members.dref) ]
+
+w[5] : Week<5, 4>
+for wk in 0..4
+  [ w[wk].index = wk ]
+
+for a in 0..3
+  for b in (a + 1)..4
+    [ all x : w[a].groups | all y : w[b].groups | #(x.members.dref ** y.members.dref) <= 1 ]

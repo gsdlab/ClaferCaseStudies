@@ -1,0 +1,14 @@
+// SSBE 19.2 (crypto/1.c): Discrepancy proof: crypto/1.c's hardcoded '// or whatever' target has NO preimage (GF(2) rank is only 87/128).
+// Native bv32 + compile-time indexed sequences & static for loop.
+
+abstract State
+  w[4] -> bv32
+
+r[5] : State
+for rnd in 0..3
+  [ r[rnd + 1].w[0] = rotl((r[rnd].w[0] ^ 0x12345678) ^ r[rnd].w[1], 1) ]
+  [ r[rnd + 1].w[1] = rotr((r[rnd].w[1] ^ 0xABCDEF01) ^ r[rnd].w[2], 2) ]
+  [ r[rnd + 1].w[2] = rotl((r[rnd].w[2] ^ 0x23456789) ^ r[rnd].w[3], 3) ]
+  [ r[rnd + 1].w[3] = rotr((r[rnd].w[3] ^ 0x0ABCDEF0) ^ r[rnd].w[0], 4) ]
+
+[ r[4].w[0] = 0x18F71CE6 && r[4].w[1] = 0xF37C2FC9 && r[4].w[2] = 0x1CFE96FE && r[4].w[3] = 0x8C02C75E ]

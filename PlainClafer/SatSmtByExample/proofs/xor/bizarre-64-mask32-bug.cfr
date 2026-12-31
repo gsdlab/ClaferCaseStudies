@@ -1,0 +1,9 @@
+// SSBE 4.1: 64-bit bug using 32-bit 0xFFFFFFFE instead of -2 (SAT counterexample, native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  lhs -> bv64
+  rhs -> bv64
+  [ lhs = ((x & y) * 0x00000000FFFFFFFE) + x + y ]
+  [ rhs = x ^ y ]
+  [ lhs != rhs ]

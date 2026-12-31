@@ -1,0 +1,3 @@
+//# OPTIONS --import=z3-source-base.cfr
+[ Install.programA = 1 && Install.programB = 7 ]
+<< maximize Install.libA + Install.libB + Install.libC + Install.libD >>

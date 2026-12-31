@@ -1,0 +1,37 @@
+//# OPTIONS --minint=0 --maxint=36
+// SSBE 11: 9 groups of 4 players for 11 weeks.
+abstract Golfer
+  rank -> integer
+p[36] : Golfer
+for i in 1..36
+  [ p[i - 1].rank = i ]
+
+abstract Group<Size>
+  s[Size] -> Golfer
+  members -> Golfer Size
+  [ members.dref = s.dref ]
+  for i in 0..(Size - 2)
+    [ s[i].rank < s[i + 1].rank ]
+
+abstract Week<NumGroups, Size>
+  index -> integer
+  g[NumGroups] : Group<Size>
+  for i in 0..(NumGroups - 2)
+    for j in (i + 1)..(NumGroups - 1)
+      [ no (g[i].members.dref ** g[j].members.dref) ]
+  for i in 0..(NumGroups - 2)
+    [ g[i].s[0].rank < g[i + 1].s[0].rank ]
+
+w[11] : Week<9, 4>
+for wk in 0..10
+  [ w[wk].index = wk ]
+
+// Groups in different weeks share at most one golfer.
+for a in 0..9
+  for b in (a + 1)..10
+    for i in 0..8
+      for j in 0..8
+        [ #(w[a].g[i].members.dref ** w[b].g[j].members.dref) <= 1 ]
+// Native week ordering: second player of the group containing player 1.
+for a in 0..9
+  [ w[a].g[0].s[1].rank < w[a + 1].g[0].s[1].rank ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize a unary-minus expression evaluating to -12.
+[ calc.outcome.returned.usedUnaryMinus && calc.outcome.returned.value = -12 ]

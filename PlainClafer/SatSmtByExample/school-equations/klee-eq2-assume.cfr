@@ -1,0 +1,12 @@
+//# OPTIONS --minint=-20 --maxint=20
+// SSBE problem.3.8.c-programs: klee_assume path-pruning model of klee_eq2.c (mathematical integers).
+Run
+  circle -> integer
+  square -> integer
+  triangle -> integer
+  [ circle >= -10 && circle <= 10 ]
+  [ square >= -10 && square <= 10 ]
+  [ triangle >= -10 && triangle <= 10 ]
+  [ circle + circle = 10 ]
+  [ circle * square + square = 12 ]
+  [ circle * square - triangle * circle = circle ]

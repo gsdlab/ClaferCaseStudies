@@ -1,0 +1,14 @@
+//# OPTIONS --minint=0 --maxint=1600
+// SSBE 3.3: exact output quantities, as in the Python source.
+cutA -> integer
+    [ this >= 0 && this <= 266 ]
+cutB -> integer
+    [ this >= 0 && this <= 66 ]
+cutC -> integer
+    [ this >= 0 && this <= 44 ]
+cutD -> integer
+    [ this >= 0 && this <= 30 ]
+pieces -> integer = cutA + cutB + cutC + cutD
+outputA -> integer = (3 * cutA) + (2 * cutB) + cutC
+outputB -> integer = cutA + (6 * cutB) + (9 * cutC) + (13 * cutD)
+[ outputA = 800 && outputB = 400 ]

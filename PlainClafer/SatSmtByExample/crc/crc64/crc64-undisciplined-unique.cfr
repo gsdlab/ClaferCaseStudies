@@ -1,0 +1,10 @@
+// Ch13 §13.1.3/§13.2 klee_CRC64_undisciplined.c / CBMC_crc64_find.c: recover unique 13-char lowercase string
+Problem
+    c[13] -> bv8
+    for i in 0..12
+        [ c[i] >= 0x61 && c[i] <= 0x7A ]
+    s[14] -> bv64
+    [ s[0] = 0xFFFFFFFFFFFFFFFF ]
+    for pos in 0..12
+        [ let x0 = s[pos] ^ zext(c[pos + 0], 64) in let x1 = (x0 >>> 1) ^ ((-(x0 & 1)) & 0xC96C5795D7870F42) in let x2 = (x1 >>> 1) ^ ((-(x1 & 1)) & 0xC96C5795D7870F42) in let x3 = (x2 >>> 1) ^ ((-(x2 & 1)) & 0xC96C5795D7870F42) in let x4 = (x3 >>> 1) ^ ((-(x3 & 1)) & 0xC96C5795D7870F42) in let x5 = (x4 >>> 1) ^ ((-(x4 & 1)) & 0xC96C5795D7870F42) in let x6 = (x5 >>> 1) ^ ((-(x5 & 1)) & 0xC96C5795D7870F42) in let x7 = (x6 >>> 1) ^ ((-(x6 & 1)) & 0xC96C5795D7870F42) in s[pos + 1] = (x7 >>> 1) ^ ((-(x7 & 1)) & 0xC96C5795D7870F42) ]
+    [ ~s[13] = 0x811265A32D6AC13A ]

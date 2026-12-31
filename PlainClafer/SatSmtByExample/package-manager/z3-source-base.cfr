@@ -1,0 +1,25 @@
+//# OPTIONS --minint=0 --maxint=1000
+// SSBE 22.5.1 (other/dep/dependency.py): faithful 999-sentinel package manager.
+Install
+  libA -> integer
+  libB -> integer
+  libC -> integer
+  libD -> integer
+  programA -> integer
+  programB -> integer
+  [ (libA >= 1 && libA <= 5) || libA = 999 ]
+  [ libB = 1 || libB = 4 || libB = 5 || libB = 999 ]
+  [ libC = 10 || libC = 11 || libC = 14 || libC = 999 ]
+  [ (libD >= 1 && libD <= 10) || libD = 999 ]
+  [ programA = 1 || programA = 2 ]
+  [ programB = 7 || programB = 8 ]
+  // libC dependencies on libA
+  [ libC = 10 => (libA >= 1 && libA <= 3) ]
+  [ libC = 11 => (libA >= 3) ]
+  [ libC = 14 => (libA >= 5) ]
+  // programA dependencies
+  [ programA = 1 => (libA = 2 && (libB = 4 || libB = 5) && libC = 10) ]
+  [ programA = 2 => (libA = 3 && libB = 5 && libC = 11) ]
+  // programB dependencies
+  [ programB = 7 => (libA >= 2 && libC >= 10) ]
+  [ programB = 8 => (libA >= 6 && libC >= 11) ]

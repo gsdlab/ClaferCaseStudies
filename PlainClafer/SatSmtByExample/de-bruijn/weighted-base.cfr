@@ -1,0 +1,3 @@
+//# OPTIONS --import=structure.cfr
+// Count presence at each of the six successive positions.
+[ all p : Position | p.window.dref = (1 * #(p.bit) + 2 * #(p.successor.bit) + 4 * #(p.successor.successor.bit) + 8 * #(p.successor.successor.successor.bit) + 16 * #(p.successor.successor.successor.successor.bit) + 32 * #(p.successor.successor.successor.successor.successor.bit)) ]

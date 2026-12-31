@@ -1,0 +1,188 @@
+//# OPTIONS --maxint=31
+// Chapter 5.3.1: KMP 'cocos' verification (stage=fixed, LEN=10, equiv)
+// Source: verif/KMP/files_1/kmp_cocos.c & 1.tex (exact alphabet bisimulation: c, o, s, other)
+Problem
+  xor s0
+    c
+    o
+    s
+    other
+  xor s1
+    c
+    o
+    s
+    other
+  xor s2
+    c
+    o
+    s
+    other
+  xor s3
+    c
+    o
+    s
+    other
+  xor s4
+    c
+    o
+    s
+    other
+  xor s5
+    c
+    o
+    s
+    other
+  xor s6
+    c
+    o
+    s
+    other
+  xor s7
+    c
+    o
+    s
+    other
+  xor s8
+    c
+    o
+    s
+    other
+  xor s9
+    c
+    o
+    s
+    other
+  bm0 ?
+  [ bm0 <=> (s0.c && s1.o && s2.c && s3.o && s4.s) ]
+  bm1 ?
+  [ bm1 <=> (s1.c && s2.o && s3.c && s4.o && s5.s) ]
+  bm2 ?
+  [ bm2 <=> (s2.c && s3.o && s4.c && s5.o && s6.s) ]
+  bm3 ?
+  [ bm3 <=> (s3.c && s4.o && s5.c && s6.o && s7.s) ]
+  bm4 ?
+  [ bm4 <=> (s4.c && s5.o && s6.c && s7.o && s8.s) ]
+  bm5 ?
+  [ bm5 <=> (s5.c && s6.o && s7.c && s8.o && s9.s) ]
+  bruteRet -> integer
+  [ bruteRet = (if bm0 then 0 else (if bm1 then 1 else (if bm2 then 2 else (if bm3 then 3 else (if bm4 then 4 else (if bm5 then 5 else 10)))))) ]
+  xor st0
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st1
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st2
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st3
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st4
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st5
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st6
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st7
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st8
+    q0
+    q1
+    q2
+    q3
+    q4
+  xor st9
+    q0
+    q1
+    q2
+    q3
+    q4
+  [ st0.q0 ]
+  dm0 ?
+  [ dm0 <=> (st0.q4 && s0.s) ]
+  [ st1.q1 <=> ((st0.q0 && s0.c) || (st0.q1 && s0.c) || (st0.q3 && s0.c)) ]
+  [ st1.q2 <=> (st0.q1 && s0.o) ]
+  [ st1.q3 <=> ((st0.q2 && s0.c) || (st0.q4 && s0.c)) ]
+  [ st1.q4 <=> (st0.q3 && s0.o) ]
+  dm1 ?
+  [ dm1 <=> (st1.q4 && s1.s) ]
+  [ st2.q1 <=> ((st1.q0 && s1.c) || (st1.q1 && s1.c) || (st1.q3 && s1.c)) ]
+  [ st2.q2 <=> (st1.q1 && s1.o) ]
+  [ st2.q3 <=> ((st1.q2 && s1.c) || (st1.q4 && s1.c)) ]
+  [ st2.q4 <=> (st1.q3 && s1.o) ]
+  dm2 ?
+  [ dm2 <=> (st2.q4 && s2.s) ]
+  [ st3.q1 <=> ((st2.q0 && s2.c) || (st2.q1 && s2.c) || (st2.q3 && s2.c)) ]
+  [ st3.q2 <=> (st2.q1 && s2.o) ]
+  [ st3.q3 <=> ((st2.q2 && s2.c) || (st2.q4 && s2.c)) ]
+  [ st3.q4 <=> (st2.q3 && s2.o) ]
+  dm3 ?
+  [ dm3 <=> (st3.q4 && s3.s) ]
+  [ st4.q1 <=> ((st3.q0 && s3.c) || (st3.q1 && s3.c) || (st3.q3 && s3.c)) ]
+  [ st4.q2 <=> (st3.q1 && s3.o) ]
+  [ st4.q3 <=> ((st3.q2 && s3.c) || (st3.q4 && s3.c)) ]
+  [ st4.q4 <=> (st3.q3 && s3.o) ]
+  dm4 ?
+  [ dm4 <=> (st4.q4 && s4.s) ]
+  [ st5.q1 <=> ((st4.q0 && s4.c) || (st4.q1 && s4.c) || (st4.q3 && s4.c)) ]
+  [ st5.q2 <=> (st4.q1 && s4.o) ]
+  [ st5.q3 <=> ((st4.q2 && s4.c) || (st4.q4 && s4.c)) ]
+  [ st5.q4 <=> (st4.q3 && s4.o) ]
+  dm5 ?
+  [ dm5 <=> (st5.q4 && s5.s) ]
+  [ st6.q1 <=> ((st5.q0 && s5.c) || (st5.q1 && s5.c) || (st5.q3 && s5.c)) ]
+  [ st6.q2 <=> (st5.q1 && s5.o) ]
+  [ st6.q3 <=> ((st5.q2 && s5.c) || (st5.q4 && s5.c)) ]
+  [ st6.q4 <=> (st5.q3 && s5.o) ]
+  dm6 ?
+  [ dm6 <=> (st6.q4 && s6.s) ]
+  [ st7.q1 <=> ((st6.q0 && s6.c) || (st6.q1 && s6.c) || (st6.q3 && s6.c)) ]
+  [ st7.q2 <=> (st6.q1 && s6.o) ]
+  [ st7.q3 <=> ((st6.q2 && s6.c) || (st6.q4 && s6.c)) ]
+  [ st7.q4 <=> (st6.q3 && s6.o) ]
+  dm7 ?
+  [ dm7 <=> (st7.q4 && s7.s) ]
+  [ st8.q1 <=> ((st7.q0 && s7.c) || (st7.q1 && s7.c) || (st7.q3 && s7.c)) ]
+  [ st8.q2 <=> (st7.q1 && s7.o) ]
+  [ st8.q3 <=> ((st7.q2 && s7.c) || (st7.q4 && s7.c)) ]
+  [ st8.q4 <=> (st7.q3 && s7.o) ]
+  dm8 ?
+  [ dm8 <=> (st8.q4 && s8.s) ]
+  [ st9.q1 <=> ((st8.q0 && s8.c) || (st8.q1 && s8.c) || (st8.q3 && s8.c)) ]
+  [ st9.q2 <=> (st8.q1 && s8.o) ]
+  [ st9.q3 <=> ((st8.q2 && s8.c) || (st8.q4 && s8.c)) ]
+  [ st9.q4 <=> (st8.q3 && s8.o) ]
+  dm9 ?
+  [ dm9 <=> (st9.q4 && s9.s) ]
+  dfaRet -> integer
+  [ dfaRet = (if dm4 then 0 else (if dm5 then 1 else (if dm6 then 2 else (if dm7 then 3 else (if dm8 then 4 else (if dm9 then 5 else 10)))))) ]
+  [ bruteRet != dfaRet ]

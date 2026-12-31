@@ -1,0 +1,126 @@
+// Ch16 §16.6.1 aha! boundary inputs: 16-bit (-x == x) holds uniquely at 0 and INT16_MIN (0x8000)
+Problem
+    x0 ?
+    x1 ?
+    x2 ?
+    x3 ?
+    x4 ?
+    x5 ?
+    x6 ?
+    x7 ?
+    x8 ?
+    x9 ?
+    x10 ?
+    x11 ?
+    x12 ?
+    x13 ?
+    x14 ?
+    x15 ?
+    nx_n_0 ?
+    nx_n_1 ?
+    nx_n_2 ?
+    nx_n_3 ?
+    nx_n_4 ?
+    nx_n_5 ?
+    nx_n_6 ?
+    nx_n_7 ?
+    nx_n_8 ?
+    nx_n_9 ?
+    nx_n_10 ?
+    nx_n_11 ?
+    nx_n_12 ?
+    nx_n_13 ?
+    nx_n_14 ?
+    nx_n_15 ?
+    nx_a_s0 ?
+    nx_a_s1 ?
+    nx_a_c1 ?
+    nx_a_s2 ?
+    nx_a_c2 ?
+    nx_a_s3 ?
+    nx_a_c3 ?
+    nx_a_s4 ?
+    nx_a_c4 ?
+    nx_a_s5 ?
+    nx_a_c5 ?
+    nx_a_s6 ?
+    nx_a_c6 ?
+    nx_a_s7 ?
+    nx_a_c7 ?
+    nx_a_s8 ?
+    nx_a_c8 ?
+    nx_a_s9 ?
+    nx_a_c9 ?
+    nx_a_s10 ?
+    nx_a_c10 ?
+    nx_a_s11 ?
+    nx_a_c11 ?
+    nx_a_s12 ?
+    nx_a_c12 ?
+    nx_a_s13 ?
+    nx_a_c13 ?
+    nx_a_s14 ?
+    nx_a_c14 ?
+    nx_a_s15 ?
+    [ nx_n_0 <=> !x0 ]
+    [ nx_n_1 <=> !x1 ]
+    [ nx_n_2 <=> !x2 ]
+    [ nx_n_3 <=> !x3 ]
+    [ nx_n_4 <=> !x4 ]
+    [ nx_n_5 <=> !x5 ]
+    [ nx_n_6 <=> !x6 ]
+    [ nx_n_7 <=> !x7 ]
+    [ nx_n_8 <=> !x8 ]
+    [ nx_n_9 <=> !x9 ]
+    [ nx_n_10 <=> !x10 ]
+    [ nx_n_11 <=> !x11 ]
+    [ nx_n_12 <=> !x12 ]
+    [ nx_n_13 <=> !x13 ]
+    [ nx_n_14 <=> !x14 ]
+    [ nx_n_15 <=> !x15 ]
+    [ nx_a_s0 <=> !nx_n_0 ]
+    [ nx_a_s1 <=> (nx_n_1 <=> !nx_n_0) ]
+    [ nx_a_c1 <=> (nx_n_1 && nx_n_0) ]
+    [ nx_a_s2 <=> (nx_n_2 <=> !nx_a_c1) ]
+    [ nx_a_c2 <=> (nx_n_2 && nx_a_c1) ]
+    [ nx_a_s3 <=> (nx_n_3 <=> !nx_a_c2) ]
+    [ nx_a_c3 <=> (nx_n_3 && nx_a_c2) ]
+    [ nx_a_s4 <=> (nx_n_4 <=> !nx_a_c3) ]
+    [ nx_a_c4 <=> (nx_n_4 && nx_a_c3) ]
+    [ nx_a_s5 <=> (nx_n_5 <=> !nx_a_c4) ]
+    [ nx_a_c5 <=> (nx_n_5 && nx_a_c4) ]
+    [ nx_a_s6 <=> (nx_n_6 <=> !nx_a_c5) ]
+    [ nx_a_c6 <=> (nx_n_6 && nx_a_c5) ]
+    [ nx_a_s7 <=> (nx_n_7 <=> !nx_a_c6) ]
+    [ nx_a_c7 <=> (nx_n_7 && nx_a_c6) ]
+    [ nx_a_s8 <=> (nx_n_8 <=> !nx_a_c7) ]
+    [ nx_a_c8 <=> (nx_n_8 && nx_a_c7) ]
+    [ nx_a_s9 <=> (nx_n_9 <=> !nx_a_c8) ]
+    [ nx_a_c9 <=> (nx_n_9 && nx_a_c8) ]
+    [ nx_a_s10 <=> (nx_n_10 <=> !nx_a_c9) ]
+    [ nx_a_c10 <=> (nx_n_10 && nx_a_c9) ]
+    [ nx_a_s11 <=> (nx_n_11 <=> !nx_a_c10) ]
+    [ nx_a_c11 <=> (nx_n_11 && nx_a_c10) ]
+    [ nx_a_s12 <=> (nx_n_12 <=> !nx_a_c11) ]
+    [ nx_a_c12 <=> (nx_n_12 && nx_a_c11) ]
+    [ nx_a_s13 <=> (nx_n_13 <=> !nx_a_c12) ]
+    [ nx_a_c13 <=> (nx_n_13 && nx_a_c12) ]
+    [ nx_a_s14 <=> (nx_n_14 <=> !nx_a_c13) ]
+    [ nx_a_c14 <=> (nx_n_14 && nx_a_c13) ]
+    [ nx_a_s15 <=> (nx_n_15 <=> !nx_a_c14) ]
+    [ nx_a_s0 <=> x0 ]
+    [ nx_a_s1 <=> x1 ]
+    [ nx_a_s2 <=> x2 ]
+    [ nx_a_s3 <=> x3 ]
+    [ nx_a_s4 <=> x4 ]
+    [ nx_a_s5 <=> x5 ]
+    [ nx_a_s6 <=> x6 ]
+    [ nx_a_s7 <=> x7 ]
+    [ nx_a_s8 <=> x8 ]
+    [ nx_a_s9 <=> x9 ]
+    [ nx_a_s10 <=> x10 ]
+    [ nx_a_s11 <=> x11 ]
+    [ nx_a_s12 <=> x12 ]
+    [ nx_a_s13 <=> x13 ]
+    [ nx_a_s14 <=> x14 ]
+    [ nx_a_s15 <=> x15 ]

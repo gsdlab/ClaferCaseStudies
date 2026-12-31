@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=60
+// SSBE 14.4.2: common positive multiples of 4 and 6 (4*x = 6*y = lcm).
+Problem
+  x -> integer
+  y -> integer
+  lcm -> integer
+  [ lcm >= 1 && lcm <= 60 ]
+  [ x >= 1 && x <= 15 ]
+  [ y >= 1 && y <= 10 ]
+  [ 4 * x = lcm && 6 * y = lcm ]

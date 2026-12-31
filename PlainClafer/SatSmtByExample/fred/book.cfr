@@ -1,0 +1,11 @@
+// SSBE 8.12: innocence is equivalent to the truth of each statement.
+abstract Suspect
+    xor verdict
+        guilty
+        innocent
+ed : Suspect
+fred : Suspect
+ted : Suspect
+[ ed.verdict.innocent <=> (fred.verdict.guilty && ted.verdict.innocent) ]
+[ fred.verdict.innocent <=> (ed.verdict.guilty => ted.verdict.guilty) ]
+[ ted.verdict.innocent <=> (ted.verdict.innocent && (fred.verdict.guilty || ed.verdict.guilty)) ]

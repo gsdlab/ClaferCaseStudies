@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=20
+// SSBE 22.8: consistency witness for job.py vs job_fix.py non-overlap equivalence.
+Check
+  b1 -> integer
+  e1 -> integer
+  b2 -> integer
+  e2 -> integer
+  [ b1 = 0 && e1 = 3 && b2 = 3 && e2 = 5 ]
+  [ (b2 >= e1 || b2 < b1) && (e2 > e1 || e2 <= b1) && (b1 >= e2 || b1 < b2) && (e1 > e2 || e1 <= b2) ]
+  [ b2 >= e1 || b1 >= e2 ]

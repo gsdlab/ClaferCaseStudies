@@ -1,0 +1,18 @@
+//# OPTIONS --minint=0 --maxint=9
+// Compile-time indexed coordinates: each row owns nine indexed cells.
+abstract Digit -> integer
+    [ this >= 1 && this <= 9 ]
+abstract Row
+    c[9] : Digit
+    [ #c.dref = 9 ]
+
+r[9] : Row
+
+// Column uniqueness.
+for col in 0..8
+    [ #Row.c[col].dref = 9 ]
+
+// Each 3x3 box contains all nine digits.
+for br in 0..2
+    for bc in 0..2
+        [ #r[(3 * br)..(3 * br + 2)].c[(3 * bc)..(3 * bc + 2)].dref = 9 ]

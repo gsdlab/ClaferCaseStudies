@@ -1,0 +1,5 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE 3.1, the integer Z3Py example.
+x -> integer = 2
+y -> integer = 3
+z -> integer = x + y

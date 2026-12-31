@@ -1,0 +1,18 @@
+//# OPTIONS --minint=0 --maxint=300
+// SSBE 14.10: preserve the source's positive distances and threshold 128.
+abstract Jump
+  short ?
+  size -> integer = if short then 2 else 5
+  distance -> integer
+  [ short <=> distance <= 128 ]
+j1 : Jump
+  [ distance = 81 + j2.size ]
+j2 : Jump
+  [ distance = 12 + j3.size + 50 + j4.size ]
+j3 : Jump
+  [ distance = 81 + j2.size + 12 ]
+j4 : Jump
+  [ distance = 64 + j1.size + 81 + j2.size + 12 + j3.size + 50 ]
+j5 : Jump
+  [ distance = 12 + j3.size + 50 + j4.size + 60 ]
+totalSize -> integer = sum Jump.size

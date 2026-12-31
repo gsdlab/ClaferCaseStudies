@@ -1,0 +1,54 @@
+//# OPTIONS --minint=0 --maxint=300
+abstract TargetByte
+  position -> integer
+  value -> integer
+  ringHigh -> integer
+  ringLow -> integer
+  [ ringHigh = (if position < 18 then 15 else 0) ]
+  [ ringLow = (if position < 18 then 238 + position else position - 18) ]
+out0 : TargetByte
+  [ position = 0 && value = 66 ]
+out1 : TargetByte
+  [ position = 1 && value = 117 ]
+out2 : TargetByte
+  [ position = 2 && value = 102 ]
+out3 : TargetByte
+  [ position = 3 && value = 102 ]
+out4 : TargetByte
+  [ position = 4 && value = 97 ]
+out5 : TargetByte
+  [ position = 5 && value = 108 ]
+out6 : TargetByte
+  [ position = 6 && value = 111 ]
+out7 : TargetByte
+  [ position = 7 && value = 32 ]
+out8 : TargetByte
+  [ position = 8 && value = 98 ]
+out9 : TargetByte
+  [ position = 9 && value = 117 ]
+out10 : TargetByte
+  [ position = 10 && value = 102 ]
+out11 : TargetByte
+  [ position = 11 && value = 102 ]
+out12 : TargetByte
+  [ position = 12 && value = 97 ]
+out13 : TargetByte
+  [ position = 13 && value = 108 ]
+out14 : TargetByte
+  [ position = 14 && value = 111 ]
+out15 : TargetByte
+  [ position = 15 && value = 32 ]
+out16 : TargetByte
+  [ position = 16 && value = 66 ]
+out17 : TargetByte
+  [ position = 17 && value = 117 ]
+out18 : TargetByte
+  [ position = 18 && value = 102 ]
+out19 : TargetByte
+  [ position = 19 && value = 102 ]
+out20 : TargetByte
+  [ position = 20 && value = 97 ]
+out21 : TargetByte
+  [ position = 21 && value = 108 ]
+out22 : TargetByte
+  [ position = 22 && value = 111 ]

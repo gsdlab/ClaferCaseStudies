@@ -1,0 +1,2 @@
+//# OPTIONS --import=full-16-relax-base.cfr
+[ #Drop = 2 && some Assign.d4 && some Assign.d8 ]

@@ -1,0 +1,13 @@
+//# OPTIONS --minint=0 --maxint=66
+r[64]
+  b[6] ?
+  ch[6] ?
+  [ one ch ]
+for i in 0..62
+  for j in (i + 1)..63
+    [ some bit in 0..5 | (r[i].b[bit] && no r[j].b[bit]) || (no r[i].b[bit] && r[j].b[bit]) ]
+for row in 0..63
+  for bit in 0..5
+    [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % 64].b[bit]) || (no r[row].b[bit] && r[(row + 1) % 64].b[bit])) ]
+for bit in 0..5
+  [ #r[*].ch[bit] <= 12 ]

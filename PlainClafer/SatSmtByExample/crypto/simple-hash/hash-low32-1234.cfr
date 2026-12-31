@@ -1,0 +1,4 @@
+//# OPTIONS --import=simple-hash.cfr
+// crypto/hash/5.py: Find an input/output pair with equal lower 32 bits ending in 0x1234.
+[ extract(hash.outp, 31, 0) = extract(hash.inp, 31, 0) ]
+[ extract(hash.outp, 15, 0) = 0x1234 ]

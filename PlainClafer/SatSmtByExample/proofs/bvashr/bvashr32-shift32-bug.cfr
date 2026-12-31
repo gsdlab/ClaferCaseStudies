@@ -1,0 +1,9 @@
+// SSBE 4.13 guard necessity: relaxing bvule n 31 to 6-bit n in 0..63 breaks the hack
+// whenever n >= 32 and x < 0 (SAT counterexample, native bv32/bv6).
+proof
+  x -> bv32
+  n -> bv6
+  r1 -> bv32
+  r2 -> bv32
+  [ let n32 = zext(n, 32) in r1 = (x >> n32) && r2 = (((x + 0x80000000) >>> n32) - (bv32(0x80000000) >>> n32)) ]
+  [ r1 != r2 ]

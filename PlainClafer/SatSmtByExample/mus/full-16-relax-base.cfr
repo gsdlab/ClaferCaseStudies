@@ -1,0 +1,43 @@
+//# OPTIONS --minint=0 --maxint=16
+// SSBE 22.1: relaxable 16-clause 1.cnf for MaxSAT and MCS extraction.
+abstract Drop
+opt Assign
+  t
+  u
+  v
+  w
+  x
+  y
+  z
+  d1 : Drop ?
+  [ (no d1) => (!t || !w) ]
+  d2 : Drop ?
+  [ (no d2) => (!u || !z) ]
+  d3 : Drop ?
+  [ (no d3) => (u || !y) ]
+  d4 : Drop ?
+  [ (no d4) => (u || z) ]
+  d5 : Drop ?
+  [ (no d5) => (!y || z) ]
+  d6 : Drop ?
+  [ (no d6) => (t || !x) ]
+  d7 : Drop ?
+  [ (no d7) => (t || z) ]
+  d8 : Drop ?
+  [ (no d8) => (!x || z) ]
+  d9 : Drop ?
+  [ (no d9) => (!t || !z) ]
+  d10 : Drop ?
+  [ (no d10) => (!v || y) ]
+  d11 : Drop ?
+  [ (no d11) => (v || !w) ]
+  d12 : Drop ?
+  [ (no d12) => (v || !y) ]
+  d13 : Drop ?
+  [ (no d13) => (!w || !y) ]
+  d14 : Drop ?
+  [ (no d14) => (u || x) ]
+  d15 : Drop ?
+  [ (no d15) => (!u || v) ]
+  d16 : Drop ?
+  [ (no d16) => (!v || !x) ]

@@ -1,0 +1,21 @@
+//# OPTIONS --minint=0 --maxint=4
+// SSBE 22.5.2 (dep/picosat/files/test2): conflict between p1 and p2.
+abstract DropReq
+Repo
+  mux p0
+    v2011
+    v2016
+  mux p1
+    v2013
+    v2018
+  mux p2
+    v2010
+    v2015
+  drop0 : DropReq ?
+  drop1 : DropReq ?
+  drop2 : DropReq ?
+  [ (no drop0) => (p0.v2011 || p0.v2016) ]
+  [ (no drop1) => (p1.v2013 || p1.v2018) ]
+  [ (no drop2) => (p2.v2010 || p2.v2015) ]
+  // conflicts.json: [[1, 2013, 2018], [2, 2010, 2015]]
+  [ !((p1.v2013 || p1.v2018) && (p2.v2010 || p2.v2015)) ]

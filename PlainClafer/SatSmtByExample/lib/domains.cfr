@@ -1,0 +1,13 @@
+// Reusable bounded integer value domains for SatSmtByExample.
+// Kept separate from lib/bits.cfr and lib/graph.cfr so 8-bit integer bounds
+// do not leak into pure Boolean or relational models.
+// Intentionally omits --keep-unused (pass -k when compiling standalone).
+
+abstract Byte -> integer
+  [ 0 <= this && this <= 255 ]
+
+abstract NibbleByte : Byte
+  hi -> integer
+  lo -> integer
+  [ 0 <= hi && hi <= 15 && 0 <= lo && lo <= 15 ]
+  [ this.dref = 16 * hi + lo ]

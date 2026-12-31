@@ -1,0 +1,3 @@
+//# OPTIONS --import=sat-test2-base.cfr
+// Dropping 1 requested package must drop p1 or p2 (isolating conflict core {1, 2}).
+[ #DropReq = 1 ]

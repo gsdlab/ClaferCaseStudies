@@ -1,0 +1,20 @@
+//# OPTIONS --minint=0 --maxint=121
+// SSBE 12.2.1: each ordered symbol pair occurs at exactly one coordinate.
+abstract Cell -> integer
+  [ 0 <= this && this < 11 ]
+abstract Row
+  c[11] : Cell
+  [ #c.dref = 11 ]
+abstract Square
+  r[11] : Row
+  for col in 0..10
+    [ #r[*].c[col].dref = 11 ]
+first : Square
+mate : Square
+abstract PairCode -> integer
+  [ 0 <= this && this < 121 ]
+code[11][11] : PairCode
+for r in 0..10
+  for col in 0..10
+    [ code[r][col] = 11 * first.r[r].c[col].dref + mate.r[r].c[col].dref ]
+[ #PairCode.dref = 121 ]

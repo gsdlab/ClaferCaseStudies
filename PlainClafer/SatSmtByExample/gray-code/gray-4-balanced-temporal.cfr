@@ -1,0 +1,41 @@
+xor tick
+  initial t0 --> t1
+  t1 --> t2
+  t2 --> t3
+  t3 --> t4
+  t4 --> t5
+  t5 --> t6
+  t6 --> t7
+  t7 --> t8
+  t8 --> t9
+  t9 --> t10
+  t10 --> t11
+  t11 --> t12
+  t12 --> t13
+  t13 --> t14
+  t14 --> t15
+  t15 --> t0
+final reg
+  b[4] ?
+  ch[4] ?
+  [ one ch ]
+  for bit in 0..3
+    [ ch[bit] <=> ((b[bit] && !(X b[bit])) || (!b[bit] && X b[bit])) ]
+  xor c[4]
+    initial k0
+    k1
+    k2
+    k3
+    k4
+  for bit in 0..3
+    [ !tick.t15 => (c[bit].k0 -[ ch[bit] ]-> c[bit].k1) ]
+    [ !tick.t15 => (c[bit].k0 -[ !ch[bit] ]-> c[bit].k0) ]
+    [ !tick.t15 => (c[bit].k1 -[ ch[bit] ]-> c[bit].k2) ]
+    [ !tick.t15 => (c[bit].k1 -[ !ch[bit] ]-> c[bit].k1) ]
+    [ !tick.t15 => (c[bit].k2 -[ ch[bit] ]-> c[bit].k3) ]
+    [ !tick.t15 => (c[bit].k2 -[ !ch[bit] ]-> c[bit].k2) ]
+    [ !tick.t15 => (c[bit].k3 -[ ch[bit] ]-> c[bit].k4) ]
+    [ !tick.t15 => (c[bit].k3 -[ !ch[bit] ]-> c[bit].k3) ]
+    [ c[bit].k4 => !ch[bit] ]
+    [ !tick.t15 => (c[bit].k4 -[ !ch[bit] ]-> c[bit].k4) ]
+[ initially (F (!reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3]) && F (reg.b[0] && !reg.b[1] && !reg.b[2] && !reg.b[3]) && F (!reg.b[0] && reg.b[1] && !reg.b[2] && !reg.b[3]) && F (reg.b[0] && reg.b[1] && !reg.b[2] && !reg.b[3]) && F (!reg.b[0] && !reg.b[1] && reg.b[2] && !reg.b[3]) && F (reg.b[0] && !reg.b[1] && reg.b[2] && !reg.b[3]) && F (!reg.b[0] && reg.b[1] && reg.b[2] && !reg.b[3]) && F (reg.b[0] && reg.b[1] && reg.b[2] && !reg.b[3]) && F (!reg.b[0] && !reg.b[1] && !reg.b[2] && reg.b[3]) && F (reg.b[0] && !reg.b[1] && !reg.b[2] && reg.b[3]) && F (!reg.b[0] && reg.b[1] && !reg.b[2] && reg.b[3]) && F (reg.b[0] && reg.b[1] && !reg.b[2] && reg.b[3]) && F (!reg.b[0] && !reg.b[1] && reg.b[2] && reg.b[3]) && F (reg.b[0] && !reg.b[1] && reg.b[2] && reg.b[3]) && F (!reg.b[0] && reg.b[1] && reg.b[2] && reg.b[3]) && F (reg.b[0] && reg.b[1] && reg.b[2] && reg.b[3])) ]

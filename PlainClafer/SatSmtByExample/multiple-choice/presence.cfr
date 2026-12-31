@@ -1,0 +1,15 @@
+// SSBE 8.13: each feature is present exactly when its sentence is true.
+// No assumption requires exactly one answer; this follows from the equations.
+opt answers
+  a
+  b
+  c
+  d
+  e
+  f
+  [ a <=> (b && c && d && e && f) ]
+  [ b <=> no (c ++ d ++ e ++ f) ]
+  [ c <=> (a && b) ]
+  [ d <=> one (a ++ b ++ c) ]
+  [ e <=> no (a ++ b ++ c ++ d) ]
+  [ f <=> no (a ++ b ++ c ++ d ++ e) ]

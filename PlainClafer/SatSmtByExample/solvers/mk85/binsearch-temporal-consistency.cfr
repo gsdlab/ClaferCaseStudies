@@ -1,0 +1,35 @@
+// Ch23 §23.3.4 Temporal 6-tick model of binsearch.c bit-by-bit binary search (consistency)
+final Target
+    final k0 ?
+    final k1 ?
+    final k2 ?
+    final k3 ?
+    final k4 ?
+    [ k0 ]
+    [ !k1 ]
+    [ k2 ]
+    [ k3 ]
+    [ !k4 ]
+xor step
+    initial s0 --> s1
+    s1 --> s2
+    s2 --> s3
+    s3 --> s4
+    s4 --> s5
+    s5 --> s5
+final Idx
+    b0 ?
+    b1 ?
+    b2 ?
+    b3 ?
+    b4 ?
+// Because array[0..31] is strictly increasing, array[probe] <= array[Target] iff probe <= Target!
+// At step s_{4-bit} -> s_{5-bit}: probe sets bit `bit`; since lower bits are 0, probe <= Target iff Target.k_{bit} = 1!
+// Verify this directly using lexicographic bit comparison of probe vs Target!
+    [ step.s0 => (!b4 && !b3 && !b2 && !b1 && !b0) ]
+    [ step.s0 => (((X b0) <=> b0) && ((X b1) <=> b1) && ((X b2) <=> b2) && ((X b3) <=> b3) && ((X b4) <=> ((Target.k4 && Target.k3) || (Target.k4 && !Target.k3 && Target.k2) || (Target.k4 && !Target.k3 && !Target.k2 && Target.k1) || (Target.k4 && !Target.k3 && !Target.k2 && !Target.k1 && Target.k0) || (Target.k4 && !Target.k3 && !Target.k2 && !Target.k1 && !Target.k0)))) ]
+    [ step.s1 => (((X b0) <=> b0) && ((X b1) <=> b1) && ((X b2) <=> b2) && ((X b3) <=> ((!b4 && Target.k4) || ((b4 <=> Target.k4) && Target.k3 && Target.k2) || ((b4 <=> Target.k4) && Target.k3 && !Target.k2 && Target.k1) || ((b4 <=> Target.k4) && Target.k3 && !Target.k2 && !Target.k1 && Target.k0) || ((b4 <=> Target.k4) && Target.k3 && !Target.k2 && !Target.k1 && !Target.k0))) && ((X b4) <=> b4)) ]
+    [ step.s2 => (((X b0) <=> b0) && ((X b1) <=> b1) && ((X b2) <=> ((!b4 && Target.k4) || ((b4 <=> Target.k4) && (!b3 && Target.k3)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && Target.k2 && Target.k1) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && Target.k2 && !Target.k1 && Target.k0) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && Target.k2 && !Target.k1 && !Target.k0))) && ((X b3) <=> b3) && ((X b4) <=> b4)) ]
+    [ step.s3 => (((X b0) <=> b0) && ((X b1) <=> ((!b4 && Target.k4) || ((b4 <=> Target.k4) && (!b3 && Target.k3)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (!b2 && Target.k2)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (b2 <=> Target.k2) && Target.k1 && Target.k0) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (b2 <=> Target.k2) && Target.k1 && !Target.k0))) && ((X b2) <=> b2) && ((X b3) <=> b3) && ((X b4) <=> b4)) ]
+    [ step.s4 => (((X b0) <=> ((!b4 && Target.k4) || ((b4 <=> Target.k4) && (!b3 && Target.k3)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (!b2 && Target.k2)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (b2 <=> Target.k2) && (!b1 && Target.k1)) || ((b4 <=> Target.k4) && (b3 <=> Target.k3) && (b2 <=> Target.k2) && (b1 <=> Target.k1) && Target.k0))) && ((X b1) <=> b1) && ((X b2) <=> b2) && ((X b3) <=> b3) && ((X b4) <=> b4)) ]
+    [ step.s5 => (((X b0) <=> b0) && ((X b1) <=> b1) && ((X b2) <=> b2) && ((X b3) <=> b3) && ((X b4) <=> b4)) ]

@@ -1,0 +1,10 @@
+//# OPTIONS --minint=-256 --maxint=255
+// Ch16 §16.6.2 t5_obf.s integer verification (int-mutated)
+Problem
+    x -> integer
+    [ x >= -64 && x <= 63 ]
+    rbx -> integer = 0 - x
+    rcx -> integer = rbx - 4
+    t1 -> integer = rcx - rbx
+    rax -> integer = t1 - (rbx - 3)
+    [ rax != x ]

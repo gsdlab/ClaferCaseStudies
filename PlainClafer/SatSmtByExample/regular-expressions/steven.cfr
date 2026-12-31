@@ -1,0 +1,8 @@
+// SSBE 6.2.3: (s|S)t(even|ephen|eve|evie).
+capital ?
+xor ending
+    even
+    ephen
+    eve
+    evie
+word -> string = (if capital then "S" else "s") + "t" + (if ending.even then "even" else (if ending.ephen then "ephen" else (if ending.eve then "eve" else "evie")))

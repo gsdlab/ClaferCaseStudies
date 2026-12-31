@@ -1,0 +1,17 @@
+//# OPTIONS --minint=0 --maxint=31
+// Ch23 §23.3.4 Poor Man's MaxSMT popsicles assumption step (idx=2 trying true)
+Problem
+    a -> integer
+    b -> integer
+    c -> integer
+    [ a >= 0 && a <= 8 ]
+    [ b >= 0 && b <= 4 ]
+    [ c >= 0 && c <= 2 ]
+    [ a + 2 * b + 3 * c = 8 ]
+    val -> integer = a + 3 * b + 5 * c
+    v0 ?
+    v1 ?
+    v2 ?
+    v3 ?
+    [ val = (if v0 then 1 else 0) + (if v1 then 2 else 0) + (if v2 then 4 else 0) + (if v3 then 8 else 0) ]
+    [ v3 && v2 ]

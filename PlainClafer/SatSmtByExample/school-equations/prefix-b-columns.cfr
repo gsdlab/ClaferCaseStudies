@@ -1,0 +1,1291 @@
+//# OPTIONS --import=prefix-a-bits.cfr
+// Columns own partial products; their common subtype supplies the count.
+square : Word
+cs
+  bits : Word
+  carry0 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry1 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry2 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry3 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry4 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry5 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry6 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry7 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry8 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry9 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry10 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry11 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry12 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry13 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry14 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry15 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry16 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry17 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry18 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry19 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry20 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry21 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry22 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry23 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry24 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry25 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry26 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry27 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry28 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry29 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry30 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry31 -> integer
+    [ this >= 0 && this <= 31 ]
+  carry32 -> integer
+    [ this >= 0 && this <= 31 ]
+  [ carry0 = 0 ]
+  column0
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b0) ]
+  [ #column0.term + carry0 = #bits.b0 + 2*carry1 ]
+  column1
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b1) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b0) ]
+  [ #column1.term + carry1 = #bits.b1 + 2*carry2 ]
+  column2
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b2) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b1) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b0) ]
+  [ #column2.term + carry2 = #bits.b2 + 2*carry3 ]
+  column3
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b3) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b2) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b1) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b0) ]
+  [ #column3.term + carry3 = #bits.b3 + 2*carry4 ]
+  column4
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b4) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b3) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b2) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b1) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b0) ]
+  [ #column4.term + carry4 = #bits.b4 + 2*carry5 ]
+  column5
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b5) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b4) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b3) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b2) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b1) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b0) ]
+  [ #column5.term + carry5 = #bits.b5 + 2*carry6 ]
+  column6
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b6) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b5) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b4) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b3) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b2) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b1) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b0) ]
+  [ #column6.term + carry6 = #bits.b6 + 2*carry7 ]
+  column7
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b7) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b6) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b5) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b4) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b3) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b2) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b1) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b0) ]
+  [ #column7.term + carry7 = #bits.b7 + 2*carry8 ]
+  column8
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b8) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b7) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b6) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b5) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b4) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b3) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b2) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b1) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b0) ]
+  [ #column8.term + carry8 = #bits.b8 + 2*carry9 ]
+  column9
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b9) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b8) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b7) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b6) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b5) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b4) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b3) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b2) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b1) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b0) ]
+  [ #column9.term + carry9 = #bits.b9 + 2*carry10 ]
+  column10
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b10) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b9) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b8) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b7) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b6) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b5) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b4) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b3) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b2) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b1) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b0) ]
+  [ #column10.term + carry10 = #bits.b10 + 2*carry11 ]
+  column11
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b11) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b10) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b9) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b8) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b7) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b6) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b5) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b4) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b3) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b2) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b1) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b0) ]
+  [ #column11.term + carry11 = #bits.b11 + 2*carry12 ]
+  column12
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b12) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b11) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b10) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b9) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b8) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b7) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b6) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b5) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b4) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b3) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b2) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b1) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b0) ]
+  [ #column12.term + carry12 = #bits.b12 + 2*carry13 ]
+  column13
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b13) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b12) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b11) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b10) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b9) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b8) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b7) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b6) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b5) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b4) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b3) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b2) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b1) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b0) ]
+  [ #column13.term + carry13 = #bits.b13 + 2*carry14 ]
+  column14
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b14) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b13) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b12) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b11) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b10) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b9) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b8) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b7) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b6) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b5) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b4) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b3) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b2) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b1) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b0) ]
+  [ #column14.term + carry14 = #bits.b14 + 2*carry15 ]
+  column15
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b15) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b14) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b13) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b12) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b11) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b10) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b9) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b8) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b7) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b6) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b5) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b4) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b3) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b2) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b1) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b0) ]
+  [ #column15.term + carry15 = #bits.b15 + 2*carry16 ]
+  column16
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b16) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b15) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b14) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b13) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b12) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b11) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b10) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b9) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b8) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b7) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b6) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b5) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b4) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b3) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b2) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b1) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b0) ]
+  [ #column16.term + carry16 = #bits.b16 + 2*carry17 ]
+  column17
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b17) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b16) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b15) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b14) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b13) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b12) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b11) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b10) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b9) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b8) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b7) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b6) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b5) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b4) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b3) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b2) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b1) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b0) ]
+  [ #column17.term + carry17 = #bits.b17 + 2*carry18 ]
+  column18
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b18) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b17) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b16) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b15) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b14) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b13) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b12) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b11) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b10) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b9) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b8) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b7) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b6) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b5) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b4) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b3) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b2) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b1) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b0) ]
+  [ #column18.term + carry18 = #bits.b18 + 2*carry19 ]
+  column19
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b19) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b18) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b17) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b16) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b15) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b14) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b13) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b12) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b11) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b10) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b9) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b8) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b7) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b6) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b5) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b4) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b3) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b2) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b1) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b0) ]
+  [ #column19.term + carry19 = #bits.b19 + 2*carry20 ]
+  column20
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b20) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b19) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b18) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b17) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b16) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b15) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b14) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b13) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b12) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b11) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b10) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b9) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b8) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b7) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b6) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b5) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b4) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b3) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b2) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b1) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b0) ]
+  [ #column20.term + carry20 = #bits.b20 + 2*carry21 ]
+  column21
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b21) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b20) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b19) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b18) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b17) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b16) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b15) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b14) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b13) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b12) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b11) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b10) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b9) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b8) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b7) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b6) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b5) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b4) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b3) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b2) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b1) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b0) ]
+  [ #column21.term + carry21 = #bits.b21 + 2*carry22 ]
+  column22
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b22) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b21) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b20) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b19) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b18) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b17) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b16) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b15) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b14) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b13) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b12) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b11) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b10) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b9) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b8) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b7) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b6) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b5) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b4) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b3) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b2) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b1) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b0) ]
+  [ #column22.term + carry22 = #bits.b22 + 2*carry23 ]
+  column23
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b23) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b22) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b21) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b20) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b19) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b18) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b17) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b16) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b15) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b14) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b13) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b12) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b11) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b10) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b9) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b8) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b7) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b6) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b5) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b4) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b3) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b2) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b1) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b0) ]
+  [ #column23.term + carry23 = #bits.b23 + 2*carry24 ]
+  column24
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b24) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b23) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b22) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b21) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b20) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b19) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b18) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b17) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b16) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b15) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b14) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b13) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b12) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b11) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b10) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b9) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b8) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b7) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b6) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b5) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b4) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b3) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b2) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b1) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b0) ]
+  [ #column24.term + carry24 = #bits.b24 + 2*carry25 ]
+  column25
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b25) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b24) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b23) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b22) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b21) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b20) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b19) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b18) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b17) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b16) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b15) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b14) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b13) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b12) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b11) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b10) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b9) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b8) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b7) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b6) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b5) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b4) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b3) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b2) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b1) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b0) ]
+  [ #column25.term + carry25 = #bits.b25 + 2*carry26 ]
+  column26
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b26) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b25) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b24) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b23) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b22) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b21) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b20) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b19) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b18) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b17) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b16) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b15) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b14) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b13) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b12) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b11) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b10) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b9) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b8) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b7) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b6) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b5) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b4) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b3) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b2) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b1) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b0) ]
+  [ #column26.term + carry26 = #bits.b26 + 2*carry27 ]
+  column27
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b27) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b26) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b25) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b24) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b23) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b22) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b21) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b20) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b19) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b18) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b17) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b16) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b15) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b14) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b13) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b12) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b11) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b10) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b9) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b8) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b7) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b6) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b5) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b4) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b3) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b2) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b1) ]
+    p27 : term ?
+    [ p27 <=> (circle.b27 && square.b0) ]
+  [ #column27.term + carry27 = #bits.b27 + 2*carry28 ]
+  column28
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b28) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b27) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b26) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b25) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b24) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b23) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b22) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b21) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b20) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b19) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b18) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b17) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b16) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b15) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b14) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b13) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b12) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b11) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b10) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b9) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b8) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b7) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b6) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b5) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b4) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b3) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b2) ]
+    p27 : term ?
+    [ p27 <=> (circle.b27 && square.b1) ]
+    p28 : term ?
+    [ p28 <=> (circle.b28 && square.b0) ]
+  [ #column28.term + carry28 = #bits.b28 + 2*carry29 ]
+  column29
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b29) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b28) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b27) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b26) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b25) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b24) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b23) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b22) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b21) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b20) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b19) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b18) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b17) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b16) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b15) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b14) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b13) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b12) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b11) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b10) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b9) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b8) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b7) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b6) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b5) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b4) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b3) ]
+    p27 : term ?
+    [ p27 <=> (circle.b27 && square.b2) ]
+    p28 : term ?
+    [ p28 <=> (circle.b28 && square.b1) ]
+    p29 : term ?
+    [ p29 <=> (circle.b29 && square.b0) ]
+  [ #column29.term + carry29 = #bits.b29 + 2*carry30 ]
+  column30
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b30) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b29) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b28) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b27) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b26) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b25) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b24) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b23) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b22) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b21) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b20) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b19) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b18) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b17) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b16) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b15) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b14) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b13) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b12) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b11) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b10) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b9) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b8) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b7) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b6) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b5) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b4) ]
+    p27 : term ?
+    [ p27 <=> (circle.b27 && square.b3) ]
+    p28 : term ?
+    [ p28 <=> (circle.b28 && square.b2) ]
+    p29 : term ?
+    [ p29 <=> (circle.b29 && square.b1) ]
+    p30 : term ?
+    [ p30 <=> (circle.b30 && square.b0) ]
+  [ #column30.term + carry30 = #bits.b30 + 2*carry31 ]
+  column31
+    abstract term
+    p0 : term ?
+    [ p0 <=> (circle.b0 && square.b31) ]
+    p1 : term ?
+    [ p1 <=> (circle.b1 && square.b30) ]
+    p2 : term ?
+    [ p2 <=> (circle.b2 && square.b29) ]
+    p3 : term ?
+    [ p3 <=> (circle.b3 && square.b28) ]
+    p4 : term ?
+    [ p4 <=> (circle.b4 && square.b27) ]
+    p5 : term ?
+    [ p5 <=> (circle.b5 && square.b26) ]
+    p6 : term ?
+    [ p6 <=> (circle.b6 && square.b25) ]
+    p7 : term ?
+    [ p7 <=> (circle.b7 && square.b24) ]
+    p8 : term ?
+    [ p8 <=> (circle.b8 && square.b23) ]
+    p9 : term ?
+    [ p9 <=> (circle.b9 && square.b22) ]
+    p10 : term ?
+    [ p10 <=> (circle.b10 && square.b21) ]
+    p11 : term ?
+    [ p11 <=> (circle.b11 && square.b20) ]
+    p12 : term ?
+    [ p12 <=> (circle.b12 && square.b19) ]
+    p13 : term ?
+    [ p13 <=> (circle.b13 && square.b18) ]
+    p14 : term ?
+    [ p14 <=> (circle.b14 && square.b17) ]
+    p15 : term ?
+    [ p15 <=> (circle.b15 && square.b16) ]
+    p16 : term ?
+    [ p16 <=> (circle.b16 && square.b15) ]
+    p17 : term ?
+    [ p17 <=> (circle.b17 && square.b14) ]
+    p18 : term ?
+    [ p18 <=> (circle.b18 && square.b13) ]
+    p19 : term ?
+    [ p19 <=> (circle.b19 && square.b12) ]
+    p20 : term ?
+    [ p20 <=> (circle.b20 && square.b11) ]
+    p21 : term ?
+    [ p21 <=> (circle.b21 && square.b10) ]
+    p22 : term ?
+    [ p22 <=> (circle.b22 && square.b9) ]
+    p23 : term ?
+    [ p23 <=> (circle.b23 && square.b8) ]
+    p24 : term ?
+    [ p24 <=> (circle.b24 && square.b7) ]
+    p25 : term ?
+    [ p25 <=> (circle.b25 && square.b6) ]
+    p26 : term ?
+    [ p26 <=> (circle.b26 && square.b5) ]
+    p27 : term ?
+    [ p27 <=> (circle.b27 && square.b4) ]
+    p28 : term ?
+    [ p28 <=> (circle.b28 && square.b3) ]
+    p29 : term ?
+    [ p29 <=> (circle.b29 && square.b2) ]
+    p30 : term ?
+    [ p30 <=> (circle.b30 && square.b1) ]
+    p31 : term ?
+    [ p31 <=> (circle.b31 && square.b0) ]
+  [ #column31.term + carry31 = #bits.b31 + 2*carry32 ]
+addSquare
+  carry0 ?
+  carry1 ?
+  carry2 ?
+  carry3 ?
+  carry4 ?
+  carry5 ?
+  carry6 ?
+  carry7 ?
+  carry8 ?
+  carry9 ?
+  carry10 ?
+  carry11 ?
+  carry12 ?
+  carry13 ?
+  carry14 ?
+  carry15 ?
+  carry16 ?
+  carry17 ?
+  carry18 ?
+  carry19 ?
+  carry20 ?
+  carry21 ?
+  carry22 ?
+  carry23 ?
+  carry24 ?
+  carry25 ?
+  carry26 ?
+  carry27 ?
+  carry28 ?
+  carry29 ?
+  carry30 ?
+  carry31 ?
+  carry32 ?
+  [ no carry0 ]
+  [ #cs.bits.b0 + #square.b0 + #carry0 = 0 + 2*#carry1 ]
+  [ #cs.bits.b1 + #square.b1 + #carry1 = 0 + 2*#carry2 ]
+  [ #cs.bits.b2 + #square.b2 + #carry2 = 1 + 2*#carry3 ]
+  [ #cs.bits.b3 + #square.b3 + #carry3 = 1 + 2*#carry4 ]
+  [ #cs.bits.b4 + #square.b4 + #carry4 = 0 + 2*#carry5 ]
+  [ #cs.bits.b5 + #square.b5 + #carry5 = 0 + 2*#carry6 ]
+  [ #cs.bits.b6 + #square.b6 + #carry6 = 0 + 2*#carry7 ]
+  [ #cs.bits.b7 + #square.b7 + #carry7 = 0 + 2*#carry8 ]
+  [ #cs.bits.b8 + #square.b8 + #carry8 = 0 + 2*#carry9 ]
+  [ #cs.bits.b9 + #square.b9 + #carry9 = 0 + 2*#carry10 ]
+  [ #cs.bits.b10 + #square.b10 + #carry10 = 0 + 2*#carry11 ]
+  [ #cs.bits.b11 + #square.b11 + #carry11 = 0 + 2*#carry12 ]
+  [ #cs.bits.b12 + #square.b12 + #carry12 = 0 + 2*#carry13 ]
+  [ #cs.bits.b13 + #square.b13 + #carry13 = 0 + 2*#carry14 ]
+  [ #cs.bits.b14 + #square.b14 + #carry14 = 0 + 2*#carry15 ]
+  [ #cs.bits.b15 + #square.b15 + #carry15 = 0 + 2*#carry16 ]
+  [ #cs.bits.b16 + #square.b16 + #carry16 = 0 + 2*#carry17 ]
+  [ #cs.bits.b17 + #square.b17 + #carry17 = 0 + 2*#carry18 ]
+  [ #cs.bits.b18 + #square.b18 + #carry18 = 0 + 2*#carry19 ]
+  [ #cs.bits.b19 + #square.b19 + #carry19 = 0 + 2*#carry20 ]
+  [ #cs.bits.b20 + #square.b20 + #carry20 = 0 + 2*#carry21 ]
+  [ #cs.bits.b21 + #square.b21 + #carry21 = 0 + 2*#carry22 ]
+  [ #cs.bits.b22 + #square.b22 + #carry22 = 0 + 2*#carry23 ]
+  [ #cs.bits.b23 + #square.b23 + #carry23 = 0 + 2*#carry24 ]
+  [ #cs.bits.b24 + #square.b24 + #carry24 = 0 + 2*#carry25 ]
+  [ #cs.bits.b25 + #square.b25 + #carry25 = 0 + 2*#carry26 ]
+  [ #cs.bits.b26 + #square.b26 + #carry26 = 0 + 2*#carry27 ]
+  [ #cs.bits.b27 + #square.b27 + #carry27 = 0 + 2*#carry28 ]
+  [ #cs.bits.b28 + #square.b28 + #carry28 = 0 + 2*#carry29 ]
+  [ #cs.bits.b29 + #square.b29 + #carry29 = 0 + 2*#carry30 ]
+  [ #cs.bits.b30 + #square.b30 + #carry30 = 0 + 2*#carry31 ]
+  [ #cs.bits.b31 + #square.b31 + #carry31 = 0 + 2*#carry32 ]

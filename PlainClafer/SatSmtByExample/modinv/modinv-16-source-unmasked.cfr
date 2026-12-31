@@ -1,0 +1,5 @@
+// SSBE 3.7 (modinv.smt without MSB mask): 0x1236 * m == 0x0612 (mod 2^16).
+// Because 0x1236 is even, two 16-bit solutions exist: 0x2AAB and 0xAAAB.
+Problem
+  m -> bv16
+  [ 0x1236 * m = 0x0612 ]

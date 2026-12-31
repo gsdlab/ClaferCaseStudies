@@ -1,0 +1,9 @@
+// Chapter 5.2: 12-bit monolithic HAKMEM 169 (% 63 vs bit sum) (mono12-mutated, native bv12)
+// Source: verif/popcount/files/1.c (hakmem169_32)
+Problem
+  x -> bv12
+  fast -> bv12
+  naive -> bv12
+  [ let t1 = x - ((x >>> 1) & 0x6DB) - ((x >>> 2) & 0x249) in fast = ((t1 + (t1 >>> 3)) & 0x1C6) % 63 ]
+  [ naive = zext(extract(x, 0, 0), 12) + zext(extract(x, 1, 1), 12) + zext(extract(x, 2, 2), 12) + zext(extract(x, 3, 3), 12) + zext(extract(x, 4, 4), 12) + zext(extract(x, 5, 5), 12) + zext(extract(x, 6, 6), 12) + zext(extract(x, 7, 7), 12) + zext(extract(x, 8, 8), 12) + zext(extract(x, 9, 9), 12) + zext(extract(x, 10, 10), 12) + zext(extract(x, 11, 11), 12) ]
+  [ fast != naive ]

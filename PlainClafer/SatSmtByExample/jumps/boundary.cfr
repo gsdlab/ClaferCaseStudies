@@ -1,0 +1,5 @@
+//# OPTIONS --import=jump.cfr
+// The two boundary values are possible; the adjacent out-of-range values are not.
+probe : RelativeJump
+  [ start = 200 && short ]
+  [ offset = -129 || offset = -128 || offset = 127 || offset = 128 ]

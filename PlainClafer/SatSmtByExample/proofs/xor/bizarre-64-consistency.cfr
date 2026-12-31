@@ -1,0 +1,10 @@
+// SSBE 4.1.1: 64-bit bizarre XOR consistency witness (native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  lhs -> bv64
+  rhs -> bv64
+  [ x = 0x5555555555555555 && y = 0x3333333333333333 ]
+  [ lhs = (x + y) - ((x & y) << 1) ]
+  [ rhs = x ^ y ]
+  [ lhs = rhs ]

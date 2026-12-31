@@ -1,0 +1,2 @@
+//# OPTIONS --import=circular2-base.cfr
+[ Sheet.C0 = -1 ]

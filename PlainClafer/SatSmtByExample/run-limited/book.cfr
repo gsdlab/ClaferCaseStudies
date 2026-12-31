@@ -1,0 +1,22 @@
+//# OPTIONS --import=position.cfr
+// SSBE 8.11: ten letters, with no run longer than three.
+p0 : Position
+  [ successor = p1 ]
+p1 : Position
+  [ successor = p2 ]
+p2 : Position
+  [ successor = p3 ]
+p3 : Position
+  [ successor = p4 ]
+p4 : Position
+  [ successor = p5 ]
+p5 : Position
+  [ successor = p6 ]
+p6 : Position
+  [ successor = p7 ]
+p7 : Position
+  [ successor = p8 ]
+p8 : Position
+  [ successor = p9 ]
+p9 : Position
+  [ no successor ]

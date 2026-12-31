@@ -1,0 +1,3 @@
+//# OPTIONS --import=three.cfr
+// One representative of each mirror pair; a separate symmetry refinement.
+[ objectOnLeft ]

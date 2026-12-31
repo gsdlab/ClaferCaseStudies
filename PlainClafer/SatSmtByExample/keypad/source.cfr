@@ -1,0 +1,19 @@
+//# OPTIONS --minint=0 --maxint=9999
+// SSBE 8.16: keypad rows 789 / 456 / 123, allowing degenerate rectangles.
+abstract Corner
+  row -> integer
+    [ this >= 0 && this <= 2 ]
+  col -> integer
+    [ this >= 0 && this <= 2 ]
+  digit -> integer = 7 - 3 * row + col
+lt : Corner
+rt : Corner
+br : Corner
+bl : Corner
+[ lt.row = rt.row && bl.row = br.row ]
+[ lt.col = bl.col && rt.col = br.col ]
+[ lt.row <= br.row && lt.col <= br.col ]
+n1 -> integer = 1000 * lt.digit + 100 * rt.digit + 10 * br.digit + bl.digit
+n2 -> integer = 1000 * rt.digit + 100 * br.digit + 10 * bl.digit + lt.digit
+n3 -> integer = 1000 * br.digit + 100 * bl.digit + 10 * lt.digit + rt.digit
+n4 -> integer = 1000 * bl.digit + 100 * lt.digit + 10 * rt.digit + br.digit

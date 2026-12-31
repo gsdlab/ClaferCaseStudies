@@ -1,0 +1,21 @@
+//# OPTIONS --minint=0 --maxint=81
+// Every cell chooses an ordered pair; all pair objects must be used.
+abstract Symbol
+s[9] : Symbol
+abstract Pair
+  first -> Symbol
+  second -> Symbol
+p[9][9] : Pair
+for a in 0..8
+  for b in 0..8
+    [ p[a][b].first.dref = s[a] && p[a][b].second.dref = s[b] ]
+abstract Cell -> Pair
+abstract Row
+  c[9] : Cell
+  [ #c.dref.first.dref = 9 ]
+  [ #c.dref.second.dref = 9 ]
+r[9] : Row
+for col in 0..8
+  [ #r[*].c[col].dref.first.dref = 9 ]
+  [ #r[*].c[col].dref.second.dref = 9 ]
+[ #r[*].c[*].dref = 81 ]

@@ -1,0 +1,3 @@
+//# OPTIONS --import=general.cfr
+// Synthesize a parenthesized expression evaluating to 7.
+[ calc.outcome.returned.usedParens && calc.outcome.returned.value = 7 ]

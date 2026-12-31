@@ -1,0 +1,23 @@
+//# OPTIONS --import=mate.cfr
+// SSBE 12.2.2: Knuth (d), original first square.
+// Each symbol class of the fixed square sees every mate symbol once.
+// First-square symbol 0.
+[ #(r[0].c[3].dref ++ r[1].c[7].dref ++ r[2].c[2].dref ++ r[3].c[9].dref ++ r[4].c[0].dref ++ r[5].c[6].dref ++ r[6].c[4].dref ++ r[7].c[5].dref ++ r[8].c[8].dref ++ r[9].c[1].dref) = 10 ]
+// First-square symbol 1.
+[ #(r[0].c[0].dref ++ r[1].c[5].dref ++ r[2].c[6].dref ++ r[3].c[7].dref ++ r[4].c[8].dref ++ r[5].c[9].dref ++ r[6].c[1].dref ++ r[7].c[2].dref ++ r[8].c[3].dref ++ r[9].c[4].dref) = 10 ]
+// First-square symbol 2.
+[ #(r[0].c[8].dref ++ r[1].c[6].dref ++ r[2].c[9].dref ++ r[3].c[0].dref ++ r[4].c[7].dref ++ r[5].c[5].dref ++ r[6].c[3].dref ++ r[7].c[1].dref ++ r[8].c[4].dref ++ r[9].c[2].dref) = 10 ]
+// First-square symbol 3.
+[ #(r[0].c[4].dref ++ r[1].c[1].dref ++ r[2].c[7].dref ++ r[3].c[8].dref ++ r[4].c[2].dref ++ r[5].c[3].dref ++ r[6].c[5].dref ++ r[7].c[9].dref ++ r[8].c[0].dref ++ r[9].c[6].dref) = 10 ]
+// First-square symbol 4.
+[ #(r[0].c[7].dref ++ r[1].c[2].dref ++ r[2].c[8].dref ++ r[3].c[3].dref ++ r[4].c[9].dref ++ r[5].c[0].dref ++ r[6].c[6].dref ++ r[7].c[4].dref ++ r[8].c[1].dref ++ r[9].c[5].dref) = 10 ]
+// First-square symbol 5.
+[ #(r[0].c[9].dref ++ r[1].c[4].dref ++ r[2].c[3].dref ++ r[3].c[2].dref ++ r[4].c[1].dref ++ r[5].c[7].dref ++ r[6].c[8].dref ++ r[7].c[6].dref ++ r[8].c[5].dref ++ r[9].c[0].dref) = 10 ]
+// First-square symbol 6.
+[ #(r[0].c[1].dref ++ r[1].c[3].dref ++ r[2].c[5].dref ++ r[3].c[4].dref ++ r[4].c[6].dref ++ r[5].c[2].dref ++ r[6].c[7].dref ++ r[7].c[0].dref ++ r[8].c[9].dref ++ r[9].c[8].dref) = 10 ]
+// First-square symbol 7.
+[ #(r[0].c[6].dref ++ r[1].c[9].dref ++ r[2].c[4].dref ++ r[3].c[1].dref ++ r[4].c[5].dref ++ r[5].c[8].dref ++ r[6].c[0].dref ++ r[7].c[7].dref ++ r[8].c[2].dref ++ r[9].c[3].dref) = 10 ]
+// First-square symbol 8.
+[ #(r[0].c[2].dref ++ r[1].c[0].dref ++ r[2].c[1].dref ++ r[3].c[5].dref ++ r[4].c[3].dref ++ r[5].c[4].dref ++ r[6].c[9].dref ++ r[7].c[8].dref ++ r[8].c[6].dref ++ r[9].c[7].dref) = 10 ]
+// First-square symbol 9.
+[ #(r[0].c[5].dref ++ r[1].c[8].dref ++ r[2].c[0].dref ++ r[3].c[6].dref ++ r[4].c[4].dref ++ r[5].c[1].dref ++ r[6].c[2].dref ++ r[7].c[3].dref ++ r[8].c[7].dref ++ r[9].c[9].dref) = 10 ]

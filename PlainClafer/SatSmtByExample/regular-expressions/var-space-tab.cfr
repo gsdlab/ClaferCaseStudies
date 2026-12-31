@@ -1,0 +1,12 @@
+// SSBE 6.2.14: var1[ \t]+var2 (separator length 1..3 -> exact 14 strings).
+Sep
+    xor s0
+        sp
+        tab
+    mux s1
+        sp
+        tab
+    mux s2
+        sp
+        tab
+    [ (s2.sp || s2.tab) => (s1.sp || s1.tab) ]

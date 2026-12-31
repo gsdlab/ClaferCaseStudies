@@ -1,0 +1,2 @@
+//# OPTIONS --import=neighborhood.cfr
+<< maximize #chosen >>

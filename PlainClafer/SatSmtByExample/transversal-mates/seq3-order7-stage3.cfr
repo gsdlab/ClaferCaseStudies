@@ -1,0 +1,110 @@
+//# OPTIONS --minint=0 --maxint=10
+// SSBE 12.3: Sequential 3-MOLS(7) Stage 3: common transversal cover of published 3-MOLS7 pair (28 cands).
+// Order 7, 28 candidate transversals; select 7 disjoint transversals covering all 49 cells.
+7..7 cover
+  // Columns: 0 1 2 3 4 5 6
+  t0
+  // Columns: 0 3 5 6 2 4 1
+  t1
+  // Columns: 0 5 1 4 6 3 2
+  t2
+  // Columns: 0 6 4 1 5 2 3
+  t3
+  // Columns: 1 2 0 3 6 4 5
+  t4
+  // Columns: 1 3 4 5 0 6 2
+  t5
+  // Columns: 1 5 6 2 4 0 3
+  t6
+  // Columns: 1 6 3 0 2 5 4
+  t7
+  // Columns: 2 0 1 3 5 6 4
+  t8
+  // Columns: 2 1 4 6 3 0 5
+  t9
+  // Columns: 2 3 6 4 1 5 0
+  t10
+  // Columns: 2 4 5 0 6 1 3
+  t11
+  // Columns: 3 2 5 1 4 6 0
+  t12
+  // Columns: 3 4 1 5 2 0 6
+  t13
+  // Columns: 3 5 0 6 1 2 4
+  t14
+  // Columns: 3 6 2 4 0 1 5
+  t15
+  // Columns: 4 0 6 1 2 3 5
+  t16
+  // Columns: 4 1 3 5 6 2 0
+  t17
+  // Columns: 4 3 0 2 5 1 6
+  t18
+  // Columns: 4 5 2 0 3 6 1
+  t19
+  // Columns: 5 0 3 6 4 1 2
+  t20
+  // Columns: 5 2 4 0 1 3 6
+  t21
+  // Columns: 5 4 6 3 0 2 1
+  t22
+  // Columns: 5 6 1 2 3 4 0
+  t23
+  // Columns: 6 0 2 5 1 4 3
+  t24
+  // Columns: 6 1 5 2 0 3 4
+  t25
+  // Columns: 6 2 3 4 5 0 1
+  t26
+  // Columns: 6 4 0 1 3 5 2
+  t27
+
+[ one (cover.t0 ++ cover.t1 ++ cover.t2 ++ cover.t3) ]
+[ one (cover.t4 ++ cover.t5 ++ cover.t6 ++ cover.t7) ]
+[ one (cover.t8 ++ cover.t9 ++ cover.t10 ++ cover.t11) ]
+[ one (cover.t12 ++ cover.t13 ++ cover.t14 ++ cover.t15) ]
+[ one (cover.t16 ++ cover.t17 ++ cover.t18 ++ cover.t19) ]
+[ one (cover.t20 ++ cover.t21 ++ cover.t22 ++ cover.t23) ]
+[ one (cover.t24 ++ cover.t25 ++ cover.t26 ++ cover.t27) ]
+[ one (cover.t8 ++ cover.t16 ++ cover.t20 ++ cover.t24) ]
+[ one (cover.t0 ++ cover.t9 ++ cover.t17 ++ cover.t25) ]
+[ one (cover.t4 ++ cover.t12 ++ cover.t21 ++ cover.t26) ]
+[ one (cover.t1 ++ cover.t5 ++ cover.t10 ++ cover.t18) ]
+[ one (cover.t11 ++ cover.t13 ++ cover.t22 ++ cover.t27) ]
+[ one (cover.t2 ++ cover.t6 ++ cover.t14 ++ cover.t19) ]
+[ one (cover.t3 ++ cover.t7 ++ cover.t15 ++ cover.t23) ]
+[ one (cover.t4 ++ cover.t14 ++ cover.t18 ++ cover.t27) ]
+[ one (cover.t2 ++ cover.t8 ++ cover.t13 ++ cover.t23) ]
+[ one (cover.t0 ++ cover.t15 ++ cover.t19 ++ cover.t24) ]
+[ one (cover.t7 ++ cover.t17 ++ cover.t20 ++ cover.t26) ]
+[ one (cover.t3 ++ cover.t5 ++ cover.t9 ++ cover.t21) ]
+[ one (cover.t1 ++ cover.t11 ++ cover.t12 ++ cover.t25) ]
+[ one (cover.t6 ++ cover.t10 ++ cover.t16 ++ cover.t22) ]
+[ one (cover.t7 ++ cover.t11 ++ cover.t19 ++ cover.t21) ]
+[ one (cover.t3 ++ cover.t12 ++ cover.t16 ++ cover.t27) ]
+[ one (cover.t6 ++ cover.t18 ++ cover.t23 ++ cover.t25) ]
+[ one (cover.t0 ++ cover.t4 ++ cover.t8 ++ cover.t22) ]
+[ one (cover.t2 ++ cover.t10 ++ cover.t15 ++ cover.t26) ]
+[ one (cover.t5 ++ cover.t13 ++ cover.t17 ++ cover.t24) ]
+[ one (cover.t1 ++ cover.t9 ++ cover.t14 ++ cover.t20) ]
+[ one (cover.t5 ++ cover.t15 ++ cover.t22 ++ cover.t25) ]
+[ one (cover.t10 ++ cover.t14 ++ cover.t21 ++ cover.t24) ]
+[ one (cover.t1 ++ cover.t7 ++ cover.t13 ++ cover.t16) ]
+[ one (cover.t9 ++ cover.t19 ++ cover.t23 ++ cover.t27) ]
+[ one (cover.t0 ++ cover.t6 ++ cover.t12 ++ cover.t20) ]
+[ one (cover.t3 ++ cover.t8 ++ cover.t18 ++ cover.t26) ]
+[ one (cover.t2 ++ cover.t4 ++ cover.t11 ++ cover.t17) ]
+[ one (cover.t6 ++ cover.t9 ++ cover.t13 ++ cover.t26) ]
+[ one (cover.t11 ++ cover.t15 ++ cover.t18 ++ cover.t20) ]
+[ one (cover.t3 ++ cover.t14 ++ cover.t17 ++ cover.t22) ]
+[ one (cover.t2 ++ cover.t16 ++ cover.t21 ++ cover.t25) ]
+[ one (cover.t1 ++ cover.t4 ++ cover.t23 ++ cover.t24) ]
+[ one (cover.t0 ++ cover.t7 ++ cover.t10 ++ cover.t27) ]
+[ one (cover.t5 ++ cover.t8 ++ cover.t12 ++ cover.t19) ]
+[ one (cover.t10 ++ cover.t12 ++ cover.t17 ++ cover.t23) ]
+[ one (cover.t1 ++ cover.t19 ++ cover.t22 ++ cover.t26) ]
+[ one (cover.t2 ++ cover.t5 ++ cover.t20 ++ cover.t27) ]
+[ one (cover.t3 ++ cover.t6 ++ cover.t11 ++ cover.t24) ]
+[ one (cover.t7 ++ cover.t8 ++ cover.t14 ++ cover.t25) ]
+[ one (cover.t4 ++ cover.t9 ++ cover.t15 ++ cover.t16) ]
+[ one (cover.t0 ++ cover.t13 ++ cover.t18 ++ cover.t21) ]

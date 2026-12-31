@@ -1,0 +1,2 @@
+//# OPTIONS --import=allocation.cfr
+<< minimize registerCount >>

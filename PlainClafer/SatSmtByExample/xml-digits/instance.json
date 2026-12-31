@@ -1,0 +1,81 @@
+{
+  "input_bits": 32,
+  "ranges": [
+    [
+      48,
+      57
+    ],
+    [
+      1632,
+      1641
+    ],
+    [
+      1776,
+      1785
+    ],
+    [
+      2406,
+      2415
+    ],
+    [
+      2534,
+      2543
+    ],
+    [
+      2662,
+      2671
+    ],
+    [
+      2790,
+      2799
+    ],
+    [
+      2918,
+      2927
+    ],
+    [
+      3047,
+      3055
+    ],
+    [
+      3174,
+      3183
+    ],
+    [
+      3302,
+      3311
+    ],
+    [
+      3430,
+      3439
+    ],
+    [
+      3664,
+      3673
+    ],
+    [
+      3792,
+      3801
+    ],
+    [
+      3872,
+      3881
+    ]
+  ],
+  "c_mutation": {
+    "index": 4,
+    "upper": 2528
+  },
+  "sources": [
+    "https://smt.st/current_tree/proofs/isXML/files/isXMLdigit.c",
+    "https://smt.st/current_tree/proofs/isXML/files/isXMLdigit_2.c",
+    "https://smt.st/current_tree/proofs/isXML/files/isXMLdigit_bug.c",
+    "https://smt.st/current_tree/proofs/isXML/files/1.smt",
+    "https://smt.st/current_tree/proofs/isXML/files/1_bug.smt"
+  ],
+  "smt_input_bits": 16,
+  "smt_mutation": {
+    "index": 13,
+    "lower": 3793
+  }
+}

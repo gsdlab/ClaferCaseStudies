@@ -1,0 +1,307 @@
+// SSBE 9.1.1 (color/map/2_max_red.py): 4-color Europe maximizing red countries (opt = 22).
+abstract RedMark
+Europe
+    xor Albania
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Andorra
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Austria
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Belarus
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Belgium
+        red : RedMark
+        green
+        blue
+        yellow
+    xor BosniaHerzegovina
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Bulgaria
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Croatia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Cyprus
+        red : RedMark
+        green
+        blue
+        yellow
+    xor CzechRepublic
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Denmark
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Estonia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Finland
+        red : RedMark
+        green
+        blue
+        yellow
+    xor France
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Germany
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Greece
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Hungary
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Iceland
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Ireland
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Italy
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Kosovo
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Latvia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Liechtenstein
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Lithuania
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Luxembourg
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Macedonia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Malta
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Moldova
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Monaco
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Montenegro
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Netherlands
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Norway
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Poland
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Portugal
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Romania
+        red : RedMark
+        green
+        blue
+        yellow
+    xor SanMarino
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Serbia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Slovakia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Slovenia
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Spain
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Sweden
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Switzerland
+        red : RedMark
+        green
+        blue
+        yellow
+    xor Ukraine
+        red : RedMark
+        green
+        blue
+        yellow
+    xor UnitedKingdom
+        red : RedMark
+        green
+        blue
+        yellow
+    xor VaticanCity
+        red : RedMark
+        green
+        blue
+        yellow
+    [ !(Albania.red && Greece.red) && !(Albania.green && Greece.green) && !(Albania.blue && Greece.blue) && !(Albania.yellow && Greece.yellow) ]
+    [ !(Albania.red && Kosovo.red) && !(Albania.green && Kosovo.green) && !(Albania.blue && Kosovo.blue) && !(Albania.yellow && Kosovo.yellow) ]
+    [ !(Albania.red && Macedonia.red) && !(Albania.green && Macedonia.green) && !(Albania.blue && Macedonia.blue) && !(Albania.yellow && Macedonia.yellow) ]
+    [ !(Albania.red && Montenegro.red) && !(Albania.green && Montenegro.green) && !(Albania.blue && Montenegro.blue) && !(Albania.yellow && Montenegro.yellow) ]
+    [ !(Andorra.red && France.red) && !(Andorra.green && France.green) && !(Andorra.blue && France.blue) && !(Andorra.yellow && France.yellow) ]
+    [ !(Andorra.red && Spain.red) && !(Andorra.green && Spain.green) && !(Andorra.blue && Spain.blue) && !(Andorra.yellow && Spain.yellow) ]
+    [ !(Austria.red && CzechRepublic.red) && !(Austria.green && CzechRepublic.green) && !(Austria.blue && CzechRepublic.blue) && !(Austria.yellow && CzechRepublic.yellow) ]
+    [ !(Austria.red && Germany.red) && !(Austria.green && Germany.green) && !(Austria.blue && Germany.blue) && !(Austria.yellow && Germany.yellow) ]
+    [ !(Austria.red && Hungary.red) && !(Austria.green && Hungary.green) && !(Austria.blue && Hungary.blue) && !(Austria.yellow && Hungary.yellow) ]
+    [ !(Austria.red && Italy.red) && !(Austria.green && Italy.green) && !(Austria.blue && Italy.blue) && !(Austria.yellow && Italy.yellow) ]
+    [ !(Austria.red && Liechtenstein.red) && !(Austria.green && Liechtenstein.green) && !(Austria.blue && Liechtenstein.blue) && !(Austria.yellow && Liechtenstein.yellow) ]
+    [ !(Austria.red && Slovakia.red) && !(Austria.green && Slovakia.green) && !(Austria.blue && Slovakia.blue) && !(Austria.yellow && Slovakia.yellow) ]
+    [ !(Austria.red && Slovenia.red) && !(Austria.green && Slovenia.green) && !(Austria.blue && Slovenia.blue) && !(Austria.yellow && Slovenia.yellow) ]
+    [ !(Austria.red && Switzerland.red) && !(Austria.green && Switzerland.green) && !(Austria.blue && Switzerland.blue) && !(Austria.yellow && Switzerland.yellow) ]
+    [ !(Belarus.red && Latvia.red) && !(Belarus.green && Latvia.green) && !(Belarus.blue && Latvia.blue) && !(Belarus.yellow && Latvia.yellow) ]
+    [ !(Belarus.red && Lithuania.red) && !(Belarus.green && Lithuania.green) && !(Belarus.blue && Lithuania.blue) && !(Belarus.yellow && Lithuania.yellow) ]
+    [ !(Belarus.red && Poland.red) && !(Belarus.green && Poland.green) && !(Belarus.blue && Poland.blue) && !(Belarus.yellow && Poland.yellow) ]
+    [ !(Belarus.red && Ukraine.red) && !(Belarus.green && Ukraine.green) && !(Belarus.blue && Ukraine.blue) && !(Belarus.yellow && Ukraine.yellow) ]
+    [ !(Belgium.red && France.red) && !(Belgium.green && France.green) && !(Belgium.blue && France.blue) && !(Belgium.yellow && France.yellow) ]
+    [ !(Belgium.red && Germany.red) && !(Belgium.green && Germany.green) && !(Belgium.blue && Germany.blue) && !(Belgium.yellow && Germany.yellow) ]
+    [ !(Belgium.red && Luxembourg.red) && !(Belgium.green && Luxembourg.green) && !(Belgium.blue && Luxembourg.blue) && !(Belgium.yellow && Luxembourg.yellow) ]
+    [ !(Belgium.red && Netherlands.red) && !(Belgium.green && Netherlands.green) && !(Belgium.blue && Netherlands.blue) && !(Belgium.yellow && Netherlands.yellow) ]
+    [ !(BosniaHerzegovina.red && Croatia.red) && !(BosniaHerzegovina.green && Croatia.green) && !(BosniaHerzegovina.blue && Croatia.blue) && !(BosniaHerzegovina.yellow && Croatia.yellow) ]
+    [ !(BosniaHerzegovina.red && Montenegro.red) && !(BosniaHerzegovina.green && Montenegro.green) && !(BosniaHerzegovina.blue && Montenegro.blue) && !(BosniaHerzegovina.yellow && Montenegro.yellow) ]
+    [ !(BosniaHerzegovina.red && Serbia.red) && !(BosniaHerzegovina.green && Serbia.green) && !(BosniaHerzegovina.blue && Serbia.blue) && !(BosniaHerzegovina.yellow && Serbia.yellow) ]
+    [ !(Bulgaria.red && Greece.red) && !(Bulgaria.green && Greece.green) && !(Bulgaria.blue && Greece.blue) && !(Bulgaria.yellow && Greece.yellow) ]
+    [ !(Bulgaria.red && Macedonia.red) && !(Bulgaria.green && Macedonia.green) && !(Bulgaria.blue && Macedonia.blue) && !(Bulgaria.yellow && Macedonia.yellow) ]
+    [ !(Bulgaria.red && Romania.red) && !(Bulgaria.green && Romania.green) && !(Bulgaria.blue && Romania.blue) && !(Bulgaria.yellow && Romania.yellow) ]
+    [ !(Bulgaria.red && Serbia.red) && !(Bulgaria.green && Serbia.green) && !(Bulgaria.blue && Serbia.blue) && !(Bulgaria.yellow && Serbia.yellow) ]
+    [ !(Croatia.red && Hungary.red) && !(Croatia.green && Hungary.green) && !(Croatia.blue && Hungary.blue) && !(Croatia.yellow && Hungary.yellow) ]
+    [ !(Croatia.red && Montenegro.red) && !(Croatia.green && Montenegro.green) && !(Croatia.blue && Montenegro.blue) && !(Croatia.yellow && Montenegro.yellow) ]
+    [ !(Croatia.red && Serbia.red) && !(Croatia.green && Serbia.green) && !(Croatia.blue && Serbia.blue) && !(Croatia.yellow && Serbia.yellow) ]
+    [ !(Croatia.red && Slovenia.red) && !(Croatia.green && Slovenia.green) && !(Croatia.blue && Slovenia.blue) && !(Croatia.yellow && Slovenia.yellow) ]
+    [ !(CzechRepublic.red && Germany.red) && !(CzechRepublic.green && Germany.green) && !(CzechRepublic.blue && Germany.blue) && !(CzechRepublic.yellow && Germany.yellow) ]
+    [ !(CzechRepublic.red && Poland.red) && !(CzechRepublic.green && Poland.green) && !(CzechRepublic.blue && Poland.blue) && !(CzechRepublic.yellow && Poland.yellow) ]
+    [ !(CzechRepublic.red && Slovakia.red) && !(CzechRepublic.green && Slovakia.green) && !(CzechRepublic.blue && Slovakia.blue) && !(CzechRepublic.yellow && Slovakia.yellow) ]
+    [ !(Denmark.red && Germany.red) && !(Denmark.green && Germany.green) && !(Denmark.blue && Germany.blue) && !(Denmark.yellow && Germany.yellow) ]
+    [ !(Estonia.red && Latvia.red) && !(Estonia.green && Latvia.green) && !(Estonia.blue && Latvia.blue) && !(Estonia.yellow && Latvia.yellow) ]
+    [ !(Finland.red && Norway.red) && !(Finland.green && Norway.green) && !(Finland.blue && Norway.blue) && !(Finland.yellow && Norway.yellow) ]
+    [ !(Finland.red && Sweden.red) && !(Finland.green && Sweden.green) && !(Finland.blue && Sweden.blue) && !(Finland.yellow && Sweden.yellow) ]
+    [ !(France.red && Germany.red) && !(France.green && Germany.green) && !(France.blue && Germany.blue) && !(France.yellow && Germany.yellow) ]
+    [ !(France.red && Italy.red) && !(France.green && Italy.green) && !(France.blue && Italy.blue) && !(France.yellow && Italy.yellow) ]
+    [ !(France.red && Luxembourg.red) && !(France.green && Luxembourg.green) && !(France.blue && Luxembourg.blue) && !(France.yellow && Luxembourg.yellow) ]
+    [ !(France.red && Monaco.red) && !(France.green && Monaco.green) && !(France.blue && Monaco.blue) && !(France.yellow && Monaco.yellow) ]
+    [ !(France.red && Spain.red) && !(France.green && Spain.green) && !(France.blue && Spain.blue) && !(France.yellow && Spain.yellow) ]
+    [ !(France.red && Switzerland.red) && !(France.green && Switzerland.green) && !(France.blue && Switzerland.blue) && !(France.yellow && Switzerland.yellow) ]
+    [ !(Germany.red && Luxembourg.red) && !(Germany.green && Luxembourg.green) && !(Germany.blue && Luxembourg.blue) && !(Germany.yellow && Luxembourg.yellow) ]
+    [ !(Germany.red && Netherlands.red) && !(Germany.green && Netherlands.green) && !(Germany.blue && Netherlands.blue) && !(Germany.yellow && Netherlands.yellow) ]
+    [ !(Germany.red && Poland.red) && !(Germany.green && Poland.green) && !(Germany.blue && Poland.blue) && !(Germany.yellow && Poland.yellow) ]
+    [ !(Germany.red && Switzerland.red) && !(Germany.green && Switzerland.green) && !(Germany.blue && Switzerland.blue) && !(Germany.yellow && Switzerland.yellow) ]
+    [ !(Greece.red && Macedonia.red) && !(Greece.green && Macedonia.green) && !(Greece.blue && Macedonia.blue) && !(Greece.yellow && Macedonia.yellow) ]
+    [ !(Hungary.red && Romania.red) && !(Hungary.green && Romania.green) && !(Hungary.blue && Romania.blue) && !(Hungary.yellow && Romania.yellow) ]
+    [ !(Hungary.red && Serbia.red) && !(Hungary.green && Serbia.green) && !(Hungary.blue && Serbia.blue) && !(Hungary.yellow && Serbia.yellow) ]
+    [ !(Hungary.red && Slovakia.red) && !(Hungary.green && Slovakia.green) && !(Hungary.blue && Slovakia.blue) && !(Hungary.yellow && Slovakia.yellow) ]
+    [ !(Hungary.red && Slovenia.red) && !(Hungary.green && Slovenia.green) && !(Hungary.blue && Slovenia.blue) && !(Hungary.yellow && Slovenia.yellow) ]
+    [ !(Hungary.red && Ukraine.red) && !(Hungary.green && Ukraine.green) && !(Hungary.blue && Ukraine.blue) && !(Hungary.yellow && Ukraine.yellow) ]
+    [ !(Ireland.red && UnitedKingdom.red) && !(Ireland.green && UnitedKingdom.green) && !(Ireland.blue && UnitedKingdom.blue) && !(Ireland.yellow && UnitedKingdom.yellow) ]
+    [ !(Italy.red && SanMarino.red) && !(Italy.green && SanMarino.green) && !(Italy.blue && SanMarino.blue) && !(Italy.yellow && SanMarino.yellow) ]
+    [ !(Italy.red && Slovenia.red) && !(Italy.green && Slovenia.green) && !(Italy.blue && Slovenia.blue) && !(Italy.yellow && Slovenia.yellow) ]
+    [ !(Italy.red && Switzerland.red) && !(Italy.green && Switzerland.green) && !(Italy.blue && Switzerland.blue) && !(Italy.yellow && Switzerland.yellow) ]
+    [ !(Italy.red && VaticanCity.red) && !(Italy.green && VaticanCity.green) && !(Italy.blue && VaticanCity.blue) && !(Italy.yellow && VaticanCity.yellow) ]
+    [ !(Kosovo.red && Macedonia.red) && !(Kosovo.green && Macedonia.green) && !(Kosovo.blue && Macedonia.blue) && !(Kosovo.yellow && Macedonia.yellow) ]
+    [ !(Kosovo.red && Montenegro.red) && !(Kosovo.green && Montenegro.green) && !(Kosovo.blue && Montenegro.blue) && !(Kosovo.yellow && Montenegro.yellow) ]
+    [ !(Kosovo.red && Serbia.red) && !(Kosovo.green && Serbia.green) && !(Kosovo.blue && Serbia.blue) && !(Kosovo.yellow && Serbia.yellow) ]
+    [ !(Latvia.red && Lithuania.red) && !(Latvia.green && Lithuania.green) && !(Latvia.blue && Lithuania.blue) && !(Latvia.yellow && Lithuania.yellow) ]
+    [ !(Liechtenstein.red && Switzerland.red) && !(Liechtenstein.green && Switzerland.green) && !(Liechtenstein.blue && Switzerland.blue) && !(Liechtenstein.yellow && Switzerland.yellow) ]
+    [ !(Lithuania.red && Poland.red) && !(Lithuania.green && Poland.green) && !(Lithuania.blue && Poland.blue) && !(Lithuania.yellow && Poland.yellow) ]
+    [ !(Macedonia.red && Serbia.red) && !(Macedonia.green && Serbia.green) && !(Macedonia.blue && Serbia.blue) && !(Macedonia.yellow && Serbia.yellow) ]
+    [ !(Moldova.red && Romania.red) && !(Moldova.green && Romania.green) && !(Moldova.blue && Romania.blue) && !(Moldova.yellow && Romania.yellow) ]
+    [ !(Moldova.red && Ukraine.red) && !(Moldova.green && Ukraine.green) && !(Moldova.blue && Ukraine.blue) && !(Moldova.yellow && Ukraine.yellow) ]
+    [ !(Montenegro.red && Serbia.red) && !(Montenegro.green && Serbia.green) && !(Montenegro.blue && Serbia.blue) && !(Montenegro.yellow && Serbia.yellow) ]
+    [ !(Norway.red && Sweden.red) && !(Norway.green && Sweden.green) && !(Norway.blue && Sweden.blue) && !(Norway.yellow && Sweden.yellow) ]
+    [ !(Poland.red && Slovakia.red) && !(Poland.green && Slovakia.green) && !(Poland.blue && Slovakia.blue) && !(Poland.yellow && Slovakia.yellow) ]
+    [ !(Poland.red && Ukraine.red) && !(Poland.green && Ukraine.green) && !(Poland.blue && Ukraine.blue) && !(Poland.yellow && Ukraine.yellow) ]
+    [ !(Portugal.red && Spain.red) && !(Portugal.green && Spain.green) && !(Portugal.blue && Spain.blue) && !(Portugal.yellow && Spain.yellow) ]
+    [ !(Romania.red && Serbia.red) && !(Romania.green && Serbia.green) && !(Romania.blue && Serbia.blue) && !(Romania.yellow && Serbia.yellow) ]
+    [ !(Romania.red && Ukraine.red) && !(Romania.green && Ukraine.green) && !(Romania.blue && Ukraine.blue) && !(Romania.yellow && Ukraine.yellow) ]
+    [ !(Slovakia.red && Ukraine.red) && !(Slovakia.green && Ukraine.green) && !(Slovakia.blue && Ukraine.blue) && !(Slovakia.yellow && Ukraine.yellow) ]
+<< maximize #RedMark >>

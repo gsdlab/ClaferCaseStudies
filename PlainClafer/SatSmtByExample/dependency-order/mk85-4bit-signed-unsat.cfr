@@ -1,0 +1,6 @@
+// SSBE 22.4.mk85 semantics check: under signed 4-bit comparison, constant 8 wraps to -8,
+// making order[i] <s 8 unsatisfiable (UNSAT). Confirms MK85 uses unsigned bvult (native bv4).
+Sort
+  o[8] -> bv4
+  for i in 0..7
+    [ bvslt(o[i], 8) ]

@@ -1,0 +1,14 @@
+//# OPTIONS --minint=0 --maxint=27
+abstract Live
+r[5]
+  c[5] : Live ?
+for row in 0..4
+  for col in 0..4
+    [ r[row].c[col] <=> (#r[(if row > 0 then row - 1 else 0)..(if row + 1 < 5 then row + 1 else 4)].c[(if col > 0 then col - 1 else 0)..(if col + 1 < 5 then col + 1 else 4)] = 3 || (r[row].c[col] && #r[(if row > 0 then row - 1 else 0)..(if row + 1 < 5 then row + 1 else 4)].c[(if col > 0 then col - 1 else 0)..(if col + 1 < 5 then col + 1 else 4)] = 4)) ]
+for col in 0..2
+  [ !(r[0].c[col] && r[0].c[col + 1] && r[0].c[col + 2]) ]
+  [ !(r[4].c[col] && r[4].c[col + 1] && r[4].c[col + 2]) ]
+for row in 0..2
+  [ !(r[row].c[0] && r[row + 1].c[0] && r[row + 2].c[0]) ]
+  [ !(r[row].c[4] && r[row + 1].c[4] && r[row + 2].c[4]) ]
+<< maximize #Live >>

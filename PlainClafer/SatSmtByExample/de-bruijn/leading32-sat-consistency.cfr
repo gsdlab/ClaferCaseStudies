@@ -1,0 +1,9 @@
+// SSBE 3.16 (leading32): 32-bit shift-OR saturation consistency at x=0x00012345 (native bv32).
+Problem
+  x -> bv32
+  sat -> bv32
+  spec -> bv32
+  [ let s1 = x | (x >>> 1) in let s2 = s1 | (s1 >>> 2) in let s3 = s2 | (s2 >>> 4) in let s4 = s3 | (s3 >>> 8) in sat = s4 | (s4 >>> 16) ]
+  for i in 0..31
+    [ extract(spec, i, i) = (if (x >>> i) != 0 then bv1(1) else bv1(0)) ]
+  [ x = 0x00012345 && sat = spec ]

@@ -1,0 +1,72 @@
+//# OPTIONS --import=book.cfr
+// SSBE 8.4.4: exact D4 dihedral lex-min symmetry breaking (12 fundamental solutions).
+// Inverse permutation p[c] = row of queen in column c.
+Inv
+    p[8] -> integer
+        [ this >= 0 && this <= 7 ]
+    for r in 0..7
+        for col in 0..7
+            [ (q[r].column = col) <=> (p[col] = r) ]
+    // q <=_lex horiz_flip(q)
+    [ q[0].column <= (7 - q[0].column) ]
+    [ ((q[0].column = (7 - q[0].column))) => (q[1].column <= (7 - q[1].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column))) => (q[2].column <= (7 - q[2].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column)) && (q[2].column = (7 - q[2].column))) => (q[3].column <= (7 - q[3].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column)) && (q[2].column = (7 - q[2].column)) && (q[3].column = (7 - q[3].column))) => (q[4].column <= (7 - q[4].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column)) && (q[2].column = (7 - q[2].column)) && (q[3].column = (7 - q[3].column)) && (q[4].column = (7 - q[4].column))) => (q[5].column <= (7 - q[5].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column)) && (q[2].column = (7 - q[2].column)) && (q[3].column = (7 - q[3].column)) && (q[4].column = (7 - q[4].column)) && (q[5].column = (7 - q[5].column))) => (q[6].column <= (7 - q[6].column)) ]
+    [ ((q[0].column = (7 - q[0].column)) && (q[1].column = (7 - q[1].column)) && (q[2].column = (7 - q[2].column)) && (q[3].column = (7 - q[3].column)) && (q[4].column = (7 - q[4].column)) && (q[5].column = (7 - q[5].column)) && (q[6].column = (7 - q[6].column))) => (q[7].column <= (7 - q[7].column)) ]
+    // q <=_lex vert_flip(q)
+    [ q[0].column <= q[7].column ]
+    [ ((q[0].column = q[7].column)) => (q[1].column <= q[6].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column)) => (q[2].column <= q[5].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column) && (q[2].column = q[5].column)) => (q[3].column <= q[4].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column) && (q[2].column = q[5].column) && (q[3].column = q[4].column)) => (q[4].column <= q[3].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column) && (q[2].column = q[5].column) && (q[3].column = q[4].column) && (q[4].column = q[3].column)) => (q[5].column <= q[2].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column) && (q[2].column = q[5].column) && (q[3].column = q[4].column) && (q[4].column = q[3].column) && (q[5].column = q[2].column)) => (q[6].column <= q[1].column) ]
+    [ ((q[0].column = q[7].column) && (q[1].column = q[6].column) && (q[2].column = q[5].column) && (q[3].column = q[4].column) && (q[4].column = q[3].column) && (q[5].column = q[2].column) && (q[6].column = q[1].column)) => (q[7].column <= q[0].column) ]
+    // q <=_lex rot180(q)
+    [ q[0].column <= (7 - q[7].column) ]
+    [ ((q[0].column = (7 - q[7].column))) => (q[1].column <= (7 - q[6].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column))) => (q[2].column <= (7 - q[5].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column)) && (q[2].column = (7 - q[5].column))) => (q[3].column <= (7 - q[4].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column)) && (q[2].column = (7 - q[5].column)) && (q[3].column = (7 - q[4].column))) => (q[4].column <= (7 - q[3].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column)) && (q[2].column = (7 - q[5].column)) && (q[3].column = (7 - q[4].column)) && (q[4].column = (7 - q[3].column))) => (q[5].column <= (7 - q[2].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column)) && (q[2].column = (7 - q[5].column)) && (q[3].column = (7 - q[4].column)) && (q[4].column = (7 - q[3].column)) && (q[5].column = (7 - q[2].column))) => (q[6].column <= (7 - q[1].column)) ]
+    [ ((q[0].column = (7 - q[7].column)) && (q[1].column = (7 - q[6].column)) && (q[2].column = (7 - q[5].column)) && (q[3].column = (7 - q[4].column)) && (q[4].column = (7 - q[3].column)) && (q[5].column = (7 - q[2].column)) && (q[6].column = (7 - q[1].column))) => (q[7].column <= (7 - q[0].column)) ]
+    // q <=_lex transpose(q)
+    [ q[0].column <= p[0] ]
+    [ ((q[0].column = p[0])) => (q[1].column <= p[1]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1])) => (q[2].column <= p[2]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1]) && (q[2].column = p[2])) => (q[3].column <= p[3]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1]) && (q[2].column = p[2]) && (q[3].column = p[3])) => (q[4].column <= p[4]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1]) && (q[2].column = p[2]) && (q[3].column = p[3]) && (q[4].column = p[4])) => (q[5].column <= p[5]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1]) && (q[2].column = p[2]) && (q[3].column = p[3]) && (q[4].column = p[4]) && (q[5].column = p[5])) => (q[6].column <= p[6]) ]
+    [ ((q[0].column = p[0]) && (q[1].column = p[1]) && (q[2].column = p[2]) && (q[3].column = p[3]) && (q[4].column = p[4]) && (q[5].column = p[5]) && (q[6].column = p[6])) => (q[7].column <= p[7]) ]
+    // q <=_lex rot90_cw(q)
+    [ q[0].column <= (7 - p[0]) ]
+    [ ((q[0].column = (7 - p[0]))) => (q[1].column <= (7 - p[1])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1]))) => (q[2].column <= (7 - p[2])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1])) && (q[2].column = (7 - p[2]))) => (q[3].column <= (7 - p[3])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1])) && (q[2].column = (7 - p[2])) && (q[3].column = (7 - p[3]))) => (q[4].column <= (7 - p[4])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1])) && (q[2].column = (7 - p[2])) && (q[3].column = (7 - p[3])) && (q[4].column = (7 - p[4]))) => (q[5].column <= (7 - p[5])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1])) && (q[2].column = (7 - p[2])) && (q[3].column = (7 - p[3])) && (q[4].column = (7 - p[4])) && (q[5].column = (7 - p[5]))) => (q[6].column <= (7 - p[6])) ]
+    [ ((q[0].column = (7 - p[0])) && (q[1].column = (7 - p[1])) && (q[2].column = (7 - p[2])) && (q[3].column = (7 - p[3])) && (q[4].column = (7 - p[4])) && (q[5].column = (7 - p[5])) && (q[6].column = (7 - p[6]))) => (q[7].column <= (7 - p[7])) ]
+    // q <=_lex rot270_cw(q)
+    [ q[0].column <= p[7] ]
+    [ ((q[0].column = p[7])) => (q[1].column <= p[6]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6])) => (q[2].column <= p[5]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6]) && (q[2].column = p[5])) => (q[3].column <= p[4]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6]) && (q[2].column = p[5]) && (q[3].column = p[4])) => (q[4].column <= p[3]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6]) && (q[2].column = p[5]) && (q[3].column = p[4]) && (q[4].column = p[3])) => (q[5].column <= p[2]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6]) && (q[2].column = p[5]) && (q[3].column = p[4]) && (q[4].column = p[3]) && (q[5].column = p[2])) => (q[6].column <= p[1]) ]
+    [ ((q[0].column = p[7]) && (q[1].column = p[6]) && (q[2].column = p[5]) && (q[3].column = p[4]) && (q[4].column = p[3]) && (q[5].column = p[2]) && (q[6].column = p[1])) => (q[7].column <= p[0]) ]
+    // q <=_lex anti_diag(q)
+    [ q[0].column <= (7 - p[7]) ]
+    [ ((q[0].column = (7 - p[7]))) => (q[1].column <= (7 - p[6])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6]))) => (q[2].column <= (7 - p[5])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6])) && (q[2].column = (7 - p[5]))) => (q[3].column <= (7 - p[4])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6])) && (q[2].column = (7 - p[5])) && (q[3].column = (7 - p[4]))) => (q[4].column <= (7 - p[3])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6])) && (q[2].column = (7 - p[5])) && (q[3].column = (7 - p[4])) && (q[4].column = (7 - p[3]))) => (q[5].column <= (7 - p[2])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6])) && (q[2].column = (7 - p[5])) && (q[3].column = (7 - p[4])) && (q[4].column = (7 - p[3])) && (q[5].column = (7 - p[2]))) => (q[6].column <= (7 - p[1])) ]
+    [ ((q[0].column = (7 - p[7])) && (q[1].column = (7 - p[6])) && (q[2].column = (7 - p[5])) && (q[3].column = (7 - p[4])) && (q[4].column = (7 - p[3])) && (q[5].column = (7 - p[2])) && (q[6].column = (7 - p[1]))) => (q[7].column <= (7 - p[0])) ]

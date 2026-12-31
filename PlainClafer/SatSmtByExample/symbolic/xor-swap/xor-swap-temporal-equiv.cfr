@@ -1,0 +1,81 @@
+// Ch17 §17.1.1 Temporal 4-tick XOR swap register machine (equiv)
+final Init
+    final x0 ?
+    final y0 ?
+    final x1 ?
+    final y1 ?
+    final x2 ?
+    final y2 ?
+    final x3 ?
+    final y3 ?
+    final x4 ?
+    final y4 ?
+    final x5 ?
+    final y5 ?
+    final x6 ?
+    final y6 ?
+    final x7 ?
+    final y7 ?
+xor tick
+    initial t0 --> t1
+    t1 --> t2
+    t2 --> t3
+    t3 --> t3
+final Reg
+    x0 ?
+    y0 ?
+    x1 ?
+    y1 ?
+    x2 ?
+    y2 ?
+    x3 ?
+    y3 ?
+    x4 ?
+    y4 ?
+    x5 ?
+    y5 ?
+    x6 ?
+    y6 ?
+    x7 ?
+    y7 ?
+    [ tick.t0 => ((x0 <=> Init.x0) && (y0 <=> Init.y0)) ]
+    [ tick.t0 => (((X x0) <=> (x0 <=> !y0)) && ((X y0) <=> y0)) ]
+    [ tick.t1 => (((X x0) <=> x0) && ((X y0) <=> (y0 <=> !x0))) ]
+    [ tick.t2 => (((X x0) <=> (x0 <=> !y0)) && ((X y0) <=> y0)) ]
+    [ tick.t3 => (((X x0) <=> x0) && ((X y0) <=> y0)) ]
+    [ tick.t0 => ((x1 <=> Init.x1) && (y1 <=> Init.y1)) ]
+    [ tick.t0 => (((X x1) <=> (x1 <=> !y1)) && ((X y1) <=> y1)) ]
+    [ tick.t1 => (((X x1) <=> x1) && ((X y1) <=> (y1 <=> !x1))) ]
+    [ tick.t2 => (((X x1) <=> (x1 <=> !y1)) && ((X y1) <=> y1)) ]
+    [ tick.t3 => (((X x1) <=> x1) && ((X y1) <=> y1)) ]
+    [ tick.t0 => ((x2 <=> Init.x2) && (y2 <=> Init.y2)) ]
+    [ tick.t0 => (((X x2) <=> (x2 <=> !y2)) && ((X y2) <=> y2)) ]
+    [ tick.t1 => (((X x2) <=> x2) && ((X y2) <=> (y2 <=> !x2))) ]
+    [ tick.t2 => (((X x2) <=> (x2 <=> !y2)) && ((X y2) <=> y2)) ]
+    [ tick.t3 => (((X x2) <=> x2) && ((X y2) <=> y2)) ]
+    [ tick.t0 => ((x3 <=> Init.x3) && (y3 <=> Init.y3)) ]
+    [ tick.t0 => (((X x3) <=> (x3 <=> !y3)) && ((X y3) <=> y3)) ]
+    [ tick.t1 => (((X x3) <=> x3) && ((X y3) <=> (y3 <=> !x3))) ]
+    [ tick.t2 => (((X x3) <=> (x3 <=> !y3)) && ((X y3) <=> y3)) ]
+    [ tick.t3 => (((X x3) <=> x3) && ((X y3) <=> y3)) ]
+    [ tick.t0 => ((x4 <=> Init.x4) && (y4 <=> Init.y4)) ]
+    [ tick.t0 => (((X x4) <=> (x4 <=> !y4)) && ((X y4) <=> y4)) ]
+    [ tick.t1 => (((X x4) <=> x4) && ((X y4) <=> (y4 <=> !x4))) ]
+    [ tick.t2 => (((X x4) <=> (x4 <=> !y4)) && ((X y4) <=> y4)) ]
+    [ tick.t3 => (((X x4) <=> x4) && ((X y4) <=> y4)) ]
+    [ tick.t0 => ((x5 <=> Init.x5) && (y5 <=> Init.y5)) ]
+    [ tick.t0 => (((X x5) <=> (x5 <=> !y5)) && ((X y5) <=> y5)) ]
+    [ tick.t1 => (((X x5) <=> x5) && ((X y5) <=> (y5 <=> !x5))) ]
+    [ tick.t2 => (((X x5) <=> (x5 <=> !y5)) && ((X y5) <=> y5)) ]
+    [ tick.t3 => (((X x5) <=> x5) && ((X y5) <=> y5)) ]
+    [ tick.t0 => ((x6 <=> Init.x6) && (y6 <=> Init.y6)) ]
+    [ tick.t0 => (((X x6) <=> (x6 <=> !y6)) && ((X y6) <=> y6)) ]
+    [ tick.t1 => (((X x6) <=> x6) && ((X y6) <=> (y6 <=> !x6))) ]
+    [ tick.t2 => (((X x6) <=> (x6 <=> !y6)) && ((X y6) <=> y6)) ]
+    [ tick.t3 => (((X x6) <=> x6) && ((X y6) <=> y6)) ]
+    [ tick.t0 => ((x7 <=> Init.x7) && (y7 <=> Init.y7)) ]
+    [ tick.t0 => (((X x7) <=> (x7 <=> !y7)) && ((X y7) <=> y7)) ]
+    [ tick.t1 => (((X x7) <=> x7) && ((X y7) <=> (y7 <=> !x7))) ]
+    [ tick.t2 => (((X x7) <=> (x7 <=> !y7)) && ((X y7) <=> y7)) ]
+    [ tick.t3 => (((X x7) <=> x7) && ((X y7) <=> y7)) ]
+[ tick.t3 => (!(Reg.x0 <=> Init.y0) || !(Reg.x1 <=> Init.y1) || !(Reg.x2 <=> Init.y2) || !(Reg.x3 <=> Init.y3) || !(Reg.x4 <=> Init.y4) || !(Reg.x5 <=> Init.y5) || !(Reg.x6 <=> Init.y6) || !(Reg.x7 <=> Init.y7) || !(Reg.y0 <=> Init.x0) || !(Reg.y1 <=> Init.x1) || !(Reg.y2 <=> Init.x2) || !(Reg.y3 <=> Init.x3) || !(Reg.y4 <=> Init.x4) || !(Reg.y5 <=> Init.x5) || !(Reg.y6 <=> Init.x6) || !(Reg.y7 <=> Init.x7)) ]

@@ -1,0 +1,579 @@
+// SSBE 22.7.1: 4x4 14-cell board tiling + planar 3-coloring of adjacent tiles.
+// 14 board squares, 4 tile types, 106 candidate placements.
+Tiling
+  xor t0
+    p0
+    p1
+    p2
+    p3
+    p4
+    p5
+    p6
+    p7
+    p8
+    p9
+    p10
+    p11
+    p12
+    p13
+    p14
+    p15
+    p16
+    p17
+    p18
+    p19
+  xor t1
+    p20
+    p21
+    p22
+    p23
+    p24
+    p25
+    p26
+    p27
+    p28
+    p29
+    p30
+    p31
+    p32
+    p33
+    p34
+    p35
+    p36
+    p37
+    p38
+    p39
+    p40
+    p41
+    p42
+    p43
+    p44
+    p45
+    p46
+    p47
+    p48
+    p49
+    p50
+    p51
+    p52
+    p53
+    p54
+    p55
+  xor t2
+    p56
+    p57
+    p58
+    p59
+    p60
+    p61
+    p62
+    p63
+    p64
+    p65
+    p66
+    p67
+    p68
+    p69
+    p70
+    p71
+    p72
+    p73
+    p74
+    p75
+    p76
+    p77
+    p78
+    p79
+    p80
+    p81
+    p82
+    p83
+    p84
+    p85
+  xor t3
+    p86
+    p87
+    p88
+    p89
+    p90
+    p91
+    p92
+    p93
+    p94
+    p95
+    p96
+    p97
+    p98
+    p99
+    p100
+    p101
+    p102
+    p103
+    p104
+    p105
+  xor col0
+    c0
+    c1
+    c2
+  xor col1
+    c0
+    c1
+    c2
+  xor col2
+    c0
+    c1
+    c2
+  xor col3
+    c0
+    c1
+    c2
+  cov_0_0_1 ?
+  cov_1_0_1 ?
+  cov_2_0_1 ?
+  cov_3_0_1 ?
+  cov_0_0_2 ?
+  cov_1_0_2 ?
+  cov_2_0_2 ?
+  cov_3_0_2 ?
+  cov_0_0_3 ?
+  cov_1_0_3 ?
+  cov_2_0_3 ?
+  cov_3_0_3 ?
+  cov_0_1_0 ?
+  cov_1_1_0 ?
+  cov_2_1_0 ?
+  cov_3_1_0 ?
+  cov_0_1_1 ?
+  cov_1_1_1 ?
+  cov_2_1_1 ?
+  cov_3_1_1 ?
+  cov_0_1_2 ?
+  cov_1_1_2 ?
+  cov_2_1_2 ?
+  cov_3_1_2 ?
+  cov_0_1_3 ?
+  cov_1_1_3 ?
+  cov_2_1_3 ?
+  cov_3_1_3 ?
+  cov_0_2_0 ?
+  cov_1_2_0 ?
+  cov_2_2_0 ?
+  cov_3_2_0 ?
+  cov_0_2_1 ?
+  cov_1_2_1 ?
+  cov_2_2_1 ?
+  cov_3_2_1 ?
+  cov_0_2_2 ?
+  cov_1_2_2 ?
+  cov_2_2_2 ?
+  cov_3_2_2 ?
+  cov_0_2_3 ?
+  cov_1_2_3 ?
+  cov_2_2_3 ?
+  cov_3_2_3 ?
+  cov_0_3_0 ?
+  cov_1_3_0 ?
+  cov_2_3_0 ?
+  cov_3_3_0 ?
+  cov_0_3_1 ?
+  cov_1_3_1 ?
+  cov_2_3_1 ?
+  cov_3_3_1 ?
+  cov_0_3_2 ?
+  cov_1_3_2 ?
+  cov_2_3_2 ?
+  cov_3_3_2 ?
+  [ cov_0_0_1 <=> (t0.p0 || t0.p5 || t0.p10 || t0.p15) ]
+  [ cov_1_0_1 <=> (t1.p20 || t1.p24 || t1.p29 || t1.p34 || t1.p38 || t1.p42 || t1.p47 || t1.p52) ]
+  [ cov_2_0_1 <=> (t2.p56 || t2.p63 || t2.p71 || t2.p79) ]
+  [ cov_3_0_1 <=> (t3.p86 || t3.p96) ]
+  [ cov_0_0_2 <=> (t0.p1 || t0.p6 || t0.p10 || t0.p16) ]
+  [ cov_1_0_2 <=> (t1.p20 || t1.p24 || t1.p30 || t1.p35 || t1.p38 || t1.p42 || t1.p43 || t1.p47 || t1.p48 || t1.p52 || t1.p53) ]
+  [ cov_2_0_2 <=> (t2.p56 || t2.p57 || t2.p63 || t2.p64 || t2.p72 || t2.p80) ]
+  [ cov_3_0_2 <=> (t3.p87 || t3.p96 || t3.p97) ]
+  [ cov_0_0_3 <=> (t0.p7 || t0.p10) ]
+  [ cov_1_0_3 <=> (t1.p20 || t1.p24 || t1.p31 || t1.p43 || t1.p48 || t1.p53) ]
+  [ cov_2_0_3 <=> (t2.p57 || t2.p64 || t2.p73) ]
+  [ cov_3_0_3 <=> (t3.p88 || t3.p97) ]
+  [ cov_0_1_0 <=> (t0.p2 || t0.p5 || t0.p11 || t0.p15) ]
+  [ cov_1_1_0 <=> (t1.p21 || t1.p25 || t1.p29 || t1.p36 || t1.p39 || t1.p42 || t1.p49 || t1.p54) ]
+  [ cov_2_1_0 <=> (t2.p58 || t2.p65 || t2.p71 || t2.p81) ]
+  [ cov_3_1_0 <=> (t3.p89 || t3.p98) ]
+  [ cov_0_1_1 <=> (t0.p0 || t0.p3 || t0.p5 || t0.p6 || t0.p8 || t0.p11 || t0.p12 || t0.p15 || t0.p16 || t0.p17) ]
+  [ cov_1_1_1 <=> (t1.p21 || t1.p22 || t1.p24 || t1.p25 || t1.p26 || t1.p29 || t1.p30 || t1.p32 || t1.p34 || t1.p37 || t1.p38 || t1.p39 || t1.p40 || t1.p42 || t1.p43 || t1.p44 || t1.p47 || t1.p49 || t1.p50 || t1.p52 || t1.p54 || t1.p55) ]
+  [ cov_2_1_1 <=> (t2.p58 || t2.p59 || t2.p63 || t2.p65 || t2.p66 || t2.p71 || t2.p72 || t2.p74 || t2.p79 || t2.p82) ]
+  [ cov_3_1_1 <=> (t3.p86 || t3.p90 || t3.p98 || t3.p99) ]
+  [ cov_0_1_2 <=> (t0.p0 || t0.p1 || t0.p4 || t0.p6 || t0.p7 || t0.p9 || t0.p10 || t0.p11 || t0.p12 || t0.p15 || t0.p16 || t0.p18) ]
+  [ cov_1_1_2 <=> (t1.p20 || t1.p21 || t1.p22 || t1.p24 || t1.p25 || t1.p26 || t1.p30 || t1.p31 || t1.p33 || t1.p34 || t1.p35 || t1.p38 || t1.p40 || t1.p42 || t1.p43 || t1.p44 || t1.p45 || t1.p47 || t1.p48 || t1.p50 || t1.p51 || t1.p52 || t1.p53 || t1.p55) ]
+  [ cov_2_1_2 <=> (t2.p56 || t2.p59 || t2.p60 || t2.p64 || t2.p66 || t2.p67 || t2.p72 || t2.p73 || t2.p75 || t2.p79 || t2.p80 || t2.p83) ]
+  [ cov_3_1_2 <=> (t3.p87 || t3.p91 || t3.p99 || t3.p100) ]
+  [ cov_0_1_3 <=> (t0.p1 || t0.p7 || t0.p12 || t0.p16) ]
+  [ cov_1_1_3 <=> (t1.p20 || t1.p22 || t1.p26 || t1.p31 || t1.p35 || t1.p38 || t1.p43 || t1.p45 || t1.p48 || t1.p51 || t1.p53) ]
+  [ cov_2_1_3 <=> (t2.p57 || t2.p60 || t2.p67 || t2.p73 || t2.p76 || t2.p80) ]
+  [ cov_3_1_3 <=> (t3.p88 || t3.p92 || t3.p100) ]
+  [ cov_0_2_0 <=> (t0.p2 || t0.p8 || t0.p13 || t0.p17) ]
+  [ cov_1_2_0 <=> (t1.p23 || t1.p25 || t1.p27 || t1.p29 || t1.p32 || t1.p36 || t1.p39 || t1.p41 || t1.p44 || t1.p49 || t1.p54) ]
+  [ cov_2_2_0 <=> (t2.p61 || t2.p65 || t2.p68 || t2.p74 || t2.p81 || t2.p84) ]
+  [ cov_3_2_0 <=> (t3.p89 || t3.p93 || t3.p101) ]
+  [ cov_0_2_1 <=> (t0.p0 || t0.p2 || t0.p3 || t0.p5 || t0.p8 || t0.p9 || t0.p11 || t0.p13 || t0.p14 || t0.p17 || t0.p18 || t0.p19) ]
+  [ cov_1_2_1 <=> (t1.p21 || t1.p23 || t1.p25 || t1.p26 || t1.p27 || t1.p28 || t1.p29 || t1.p30 || t1.p32 || t1.p33 || t1.p34 || t1.p36 || t1.p37 || t1.p39 || t1.p40 || t1.p41 || t1.p44 || t1.p45 || t1.p46 || t1.p47 || t1.p49 || t1.p50 || t1.p54 || t1.p55) ]
+  [ cov_2_2_1 <=> (t2.p58 || t2.p61 || t2.p62 || t2.p66 || t2.p68 || t2.p69 || t2.p74 || t2.p75 || t2.p77 || t2.p81 || t2.p82 || t2.p85) ]
+  [ cov_3_2_1 <=> (t3.p90 || t3.p94 || t3.p101 || t3.p102) ]
+  [ cov_0_2_2 <=> (t0.p1 || t0.p3 || t0.p4 || t0.p6 || t0.p9 || t0.p12 || t0.p13 || t0.p14 || t0.p17 || t0.p18) ]
+  [ cov_1_2_2 <=> (t1.p21 || t1.p22 || t1.p23 || t1.p26 || t1.p27 || t1.p28 || t1.p30 || t1.p31 || t1.p33 || t1.p34 || t1.p35 || t1.p37 || t1.p39 || t1.p40 || t1.p44 || t1.p45 || t1.p46 || t1.p48 || t1.p50 || t1.p51 || t1.p52 || t1.p55) ]
+  [ cov_2_2_2 <=> (t2.p59 || t2.p62 || t2.p67 || t2.p69 || t2.p70 || t2.p75 || t2.p76 || t2.p78 || t2.p82 || t2.p83) ]
+  [ cov_3_2_2 <=> (t3.p91 || t3.p95 || t3.p102 || t3.p103) ]
+  [ cov_0_2_3 <=> (t0.p4 || t0.p7 || t0.p14 || t0.p18) ]
+  [ cov_1_2_3 <=> (t1.p22 || t1.p28 || t1.p31 || t1.p35 || t1.p40 || t1.p45 || t1.p51 || t1.p53) ]
+  [ cov_2_2_3 <=> (t2.p60 || t2.p70 || t2.p76 || t2.p83) ]
+  [ cov_3_2_3 <=> (t3.p92 || t3.p103) ]
+  [ cov_0_3_0 <=> (t0.p2 || t0.p19) ]
+  [ cov_1_3_0 <=> (t1.p27 || t1.p32 || t1.p36 || t1.p41 || t1.p46 || t1.p49) ]
+  [ cov_2_3_0 <=> (t2.p68 || t2.p77 || t2.p84) ]
+  [ cov_3_3_0 <=> (t3.p93 || t3.p104) ]
+  [ cov_0_3_1 <=> (t0.p3 || t0.p8 || t0.p13 || t0.p19) ]
+  [ cov_1_3_1 <=> (t1.p23 || t1.p27 || t1.p28 || t1.p32 || t1.p33 || t1.p36 || t1.p37 || t1.p41 || t1.p46 || t1.p50 || t1.p54) ]
+  [ cov_2_3_1 <=> (t2.p61 || t2.p69 || t2.p77 || t2.p78 || t2.p84 || t2.p85) ]
+  [ cov_3_3_1 <=> (t3.p94 || t3.p104 || t3.p105) ]
+  [ cov_0_3_2 <=> (t0.p4 || t0.p9 || t0.p14 || t0.p19) ]
+  [ cov_1_3_2 <=> (t1.p23 || t1.p28 || t1.p33 || t1.p37 || t1.p41 || t1.p46 || t1.p51 || t1.p55) ]
+  [ cov_2_3_2 <=> (t2.p62 || t2.p70 || t2.p78 || t2.p85) ]
+  [ cov_3_3_2 <=> (t3.p95 || t3.p105) ]
+  [ cov_0_0_1 || cov_1_0_1 || cov_2_0_1 || cov_3_0_1 ]
+  [ !(cov_0_0_1 && cov_1_0_1) ]
+  [ !(cov_0_0_1 && cov_2_0_1) ]
+  [ !(cov_0_0_1 && cov_3_0_1) ]
+  [ !(cov_1_0_1 && cov_2_0_1) ]
+  [ !(cov_1_0_1 && cov_3_0_1) ]
+  [ !(cov_2_0_1 && cov_3_0_1) ]
+  [ cov_0_0_2 || cov_1_0_2 || cov_2_0_2 || cov_3_0_2 ]
+  [ !(cov_0_0_2 && cov_1_0_2) ]
+  [ !(cov_0_0_2 && cov_2_0_2) ]
+  [ !(cov_0_0_2 && cov_3_0_2) ]
+  [ !(cov_1_0_2 && cov_2_0_2) ]
+  [ !(cov_1_0_2 && cov_3_0_2) ]
+  [ !(cov_2_0_2 && cov_3_0_2) ]
+  [ cov_0_0_3 || cov_1_0_3 || cov_2_0_3 || cov_3_0_3 ]
+  [ !(cov_0_0_3 && cov_1_0_3) ]
+  [ !(cov_0_0_3 && cov_2_0_3) ]
+  [ !(cov_0_0_3 && cov_3_0_3) ]
+  [ !(cov_1_0_3 && cov_2_0_3) ]
+  [ !(cov_1_0_3 && cov_3_0_3) ]
+  [ !(cov_2_0_3 && cov_3_0_3) ]
+  [ cov_0_1_0 || cov_1_1_0 || cov_2_1_0 || cov_3_1_0 ]
+  [ !(cov_0_1_0 && cov_1_1_0) ]
+  [ !(cov_0_1_0 && cov_2_1_0) ]
+  [ !(cov_0_1_0 && cov_3_1_0) ]
+  [ !(cov_1_1_0 && cov_2_1_0) ]
+  [ !(cov_1_1_0 && cov_3_1_0) ]
+  [ !(cov_2_1_0 && cov_3_1_0) ]
+  [ cov_0_1_1 || cov_1_1_1 || cov_2_1_1 || cov_3_1_1 ]
+  [ !(cov_0_1_1 && cov_1_1_1) ]
+  [ !(cov_0_1_1 && cov_2_1_1) ]
+  [ !(cov_0_1_1 && cov_3_1_1) ]
+  [ !(cov_1_1_1 && cov_2_1_1) ]
+  [ !(cov_1_1_1 && cov_3_1_1) ]
+  [ !(cov_2_1_1 && cov_3_1_1) ]
+  [ cov_0_1_2 || cov_1_1_2 || cov_2_1_2 || cov_3_1_2 ]
+  [ !(cov_0_1_2 && cov_1_1_2) ]
+  [ !(cov_0_1_2 && cov_2_1_2) ]
+  [ !(cov_0_1_2 && cov_3_1_2) ]
+  [ !(cov_1_1_2 && cov_2_1_2) ]
+  [ !(cov_1_1_2 && cov_3_1_2) ]
+  [ !(cov_2_1_2 && cov_3_1_2) ]
+  [ cov_0_1_3 || cov_1_1_3 || cov_2_1_3 || cov_3_1_3 ]
+  [ !(cov_0_1_3 && cov_1_1_3) ]
+  [ !(cov_0_1_3 && cov_2_1_3) ]
+  [ !(cov_0_1_3 && cov_3_1_3) ]
+  [ !(cov_1_1_3 && cov_2_1_3) ]
+  [ !(cov_1_1_3 && cov_3_1_3) ]
+  [ !(cov_2_1_3 && cov_3_1_3) ]
+  [ cov_0_2_0 || cov_1_2_0 || cov_2_2_0 || cov_3_2_0 ]
+  [ !(cov_0_2_0 && cov_1_2_0) ]
+  [ !(cov_0_2_0 && cov_2_2_0) ]
+  [ !(cov_0_2_0 && cov_3_2_0) ]
+  [ !(cov_1_2_0 && cov_2_2_0) ]
+  [ !(cov_1_2_0 && cov_3_2_0) ]
+  [ !(cov_2_2_0 && cov_3_2_0) ]
+  [ cov_0_2_1 || cov_1_2_1 || cov_2_2_1 || cov_3_2_1 ]
+  [ !(cov_0_2_1 && cov_1_2_1) ]
+  [ !(cov_0_2_1 && cov_2_2_1) ]
+  [ !(cov_0_2_1 && cov_3_2_1) ]
+  [ !(cov_1_2_1 && cov_2_2_1) ]
+  [ !(cov_1_2_1 && cov_3_2_1) ]
+  [ !(cov_2_2_1 && cov_3_2_1) ]
+  [ cov_0_2_2 || cov_1_2_2 || cov_2_2_2 || cov_3_2_2 ]
+  [ !(cov_0_2_2 && cov_1_2_2) ]
+  [ !(cov_0_2_2 && cov_2_2_2) ]
+  [ !(cov_0_2_2 && cov_3_2_2) ]
+  [ !(cov_1_2_2 && cov_2_2_2) ]
+  [ !(cov_1_2_2 && cov_3_2_2) ]
+  [ !(cov_2_2_2 && cov_3_2_2) ]
+  [ cov_0_2_3 || cov_1_2_3 || cov_2_2_3 || cov_3_2_3 ]
+  [ !(cov_0_2_3 && cov_1_2_3) ]
+  [ !(cov_0_2_3 && cov_2_2_3) ]
+  [ !(cov_0_2_3 && cov_3_2_3) ]
+  [ !(cov_1_2_3 && cov_2_2_3) ]
+  [ !(cov_1_2_3 && cov_3_2_3) ]
+  [ !(cov_2_2_3 && cov_3_2_3) ]
+  [ cov_0_3_0 || cov_1_3_0 || cov_2_3_0 || cov_3_3_0 ]
+  [ !(cov_0_3_0 && cov_1_3_0) ]
+  [ !(cov_0_3_0 && cov_2_3_0) ]
+  [ !(cov_0_3_0 && cov_3_3_0) ]
+  [ !(cov_1_3_0 && cov_2_3_0) ]
+  [ !(cov_1_3_0 && cov_3_3_0) ]
+  [ !(cov_2_3_0 && cov_3_3_0) ]
+  [ cov_0_3_1 || cov_1_3_1 || cov_2_3_1 || cov_3_3_1 ]
+  [ !(cov_0_3_1 && cov_1_3_1) ]
+  [ !(cov_0_3_1 && cov_2_3_1) ]
+  [ !(cov_0_3_1 && cov_3_3_1) ]
+  [ !(cov_1_3_1 && cov_2_3_1) ]
+  [ !(cov_1_3_1 && cov_3_3_1) ]
+  [ !(cov_2_3_1 && cov_3_3_1) ]
+  [ cov_0_3_2 || cov_1_3_2 || cov_2_3_2 || cov_3_3_2 ]
+  [ !(cov_0_3_2 && cov_1_3_2) ]
+  [ !(cov_0_3_2 && cov_2_3_2) ]
+  [ !(cov_0_3_2 && cov_3_3_2) ]
+  [ !(cov_1_3_2 && cov_2_3_2) ]
+  [ !(cov_1_3_2 && cov_3_3_2) ]
+  [ !(cov_2_3_2 && cov_3_3_2) ]
+  [ (cov_0_0_1 && cov_1_1_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_0_1 && cov_2_1_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_0_1 && cov_3_1_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_0_1 && cov_0_1_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_0_1 && cov_2_1_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_0_1 && cov_3_1_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_0_1 && cov_0_1_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_0_1 && cov_1_1_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_0_1 && cov_3_1_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_0_1 && cov_0_1_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_0_1 && cov_1_1_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_0_1 && cov_2_1_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_0_1 && cov_1_0_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_0_1 && cov_2_0_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_0_1 && cov_3_0_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_0_1 && cov_0_0_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_0_1 && cov_2_0_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_0_1 && cov_3_0_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_0_1 && cov_0_0_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_0_1 && cov_1_0_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_0_1 && cov_3_0_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_0_1 && cov_0_0_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_0_1 && cov_1_0_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_0_1 && cov_2_0_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_0_2 && cov_1_1_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_0_2 && cov_2_1_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_0_2 && cov_3_1_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_0_2 && cov_0_1_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_0_2 && cov_2_1_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_0_2 && cov_3_1_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_0_2 && cov_0_1_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_0_2 && cov_1_1_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_0_2 && cov_3_1_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_0_2 && cov_0_1_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_0_2 && cov_1_1_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_0_2 && cov_2_1_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_0_2 && cov_1_0_3) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_0_2 && cov_2_0_3) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_0_2 && cov_3_0_3) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_0_2 && cov_0_0_3) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_0_2 && cov_2_0_3) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_0_2 && cov_3_0_3) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_0_2 && cov_0_0_3) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_0_2 && cov_1_0_3) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_0_2 && cov_3_0_3) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_0_2 && cov_0_0_3) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_0_2 && cov_1_0_3) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_0_2 && cov_2_0_3) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_0_3 && cov_1_1_3) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_0_3 && cov_2_1_3) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_0_3 && cov_3_1_3) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_0_3 && cov_0_1_3) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_0_3 && cov_2_1_3) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_0_3 && cov_3_1_3) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_0_3 && cov_0_1_3) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_0_3 && cov_1_1_3) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_0_3 && cov_3_1_3) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_0_3 && cov_0_1_3) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_0_3 && cov_1_1_3) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_0_3 && cov_2_1_3) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_0 && cov_1_2_0) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_0 && cov_2_2_0) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_0 && cov_3_2_0) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_0 && cov_0_2_0) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_0 && cov_2_2_0) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_0 && cov_3_2_0) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_0 && cov_0_2_0) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_0 && cov_1_2_0) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_0 && cov_3_2_0) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_0 && cov_0_2_0) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_0 && cov_1_2_0) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_0 && cov_2_2_0) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_0 && cov_1_1_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_0 && cov_2_1_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_0 && cov_3_1_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_0 && cov_0_1_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_0 && cov_2_1_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_0 && cov_3_1_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_0 && cov_0_1_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_0 && cov_1_1_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_0 && cov_3_1_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_0 && cov_0_1_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_0 && cov_1_1_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_0 && cov_2_1_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_1 && cov_1_2_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_1 && cov_2_2_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_1 && cov_3_2_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_1 && cov_0_2_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_1 && cov_2_2_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_1 && cov_3_2_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_1 && cov_0_2_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_1 && cov_1_2_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_1 && cov_3_2_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_1 && cov_0_2_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_1 && cov_1_2_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_1 && cov_2_2_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_1 && cov_1_1_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_1 && cov_2_1_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_1 && cov_3_1_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_1 && cov_0_1_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_1 && cov_2_1_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_1 && cov_3_1_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_1 && cov_0_1_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_1 && cov_1_1_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_1 && cov_3_1_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_1 && cov_0_1_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_1 && cov_1_1_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_1 && cov_2_1_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_2 && cov_1_2_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_2 && cov_2_2_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_2 && cov_3_2_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_2 && cov_0_2_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_2 && cov_2_2_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_2 && cov_3_2_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_2 && cov_0_2_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_2 && cov_1_2_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_2 && cov_3_2_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_2 && cov_0_2_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_2 && cov_1_2_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_2 && cov_2_2_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_2 && cov_1_1_3) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_2 && cov_2_1_3) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_2 && cov_3_1_3) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_2 && cov_0_1_3) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_2 && cov_2_1_3) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_2 && cov_3_1_3) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_2 && cov_0_1_3) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_2 && cov_1_1_3) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_2 && cov_3_1_3) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_2 && cov_0_1_3) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_2 && cov_1_1_3) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_2 && cov_2_1_3) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_1_3 && cov_1_2_3) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_1_3 && cov_2_2_3) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_1_3 && cov_3_2_3) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_1_3 && cov_0_2_3) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_1_3 && cov_2_2_3) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_1_3 && cov_3_2_3) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_1_3 && cov_0_2_3) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_1_3 && cov_1_2_3) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_1_3 && cov_3_2_3) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_1_3 && cov_0_2_3) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_1_3 && cov_1_2_3) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_1_3 && cov_2_2_3) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_0 && cov_1_3_0) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_0 && cov_2_3_0) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_0 && cov_3_3_0) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_0 && cov_0_3_0) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_0 && cov_2_3_0) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_0 && cov_3_3_0) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_0 && cov_0_3_0) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_0 && cov_1_3_0) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_0 && cov_3_3_0) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_0 && cov_0_3_0) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_0 && cov_1_3_0) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_0 && cov_2_3_0) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_0 && cov_1_2_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_0 && cov_2_2_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_0 && cov_3_2_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_0 && cov_0_2_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_0 && cov_2_2_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_0 && cov_3_2_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_0 && cov_0_2_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_0 && cov_1_2_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_0 && cov_3_2_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_0 && cov_0_2_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_0 && cov_1_2_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_0 && cov_2_2_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_1 && cov_1_3_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_1 && cov_2_3_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_1 && cov_3_3_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_1 && cov_0_3_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_1 && cov_2_3_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_1 && cov_3_3_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_1 && cov_0_3_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_1 && cov_1_3_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_1 && cov_3_3_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_1 && cov_0_3_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_1 && cov_1_3_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_1 && cov_2_3_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_1 && cov_1_2_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_1 && cov_2_2_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_1 && cov_3_2_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_1 && cov_0_2_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_1 && cov_2_2_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_1 && cov_3_2_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_1 && cov_0_2_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_1 && cov_1_2_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_1 && cov_3_2_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_1 && cov_0_2_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_1 && cov_1_2_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_1 && cov_2_2_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_2 && cov_1_3_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_2 && cov_2_3_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_2 && cov_3_3_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_2 && cov_0_3_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_2 && cov_2_3_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_2 && cov_3_3_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_2 && cov_0_3_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_2 && cov_1_3_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_2 && cov_3_3_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_2 && cov_0_3_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_2 && cov_1_3_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_2 && cov_2_3_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_2_2 && cov_1_2_3) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_2_2 && cov_2_2_3) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_2_2 && cov_3_2_3) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_2_2 && cov_0_2_3) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_2_2 && cov_2_2_3) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_2_2 && cov_3_2_3) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_2_2 && cov_0_2_3) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_2_2 && cov_1_2_3) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_2_2 && cov_3_2_3) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_2_2 && cov_0_2_3) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_2_2 && cov_1_2_3) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_2_2 && cov_2_2_3) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_3_0 && cov_1_3_1) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_3_0 && cov_2_3_1) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_3_0 && cov_3_3_1) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_3_0 && cov_0_3_1) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_3_0 && cov_2_3_1) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_3_0 && cov_3_3_1) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_3_0 && cov_0_3_1) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_3_0 && cov_1_3_1) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_3_0 && cov_3_3_1) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_3_0 && cov_0_3_1) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_3_0 && cov_1_3_1) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_3_0 && cov_2_3_1) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]
+  [ (cov_0_3_1 && cov_1_3_2) => (!(col0.c0 && col1.c0) && !(col0.c1 && col1.c1) && !(col0.c2 && col1.c2)) ]
+  [ (cov_0_3_1 && cov_2_3_2) => (!(col0.c0 && col2.c0) && !(col0.c1 && col2.c1) && !(col0.c2 && col2.c2)) ]
+  [ (cov_0_3_1 && cov_3_3_2) => (!(col0.c0 && col3.c0) && !(col0.c1 && col3.c1) && !(col0.c2 && col3.c2)) ]
+  [ (cov_1_3_1 && cov_0_3_2) => (!(col1.c0 && col0.c0) && !(col1.c1 && col0.c1) && !(col1.c2 && col0.c2)) ]
+  [ (cov_1_3_1 && cov_2_3_2) => (!(col1.c0 && col2.c0) && !(col1.c1 && col2.c1) && !(col1.c2 && col2.c2)) ]
+  [ (cov_1_3_1 && cov_3_3_2) => (!(col1.c0 && col3.c0) && !(col1.c1 && col3.c1) && !(col1.c2 && col3.c2)) ]
+  [ (cov_2_3_1 && cov_0_3_2) => (!(col2.c0 && col0.c0) && !(col2.c1 && col0.c1) && !(col2.c2 && col0.c2)) ]
+  [ (cov_2_3_1 && cov_1_3_2) => (!(col2.c0 && col1.c0) && !(col2.c1 && col1.c1) && !(col2.c2 && col1.c2)) ]
+  [ (cov_2_3_1 && cov_3_3_2) => (!(col2.c0 && col3.c0) && !(col2.c1 && col3.c1) && !(col2.c2 && col3.c2)) ]
+  [ (cov_3_3_1 && cov_0_3_2) => (!(col3.c0 && col0.c0) && !(col3.c1 && col0.c1) && !(col3.c2 && col0.c2)) ]
+  [ (cov_3_3_1 && cov_1_3_2) => (!(col3.c0 && col1.c0) && !(col3.c1 && col1.c1) && !(col3.c2 && col1.c2)) ]
+  [ (cov_3_3_1 && cov_2_3_2) => (!(col3.c0 && col2.c0) && !(col3.c1 && col2.c1) && !(col3.c2 && col2.c2)) ]

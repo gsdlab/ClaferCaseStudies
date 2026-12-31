@@ -1,0 +1,14 @@
+// SSBE 8.4.3: pure-Boolean 8-queens bijection (row xor + column coverage + diagonal AtMost1).
+abstract xor QRow
+    c[8]
+Queens92
+    r[8] : QRow
+    for col in 0..7
+        [ some r[*].c[col] ]
+    for r1 in 0..6
+        for r2 in 0..7
+            if r2 > r1
+                for c1 in 0..7
+                    for c2 in 0..7
+                        if r1 - c1 = r2 - c2 || r1 + c1 = r2 + c2
+                            [ !(r[r1].c[c1] && r[r2].c[c2]) ]

@@ -1,0 +1,3 @@
+// An explicit domain for nested all/some quantifiers over Boolean values.
+// Ordinary Boolean state can use optional features; see presence-*.cfr.
+enum Truth = truthFalse | truthTrue

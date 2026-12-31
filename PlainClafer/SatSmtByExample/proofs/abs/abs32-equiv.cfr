@@ -1,0 +1,8 @@
+// SSBE 4.10 (abs.smt): 32-bit branchless abs (equiv, native bv32).
+proof
+  x -> bv32
+  r1 -> bv32
+  r2 -> bv32
+  [ r1 = (if bvslt(x, 0) then -x else x) ]
+  [ let y = x >> 31 in r2 = (x ^ y) - y ]
+  [ r1 != r2 ]

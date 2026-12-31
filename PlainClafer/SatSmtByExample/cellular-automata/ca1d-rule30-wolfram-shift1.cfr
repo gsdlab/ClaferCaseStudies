@@ -1,0 +1,10 @@
+//# OPTIONS --minint=0 --maxint=20
+s[4]
+  c[15] ?
+  [ some c ]
+  [ !(all i in 0..14 | c[i]) ]
+for t in 0..2
+  for i in 0..14
+    [ s[t + 1].c[i] <=> ((no s[t].c[(i + 14) % 15] && no s[t].c[i] && s[t].c[(i + 1) % 15]) || (no s[t].c[(i + 14) % 15] && s[t].c[i] && no s[t].c[(i + 1) % 15]) || (no s[t].c[(i + 14) % 15] && s[t].c[i] && s[t].c[(i + 1) % 15]) || (s[t].c[(i + 14) % 15] && no s[t].c[i] && no s[t].c[(i + 1) % 15])) ]
+for i in 0..14
+  [ s[0].c[i] <=> s[3].c[(i + 14) % 15] ]

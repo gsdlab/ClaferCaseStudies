@@ -1,0 +1,18 @@
+// SSBE 3.11.2 real-domain insight: test_circular is UNSAT over Z but uniquely SAT over R
+// with C0 = -123/122 and C1 = -15129/122.
+Sheet
+  A0 -> real
+  A1 -> real
+  A2 -> real
+  A3 -> real
+  B0 -> real
+  B1 -> real
+  B2 -> real
+  B3 -> real
+  C0 -> real
+  C1 -> real
+  C2 -> real
+  C3 -> real
+  [ A0 = 1.0 && A1 = 0.0 && A2 = B0 + B2 && A3 = A0 * B0 ]
+  [ B0 = 123.0 && B1 = 10.0 && B2 = 12.0 && B3 = 11.0 ]
+  [ C0 = C1 + 123.0 && C1 = C0 * 123.0 && C2 = A0 * 122.0 && C3 = A3 + C2 ]

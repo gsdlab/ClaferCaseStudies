@@ -1,0 +1,4 @@
+//# OPTIONS --import=design.cfr
+// Forty distinct targets, with trial identities chosen by the solver.
+trial : Trial 40
+[ #trial.objectMass.dref = 40 ]

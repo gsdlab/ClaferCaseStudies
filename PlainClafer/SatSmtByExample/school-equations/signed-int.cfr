@@ -1,0 +1,9 @@
+//# OPTIONS --minint=-2147483648 --maxint=2147483647
+// Signed representatives of the same 32-bit word equations.
+// Remainder zero tests divisibility even for negative intermediates.
+circle -> integer
+square -> integer
+triangle -> integer
+[ (circle + circle - 10) % 4294967296 = 0 ]
+[ (circle * square + square - 12) % 4294967296 = 0 ]
+[ (circle * square - triangle * circle - circle) % 4294967296 = 0 ]

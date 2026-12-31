@@ -1,0 +1,627 @@
+// SSBE 4.8: ascending compare-and-swap; repeated inputs are allowed.
+// Every input is unconstrained; each comparator defines both outputs.
+abstract Wires
+  x0 ?
+  x1 ?
+  x2 ?
+  x3 ?
+  x4 ?
+  x5 ?
+  x6 ?
+  x7 ?
+  x8 ?
+  x9 ?
+  x10 ?
+  x11 ?
+  x12 ?
+  x13 ?
+  x14 ?
+  x15 ?
+  x16 ?
+  x17 ?
+  x18 ?
+  x19 ?
+  x20 ?
+  x21 ?
+  x22 ?
+  x23 ?
+  x24 ?
+  x25 ?
+  x26 ?
+  x27 ?
+  x28 ?
+  x29 ?
+  x30 ?
+  x31 ?
+abstract Comparator
+  low ?
+  high ?
+inputs : Wires
+gate0 : Comparator
+  [ low <=> (inputs.x0 && inputs.x1) ]
+  [ high <=> (inputs.x0 || inputs.x1) ]
+gate1 : Comparator
+  [ low <=> (inputs.x2 && inputs.x3) ]
+  [ high <=> (inputs.x2 || inputs.x3) ]
+gate2 : Comparator
+  [ low <=> (inputs.x4 && inputs.x5) ]
+  [ high <=> (inputs.x4 || inputs.x5) ]
+gate3 : Comparator
+  [ low <=> (inputs.x6 && inputs.x7) ]
+  [ high <=> (inputs.x6 || inputs.x7) ]
+gate4 : Comparator
+  [ low <=> (inputs.x8 && inputs.x9) ]
+  [ high <=> (inputs.x8 || inputs.x9) ]
+gate5 : Comparator
+  [ low <=> (inputs.x10 && inputs.x11) ]
+  [ high <=> (inputs.x10 || inputs.x11) ]
+gate6 : Comparator
+  [ low <=> (inputs.x12 && inputs.x13) ]
+  [ high <=> (inputs.x12 || inputs.x13) ]
+gate7 : Comparator
+  [ low <=> (inputs.x14 && inputs.x15) ]
+  [ high <=> (inputs.x14 || inputs.x15) ]
+gate8 : Comparator
+  [ low <=> (inputs.x16 && inputs.x17) ]
+  [ high <=> (inputs.x16 || inputs.x17) ]
+gate9 : Comparator
+  [ low <=> (inputs.x18 && inputs.x19) ]
+  [ high <=> (inputs.x18 || inputs.x19) ]
+gate10 : Comparator
+  [ low <=> (inputs.x20 && inputs.x21) ]
+  [ high <=> (inputs.x20 || inputs.x21) ]
+gate11 : Comparator
+  [ low <=> (inputs.x22 && inputs.x23) ]
+  [ high <=> (inputs.x22 || inputs.x23) ]
+gate12 : Comparator
+  [ low <=> (inputs.x24 && inputs.x25) ]
+  [ high <=> (inputs.x24 || inputs.x25) ]
+gate13 : Comparator
+  [ low <=> (inputs.x26 && inputs.x27) ]
+  [ high <=> (inputs.x26 || inputs.x27) ]
+gate14 : Comparator
+  [ low <=> (inputs.x28 && inputs.x29) ]
+  [ high <=> (inputs.x28 || inputs.x29) ]
+gate15 : Comparator
+  [ low <=> (inputs.x30 && inputs.x31) ]
+  [ high <=> (inputs.x30 || inputs.x31) ]
+gate16 : Comparator
+  [ low <=> (gate0.low && gate1.low) ]
+  [ high <=> (gate0.low || gate1.low) ]
+gate17 : Comparator
+  [ low <=> (gate0.high && gate1.high) ]
+  [ high <=> (gate0.high || gate1.high) ]
+gate18 : Comparator
+  [ low <=> (gate2.low && gate3.low) ]
+  [ high <=> (gate2.low || gate3.low) ]
+gate19 : Comparator
+  [ low <=> (gate2.high && gate3.high) ]
+  [ high <=> (gate2.high || gate3.high) ]
+gate20 : Comparator
+  [ low <=> (gate4.low && gate5.low) ]
+  [ high <=> (gate4.low || gate5.low) ]
+gate21 : Comparator
+  [ low <=> (gate4.high && gate5.high) ]
+  [ high <=> (gate4.high || gate5.high) ]
+gate22 : Comparator
+  [ low <=> (gate6.low && gate7.low) ]
+  [ high <=> (gate6.low || gate7.low) ]
+gate23 : Comparator
+  [ low <=> (gate6.high && gate7.high) ]
+  [ high <=> (gate6.high || gate7.high) ]
+gate24 : Comparator
+  [ low <=> (gate8.low && gate9.low) ]
+  [ high <=> (gate8.low || gate9.low) ]
+gate25 : Comparator
+  [ low <=> (gate8.high && gate9.high) ]
+  [ high <=> (gate8.high || gate9.high) ]
+gate26 : Comparator
+  [ low <=> (gate10.low && gate11.low) ]
+  [ high <=> (gate10.low || gate11.low) ]
+gate27 : Comparator
+  [ low <=> (gate10.high && gate11.high) ]
+  [ high <=> (gate10.high || gate11.high) ]
+gate28 : Comparator
+  [ low <=> (gate12.low && gate13.low) ]
+  [ high <=> (gate12.low || gate13.low) ]
+gate29 : Comparator
+  [ low <=> (gate12.high && gate13.high) ]
+  [ high <=> (gate12.high || gate13.high) ]
+gate30 : Comparator
+  [ low <=> (gate14.low && gate15.low) ]
+  [ high <=> (gate14.low || gate15.low) ]
+gate31 : Comparator
+  [ low <=> (gate14.high && gate15.high) ]
+  [ high <=> (gate14.high || gate15.high) ]
+gate32 : Comparator
+  [ low <=> (gate16.low && gate18.low) ]
+  [ high <=> (gate16.low || gate18.low) ]
+gate33 : Comparator
+  [ low <=> (gate17.low && gate19.low) ]
+  [ high <=> (gate17.low || gate19.low) ]
+gate34 : Comparator
+  [ low <=> (gate16.high && gate18.high) ]
+  [ high <=> (gate16.high || gate18.high) ]
+gate35 : Comparator
+  [ low <=> (gate17.high && gate19.high) ]
+  [ high <=> (gate17.high || gate19.high) ]
+gate36 : Comparator
+  [ low <=> (gate20.low && gate22.low) ]
+  [ high <=> (gate20.low || gate22.low) ]
+gate37 : Comparator
+  [ low <=> (gate21.low && gate23.low) ]
+  [ high <=> (gate21.low || gate23.low) ]
+gate38 : Comparator
+  [ low <=> (gate20.high && gate22.high) ]
+  [ high <=> (gate20.high || gate22.high) ]
+gate39 : Comparator
+  [ low <=> (gate21.high && gate23.high) ]
+  [ high <=> (gate21.high || gate23.high) ]
+gate40 : Comparator
+  [ low <=> (gate24.low && gate26.low) ]
+  [ high <=> (gate24.low || gate26.low) ]
+gate41 : Comparator
+  [ low <=> (gate25.low && gate27.low) ]
+  [ high <=> (gate25.low || gate27.low) ]
+gate42 : Comparator
+  [ low <=> (gate24.high && gate26.high) ]
+  [ high <=> (gate24.high || gate26.high) ]
+gate43 : Comparator
+  [ low <=> (gate25.high && gate27.high) ]
+  [ high <=> (gate25.high || gate27.high) ]
+gate44 : Comparator
+  [ low <=> (gate28.low && gate30.low) ]
+  [ high <=> (gate28.low || gate30.low) ]
+gate45 : Comparator
+  [ low <=> (gate29.low && gate31.low) ]
+  [ high <=> (gate29.low || gate31.low) ]
+gate46 : Comparator
+  [ low <=> (gate28.high && gate30.high) ]
+  [ high <=> (gate28.high || gate30.high) ]
+gate47 : Comparator
+  [ low <=> (gate29.high && gate31.high) ]
+  [ high <=> (gate29.high || gate31.high) ]
+gate48 : Comparator
+  [ low <=> (gate32.low && gate36.low) ]
+  [ high <=> (gate32.low || gate36.low) ]
+gate49 : Comparator
+  [ low <=> (gate33.low && gate37.low) ]
+  [ high <=> (gate33.low || gate37.low) ]
+gate50 : Comparator
+  [ low <=> (gate34.low && gate38.low) ]
+  [ high <=> (gate34.low || gate38.low) ]
+gate51 : Comparator
+  [ low <=> (gate35.low && gate39.low) ]
+  [ high <=> (gate35.low || gate39.low) ]
+gate52 : Comparator
+  [ low <=> (gate32.high && gate36.high) ]
+  [ high <=> (gate32.high || gate36.high) ]
+gate53 : Comparator
+  [ low <=> (gate33.high && gate37.high) ]
+  [ high <=> (gate33.high || gate37.high) ]
+gate54 : Comparator
+  [ low <=> (gate34.high && gate38.high) ]
+  [ high <=> (gate34.high || gate38.high) ]
+gate55 : Comparator
+  [ low <=> (gate35.high && gate39.high) ]
+  [ high <=> (gate35.high || gate39.high) ]
+gate56 : Comparator
+  [ low <=> (gate40.low && gate44.low) ]
+  [ high <=> (gate40.low || gate44.low) ]
+gate57 : Comparator
+  [ low <=> (gate41.low && gate45.low) ]
+  [ high <=> (gate41.low || gate45.low) ]
+gate58 : Comparator
+  [ low <=> (gate42.low && gate46.low) ]
+  [ high <=> (gate42.low || gate46.low) ]
+gate59 : Comparator
+  [ low <=> (gate43.low && gate47.low) ]
+  [ high <=> (gate43.low || gate47.low) ]
+gate60 : Comparator
+  [ low <=> (gate40.high && gate44.high) ]
+  [ high <=> (gate40.high || gate44.high) ]
+gate61 : Comparator
+  [ low <=> (gate41.high && gate45.high) ]
+  [ high <=> (gate41.high || gate45.high) ]
+gate62 : Comparator
+  [ low <=> (gate42.high && gate46.high) ]
+  [ high <=> (gate42.high || gate46.high) ]
+gate63 : Comparator
+  [ low <=> (gate43.high && gate47.high) ]
+  [ high <=> (gate43.high || gate47.high) ]
+gate64 : Comparator
+  [ low <=> (gate48.low && gate56.low) ]
+  [ high <=> (gate48.low || gate56.low) ]
+gate65 : Comparator
+  [ low <=> (gate49.low && gate48.high) ]
+  [ high <=> (gate49.low || gate48.high) ]
+gate66 : Comparator
+  [ low <=> (gate50.low && gate52.low) ]
+  [ high <=> (gate50.low || gate52.low) ]
+gate67 : Comparator
+  [ low <=> (gate51.low && gate52.high) ]
+  [ high <=> (gate51.low || gate52.high) ]
+gate68 : Comparator
+  [ low <=> (gate53.low && gate50.high) ]
+  [ high <=> (gate53.low || gate50.high) ]
+gate69 : Comparator
+  [ low <=> (gate54.low && gate49.high) ]
+  [ high <=> (gate54.low || gate49.high) ]
+gate70 : Comparator
+  [ low <=> (gate55.low && gate54.high) ]
+  [ high <=> (gate55.low || gate54.high) ]
+gate71 : Comparator
+  [ low <=> (gate51.high && gate53.high) ]
+  [ high <=> (gate51.high || gate53.high) ]
+gate72 : Comparator
+  [ low <=> (gate55.high && gate63.high) ]
+  [ high <=> (gate55.high || gate63.high) ]
+gate73 : Comparator
+  [ low <=> (gate57.low && gate56.high) ]
+  [ high <=> (gate57.low || gate56.high) ]
+gate74 : Comparator
+  [ low <=> (gate58.low && gate60.low) ]
+  [ high <=> (gate58.low || gate60.low) ]
+gate75 : Comparator
+  [ low <=> (gate59.low && gate60.high) ]
+  [ high <=> (gate59.low || gate60.high) ]
+gate76 : Comparator
+  [ low <=> (gate61.low && gate58.high) ]
+  [ high <=> (gate61.low || gate58.high) ]
+gate77 : Comparator
+  [ low <=> (gate62.low && gate57.high) ]
+  [ high <=> (gate62.low || gate57.high) ]
+gate78 : Comparator
+  [ low <=> (gate63.low && gate62.high) ]
+  [ high <=> (gate63.low || gate62.high) ]
+gate79 : Comparator
+  [ low <=> (gate59.high && gate61.high) ]
+  [ high <=> (gate59.high || gate61.high) ]
+gate80 : Comparator
+  [ low <=> (gate65.low && gate66.low) ]
+  [ high <=> (gate65.low || gate66.low) ]
+gate81 : Comparator
+  [ low <=> (gate67.low && gate68.low) ]
+  [ high <=> (gate67.low || gate68.low) ]
+gate82 : Comparator
+  [ low <=> (gate66.high && gate65.high) ]
+  [ high <=> (gate66.high || gate65.high) ]
+gate83 : Comparator
+  [ low <=> (gate69.low && gate77.low) ]
+  [ high <=> (gate69.low || gate77.low) ]
+gate84 : Comparator
+  [ low <=> (gate70.low && gate71.low) ]
+  [ high <=> (gate70.low || gate71.low) ]
+gate85 : Comparator
+  [ low <=> (gate69.high && gate77.high) ]
+  [ high <=> (gate69.high || gate77.high) ]
+gate86 : Comparator
+  [ low <=> (gate68.high && gate67.high) ]
+  [ high <=> (gate68.high || gate67.high) ]
+gate87 : Comparator
+  [ low <=> (gate71.high && gate70.high) ]
+  [ high <=> (gate71.high || gate70.high) ]
+gate88 : Comparator
+  [ low <=> (gate73.low && gate74.low) ]
+  [ high <=> (gate73.low || gate74.low) ]
+gate89 : Comparator
+  [ low <=> (gate75.low && gate76.low) ]
+  [ high <=> (gate75.low || gate76.low) ]
+gate90 : Comparator
+  [ low <=> (gate74.high && gate73.high) ]
+  [ high <=> (gate74.high || gate73.high) ]
+gate91 : Comparator
+  [ low <=> (gate78.low && gate79.low) ]
+  [ high <=> (gate78.low || gate79.low) ]
+gate92 : Comparator
+  [ low <=> (gate76.high && gate75.high) ]
+  [ high <=> (gate76.high || gate75.high) ]
+gate93 : Comparator
+  [ low <=> (gate79.high && gate78.high) ]
+  [ high <=> (gate79.high || gate78.high) ]
+gate94 : Comparator
+  [ low <=> (gate80.low && gate88.low) ]
+  [ high <=> (gate80.low || gate88.low) ]
+gate95 : Comparator
+  [ low <=> (gate80.high && gate88.high) ]
+  [ high <=> (gate80.high || gate88.high) ]
+gate96 : Comparator
+  [ low <=> (gate81.low && gate89.low) ]
+  [ high <=> (gate81.low || gate89.low) ]
+gate97 : Comparator
+  [ low <=> (gate82.low && gate90.low) ]
+  [ high <=> (gate82.low || gate90.low) ]
+gate98 : Comparator
+  [ low <=> (gate81.high && gate86.low) ]
+  [ high <=> (gate81.high || gate86.low) ]
+gate99 : Comparator
+  [ low <=> (gate84.low && gate91.low) ]
+  [ high <=> (gate84.low || gate91.low) ]
+gate100 : Comparator
+  [ low <=> (gate82.high && gate90.high) ]
+  [ high <=> (gate82.high || gate90.high) ]
+gate101 : Comparator
+  [ low <=> (gate84.high && gate91.high) ]
+  [ high <=> (gate84.high || gate91.high) ]
+gate102 : Comparator
+  [ low <=> (gate86.high && gate92.high) ]
+  [ high <=> (gate86.high || gate92.high) ]
+gate103 : Comparator
+  [ low <=> (gate87.low && gate93.low) ]
+  [ high <=> (gate87.low || gate93.low) ]
+gate104 : Comparator
+  [ low <=> (gate87.high && gate93.high) ]
+  [ high <=> (gate87.high || gate93.high) ]
+gate105 : Comparator
+  [ low <=> (gate89.high && gate92.low) ]
+  [ high <=> (gate89.high || gate92.low) ]
+gate106 : Comparator
+  [ low <=> (gate96.low && gate94.high) ]
+  [ high <=> (gate96.low || gate94.high) ]
+gate107 : Comparator
+  [ low <=> (gate97.low && gate64.high) ]
+  [ high <=> (gate97.low || gate64.high) ]
+gate108 : Comparator
+  [ low <=> (gate98.low && gate105.low) ]
+  [ high <=> (gate98.low || gate105.low) ]
+gate109 : Comparator
+  [ low <=> (gate83.low && gate95.high) ]
+  [ high <=> (gate83.low || gate95.high) ]
+gate110 : Comparator
+  [ low <=> (gate99.low && gate85.low) ]
+  [ high <=> (gate99.low || gate85.low) ]
+gate111 : Comparator
+  [ low <=> (gate100.low && gate97.high) ]
+  [ high <=> (gate100.low || gate97.high) ]
+gate112 : Comparator
+  [ low <=> (gate98.high && gate105.high) ]
+  [ high <=> (gate98.high || gate105.high) ]
+gate113 : Comparator
+  [ low <=> (gate101.low && gate99.high) ]
+  [ high <=> (gate101.low || gate99.high) ]
+gate114 : Comparator
+  [ low <=> (gate103.low && gate85.high) ]
+  [ high <=> (gate103.low || gate85.high) ]
+gate115 : Comparator
+  [ low <=> (gate104.low && gate102.high) ]
+  [ high <=> (gate104.low || gate102.high) ]
+gate116 : Comparator
+  [ low <=> (gate72.low && gate101.high) ]
+  [ high <=> (gate72.low || gate101.high) ]
+gate117 : Comparator
+  [ low <=> (gate83.high && gate100.high) ]
+  [ high <=> (gate83.high || gate100.high) ]
+gate118 : Comparator
+  [ low <=> (gate94.low && gate107.low) ]
+  [ high <=> (gate94.low || gate107.low) ]
+gate119 : Comparator
+  [ low <=> (gate106.low && gate111.low) ]
+  [ high <=> (gate106.low || gate111.low) ]
+gate120 : Comparator
+  [ low <=> (gate108.low && gate107.high) ]
+  [ high <=> (gate108.low || gate107.high) ]
+gate121 : Comparator
+  [ low <=> (gate110.low && gate106.high) ]
+  [ high <=> (gate110.low || gate106.high) ]
+gate122 : Comparator
+  [ low <=> (gate110.high && gate108.high) ]
+  [ high <=> (gate110.high || gate108.high) ]
+gate123 : Comparator
+  [ low <=> (gate112.low && gate117.low) ]
+  [ high <=> (gate112.low || gate117.low) ]
+gate124 : Comparator
+  [ low <=> (gate113.low && gate96.high) ]
+  [ high <=> (gate113.low || gate96.high) ]
+gate125 : Comparator
+  [ low <=> (gate102.low && gate111.high) ]
+  [ high <=> (gate102.low || gate111.high) ]
+gate126 : Comparator
+  [ low <=> (gate115.low && gate117.high) ]
+  [ high <=> (gate115.low || gate117.high) ]
+gate127 : Comparator
+  [ low <=> (gate116.low && gate112.high) ]
+  [ high <=> (gate116.low || gate112.high) ]
+gate128 : Comparator
+  [ low <=> (gate113.high && gate115.high) ]
+  [ high <=> (gate113.high || gate115.high) ]
+gate129 : Comparator
+  [ low <=> (gate116.high && gate104.high) ]
+  [ high <=> (gate116.high || gate104.high) ]
+gate130 : Comparator
+  [ low <=> (gate95.low && gate120.low) ]
+  [ high <=> (gate95.low || gate120.low) ]
+gate131 : Comparator
+  [ low <=> (gate121.low && gate119.high) ]
+  [ high <=> (gate121.low || gate119.high) ]
+gate132 : Comparator
+  [ low <=> (gate122.low && gate109.high) ]
+  [ high <=> (gate122.low || gate109.high) ]
+gate133 : Comparator
+  [ low <=> (gate124.low && gate121.high) ]
+  [ high <=> (gate124.low || gate121.high) ]
+gate134 : Comparator
+  [ low <=> (gate125.low && gate120.high) ]
+  [ high <=> (gate125.low || gate120.high) ]
+gate135 : Comparator
+  [ low <=> (gate114.low && gate123.high) ]
+  [ high <=> (gate114.low || gate123.high) ]
+gate136 : Comparator
+  [ low <=> (gate126.low && gate125.high) ]
+  [ high <=> (gate126.low || gate125.high) ]
+gate137 : Comparator
+  [ low <=> (gate127.low && gate124.high) ]
+  [ high <=> (gate127.low || gate124.high) ]
+gate138 : Comparator
+  [ low <=> (gate128.low && gate126.high) ]
+  [ high <=> (gate128.low || gate126.high) ]
+gate139 : Comparator
+  [ low <=> (gate127.high && gate103.high) ]
+  [ high <=> (gate127.high || gate103.high) ]
+gate140 : Comparator
+  [ low <=> (gate130.low && gate118.high) ]
+  [ high <=> (gate130.low || gate118.high) ]
+gate141 : Comparator
+  [ low <=> (gate109.low && gate134.low) ]
+  [ high <=> (gate109.low || gate134.low) ]
+gate142 : Comparator
+  [ low <=> (gate132.low && gate134.high) ]
+  [ high <=> (gate132.low || gate134.high) ]
+gate143 : Comparator
+  [ low <=> (gate123.low && gate133.low) ]
+  [ high <=> (gate123.low || gate133.low) ]
+gate144 : Comparator
+  [ low <=> (gate135.low && gate133.high) ]
+  [ high <=> (gate135.low || gate133.high) ]
+gate145 : Comparator
+  [ low <=> (gate136.low && gate132.high) ]
+  [ high <=> (gate136.low || gate132.high) ]
+gate146 : Comparator
+  [ low <=> (gate137.low && gate135.high) ]
+  [ high <=> (gate137.low || gate135.high) ]
+gate147 : Comparator
+  [ low <=> (gate137.high && gate114.high) ]
+  [ high <=> (gate137.high || gate114.high) ]
+gate148 : Comparator
+  [ low <=> (gate136.high && gate122.high) ]
+  [ high <=> (gate136.high || gate122.high) ]
+gate149 : Comparator
+  [ low <=> (gate129.low && gate139.high) ]
+  [ high <=> (gate129.low || gate139.high) ]
+gate150 : Comparator
+  [ low <=> (gate130.high && gate141.low) ]
+  [ high <=> (gate130.high || gate141.low) ]
+gate151 : Comparator
+  [ low <=> (gate131.high && gate141.high) ]
+  [ high <=> (gate131.high || gate141.high) ]
+gate152 : Comparator
+  [ low <=> (gate142.low && gate143.low) ]
+  [ high <=> (gate142.low || gate143.low) ]
+gate153 : Comparator
+  [ low <=> (gate143.high && gate144.low) ]
+  [ high <=> (gate143.high || gate144.low) ]
+gate154 : Comparator
+  [ low <=> (gate145.low && gate142.high) ]
+  [ high <=> (gate145.low || gate142.high) ]
+gate155 : Comparator
+  [ low <=> (gate146.low && gate144.high) ]
+  [ high <=> (gate146.low || gate144.high) ]
+gate156 : Comparator
+  [ low <=> (gate145.high && gate148.low) ]
+  [ high <=> (gate145.high || gate148.low) ]
+gate157 : Comparator
+  [ low <=> (gate147.low && gate138.low) ]
+  [ high <=> (gate147.low || gate138.low) ]
+gate158 : Comparator
+  [ low <=> (gate148.high && gate146.high) ]
+  [ high <=> (gate148.high || gate146.high) ]
+gate159 : Comparator
+  [ low <=> (gate147.high && gate139.low) ]
+  [ high <=> (gate147.high || gate139.low) ]
+gate160 : Comparator
+  [ low <=> (gate119.low && gate150.low) ]
+  [ high <=> (gate119.low || gate150.low) ]
+gate161 : Comparator
+  [ low <=> (gate150.high && gate131.low) ]
+  [ high <=> (gate150.high || gate131.low) ]
+gate162 : Comparator
+  [ low <=> (gate151.low && gate152.low) ]
+  [ high <=> (gate151.low || gate152.low) ]
+gate163 : Comparator
+  [ low <=> (gate152.high && gate151.high) ]
+  [ high <=> (gate152.high || gate151.high) ]
+gate164 : Comparator
+  [ low <=> (gate153.low && gate154.low) ]
+  [ high <=> (gate153.low || gate154.low) ]
+gate165 : Comparator
+  [ low <=> (gate153.high && gate154.high) ]
+  [ high <=> (gate153.high || gate154.high) ]
+gate166 : Comparator
+  [ low <=> (gate155.low && gate156.low) ]
+  [ high <=> (gate155.low || gate156.low) ]
+gate167 : Comparator
+  [ low <=> (gate155.high && gate156.high) ]
+  [ high <=> (gate155.high || gate156.high) ]
+gate168 : Comparator
+  [ low <=> (gate157.low && gate158.low) ]
+  [ high <=> (gate157.low || gate158.low) ]
+gate169 : Comparator
+  [ low <=> (gate158.high && gate157.high) ]
+  [ high <=> (gate158.high || gate157.high) ]
+gate170 : Comparator
+  [ low <=> (gate138.high && gate159.low) ]
+  [ high <=> (gate138.high || gate159.low) ]
+gate171 : Comparator
+  [ low <=> (gate159.high && gate128.high) ]
+  [ high <=> (gate159.high || gate128.high) ]
+gate172 : Comparator
+  [ low <=> (gate160.low && gate140.high) ]
+  [ high <=> (gate160.low || gate140.high) ]
+gate173 : Comparator
+  [ low <=> (gate160.high && gate161.low) ]
+  [ high <=> (gate160.high || gate161.low) ]
+gate174 : Comparator
+  [ low <=> (gate161.high && gate162.low) ]
+  [ high <=> (gate161.high || gate162.low) ]
+gate175 : Comparator
+  [ low <=> (gate162.high && gate163.low) ]
+  [ high <=> (gate162.high || gate163.low) ]
+gate176 : Comparator
+  [ low <=> (gate164.low && gate163.high) ]
+  [ high <=> (gate164.low || gate163.high) ]
+gate177 : Comparator
+  [ low <=> (gate165.low && gate164.high) ]
+  [ high <=> (gate165.low || gate164.high) ]
+gate178 : Comparator
+  [ low <=> (gate166.low && gate165.high) ]
+  [ high <=> (gate166.low || gate165.high) ]
+gate179 : Comparator
+  [ low <=> (gate167.low && gate166.high) ]
+  [ high <=> (gate167.low || gate166.high) ]
+gate180 : Comparator
+  [ low <=> (gate168.low && gate167.high) ]
+  [ high <=> (gate168.low || gate167.high) ]
+gate181 : Comparator
+  [ low <=> (gate168.high && gate169.low) ]
+  [ high <=> (gate168.high || gate169.low) ]
+gate182 : Comparator
+  [ low <=> (gate169.high && gate170.low) ]
+  [ high <=> (gate169.high || gate170.low) ]
+gate183 : Comparator
+  [ low <=> (gate170.high && gate171.low) ]
+  [ high <=> (gate170.high || gate171.low) ]
+gate184 : Comparator
+  [ low <=> (gate149.low && gate171.high) ]
+  [ high <=> (gate149.low || gate171.high) ]
+outputs : Wires
+  [ x0 <=> gate64.low ]
+  [ x1 <=> gate118.low ]
+  [ x2 <=> gate140.low ]
+  [ x3 <=> gate172.low ]
+  [ x4 <=> gate172.high ]
+  [ x5 <=> gate173.low ]
+  [ x6 <=> gate173.high ]
+  [ x7 <=> gate174.low ]
+  [ x8 <=> gate174.high ]
+  [ x9 <=> gate175.low ]
+  [ x10 <=> gate175.high ]
+  [ x11 <=> gate176.low ]
+  [ x12 <=> gate176.high ]
+  [ x13 <=> gate177.low ]
+  [ x14 <=> gate177.high ]
+  [ x15 <=> gate178.low ]
+  [ x16 <=> gate178.high ]
+  [ x17 <=> gate179.low ]
+  [ x18 <=> gate179.high ]
+  [ x19 <=> gate180.low ]
+  [ x20 <=> gate180.high ]
+  [ x21 <=> gate181.low ]
+  [ x22 <=> gate181.high ]
+  [ x23 <=> gate182.low ]
+  [ x24 <=> gate182.high ]
+  [ x25 <=> gate183.low ]
+  [ x26 <=> gate183.high ]
+  [ x27 <=> gate184.low ]
+  [ x28 <=> gate184.high ]
+  [ x29 <=> gate149.high ]
+  [ x30 <=> gate129.high ]
+  [ x31 <=> gate72.high ]

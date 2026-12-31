@@ -1,0 +1,5 @@
+// SSBE 4.3: 64-bit unsigned Dietz formula (x&y) + ((x^y)>>u 1) != ((x+y)>>u 1) (UNSAT, native bv64).
+proof
+  x -> bv64
+  y -> bv64
+  [ extract((zext(x, 65) + zext(y, 65)) >>> 1, 63, 0) != (x & y) + ((x ^ y) >>> 1) ]

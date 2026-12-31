@@ -1,0 +1,14 @@
+// SSBE 4.9 (ITE_equiv.smt): counterexample search out1 != out2 (UNSAT).
+opt ite
+  a
+  b
+  f
+  g
+  h
+  out1
+  out2
+  // !(a || b) ? h : !(a == b) ? f : g
+  [ out1 <=> ((!(a || b) && h) || ((a || b) && ((!(a <=> b) && f) || ((a <=> b) && g)))) ]
+  // !(!a || !b) ? g : (!a && !b) ? h : f
+  [ out2 <=> ((!(!a || !b) && g) || ((!a || !b) && (((!a && !b) && h) || (!(!a && !b) && f)))) ]
+  [ out1 xor out2 ]

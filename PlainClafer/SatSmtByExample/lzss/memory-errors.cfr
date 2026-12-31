@@ -1,0 +1,174 @@
+//# OPTIONS --minint=0 --maxint=4120
+// SSBE 18.6 (KLEE/klee_lzss1.c & klee_lzss2.c): Faithful memory-error model
+// of decompress_lzss(plain[23], input[srclen], srclen) for srclen in {15, 16}.
+// Tracks exact input bytes, 14 token slots across 2 flag blocks (complete for <=16 bytes),
+// output pointer dstPos, and the FIRST memory fault: line 36 literal OOB, line 46 copy OOB,
+// or line 45 uninitialized text_buf[4078..4095] read.
+
+abstract InputByte
+  idx -> integer
+  val -> integer
+    [ this >= 0 && this <= 255 ]
+
+abstract TokenSlot
+  srcBefore -> integer
+    [ this >= 0 && this <= 16 ]
+  dstBefore -> integer
+    [ this >= 0 && this <= 300 ]
+  faultBefore -> integer
+    // 0=none, 1=line36LiteralOOB, 2=line46CopyOOB, 3=uninitRingRead
+    [ this >= 0 && this <= 3 ]
+  flagBit ?  // 1=literal, 0=copy
+  srcAfter -> integer
+    [ this >= 0 && this <= 16 ]
+  dstAfter -> integer
+    [ this >= 0 && this <= 300 ]
+  faultAfter -> integer
+    [ this >= 0 && this <= 3 ]
+  // Active only when enough input bytes remain and block is active
+  xor action
+    stopped
+      [ srcAfter = srcBefore && dstAfter = dstBefore && faultAfter = faultBefore ]
+    literal
+      [ flagBit ]
+      [ srcAfter = srcBefore + 1 && dstAfter = dstBefore + 1 ]
+      [ faultAfter = (if faultBefore != 0 then faultBefore else (if dstBefore >= 23 then 1 else 0)) ]
+    copy
+      [ no flagBit ]
+      byteI -> InputByte
+        [ this.idx = srcBefore ]
+      byteJ -> InputByte
+        [ this.idx = srcBefore + 1 ]
+      offset -> integer
+        [ this = byteI.val + ((byteJ.val / 16) * 256) ]
+      copyLen -> integer
+        [ this = (byteJ.val % 16) + 3 ]
+      // Check if ANY step k in 0..copyLen-1 hits uninitialized text_buf[4078+dstBefore+k .. 4095]
+      // Since dstBefore + k < 18 implies 4078 + dstBefore + k <= 4095, and offset + k increments by 1
+      // while 4078 + dstBefore + k ALSO increments by 1, the inequality
+      //   ((offset + k) % 4096) >= 4078 + dstBefore + k  (with dstBefore + k < 18)
+      // simplifies! Specifically, for k = 0: offset >= 4078 + dstBefore (and dstBefore < 18).
+      // Wait: if offset < 4078 + dstBefore, can (offset + k) % 4096 ever overtake 4078 + dstBefore + k?
+      // NO! Both increase by +1 per step k, and wrap mod 4096 drops (offset+k)%4096 to 0 < 4078!
+      // So uninit happens at SOME k in 0..copyLen-1 IFF it ALREADY happens at k = 0:
+      //   dstBefore < 18 && offset >= 4078 + dstBefore !
+      hitsUninit ?
+      [ hitsUninit <=> (dstBefore < 18 && offset >= 4078 + dstBefore) ]
+      hitsCopyOOB ?
+      [ hitsCopyOOB <=> (dstBefore + copyLen > 23) ]
+      [ srcAfter = srcBefore + 2 && dstAfter = dstBefore + copyLen ]
+      // Within a copy step, line 45 (ring read) executes before line 46 (dst write) at k=0;
+      // moreover uninit can only happen when dstBefore < 18 (so k=0 is in-bounds for dst < 23).
+      [ faultAfter = (if faultBefore != 0 then faultBefore
+          else (if hitsUninit then 3 else (if hitsCopyOOB then 2 else 0))) ]
+
+abstract LZSSRun
+  srclen -> integer
+    [ this = 15 || this = 16 ]
+  b0 : InputByte
+    [ idx = 0 ]
+  b1 : InputByte
+    [ idx = 1 ]
+  b2 : InputByte
+    [ idx = 2 ]
+  b3 : InputByte
+    [ idx = 3 ]
+  b4 : InputByte
+    [ idx = 4 ]
+  b5 : InputByte
+    [ idx = 5 ]
+  b6 : InputByte
+    [ idx = 6 ]
+  b7 : InputByte
+    [ idx = 7 ]
+  b8 : InputByte
+    [ idx = 8 ]
+  b9 : InputByte
+    [ idx = 9 ]
+  b10 : InputByte
+    [ idx = 10 ]
+  b11 : InputByte
+    [ idx = 11 ]
+  b12 : InputByte
+    [ idx = 12 ]
+  b13 : InputByte
+    [ idx = 13 ]
+  b14 : InputByte
+    [ idx = 14 ]
+  b15 : InputByte
+    [ idx = 15 ]
+  // Block 0 flag byte is always b0 (since srclen >= 15 >= 1).
+  // Bits 0..7 of b0.val determine flagBit of s0..s7.
+  s0 : TokenSlot
+    [ flagBit <=> ((b0.val / 1) % 2 = 1) ]
+    [ srcBefore = 1 && dstBefore = 0 && faultBefore = 0 ]
+    [ action.stopped <=> ((flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s1 : TokenSlot
+    [ flagBit <=> ((b0.val / 2) % 2 = 1) ]
+    [ srcBefore = s0.srcAfter && dstBefore = s0.dstAfter && faultBefore = s0.faultAfter ]
+    [ action.stopped <=> (s0.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s2 : TokenSlot
+    [ flagBit <=> ((b0.val / 4) % 2 = 1) ]
+    [ srcBefore = s1.srcAfter && dstBefore = s1.dstAfter && faultBefore = s1.faultAfter ]
+    [ action.stopped <=> (s1.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s3 : TokenSlot
+    [ flagBit <=> ((b0.val / 8) % 2 = 1) ]
+    [ srcBefore = s2.srcAfter && dstBefore = s2.dstAfter && faultBefore = s2.faultAfter ]
+    [ action.stopped <=> (s2.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s4 : TokenSlot
+    [ flagBit <=> ((b0.val / 16) % 2 = 1) ]
+    [ srcBefore = s3.srcAfter && dstBefore = s3.dstAfter && faultBefore = s3.faultAfter ]
+    [ action.stopped <=> (s3.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s5 : TokenSlot
+    [ flagBit <=> ((b0.val / 32) % 2 = 1) ]
+    [ srcBefore = s4.srcAfter && dstBefore = s4.dstAfter && faultBefore = s4.faultAfter ]
+    [ action.stopped <=> (s4.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s6 : TokenSlot
+    [ flagBit <=> ((b0.val / 64) % 2 = 1) ]
+    [ srcBefore = s5.srcAfter && dstBefore = s5.dstAfter && faultBefore = s5.faultAfter ]
+    [ action.stopped <=> (s5.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s7 : TokenSlot
+    [ flagBit <=> ((b0.val / 128) % 2 = 1) ]
+    [ srcBefore = s6.srcAfter && dstBefore = s6.dstAfter && faultBefore = s6.faultAfter ]
+    [ action.stopped <=> (s6.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  // Block 1 starts if block 0 finished without stopping and s7.srcAfter < srclen.
+  blk1Active ?
+  [ blk1Active <=> (!s7.action.stopped && s7.srcAfter < srclen) ]
+  blk1Flag -> InputByte ?
+    [ this.idx = s7.srcAfter ]
+  [ blk1Flag <=> blk1Active ]
+  blk1FlagVal -> integer
+    [ this >= 0 && this <= 255 ]
+  [ all f : blk1Flag | blk1FlagVal = f.val ]
+  [ no blk1Flag => blk1FlagVal = 0 ]
+  s8 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 1) % 2 = 1) ]
+    [ srcBefore = (if blk1Active then s7.srcAfter + 1 else s7.srcAfter) ]
+    [ dstBefore = s7.dstAfter && faultBefore = s7.faultAfter ]
+    [ action.stopped <=> (!blk1Active || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s9 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 2) % 2 = 1) ]
+    [ srcBefore = s8.srcAfter && dstBefore = s8.dstAfter && faultBefore = s8.faultAfter ]
+    [ action.stopped <=> (s8.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s10 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 4) % 2 = 1) ]
+    [ srcBefore = s9.srcAfter && dstBefore = s9.dstAfter && faultBefore = s9.faultAfter ]
+    [ action.stopped <=> (s9.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s11 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 8) % 2 = 1) ]
+    [ srcBefore = s10.srcAfter && dstBefore = s10.dstAfter && faultBefore = s10.faultAfter ]
+    [ action.stopped <=> (s10.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s12 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 16) % 2 = 1) ]
+    [ srcBefore = s11.srcAfter && dstBefore = s11.dstAfter && faultBefore = s11.faultAfter ]
+    [ action.stopped <=> (s11.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  s13 : TokenSlot
+    [ flagBit <=> ((blk1FlagVal / 32) % 2 = 1) ]
+    [ srcBefore = s12.srcAfter && dstBefore = s12.dstAfter && faultBefore = s12.faultAfter ]
+    [ action.stopped <=> (s12.action.stopped || (flagBit && srcBefore >= srclen) || (no flagBit && srcBefore + 1 >= srclen)) ]
+  finalDst -> integer
+    [ this = s13.dstAfter ]
+  firstFault -> integer
+    [ this = s13.faultAfter ]
+
+run : LZSSRun

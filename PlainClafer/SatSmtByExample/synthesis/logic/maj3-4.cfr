@@ -1,0 +1,212 @@
+abstract Wire
+  t0 ?
+  t1 ?
+  t2 ?
+  t3 ?
+  t4 ?
+  t5 ?
+  t6 ?
+  t7 ?
+w0 : Wire
+  [ no t0 ]
+  [ no t1 ]
+  [ no t2 ]
+  [ no t3 ]
+  [ t4 ]
+  [ t5 ]
+  [ t6 ]
+  [ t7 ]
+w1 : Wire
+  [ no t0 ]
+  [ no t1 ]
+  [ t2 ]
+  [ t3 ]
+  [ no t4 ]
+  [ no t5 ]
+  [ t6 ]
+  [ t7 ]
+w2 : Wire
+  [ no t0 ]
+  [ t1 ]
+  [ no t2 ]
+  [ t3 ]
+  [ no t4 ]
+  [ t5 ]
+  [ no t6 ]
+  [ t7 ]
+w3 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2) ]
+  xor op
+    gAND
+    gOR
+    gXOR
+    gNOT
+  [ op.gAND => (t0 <=> (op1.t0 && op2.t0)) ]
+  [ op.gOR => (t0 <=> (op1.t0 || op2.t0)) ]
+  [ op.gXOR => (t0 <=> ((op1.t0 && !op2.t0) || (!op1.t0 && op2.t0))) ]
+  [ op.gNOT => (t0 <=> !op1.t0) ]
+  [ op.gAND => (t1 <=> (op1.t1 && op2.t1)) ]
+  [ op.gOR => (t1 <=> (op1.t1 || op2.t1)) ]
+  [ op.gXOR => (t1 <=> ((op1.t1 && !op2.t1) || (!op1.t1 && op2.t1))) ]
+  [ op.gNOT => (t1 <=> !op1.t1) ]
+  [ op.gAND => (t2 <=> (op1.t2 && op2.t2)) ]
+  [ op.gOR => (t2 <=> (op1.t2 || op2.t2)) ]
+  [ op.gXOR => (t2 <=> ((op1.t2 && !op2.t2) || (!op1.t2 && op2.t2))) ]
+  [ op.gNOT => (t2 <=> !op1.t2) ]
+  [ op.gAND => (t3 <=> (op1.t3 && op2.t3)) ]
+  [ op.gOR => (t3 <=> (op1.t3 || op2.t3)) ]
+  [ op.gXOR => (t3 <=> ((op1.t3 && !op2.t3) || (!op1.t3 && op2.t3))) ]
+  [ op.gNOT => (t3 <=> !op1.t3) ]
+  [ op.gAND => (t4 <=> (op1.t4 && op2.t4)) ]
+  [ op.gOR => (t4 <=> (op1.t4 || op2.t4)) ]
+  [ op.gXOR => (t4 <=> ((op1.t4 && !op2.t4) || (!op1.t4 && op2.t4))) ]
+  [ op.gNOT => (t4 <=> !op1.t4) ]
+  [ op.gAND => (t5 <=> (op1.t5 && op2.t5)) ]
+  [ op.gOR => (t5 <=> (op1.t5 || op2.t5)) ]
+  [ op.gXOR => (t5 <=> ((op1.t5 && !op2.t5) || (!op1.t5 && op2.t5))) ]
+  [ op.gNOT => (t5 <=> !op1.t5) ]
+  [ op.gAND => (t6 <=> (op1.t6 && op2.t6)) ]
+  [ op.gOR => (t6 <=> (op1.t6 || op2.t6)) ]
+  [ op.gXOR => (t6 <=> ((op1.t6 && !op2.t6) || (!op1.t6 && op2.t6))) ]
+  [ op.gNOT => (t6 <=> !op1.t6) ]
+  [ op.gAND => (t7 <=> (op1.t7 && op2.t7)) ]
+  [ op.gOR => (t7 <=> (op1.t7 || op2.t7)) ]
+  [ op.gXOR => (t7 <=> ((op1.t7 && !op2.t7) || (!op1.t7 && op2.t7))) ]
+  [ op.gNOT => (t7 <=> !op1.t7) ]
+w4 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2 ++ w3) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2 ++ w3) ]
+  xor op
+    gAND
+    gOR
+    gXOR
+    gNOT
+  [ op.gAND => (t0 <=> (op1.t0 && op2.t0)) ]
+  [ op.gOR => (t0 <=> (op1.t0 || op2.t0)) ]
+  [ op.gXOR => (t0 <=> ((op1.t0 && !op2.t0) || (!op1.t0 && op2.t0))) ]
+  [ op.gNOT => (t0 <=> !op1.t0) ]
+  [ op.gAND => (t1 <=> (op1.t1 && op2.t1)) ]
+  [ op.gOR => (t1 <=> (op1.t1 || op2.t1)) ]
+  [ op.gXOR => (t1 <=> ((op1.t1 && !op2.t1) || (!op1.t1 && op2.t1))) ]
+  [ op.gNOT => (t1 <=> !op1.t1) ]
+  [ op.gAND => (t2 <=> (op1.t2 && op2.t2)) ]
+  [ op.gOR => (t2 <=> (op1.t2 || op2.t2)) ]
+  [ op.gXOR => (t2 <=> ((op1.t2 && !op2.t2) || (!op1.t2 && op2.t2))) ]
+  [ op.gNOT => (t2 <=> !op1.t2) ]
+  [ op.gAND => (t3 <=> (op1.t3 && op2.t3)) ]
+  [ op.gOR => (t3 <=> (op1.t3 || op2.t3)) ]
+  [ op.gXOR => (t3 <=> ((op1.t3 && !op2.t3) || (!op1.t3 && op2.t3))) ]
+  [ op.gNOT => (t3 <=> !op1.t3) ]
+  [ op.gAND => (t4 <=> (op1.t4 && op2.t4)) ]
+  [ op.gOR => (t4 <=> (op1.t4 || op2.t4)) ]
+  [ op.gXOR => (t4 <=> ((op1.t4 && !op2.t4) || (!op1.t4 && op2.t4))) ]
+  [ op.gNOT => (t4 <=> !op1.t4) ]
+  [ op.gAND => (t5 <=> (op1.t5 && op2.t5)) ]
+  [ op.gOR => (t5 <=> (op1.t5 || op2.t5)) ]
+  [ op.gXOR => (t5 <=> ((op1.t5 && !op2.t5) || (!op1.t5 && op2.t5))) ]
+  [ op.gNOT => (t5 <=> !op1.t5) ]
+  [ op.gAND => (t6 <=> (op1.t6 && op2.t6)) ]
+  [ op.gOR => (t6 <=> (op1.t6 || op2.t6)) ]
+  [ op.gXOR => (t6 <=> ((op1.t6 && !op2.t6) || (!op1.t6 && op2.t6))) ]
+  [ op.gNOT => (t6 <=> !op1.t6) ]
+  [ op.gAND => (t7 <=> (op1.t7 && op2.t7)) ]
+  [ op.gOR => (t7 <=> (op1.t7 || op2.t7)) ]
+  [ op.gXOR => (t7 <=> ((op1.t7 && !op2.t7) || (!op1.t7 && op2.t7))) ]
+  [ op.gNOT => (t7 <=> !op1.t7) ]
+w5 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4) ]
+  xor op
+    gAND
+    gOR
+    gXOR
+    gNOT
+  [ op.gAND => (t0 <=> (op1.t0 && op2.t0)) ]
+  [ op.gOR => (t0 <=> (op1.t0 || op2.t0)) ]
+  [ op.gXOR => (t0 <=> ((op1.t0 && !op2.t0) || (!op1.t0 && op2.t0))) ]
+  [ op.gNOT => (t0 <=> !op1.t0) ]
+  [ op.gAND => (t1 <=> (op1.t1 && op2.t1)) ]
+  [ op.gOR => (t1 <=> (op1.t1 || op2.t1)) ]
+  [ op.gXOR => (t1 <=> ((op1.t1 && !op2.t1) || (!op1.t1 && op2.t1))) ]
+  [ op.gNOT => (t1 <=> !op1.t1) ]
+  [ op.gAND => (t2 <=> (op1.t2 && op2.t2)) ]
+  [ op.gOR => (t2 <=> (op1.t2 || op2.t2)) ]
+  [ op.gXOR => (t2 <=> ((op1.t2 && !op2.t2) || (!op1.t2 && op2.t2))) ]
+  [ op.gNOT => (t2 <=> !op1.t2) ]
+  [ op.gAND => (t3 <=> (op1.t3 && op2.t3)) ]
+  [ op.gOR => (t3 <=> (op1.t3 || op2.t3)) ]
+  [ op.gXOR => (t3 <=> ((op1.t3 && !op2.t3) || (!op1.t3 && op2.t3))) ]
+  [ op.gNOT => (t3 <=> !op1.t3) ]
+  [ op.gAND => (t4 <=> (op1.t4 && op2.t4)) ]
+  [ op.gOR => (t4 <=> (op1.t4 || op2.t4)) ]
+  [ op.gXOR => (t4 <=> ((op1.t4 && !op2.t4) || (!op1.t4 && op2.t4))) ]
+  [ op.gNOT => (t4 <=> !op1.t4) ]
+  [ op.gAND => (t5 <=> (op1.t5 && op2.t5)) ]
+  [ op.gOR => (t5 <=> (op1.t5 || op2.t5)) ]
+  [ op.gXOR => (t5 <=> ((op1.t5 && !op2.t5) || (!op1.t5 && op2.t5))) ]
+  [ op.gNOT => (t5 <=> !op1.t5) ]
+  [ op.gAND => (t6 <=> (op1.t6 && op2.t6)) ]
+  [ op.gOR => (t6 <=> (op1.t6 || op2.t6)) ]
+  [ op.gXOR => (t6 <=> ((op1.t6 && !op2.t6) || (!op1.t6 && op2.t6))) ]
+  [ op.gNOT => (t6 <=> !op1.t6) ]
+  [ op.gAND => (t7 <=> (op1.t7 && op2.t7)) ]
+  [ op.gOR => (t7 <=> (op1.t7 || op2.t7)) ]
+  [ op.gXOR => (t7 <=> ((op1.t7 && !op2.t7) || (!op1.t7 && op2.t7))) ]
+  [ op.gNOT => (t7 <=> !op1.t7) ]
+w6 : Wire
+  op1 -> Wire
+  [ op1.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4 ++ w5) ]
+  op2 -> Wire
+  [ op2.dref in (w0 ++ w1 ++ w2 ++ w3 ++ w4 ++ w5) ]
+  xor op
+    gAND
+    gOR
+    gXOR
+    gNOT
+  [ op.gAND => (t0 <=> (op1.t0 && op2.t0)) ]
+  [ op.gOR => (t0 <=> (op1.t0 || op2.t0)) ]
+  [ op.gXOR => (t0 <=> ((op1.t0 && !op2.t0) || (!op1.t0 && op2.t0))) ]
+  [ op.gNOT => (t0 <=> !op1.t0) ]
+  [ op.gAND => (t1 <=> (op1.t1 && op2.t1)) ]
+  [ op.gOR => (t1 <=> (op1.t1 || op2.t1)) ]
+  [ op.gXOR => (t1 <=> ((op1.t1 && !op2.t1) || (!op1.t1 && op2.t1))) ]
+  [ op.gNOT => (t1 <=> !op1.t1) ]
+  [ op.gAND => (t2 <=> (op1.t2 && op2.t2)) ]
+  [ op.gOR => (t2 <=> (op1.t2 || op2.t2)) ]
+  [ op.gXOR => (t2 <=> ((op1.t2 && !op2.t2) || (!op1.t2 && op2.t2))) ]
+  [ op.gNOT => (t2 <=> !op1.t2) ]
+  [ op.gAND => (t3 <=> (op1.t3 && op2.t3)) ]
+  [ op.gOR => (t3 <=> (op1.t3 || op2.t3)) ]
+  [ op.gXOR => (t3 <=> ((op1.t3 && !op2.t3) || (!op1.t3 && op2.t3))) ]
+  [ op.gNOT => (t3 <=> !op1.t3) ]
+  [ op.gAND => (t4 <=> (op1.t4 && op2.t4)) ]
+  [ op.gOR => (t4 <=> (op1.t4 || op2.t4)) ]
+  [ op.gXOR => (t4 <=> ((op1.t4 && !op2.t4) || (!op1.t4 && op2.t4))) ]
+  [ op.gNOT => (t4 <=> !op1.t4) ]
+  [ op.gAND => (t5 <=> (op1.t5 && op2.t5)) ]
+  [ op.gOR => (t5 <=> (op1.t5 || op2.t5)) ]
+  [ op.gXOR => (t5 <=> ((op1.t5 && !op2.t5) || (!op1.t5 && op2.t5))) ]
+  [ op.gNOT => (t5 <=> !op1.t5) ]
+  [ op.gAND => (t6 <=> (op1.t6 && op2.t6)) ]
+  [ op.gOR => (t6 <=> (op1.t6 || op2.t6)) ]
+  [ op.gXOR => (t6 <=> ((op1.t6 && !op2.t6) || (!op1.t6 && op2.t6))) ]
+  [ op.gNOT => (t6 <=> !op1.t6) ]
+  [ op.gAND => (t7 <=> (op1.t7 && op2.t7)) ]
+  [ op.gOR => (t7 <=> (op1.t7 || op2.t7)) ]
+  [ op.gXOR => (t7 <=> ((op1.t7 && !op2.t7) || (!op1.t7 && op2.t7))) ]
+  [ op.gNOT => (t7 <=> !op1.t7) ]
+[ no w6.t0 ]
+[ no w6.t1 ]
+[ no w6.t2 ]
+[ w6.t3 ]
+[ no w6.t4 ]
+[ w6.t5 ]
+[ w6.t6 ]
+[ w6.t7 ]

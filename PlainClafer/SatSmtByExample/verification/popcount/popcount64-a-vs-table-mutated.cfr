@@ -1,0 +1,12 @@
+// Chapter 5.2: Full 64-bit popcount64a vs 16-nibble lookup table (mutated, native bv64)
+// Source: verif/popcount/files/1.c (line 173) & 1.smt
+Problem
+  x -> bv64
+  outA -> bv64
+  outT -> bv64
+  [ let a1 = (x & 0x5555555555555555) + ((x >>> 1) & 0x5555555555555555) in let a2 = (a1 & 0x3333333333333333) + ((a1 >>> 2) & 0x3333333333333333) in let a3 = (a2 & 0x0F0F0F0F0F0F0F0F) + ((a2 >>> 4) & 0x0F0F0F0F0F0F0F0F) in let a4 = (a3 & 0x00FF00FF00FF00FF) + ((a3 >>> 8) & 0x00FF00FF00FF00FF) in let a5 = (a4 & 0x0000FFFF0000FFFF) + ((a4 >>> 16) & 0x0000FFFF0000FFFF) in outA = (a5 & 0x00000000FFFFFFFF) + ((a5 >>> 32) & 0x00000000FFFFFFFF) ]
+  nib[16] -> bv64
+  for i in 0..15
+    [ let n = extract(x, 4 * i + 3, 4 * i) in nib[i] = (if n = 0 then bv64(0) else (if n = 1 || n = 2 || n = 4 || n = 8 then bv64(1) else (if n = 15 then bv64(4) else (if n = 7 || n = 11 || n = 14 then bv64(3) else bv64(2))))) ]
+  [ outT = nib[0] + nib[1] + nib[2] + nib[3] + nib[4] + nib[5] + nib[6] + nib[7] + nib[8] + nib[9] + nib[10] + nib[11] + nib[12] + nib[13] + nib[14] + nib[15] ]
+  [ outA != outT ]

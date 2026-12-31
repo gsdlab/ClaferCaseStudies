@@ -1,0 +1,11 @@
+//# OPTIONS --minint=0 --maxint=20
+xor tick
+  initial t0 --> t1
+  t1 --> t2
+  t2 --> t0
+final tape
+  c[15] ?
+[ some tape.c ]
+[ !(all i in 0..14 | tape.c[i]) ]
+for i in 0..14
+  [ X tape.c[i] <=> ((no tape.c[(i + 14) % 15] && no tape.c[i] && tape.c[(i + 1) % 15]) || (no tape.c[(i + 14) % 15] && tape.c[i] && no tape.c[(i + 1) % 15]) || (tape.c[(i + 14) % 15] && no tape.c[i] && no tape.c[(i + 1) % 15]) || (tape.c[(i + 14) % 15] && no tape.c[i] && tape.c[(i + 1) % 15]) || (tape.c[(i + 14) % 15] && tape.c[i] && no tape.c[(i + 1) % 15])) ]

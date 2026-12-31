@@ -1,0 +1,24 @@
+// Ch13 §13.1.4/§13.2 klee_CRC64_zero.c: published witness 'adnwsskbroggni' -> CRC64 == 0
+Problem
+    c[14] -> bv8
+    for i in 0..13
+        [ c[i] >= 0x61 && c[i] <= 0x7A ]
+    [ c[0] = 0x61 ]
+    [ c[1] = 0x64 ]
+    [ c[2] = 0x6E ]
+    [ c[3] = 0x77 ]
+    [ c[4] = 0x73 ]
+    [ c[5] = 0x73 ]
+    [ c[6] = 0x6B ]
+    [ c[7] = 0x62 ]
+    [ c[8] = 0x72 ]
+    [ c[9] = 0x6F ]
+    [ c[10] = 0x67 ]
+    [ c[11] = 0x67 ]
+    [ c[12] = 0x6E ]
+    [ c[13] = 0x69 ]
+    s[15] -> bv64
+    [ s[0] = 0xFFFFFFFFFFFFFFFF ]
+    for pos in 0..13
+        [ let x0 = s[pos] ^ zext(c[pos + 0], 64) in let x1 = (x0 >>> 1) ^ ((-(x0 & 1)) & 0xC96C5795D7870F42) in let x2 = (x1 >>> 1) ^ ((-(x1 & 1)) & 0xC96C5795D7870F42) in let x3 = (x2 >>> 1) ^ ((-(x2 & 1)) & 0xC96C5795D7870F42) in let x4 = (x3 >>> 1) ^ ((-(x3 & 1)) & 0xC96C5795D7870F42) in let x5 = (x4 >>> 1) ^ ((-(x4 & 1)) & 0xC96C5795D7870F42) in let x6 = (x5 >>> 1) ^ ((-(x5 & 1)) & 0xC96C5795D7870F42) in let x7 = (x6 >>> 1) ^ ((-(x6 & 1)) & 0xC96C5795D7870F42) in s[pos + 1] = (x7 >>> 1) ^ ((-(x7 & 1)) & 0xC96C5795D7870F42) ]
+    [ ~s[14] = 0x0000000000000000 ]

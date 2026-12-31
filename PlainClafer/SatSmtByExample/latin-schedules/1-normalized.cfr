@@ -1,0 +1,10 @@
+//# OPTIONS --import=1.cfr
+// Remove symbol/row symmetries while retaining every normalized schedule.
+[ day0.computer0.optimization = l0 ]
+[ day0.computer1.optimization = l1 ]
+[ day0.computer2.optimization = l2 ]
+[ day0.computer3.optimization = l3 ]
+[ day0.computer0.optimization = l0 ]
+[ day1.computer0.optimization = l1 ]
+[ day2.computer0.optimization = l2 ]
+[ day3.computer0.optimization = l3 ]

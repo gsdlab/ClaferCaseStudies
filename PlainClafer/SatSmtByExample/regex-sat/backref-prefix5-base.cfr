@@ -1,0 +1,15 @@
+//# OPTIONS --minint=0 --maxint=26
+// SSBE 22.2.3: non-regular backreference ^(.+)\1(.+)$ over 5-letter words.
+// Exists prefix length k in {1, 2} such that w[i] = w[i+k] for 0 <= i < k (with 2*k < 5).
+Word5
+  c0 -> integer
+  c1 -> integer
+  c2 -> integer
+  c3 -> integer
+  c4 -> integer
+  [ c0 >= 1 && c0 <= 26 && c1 >= 1 && c1 <= 26 && c2 >= 1 && c2 <= 26 && c3 >= 1 && c3 <= 26 && c4 >= 1 && c4 <= 26 ]
+  xor k
+    k1
+    k2
+  [ k.k1 => (c0 = c1) ]
+  [ k.k2 => (c0 = c2 && c1 = c3) ]

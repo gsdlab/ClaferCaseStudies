@@ -1,0 +1,15 @@
+//# OPTIONS --import=digits.cfr
+// Equivalent column arithmetic, with explicit carry values.
+// Alloy needs --bitwidth 6 for intermediate column sums.
+// The final carry is m; bounding it prevents modular overflow in 10 * m.
+[ m <= 1 ]
+c1 -> integer
+    [ this >= 0 && this <= 1 ]
+c2 -> integer
+    [ this >= 0 && this <= 1 ]
+c3 -> integer
+    [ this >= 0 && this <= 1 ]
+[ d + e = y + (10 * c1) ]
+[ n + r + c1 = e + (10 * c2) ]
+[ e + o + c2 = n + (10 * c3) ]
+[ s + m + c3 = o + (10 * m) ]

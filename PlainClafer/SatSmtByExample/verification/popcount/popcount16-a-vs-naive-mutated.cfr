@@ -1,0 +1,9 @@
+// Chapter 5.2: 16-bit SWAR popcount_a vs exact bit sum (mutated, native bv16)
+// Source: verif/popcount/files/1.c & 1.smt
+Problem
+  x -> bv16
+  naive -> bv16
+  fast -> bv16
+  [ naive = zext(extract(x, 0, 0), 16) + zext(extract(x, 1, 1), 16) + zext(extract(x, 2, 2), 16) + zext(extract(x, 3, 3), 16) + zext(extract(x, 4, 4), 16) + zext(extract(x, 5, 5), 16) + zext(extract(x, 6, 6), 16) + zext(extract(x, 7, 7), 16) + zext(extract(x, 8, 8), 16) + zext(extract(x, 9, 9), 16) + zext(extract(x, 10, 10), 16) + zext(extract(x, 11, 11), 16) + zext(extract(x, 12, 12), 16) + zext(extract(x, 13, 13), 16) + zext(extract(x, 14, 14), 16) + zext(extract(x, 15, 15), 16) ]
+  [ let a1 = (x & 0x5554) + ((x >>> 1) & 0x5554) in let a2 = (a1 & 0x3333) + ((a1 >>> 2) & 0x3333) in let a3 = (a2 & 0x0F0F) + ((a2 >>> 4) & 0x0F0F) in fast = (a3 & 0x00FF) + ((a3 >>> 8) & 0x00FF) ]
+  [ fast != naive ]

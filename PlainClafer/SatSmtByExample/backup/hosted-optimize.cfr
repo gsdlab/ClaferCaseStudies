@@ -1,0 +1,63 @@
+//# OPTIONS --minint=0 --maxint=3312
+// SSBE 10.2 idiomatic Clafer: storages own `stored -> File *` with local `sum` capacity invariant.
+// Eliminates the manual 13-term `(if file_i.location = disk then ... else 0)` chain.
+abstract File
+  size -> integer
+
+abstract Storage
+  capacity -> integer
+  stored -> File *
+  [ sum stored.size <= capacity ]
+
+disk0 : Storage
+  [ capacity = 700 ]
+disk1 : Storage ?
+  [ capacity = 30 ]
+disk2 : Storage ?
+  [ capacity = 100 ]
+disk3 : Storage ?
+  [ capacity = 800 ]
+disk4 : Storage ?
+  [ capacity = 100 ]
+disk5 : Storage ?
+  [ capacity = 800 ]
+disk6 : Storage ?
+  [ capacity = 300 ]
+disk7 : Storage ?
+  [ capacity = 150 ]
+disk8 : Storage ?
+  [ capacity = 60 ]
+disk9 : Storage ?
+  [ capacity = 500 ]
+disk10 : Storage ?
+  [ capacity = 1000 ]
+
+file0 : File
+  [ size = 18 ]
+file1 : File
+  [ size = 57 ]
+file2 : File
+  [ size = 291 ]
+file3 : File
+  [ size = 184 ]
+file4 : File
+  [ size = 167 ]
+file5 : File
+  [ size = 496 ]
+file6 : File
+  [ size = 45 ]
+file7 : File
+  [ size = 368 ]
+file8 : File
+  [ size = 144 ]
+file9 : File
+  [ size = 428 ]
+file10 : File
+  [ size = 15 ]
+file11 : File
+  [ size = 100 ]
+file12 : File
+  [ size = 999 ]
+
+[ all f : File | one d : Storage | f in d.stored.dref ]
+<< minimize #Storage >>

@@ -1,0 +1,3 @@
+//# OPTIONS --import=carries.cfr
+// Conventional refinement; stricter than alpha.py.
+[ s != 0 && m != 0 ]

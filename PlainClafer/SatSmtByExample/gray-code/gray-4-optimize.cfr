@@ -1,0 +1,18 @@
+//# OPTIONS --minint=0 --maxint=20
+abstract Row
+  val -> integer
+  b[4] ?
+  ch[4] ?
+  [ val = (#b[0]) + 2 * (#b[1]) + 4 * (#b[2]) + 8 * (#b[3]) ]
+  [ one ch ]
+r[16] : Row
+[ all disj a; b : Row | a.val != b.val ]
+[ r[0].val = 0 ]
+for row in 0..15
+  for bit in 0..3
+    [ r[row].ch[bit] <=> ((r[row].b[bit] && no r[(row + 1) % 16].b[bit]) || (no r[row].b[bit] && r[(row + 1) % 16].b[bit])) ]
+maxChanges -> integer
+  [ this >= 0 && this <= 16 ]
+for bit in 0..3
+  [ #r[*].ch[bit] <= maxChanges ]
+<< minimize maxChanges >>

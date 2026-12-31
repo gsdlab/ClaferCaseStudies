@@ -1,0 +1,6 @@
+// SSBE 3.7 (modinv.smt verbatim): adds (m & 0x8000) == 0, uniquely selecting 0x2AAB.
+// Discrepancy: 3 * 0x2AAB == 0x8001 != 1 (mod 2^16), so 0x2AAB is NOT the true inverse of 3.
+Problem
+  m -> bv16
+  [ 0x1236 * m = 0x0612 ]
+  [ (m & 0x8000) = 0 ]

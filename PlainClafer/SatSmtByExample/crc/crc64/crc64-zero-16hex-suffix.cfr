@@ -1,0 +1,18 @@
+// Ch13 §13.2 CBMC_crc64_find_3.c: prefix '8493a564' fixed, freely recover unique 8-hex suffix '8600c495'
+Problem
+    c[16] -> bv8
+    for i in 0..15
+        [ (c[i] >= 0x30 && c[i] <= 0x39) || (c[i] >= 0x61 && c[i] <= 0x66) ]
+    [ c[0] = 0x38 ]
+    [ c[1] = 0x34 ]
+    [ c[2] = 0x39 ]
+    [ c[3] = 0x33 ]
+    [ c[4] = 0x61 ]
+    [ c[5] = 0x35 ]
+    [ c[6] = 0x36 ]
+    [ c[7] = 0x34 ]
+    s[17] -> bv64
+    [ s[0] = 0xFFFFFFFFFFFFFFFF ]
+    for pos in 0..15
+        [ let x0 = s[pos] ^ zext(c[pos + 0], 64) in let x1 = (x0 >>> 1) ^ ((-(x0 & 1)) & 0xC96C5795D7870F42) in let x2 = (x1 >>> 1) ^ ((-(x1 & 1)) & 0xC96C5795D7870F42) in let x3 = (x2 >>> 1) ^ ((-(x2 & 1)) & 0xC96C5795D7870F42) in let x4 = (x3 >>> 1) ^ ((-(x3 & 1)) & 0xC96C5795D7870F42) in let x5 = (x4 >>> 1) ^ ((-(x4 & 1)) & 0xC96C5795D7870F42) in let x6 = (x5 >>> 1) ^ ((-(x5 & 1)) & 0xC96C5795D7870F42) in let x7 = (x6 >>> 1) ^ ((-(x6 & 1)) & 0xC96C5795D7870F42) in s[pos + 1] = (x7 >>> 1) ^ ((-(x7 & 1)) & 0xC96C5795D7870F42) ]
+    [ ~s[16] = 0x0000000000000000 ]

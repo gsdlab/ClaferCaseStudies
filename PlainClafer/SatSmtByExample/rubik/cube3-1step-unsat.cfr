@@ -1,0 +1,39 @@
+// SSBE 8.7 consistency: 2-step 3x3x3 one-face scramble cannot be solved in 1 step (UNSAT).
+Cube3OneFace
+    xor m0
+        FCW
+        FCCW
+        UCW
+        UCCW
+        DCW
+        DCCW
+        RCW
+        RCCW
+        LCW
+        LCCW
+        BCW
+        BCCW
+        FH
+        UH
+        DH
+        RH
+        LH
+        BH
+    [ !m0.FCW ]
+    [ !m0.FCCW ]
+    [ !m0.UCW ]
+    [ !m0.UCCW ]
+    [ !m0.DCW ]
+    [ !m0.DCCW ]
+    [ !m0.RCW ]
+    [ !m0.RCCW ]
+    [ !m0.LCW ]
+    [ !m0.LCCW ]
+    [ !m0.BCW ]
+    [ !m0.BCCW ]
+    [ !m0.FH ]
+    [ !m0.UH ]
+    [ !m0.DH ]
+    [ !m0.RH ]
+    [ !m0.LH ]
+    [ !m0.BH ]

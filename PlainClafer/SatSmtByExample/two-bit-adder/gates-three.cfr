@@ -1,0 +1,3 @@
+//# OPTIONS --import=gates.cfr
+// The book asks for inputs making both output bits true.
+[ result.low && result.high ]

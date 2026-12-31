@@ -1,0 +1,3 @@
+//# OPTIONS --import=simple-hash.cfr
+// crypto/hash/1.py..3.py: Enumerate ALL 16 preimages of 10816636949158156260 (incl. 1234567890).
+[ hash.outp = 0x961C69FF0AEFD7E4 ]

@@ -1,0 +1,30 @@
+//# OPTIONS --minint=0 --maxint=8
+// SSBE problem.3.10.knuth-a Stage 1: state (gamma) interior clues only (28 completions).
+opt Gray
+  g_1_23
+  g_2_23
+  g_3_23
+  g_4_23
+  g_4_24
+  g_5_23
+  g_5_24
+  g_6_23
+  g_6_24
+  g_6_25
+  g_7_23
+  g_7_24
+  g_7_25
+  // clue (1,22) = 1 (0 known mines, 1 among gray neighbors)
+  [ (#g_1_23) + (#g_2_23) = 1 ]
+  // clue (2,22) = 2 (1 known mines, 1 among gray neighbors)
+  [ (#g_1_23) + (#g_2_23) + (#g_3_23) = 1 ]
+  // clue (3,24) = 4 (3 known mines, 1 among gray neighbors)
+  [ (#g_2_23) + (#g_3_23) + (#g_4_23) + (#g_4_24) = 1 ]
+  // clue (5,25) = 4 (3 known mines, 1 among gray neighbors)
+  [ (#g_4_24) + (#g_5_24) + (#g_6_24) + (#g_6_25) = 1 ]
+  // clue (8,23) = 4 (3 known mines, 1 among gray neighbors)
+  [ (#g_7_23) + (#g_7_24) = 1 ]
+  // clue (8,24) = 2 (1 known mines, 1 among gray neighbors)
+  [ (#g_7_23) + (#g_7_24) + (#g_7_25) = 1 ]
+  // clue (8,25) = 4 (3 known mines, 1 among gray neighbors)
+  [ (#g_7_24) + (#g_7_25) = 1 ]

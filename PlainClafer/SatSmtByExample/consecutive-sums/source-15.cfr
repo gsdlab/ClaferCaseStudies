@@ -1,0 +1,3 @@
+//# OPTIONS --import=arithmetic-15.cfr
+// The source driver starts at two terms, omitting the prose's trivial answer.
+[ terms >= 2 ]

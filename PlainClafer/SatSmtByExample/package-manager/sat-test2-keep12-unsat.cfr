@@ -1,0 +1,2 @@
+//# OPTIONS --import=sat-test2-base.cfr
+[ no Repo.drop1 && no Repo.drop2 ]

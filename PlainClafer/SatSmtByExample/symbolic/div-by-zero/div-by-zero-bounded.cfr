@@ -1,0 +1,8 @@
+//# OPTIONS --minint=-64 --maxint=63
+// Ch17 §17.1.7 Division-by-zero denominator 2*y + 4*z - 12 = 0 (bounded)
+Problem
+    y -> integer
+    z -> integer
+    [ y >= -6 && y <= 10 ]
+    [ z >= -2 && z <= 6 ]
+    [ y * 2 + z * 4 - 12 = 0 ]

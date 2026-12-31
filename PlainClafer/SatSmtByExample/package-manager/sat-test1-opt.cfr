@@ -1,0 +1,27 @@
+//# OPTIONS --minint=0 --maxint=2025
+// SSBE 22.5.2 (dep/picosat/files/test1): mux package selection + version maximization.
+Repo
+  mux p0
+    v2001
+    v2003
+    v2010
+    v2011
+    v2016
+  mux p1
+    v2006
+    v2007
+    v2012
+    v2013
+    v2018
+  mux p2
+    v2005
+    v2006
+    v2010
+    v2015
+  // User requests installing packages 0, 1, 2:
+  [ some p0 && some p1 && some p2 ]
+  rank -> integer
+  [ rank = (if p0.v2016 then 4 else if p0.v2011 then 3 else if p0.v2010 then 2 else if p0.v2003 then 1 else 0)
+         + (if p1.v2018 then 4 else if p1.v2013 then 3 else if p1.v2012 then 2 else if p1.v2007 then 1 else 0)
+         + (if p2.v2015 then 3 else if p2.v2010 then 2 else if p2.v2006 then 1 else 0) ]
+<< maximize Repo.rank >>

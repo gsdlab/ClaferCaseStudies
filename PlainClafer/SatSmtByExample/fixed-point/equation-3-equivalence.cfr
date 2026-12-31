@@ -1,0 +1,2 @@
+//# OPTIONS --import=equation-3-base.cfr
+[ !((leftDivision.output.ceilingWhole.dref = rightDivision.output.whole.dref) <=> ((x.whole.dref < 128 && x.whole.dref % 3 = 0) || (x.whole.dref < 128 && x.whole.dref % 3 = 1 && x.fraction.dref <= 2) || (x.whole.dref > 128 && x.whole.dref % 3 = 1) || (x.whole.dref > 128 && x.whole.dref % 3 = 0 && x.fraction.dref >= 254) || (x.whole.dref > 128 && x.whole.dref % 3 = 2 && x.fraction.dref = 0))) ]

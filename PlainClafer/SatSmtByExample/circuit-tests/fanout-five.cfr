@@ -1,0 +1,2 @@
+//# OPTIONS --import=fanout-observable.cfr
+[ #Trial = 5 ]

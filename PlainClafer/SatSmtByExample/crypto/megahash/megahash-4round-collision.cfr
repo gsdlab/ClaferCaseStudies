@@ -1,0 +1,15 @@
+// SSBE 19.2 (crypto/1.c): Synthesize a colliding preimage != (0x11223344,0x55667788,0x99aabbcc,0xddeeff00) for its reachable digest.
+// Native bv32 + compile-time indexed sequences & static for loop.
+
+abstract State
+  w[4] -> bv32
+
+r[5] : State
+for rnd in 0..3
+  [ r[rnd + 1].w[0] = rotl((r[rnd].w[0] ^ 0x12345678) ^ r[rnd].w[1], 1) ]
+  [ r[rnd + 1].w[1] = rotr((r[rnd].w[1] ^ 0xABCDEF01) ^ r[rnd].w[2], 2) ]
+  [ r[rnd + 1].w[2] = rotl((r[rnd].w[2] ^ 0x23456789) ^ r[rnd].w[3], 3) ]
+  [ r[rnd + 1].w[3] = rotr((r[rnd].w[3] ^ 0x0ABCDEF0) ^ r[rnd].w[0], 4) ]
+
+[ r[4].w[0] = 0x6E1704FE && r[4].w[1] = 0x7D887152 && r[4].w[2] = 0x487FAD0C && r[4].w[3] = 0x7D825B29 ]
+[ r[0].w[0] != 0x11223344 || r[0].w[1] != 0x55667788 || r[0].w[2] != 0x99AABBCC || r[0].w[3] != 0xDDEEFF00 ]

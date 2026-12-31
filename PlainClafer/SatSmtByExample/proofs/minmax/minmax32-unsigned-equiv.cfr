@@ -1,0 +1,11 @@
+// SSBE 4.11 (unsigned): 32-bit branchless min/max (equiv, native bv32).
+proof
+  x -> bv32
+  y -> bv32
+  min1 -> bv32
+  max1 -> bv32
+  min2 -> bv32
+  max2 -> bv32
+  [ min1 = (if x < y then x else y) && max1 = (if x < y then y else x) ]
+  [ let mask = -(if x < y then bv32(1) else bv32(0)) in min2 = y ^ ((x ^ y) & mask) && max2 = x ^ ((x ^ y) & mask) ]
+  [ min1 != min2 || max1 != max2 ]

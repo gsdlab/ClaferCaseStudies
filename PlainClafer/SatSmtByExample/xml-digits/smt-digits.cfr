@@ -1,0 +1,2 @@
+//# OPTIONS --import=smt-base.cfr
+[ f1_returns_true ]

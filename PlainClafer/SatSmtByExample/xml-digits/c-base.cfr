@@ -1,0 +1,217 @@
+//# OPTIONS --minint=0 --maxint=255
+// SSBE 4.15: the supplied C functions, with full unsigned 32-bit input.
+// Conditions describe their truth; reached/return/continued describe execution.
+input
+  byte0 -> integer
+  [ 0 <= byte0 && byte0 <= 255 ]
+  byte1 -> integer
+  [ 0 <= byte1 && byte1 <= 255 ]
+  byte2 -> integer
+  [ 0 <= byte2 && byte2 <= 255 ]
+  byte3 -> integer
+  [ 0 <= byte3 && byte3 <= 255 ]
+  large ?
+  [ large <=> (byte2 > 0 || byte3 > 0) ]
+original ?
+[ original <=> (((input.large || input.byte1.dref > 0 || (input.byte1.dref = 0 && input.byte0.dref >= 48)) && (!input.large && (input.byte1.dref < 0 || (input.byte1.dref = 0 && input.byte0.dref <= 57)))) || ((input.large || input.byte1.dref > 6 || (input.byte1.dref = 6 && input.byte0.dref >= 96)) && (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 105)))) || ((input.large || input.byte1.dref > 6 || (input.byte1.dref = 6 && input.byte0.dref >= 240)) && (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 249)))) || ((input.large || input.byte1.dref > 9 || (input.byte1.dref = 9 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 9 || (input.byte1.dref = 9 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 10 || (input.byte1.dref = 10 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 10 || (input.byte1.dref = 10 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 11 || (input.byte1.dref = 11 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 11 || (input.byte1.dref = 11 && input.byte0.dref >= 231)) && (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 12 || (input.byte1.dref = 12 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 12 || (input.byte1.dref = 12 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 13 || (input.byte1.dref = 13 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 13 || (input.byte1.dref = 13 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 14 || (input.byte1.dref = 14 && input.byte0.dref >= 80)) && (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 89)))) || ((input.large || input.byte1.dref > 14 || (input.byte1.dref = 14 && input.byte0.dref >= 208)) && (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 217)))) || ((input.large || input.byte1.dref > 15 || (input.byte1.dref = 15 && input.byte0.dref >= 32)) && (!input.large && (input.byte1.dref < 15 || (input.byte1.dref = 15 && input.byte0.dref <= 41))))) ]
+mutation ?
+[ mutation <=> (((input.large || input.byte1.dref > 0 || (input.byte1.dref = 0 && input.byte0.dref >= 48)) && (!input.large && (input.byte1.dref < 0 || (input.byte1.dref = 0 && input.byte0.dref <= 57)))) || ((input.large || input.byte1.dref > 6 || (input.byte1.dref = 6 && input.byte0.dref >= 96)) && (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 105)))) || ((input.large || input.byte1.dref > 6 || (input.byte1.dref = 6 && input.byte0.dref >= 240)) && (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 249)))) || ((input.large || input.byte1.dref > 9 || (input.byte1.dref = 9 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 9 || (input.byte1.dref = 9 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 224)))) || ((input.large || input.byte1.dref > 10 || (input.byte1.dref = 10 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 10 || (input.byte1.dref = 10 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 11 || (input.byte1.dref = 11 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 11 || (input.byte1.dref = 11 && input.byte0.dref >= 231)) && (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 12 || (input.byte1.dref = 12 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 12 || (input.byte1.dref = 12 && input.byte0.dref >= 230)) && (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 239)))) || ((input.large || input.byte1.dref > 13 || (input.byte1.dref = 13 && input.byte0.dref >= 102)) && (!input.large && (input.byte1.dref < 13 || (input.byte1.dref = 13 && input.byte0.dref <= 111)))) || ((input.large || input.byte1.dref > 14 || (input.byte1.dref = 14 && input.byte0.dref >= 80)) && (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 89)))) || ((input.large || input.byte1.dref > 14 || (input.byte1.dref = 14 && input.byte0.dref >= 208)) && (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 217)))) || ((input.large || input.byte1.dref > 15 || (input.byte1.dref = 15 && input.byte0.dref >= 32)) && (!input.large && (input.byte1.dref < 15 || (input.byte1.dref = 15 && input.byte0.dref <= 41))))) ]
+stage0
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached ]
+  [ below <=> (!input.large && (input.byte1.dref < 0 || (input.byte1.dref = 0 && input.byte0.dref < 48))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 0 || (input.byte1.dref = 0 && input.byte0.dref <= 57))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage1
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage0.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref < 96))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 105))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage2
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage1.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref < 240))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 6 || (input.byte1.dref = 6 && input.byte0.dref <= 249))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage3
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage2.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref < 102))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 111))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage4
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage3.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref < 230))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 9 || (input.byte1.dref = 9 && input.byte0.dref <= 239))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage5
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage4.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref < 102))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 111))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage6
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage5.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref < 230))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 10 || (input.byte1.dref = 10 && input.byte0.dref <= 239))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage7
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage6.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref < 102))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 111))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage8
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage7.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref < 231))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 11 || (input.byte1.dref = 11 && input.byte0.dref <= 239))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage9
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage8.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref < 102))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 111))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage10
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage9.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref < 230))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 12 || (input.byte1.dref = 12 && input.byte0.dref <= 239))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage11
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage10.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 13 || (input.byte1.dref = 13 && input.byte0.dref < 102))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 13 || (input.byte1.dref = 13 && input.byte0.dref <= 111))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage12
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage11.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref < 80))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 89))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage13
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage12.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref < 208))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 14 || (input.byte1.dref = 14 && input.byte0.dref <= 217))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+stage14
+  reached ?
+  below ?
+  atMost ?
+  returnFalse ?
+  returnTrue ?
+  continued ?
+  [ reached <=> stage13.continued ]
+  [ below <=> (!input.large && (input.byte1.dref < 15 || (input.byte1.dref = 15 && input.byte0.dref < 32))) ]
+  [ atMost <=> (!input.large && (input.byte1.dref < 15 || (input.byte1.dref = 15 && input.byte0.dref <= 41))) ]
+  [ returnFalse <=> (reached && below) ]
+  [ returnTrue <=> (reached && !below && atMost) ]
+  [ continued <=> (reached && !below && !atMost) ]
+optimized ?
+[ optimized <=> (stage0.returnTrue || stage1.returnTrue || stage2.returnTrue || stage3.returnTrue || stage4.returnTrue || stage5.returnTrue || stage6.returnTrue || stage7.returnTrue || stage8.returnTrue || stage9.returnTrue || stage10.returnTrue || stage11.returnTrue || stage12.returnTrue || stage13.returnTrue || stage14.returnTrue) ]
+optimizedFalse ?
+[ optimizedFalse <=> (stage0.returnFalse || stage1.returnFalse || stage2.returnFalse || stage3.returnFalse || stage4.returnFalse || stage5.returnFalse || stage6.returnFalse || stage7.returnFalse || stage8.returnFalse || stage9.returnFalse || stage10.returnFalse || stage11.returnFalse || stage12.returnFalse || stage13.returnFalse || stage14.returnFalse || stage14.continued) ]

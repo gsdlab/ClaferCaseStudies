@@ -1,0 +1,3 @@
+//# OPTIONS --import=truth.cfr
+// SSBE 20.2: identity c, including the false claim in (a).
+[ all x; y; z : Truth | ((((x = truthTrue) xor (y = truthTrue)) || ((y = truthTrue) xor (z = truthTrue))) <=> (((x = truthTrue) xor (z = truthTrue)) || ((y = truthTrue) xor (z = truthTrue)))) ]
