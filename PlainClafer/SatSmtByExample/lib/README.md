@@ -14,7 +14,7 @@ because:
 - Clafer `--import` shares one flat top-level namespace, so incubating here
   lets naming and granularity settle before committing to permanent built-in
   identifiers.
-- With Clafer `0.6.2`'s compile-time indexed sequences and parameterized
+- With Clafer `0.7.0`'s compile-time indexed sequences and parameterized
   abstractions (`gsdlab/chocosolver#225`), `bits.cfr` and `graph.cfr` now
   provide generic size-/type-parameterized building blocks (`Word<N>`,
   `RippleAdder<N>`, `Grid<R, C, T>`, `DominoGrid<R, C>`) portable across

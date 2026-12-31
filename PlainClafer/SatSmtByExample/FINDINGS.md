@@ -3,11 +3,15 @@
 This report synthesizes what we learned from auditing and modeling Dennis Yurichev's
 *SAT/SMT by Example* (April 21, 2026 edition, 28 chapters, 636 pages) in **Clafer**
 using the Java toolchain (`claferc` / `clafersg`) across all three backends (**Choco**,
-**Z3**, and **Alloy**), updated through **Clafer `0.6.2`** (`release-0-6-2@fec0782`,
+**Z3**, and **Alloy**), updated through **Clafer `0.7.0`** (`release-0-6-2@fec0782`,
 including merged language and backend PRs `#172`–`#181`, `#214`, `#219`–`#225`, `#230`,
 `#259`, `#268`, `#274`, `#277`, `#279`, `#288`–`#291`, `#293`, `#296`, `#297`, `#305`–`#311`,
 `#314`, `#315`, `#317`, `#318`, `#325`, `#326`, `#328`–`#330`, `#332`, `#335`–`#340`,
 `#355`, `#356`, `#358`–`#369`, `#372`–`#374`, `#376`–`#378`, and `#380`).
+
+> **Versions.** Clafer 0.7.0 was developed under the version number 0.6.2, on the branch
+> `release-0-6-2`. Builds recorded here and in the JSON files as `0.6.2-dev`, `0.6.2+<commit>`
+> or `0.6.2@<commit>` are development builds of 0.7.0; there is no 0.6.2 release.
 
 It separates **expressibility**, **solving success**, **compilation/encoding cost**, and
 **backend portability**, documents the **upstream tool bugs/bottlenecks** (all resolved in
@@ -15,7 +19,7 @@ It separates **expressibility**, **solving success**, **compilation/encoding cos
 cyclic-reference symmetry breaking `#373`/`#378`/`#380`, and Alloy Tseitin SAT elimination
 `#377`, with `#354` closed as single-seed Z3 variance) and
 **14 book/source discrepancies** discovered along the way, compares **before vs. after**
-the `0.6.2` language additions (`bv<N>`, indexed sequences & parameterized abstractions,
+the `0.7.0` language additions (`bv<N>`, indexed sequences & parameterized abstractions,
 compile-time index folds, filtered `sum`/`count` comprehensions, and relational
 `inverse`/`closure`/`rclosure`) across a controlled zero-contention 3-way benchmark,
 and tracks status against our **tiered Clafer roadmap**.
@@ -39,12 +43,12 @@ the original book PDF and public source tree (`https://smt.st/current_tree/`):
 
 | Encoding Manifest Metric (`encodings.json`, 693 encodings) | Count | Notes |
 | --- | ---: | --- |
-| `checked` | **639** | Verified on Clafer `0.6.2` (`release-0-6-2@fec0782`, with all `639/639` checked baselines on `0.6.2+fec0782`, full 2,287-check sweep `1,599` passed, `0` unexpected failures, and `0` legacy `0.6.1`/`0.6.2-dev` baselines remaining) |
+| `checked` | **639** | Verified on Clafer `0.7.0` (`release-0-6-2@fec0782`, with all `639/639` checked baselines on `0.6.2+fec0782`, full 2,287-check sweep `1,599` passed, `0` unexpected failures, and `0` legacy `0.6.1`/`0.6.2-dev` baselines remaining) |
 | `inconclusive` | **54** | Compile cleanly; exceed solver time/search limits even under high-resource `300s–900s` WSL runs (large Ch. 11/12 Latin/Golfer searches, 32-input integer sorting proofs, 10×10 PCB MaxSAT, and free 16-hex CRC-64) |
 | `blocked-implementation` | **0** | All 6 original tool bugs, all 11 follow-ups (`#292`–`#321`), and all 5 regression tickets (`#334`, `#350`–`#354`) are resolved in `release-0-6-2@fec0782` (`#353` fixed by merged Alloy BVE PR `#377`; `#354` closed as Z3 single-seed variance) |
 
 **Artifact footprint**: `1,129` `.cfr` files totaling **`148,643` lines** (down from
-`459,081` lines before adopting Clafer `0.6.2` native `bv<N>`, indexed sequences
+`459,081` lines before adopting Clafer `0.7.0` native `bv<N>`, indexed sequences
 `T[N]`/`T[R][C]` + parameterized abstractions `<N, T>`, compile-time index folds,
 filtered `sum`/`count` comprehensions, and relational `inverse`/`closure`/`rclosure` —
 **`-310,438` net `.cfr` lines, `-67.6%`** across the entire collection, completing
@@ -67,12 +71,12 @@ conflating language expressiveness with solver-theory limits:
 
 \*Includes `sudoku-symbolic` (`not-run`, though `sudoku/symbolic-book.cfr` finds a solution `-n 1` on Z3 in `25.48s` on `fec0782`; proving uniqueness `-n 2` takes longer) plus (for Z3 and Choco) two Alloy-only decision companions (`maxsat-gcd-alloy`, `maxsat-lcm-alloy`) whose full optimization counterparts (`maxsat-gcd-14-8`, `maxsat-gcd-300`, `maxsat-lcm-4-6`) are checked on both Z3 and Choco. Z3 supports **100%** of the Clafer features used across all 693 encodings (`0` feature gaps).
 
-\*\*Deltas relative to `0.6.2+50058287` (with 7 legacy Alloy-timeout entries now explicitly tagged in `resource_limited.alloy` rather than untagged in `checks.alloy`, placing the true `50058287` Alloy baseline at `275` passed / `284` resource-limited): **9 previously resource-limited backend checks flipped to passing** on `0.6.2@fec0782` — `jobshop-10x10-sas` (`3.19s`) and `jobshop-10x10-idiomatic` (`3.92s`) on **Choco** (PR `#311`), `vm-packing-hosted-minimum` (`0.77s`) and `backup-hosted-optimize` (`0.67s`) on **Choco** (PR `#223`), `golf-5-4-5` (`2.01s`, PR `#277`) and `golf-5-4-5-idiomatic` (`1.42s`, PR `#222`) on **Z3**, and `sudoku-sat-onehot` (`2.39s`, PR `#297`), `sudoku-named` (`53.19s` base workload, indexed rewrite + PR `#377`; separate `sudoku-duplicate` negative probe still times out on Alloy), and `school-klee-q1-bits` (`75.39s`, PR `#377`) on **Alloy** — plus 1 new encoding (`numberlink-pcb-closure`, passing Choco `0.83s` & Z3 `9.67s`). Simultaneously, `47` bitvector-heavy encodings were migrated to native `bv<N>` (`Z3`-only in `0.6.2`, replacing >260k LOC of generated Boolean bit-circuits), moving `31` Choco and `35` Alloy entries into `Unsupported (Feature)`.
+\*\*Deltas relative to `0.6.2+50058287` (with 7 legacy Alloy-timeout entries now explicitly tagged in `resource_limited.alloy` rather than untagged in `checks.alloy`, placing the true `50058287` Alloy baseline at `275` passed / `284` resource-limited): **9 previously resource-limited backend checks flipped to passing** on `0.6.2@fec0782` — `jobshop-10x10-sas` (`3.19s`) and `jobshop-10x10-idiomatic` (`3.92s`) on **Choco** (PR `#311`), `vm-packing-hosted-minimum` (`0.77s`) and `backup-hosted-optimize` (`0.67s`) on **Choco** (PR `#223`), `golf-5-4-5` (`2.01s`, PR `#277`) and `golf-5-4-5-idiomatic` (`1.42s`, PR `#222`) on **Z3**, and `sudoku-sat-onehot` (`2.39s`, PR `#297`), `sudoku-named` (`53.19s` base workload, indexed rewrite + PR `#377`; separate `sudoku-duplicate` negative probe still times out on Alloy), and `school-klee-q1-bits` (`75.39s`, PR `#377`) on **Alloy** — plus 1 new encoding (`numberlink-pcb-closure`, passing Choco `0.83s` & Z3 `9.67s`). Simultaneously, `47` bitvector-heavy encodings were migrated to native `bv<N>` (`Z3`-only in `0.7.0`, replacing >260k LOC of generated Boolean bit-circuits), moving `31` Choco and `35` Alloy entries into `Unsupported (Feature)`.
 
-### High-Resource `0.6.2` Follow-Up (Removing Artificial Harness Caps)
+### High-Resource `0.7.0` Follow-Up (Removing Artificial Harness Caps)
 
 Re-running blocked, `UNKNOWN: canceled`, OOM/stack-overflow, and `inconclusive` encodings
-on **Clafer `0.6.2`** (`50058287`) with WSL resources (`AMD Ryzen 9 9950X3D2`, `-Xmx4g`–`14g`,
+on **Clafer `0.7.0`** (`50058287`) with WSL resources (`AMD Ryzen 9 9950X3D2`, `-Xmx4g`–`14g`,
 `-Xss32m`–`64m`, `300s`–`900s` timeouts, and `--timeout` forwarded to `clafersg` for Z3)
 produced three concrete takeaways:
 
@@ -99,7 +103,7 @@ produced three concrete takeaways:
 **Bottom line**: Clafer expressed **100% of eligible textbook problems across all 28
 chapters**—configuration, scheduling, graph optimization, exact cover, combinatorial
 design, regex/DFA synthesis, program synthesis, symbolic execution, IEEE 754 / exact
-rational verification, cellular automata, and cryptanalysis. With Clafer `0.6.2`'s three
+rational verification, cellular automata, and cryptanalysis. With Clafer `0.7.0`'s three
 evidence-backed language additions (`bv<N>`, indexed sequences/templates, and filtered
 comprehensions), total `.cfr` code shrank by **67.6% (`-310k` LOC)** while previously
 intractable idiomatic models (`vm-packing/hosted`, `backup/hosted`, `golf-5-4-5-idiomatic`,
@@ -133,7 +137,7 @@ or invariants:
    - *Zebra Puzzle* (`zebra/cbmc-houses.cfr`, **56 LOC**): Every same-house clue is a
      zero-quantifier equivalence inside `abstract House` (`[ nation.Englishman <=> color.Red ]`),
      solving in `0.62s`–`0.93s` across all three backends.
-   - *VM Packing & Backups* (`vm-packing/feasible.cfr`, `backup/feasible.cfr`): Clafer `0.6.2`'s
+   - *VM Packing & Backups* (`vm-packing/feasible.cfr`, `backup/feasible.cfr`): Clafer `0.7.0`'s
      `[ usedRam = (sum v : VM where v.host = this | v.ram) ]` (PR `#230`) encapsulates capacity
      invariants inside `abstract Server` / `abstract Storage` without 11–13-term `if-then-else`
      chains, solving in `0.72s`–`1.14s` on Choco and Z3—while PR `#223` simultaneously fixed
@@ -171,7 +175,7 @@ or invariants:
 ## 3. Controlled 3-Way Comparison Study (Before vs. After Clafer `0.6.2@fec0782`)
 
 To evaluate readability, compilation/encoding cost, and solving speed separately—and to
-verify **both what `0.6.2`'s merged PRs fixed and what still remains slow or shows minor
+verify **both what `0.7.0`'s merged PRs fixed and what still remains slow or shows minor
 heuristic tradeoffs**—we re-ran our zero-contention 53-row benchmark suite sequentially on
 **`release-0-6-2@fec0782`** (30s timeout per backend, `-Xmx4g -Xss16m`; LOC counts
 non-blank, non-comment lines including transitive `--import` files; `-n 0` measures JVM
@@ -289,19 +293,19 @@ Running the full 639-encoding + negative-probe sweep (`2,287` checks) on `fec078
 
 | PR / Issue | Target | Status | Root Cause & Verified Impact |
 | --- | --- | --- | --- |
-| [PR #172](https://github.com/gsdlab/chocosolver/pull/172) | Alloy frontend | **Merged (`0.6.2`)** | Fixed Alloy numeric group-cardinality bitwidth wraparound that could admit invalid instances. |
-| [PR #176](https://github.com/gsdlab/chocosolver/pull/176) | Choco backend | **Merged (`0.6.2`)** | Fixed remainder (`%`) definedness leaking from absent contexts; `keypad-compact-not-divisible-by-eleven` passes Choco in **`0.501s`**. |
-| [PR #177](https://github.com/gsdlab/chocosolver/pull/177) | Z3 symmetry | **Merged (`0.6.2`)** | 4-tier global lex vector keeping Z3 primitive symmetry breaking active under >16 incoming references (`lzss-15/16` printed witnesses pass Z3 in `10.9`–`18.8s`). |
-| [PR #178](https://github.com/gsdlab/chocosolver/pull/178) | Z3 optimization | **Merged (`0.6.2`)** | Unwraps singleton constants in `ExpressionEncoder.scalar()` and extends `ParetoSearch.linear()` for constant factors/divisors (`verif-add-overflow-mul` passes Z3 in **`4.16s`**). |
-| [PR #180](https://github.com/gsdlab/chocosolver/pull/180) | Choco IR | **Merged (`0.6.2`)** | Fixed soundness bug in `DuplicateConstraints.removeDuplicates` adding converse `b < a` instead of `a < b` (`queens-fundamental-12` passes Choco with exact 12 solutions in **`4.52s`**). |
-| [PR #181](https://github.com/gsdlab/chocosolver/pull/181) | Z3 temporal | **Merged (`0.6.2`)** | Added sound first-appearance sibling-slot ordering to `TemporalEncoding` (`crc16-abstract-lane -n 2`: `>60s` → **`3.50s`**, now **`1.53s`** with `bv16`). |
-| [PR #220](https://github.com/gsdlab/chocosolver/pull/220), [#221](https://github.com/gsdlab/chocosolver/pull/221), [#222](https://github.com/gsdlab/chocosolver/pull/222), [#223](https://github.com/gsdlab/chocosolver/pull/223) | Z3 / Alloy / Choco perf | **Merged (`0.6.2`)** | Implemented Tier-2 roadmap optimizations (`#191`–`#194`): `jobshop-10x10-idiomatic` `9.99s` → **`2.35s`**, `vm-packing/backup` `hosted*` Choco `>60s` → **`0.64s`–`0.74s`**, `golf-5-4-5-idiomatic` Z3 `>60s` → **`1.40s`**. |
-| [PR #224](https://github.com/gsdlab/chocosolver/pull/224)/[#274](https://github.com/gsdlab/chocosolver/pull/274), [#225](https://github.com/gsdlab/chocosolver/pull/225), [#230](https://github.com/gsdlab/chocosolver/pull/230) | Language (`bv<N>`, `T[N]`/`<N,T>`, `sum where`) | **Merged (`0.6.2`)** | Implemented all three Tier-4 language additions (`#196`–`#198`), eliminating **`-310,438` LOC (-67.6%)** across `SatSmtByExample`. |
-| [PR #293](https://github.com/gsdlab/chocosolver/pull/293), [#296](https://github.com/gsdlab/chocosolver/pull/296), [#297](https://github.com/gsdlab/chocosolver/pull/297), [#305](https://github.com/gsdlab/chocosolver/pull/305)–[#311](https://github.com/gsdlab/chocosolver/pull/311), [#315](https://github.com/gsdlab/chocosolver/pull/315), [#277](https://github.com/gsdlab/chocosolver/pull/277) | Frontend / Choco / Z3 / Alloy | **Merged (`0.6.2`)** | Resolved `#292`, `#294`, `#295`, `#298`–`#304` + added `inverse`/`closure`/`rclosure` (`#315`): `jobshop-10x10` Choco `>30s` → **`3.33s`–`3.86s`**, `sudoku/sat-onehot` `one(...)` 20 LOC (**`1.96s`/`1.06s`/`2.49s`**), `popcount32-hakmem` `6.87s` → **`1.55s`**, `lcg-bit31-invariance` `>60s` → **`0.50s`**, `golf-5-4-5` Z3 `26.1s` → **`2.01s`**, `pcb-small-closure` 17 LOC (`0.87s` Choco / `1.03s` Alloy). |
-| [PR #329](https://github.com/gsdlab/chocosolver/pull/329), [#330](https://github.com/gsdlab/chocosolver/pull/330), [#332](https://github.com/gsdlab/chocosolver/pull/332) | Frontend / Z3 / Choco | **Merged (`0.6.2`)** | Resolved `#319` (`golf-5-4-5` `i + 1` Z3 `49.78s` → **`1.71s`**), `#320` (`gray-4` `abstract Row` Choco `>60s` → **`1.17s`**, `eden` `abstract Row` → **`3.81s`**), and `#321` (`crc-cracker` natural RHS `(if ...) ^ (if ...)` `0.78s`–`1.99s`). |
-| [PR #355](https://github.com/gsdlab/chocosolver/pull/355), [#356](https://github.com/gsdlab/chocosolver/pull/356) | Choco (`#334`, `#350`–`#352`) | **Merged (`0.6.2`)** | Fixed `#350` (`de-bruijn/weighted` `>90s` → **`1.24s`**), `#351` (`de-bruijn/recursive` `39.65s`/`>90s` → **`0.98s`**, **40× faster**), `#352` (`khachbar-4` `24.0s` → **`11.17s`**, `british` `337.9s` → **`161.3s`**), `#334` (`gray-4-optimize` → **`0.99s`** / all 384 in **`2.12s`**, transposed `1.26s`), plus bonus `lzss-16-complete` **`79.1s` → `18.18s` (4.35×)**. |
-| [PR #373](https://github.com/gsdlab/chocosolver/pull/373), [#378](https://github.com/gsdlab/chocosolver/pull/378), [#380](https://github.com/gsdlab/chocosolver/pull/380) | Choco symmetry | **Merged (`0.6.2`)** | Exact symmetry breaking for symmetric/cyclic and residual non-cyclic references in Choco: enables exact complete non-isomorphic graph enumeration on `synth-deg-pearls-iso` (2 graphs in **`1.17s`**) and `synth-deg-wiki-iso` (12 graphs in **`1.52s`**, 2.2× faster than Z3) with zero regressions across all 514 Choco workloads. |
-| [PR #377](https://github.com/gsdlab/chocosolver/pull/377) (fixes [#353](https://github.com/gsdlab/chocosolver/issues/353)) | Alloy (MiniSat BVE) | **Merged (`0.6.2`)** | Adds auxiliary-only Tseitin variable elimination before Alloy's plain JNI `Minisat::Solver`: fixes `#353` (`rubik/cube3-8step` `>112s` → **`47.82s` PASS**), flips `school-klee-q1-bits` to **`75.39s` PASS**, speeds up `xml-smt-mutation` 3.6× (`49.3s` → **`13.58s`**) and `water-pouring/seven-pours` (`3.91s` → **`2.71s`**), plus 1.9×–2.0× gains across 6 other Alloy workloads. |
+| [PR #172](https://github.com/gsdlab/chocosolver/pull/172) | Alloy frontend | **Merged (`0.7.0`)** | Fixed Alloy numeric group-cardinality bitwidth wraparound that could admit invalid instances. |
+| [PR #176](https://github.com/gsdlab/chocosolver/pull/176) | Choco backend | **Merged (`0.7.0`)** | Fixed remainder (`%`) definedness leaking from absent contexts; `keypad-compact-not-divisible-by-eleven` passes Choco in **`0.501s`**. |
+| [PR #177](https://github.com/gsdlab/chocosolver/pull/177) | Z3 symmetry | **Merged (`0.7.0`)** | 4-tier global lex vector keeping Z3 primitive symmetry breaking active under >16 incoming references (`lzss-15/16` printed witnesses pass Z3 in `10.9`–`18.8s`). |
+| [PR #178](https://github.com/gsdlab/chocosolver/pull/178) | Z3 optimization | **Merged (`0.7.0`)** | Unwraps singleton constants in `ExpressionEncoder.scalar()` and extends `ParetoSearch.linear()` for constant factors/divisors (`verif-add-overflow-mul` passes Z3 in **`4.16s`**). |
+| [PR #180](https://github.com/gsdlab/chocosolver/pull/180) | Choco IR | **Merged (`0.7.0`)** | Fixed soundness bug in `DuplicateConstraints.removeDuplicates` adding converse `b < a` instead of `a < b` (`queens-fundamental-12` passes Choco with exact 12 solutions in **`4.52s`**). |
+| [PR #181](https://github.com/gsdlab/chocosolver/pull/181) | Z3 temporal | **Merged (`0.7.0`)** | Added sound first-appearance sibling-slot ordering to `TemporalEncoding` (`crc16-abstract-lane -n 2`: `>60s` → **`3.50s`**, now **`1.53s`** with `bv16`). |
+| [PR #220](https://github.com/gsdlab/chocosolver/pull/220), [#221](https://github.com/gsdlab/chocosolver/pull/221), [#222](https://github.com/gsdlab/chocosolver/pull/222), [#223](https://github.com/gsdlab/chocosolver/pull/223) | Z3 / Alloy / Choco perf | **Merged (`0.7.0`)** | Implemented Tier-2 roadmap optimizations (`#191`–`#194`): `jobshop-10x10-idiomatic` `9.99s` → **`2.35s`**, `vm-packing/backup` `hosted*` Choco `>60s` → **`0.64s`–`0.74s`**, `golf-5-4-5-idiomatic` Z3 `>60s` → **`1.40s`**. |
+| [PR #224](https://github.com/gsdlab/chocosolver/pull/224)/[#274](https://github.com/gsdlab/chocosolver/pull/274), [#225](https://github.com/gsdlab/chocosolver/pull/225), [#230](https://github.com/gsdlab/chocosolver/pull/230) | Language (`bv<N>`, `T[N]`/`<N,T>`, `sum where`) | **Merged (`0.7.0`)** | Implemented all three Tier-4 language additions (`#196`–`#198`), eliminating **`-310,438` LOC (-67.6%)** across `SatSmtByExample`. |
+| [PR #293](https://github.com/gsdlab/chocosolver/pull/293), [#296](https://github.com/gsdlab/chocosolver/pull/296), [#297](https://github.com/gsdlab/chocosolver/pull/297), [#305](https://github.com/gsdlab/chocosolver/pull/305)–[#311](https://github.com/gsdlab/chocosolver/pull/311), [#315](https://github.com/gsdlab/chocosolver/pull/315), [#277](https://github.com/gsdlab/chocosolver/pull/277) | Frontend / Choco / Z3 / Alloy | **Merged (`0.7.0`)** | Resolved `#292`, `#294`, `#295`, `#298`–`#304` + added `inverse`/`closure`/`rclosure` (`#315`): `jobshop-10x10` Choco `>30s` → **`3.33s`–`3.86s`**, `sudoku/sat-onehot` `one(...)` 20 LOC (**`1.96s`/`1.06s`/`2.49s`**), `popcount32-hakmem` `6.87s` → **`1.55s`**, `lcg-bit31-invariance` `>60s` → **`0.50s`**, `golf-5-4-5` Z3 `26.1s` → **`2.01s`**, `pcb-small-closure` 17 LOC (`0.87s` Choco / `1.03s` Alloy). |
+| [PR #329](https://github.com/gsdlab/chocosolver/pull/329), [#330](https://github.com/gsdlab/chocosolver/pull/330), [#332](https://github.com/gsdlab/chocosolver/pull/332) | Frontend / Z3 / Choco | **Merged (`0.7.0`)** | Resolved `#319` (`golf-5-4-5` `i + 1` Z3 `49.78s` → **`1.71s`**), `#320` (`gray-4` `abstract Row` Choco `>60s` → **`1.17s`**, `eden` `abstract Row` → **`3.81s`**), and `#321` (`crc-cracker` natural RHS `(if ...) ^ (if ...)` `0.78s`–`1.99s`). |
+| [PR #355](https://github.com/gsdlab/chocosolver/pull/355), [#356](https://github.com/gsdlab/chocosolver/pull/356) | Choco (`#334`, `#350`–`#352`) | **Merged (`0.7.0`)** | Fixed `#350` (`de-bruijn/weighted` `>90s` → **`1.24s`**), `#351` (`de-bruijn/recursive` `39.65s`/`>90s` → **`0.98s`**, **40× faster**), `#352` (`khachbar-4` `24.0s` → **`11.17s`**, `british` `337.9s` → **`161.3s`**), `#334` (`gray-4-optimize` → **`0.99s`** / all 384 in **`2.12s`**, transposed `1.26s`), plus bonus `lzss-16-complete` **`79.1s` → `18.18s` (4.35×)**. |
+| [PR #373](https://github.com/gsdlab/chocosolver/pull/373), [#378](https://github.com/gsdlab/chocosolver/pull/378), [#380](https://github.com/gsdlab/chocosolver/pull/380) | Choco symmetry | **Merged (`0.7.0`)** | Exact symmetry breaking for symmetric/cyclic and residual non-cyclic references in Choco: enables exact complete non-isomorphic graph enumeration on `synth-deg-pearls-iso` (2 graphs in **`1.17s`**) and `synth-deg-wiki-iso` (12 graphs in **`1.52s`**, 2.2× faster than Z3) with zero regressions across all 514 Choco workloads. |
+| [PR #377](https://github.com/gsdlab/chocosolver/pull/377) (fixes [#353](https://github.com/gsdlab/chocosolver/issues/353)) | Alloy (MiniSat BVE) | **Merged (`0.7.0`)** | Adds auxiliary-only Tseitin variable elimination before Alloy's plain JNI `Minisat::Solver`: fixes `#353` (`rubik/cube3-8step` `>112s` → **`47.82s` PASS**), flips `school-klee-q1-bits` to **`75.39s` PASS**, speeds up `xml-smt-mutation` 3.6× (`49.3s` → **`13.58s`**) and `water-pouring/seven-pours` (`3.91s` → **`2.71s`**), plus 1.9×–2.0× gains across 6 other Alloy workloads. |
 | [#354](https://github.com/gsdlab/chocosolver/issues/354) | Z3 (CDCL variance) | **Closed (variance)** | `megahash-4round-collision.cfr` `2.74s` → `8.00s` on `seed=0` triaged as single-seed CDCL variance on an identical simplified 129-assertion formula (`4.68s` vs `4.37s` 10-seed median). |
 
 ### B. Book & Source Discrepancies Exposed by Independent Validation
@@ -410,12 +414,12 @@ leaving only 2 optional UX warnings (`#187`–`#188`) open:
 ### Tier 3 — Reusable Library Modules (`--import`)
 - Incubated directly inside this case study under [`lib/`](lib/README.md)
   ([chocosolver#195](https://github.com/gsdlab/chocosolver/issues/195) closed/deferred):
-  now upgraded with parameterized `0.6.2` templates (`Word<N>`, `RippleAdder<N>`,
+  now upgraded with parameterized `0.7.0` templates (`Word<N>`, `RippleAdder<N>`,
   `Grid<R, C, T>`, `DominoGrid<R, C>`) alongside `HalfAdder`, `FullAdder`, `Mux2`,
   `UndirectedVertex`, `MatchedNode`, `BinaryDfaState`, `Byte`, and `NibbleByte`,
   imported across **23 `.cfr` files in 8 topic directories**.
 
-### Tier 4 — Evidence-Backed Language Additions (All 3 Merged in `0.6.2`!)
+### Tier 4 — Evidence-Backed Language Additions (All 3 Merged in `0.7.0`!)
 1. **Fixed-width bitvectors (`bv<N>`) with native Z3 `BitVec` lowering** ([chocosolver#196](https://github.com/gsdlab/chocosolver/issues/196)) — **Implemented & Merged in [PR #224](https://github.com/gsdlab/chocosolver/pull/224) + [PR #274](https://github.com/gsdlab/chocosolver/pull/274)** (`47` encodings migrated in `ClaferCaseStudies#3`). Future option: bit-blasted Choco/Alloy lowering if cross-backend `bv<N>` portability is desired.
 2. **Indexed finite sequences (`T[N]`, `T[R][C]`, slices, static `for`/`if`) & parameterized abstractions (`<N, T>`)** ([chocosolver#197](https://github.com/gsdlab/chocosolver/issues/197)) — **Implemented & Merged in [PR #225](https://github.com/gsdlab/chocosolver/pull/225)** (adopted across `lib/`, `sudoku/`, `tiling/`, `cellular-automata/`, `social-golfer/`, `latin-squares/`, `orthogonal-latin/`, `knuth-mates/`, `queens/`, `base64-decoder/`, `gray-code/` in `ClaferCaseStudies#4`, 100% 3-backend portable).
 3. **Filtered comprehension aggregates (`sum v : VM where v.host = this | v.ram`)** ([chocosolver#198](https://github.com/gsdlab/chocosolver/issues/198)) — **Implemented & Merged in [PR #230](https://github.com/gsdlab/chocosolver/pull/230)** (adopted in `vm-packing/`, `backup/`, and `social-golfer/5-4-5-inverse.cfr`, 3-backend portable).
@@ -428,7 +432,7 @@ The full 28-chapter study (`693` encodings, `1,129` `.cfr` files totaling `148,6
 shared `lib/` modules, independent oracles, generators, and 230 unit tests) lives here in
 **`gsdlab/ClaferCaseStudies/PlainClafer/SatSmtByExample`**.
 
-For readers who want a compact tour of Clafer `0.6.2`'s modeling idioms without wading
+For readers who want a compact tour of Clafer `0.7.0`'s modeling idioms without wading
 through large data tables, these **25 compact models** (most `<50` code LOC, and most
 solving in `<2s`, though a few are emitted in compact form by topic `generate.py` helpers
 or take several seconds on some backends) highlight the breadth of the language—feature models,

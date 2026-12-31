@@ -1,7 +1,7 @@
 # SAT/SMT by Example in Clafer
 
 Clafer encodings of problems from Dennis Yurichev's **SAT/SMT by Example**,
-edition **April 21, 2026**, checked with **Clafer Java `0.6.2`** (`release-0-6-2`,
+edition **April 21, 2026**, checked with **Clafer Java `0.7.0`** (`release-0-6-2`,
 using native `bv<N>` bitvectors, compile-time indexed sequences, index folds &
 parameterized abstractions, filtered `sum`/`count` comprehensions, and relational
 `inverse`/`closure`/`rclosure`) across Choco, Z3, and Alloy.
@@ -13,6 +13,10 @@ bottlenecks, merged upstream tool fixes, and updated Clafer roadmap
 [`lib/README.md`](lib/README.md) for the shared `--import` library modules
 (`lib/bits.cfr`, `lib/graph.cfr`, `lib/domains.cfr`) reused across 8 topic
 directories.
+
+> **Versions.** Clafer 0.7.0 was developed under the version number 0.6.2, on the branch
+> `release-0-6-2`. Builds recorded here and in the JSON files as `0.6.2-dev`, `0.6.2+<commit>`
+> or `0.6.2@<commit>` are development builds of 0.7.0; there is no 0.6.2 release.
 
 Book: [SAT/SMT by Example](https://smt.st/).
 Original programs: [source tree](https://smt.st/current_tree/).
@@ -114,7 +118,7 @@ modeling mistakes and resource-limited trials distinct.
 | Latin squares, §12.1, pp.337–341 | [integer cells](latin-squares/integers-8.cfr), [shared cube symbols](latin-squares/cube-8.cfr), [column declarations](latin-squares/cube-columns-8.cfr), [reduced square](latin-squares/integers-4-reduced.cfr), [printed order-six square](latin-squares/cube-columns-6-witness.cfr) | Compare integer target sets with exclusive symbol features and one-hot constraints on all three cube axes. Keep unrestricted and reduced squares separate; distinguish complete small cases, the printed witness and source-default order-eight synthesis. |
 | Orthogonal Latin pairs, §12.2.1, pp.341–342 | [integer pair codes](orthogonal-latin/arithmetic-8.cfr), [pair objects](orthogonal-latin/references-type-8.cfr), [explicit target union](orthogonal-latin/references-8.cfr), [published witness](orthogonal-latin/arithmetic-10-witness.cfr) | Each ordered symbol pair occurs once. Preserve asymmetric normalization and distinguish small complete sets, free synthesis and exact published witnesses. |
 | Knuth's fixed-square mates, §§12.2.2–3, pp.342–344 | [original square (a)](knuth-mates/a-original.cfr), [driver-normalized square (a)](knuth-mates/a-normalized.cfr), [no-mate square (b)](knuth-mates/b-original.cfr), [published mate of (e)](knuth-mates/e-original-witness.cfr) | Distinct mate symbols in each fixed-symbol class express orthogonality. Preserve the published and current-driver coordinate conventions, and separate witness checking from complete search. |
-| Mates via transversals, §12.3, pp.345–348 | [candidate features](transversal-mates/a-options.cfr), [exact cover](transversal-mates/a.cfr), [order-8 driver](transversal-mates/driver8-cover.cfr), [sequential 3-MOLS](transversal-mates/seq3-order8-stage3.cfr) | Select $n$ optional features from complete precomputed transversal sets; passes across Choco, Z3, and Alloy on the order-8 driver (70 transversals) and full 3-stage sequential 3-MOLS (`MOLS.py --MOLS3`, orders 3 UNSAT, 4, 5, 7, 8), and Z3 completes all four order-10 Knuth transversal exact-cover proofs (`a`–`d`, including both UNSAT proofs) on Clafer `0.6.2`. |
+| Mates via transversals, §12.3, pp.345–348 | [candidate features](transversal-mates/a-options.cfr), [exact cover](transversal-mates/a.cfr), [order-8 driver](transversal-mates/driver8-cover.cfr), [sequential 3-MOLS](transversal-mates/seq3-order8-stage3.cfr) | Select $n$ optional features from complete precomputed transversal sets; passes across Choco, Z3, and Alloy on the order-8 driver (70 transversals) and full 3-stage sequential 3-MOLS (`MOLS.py --MOLS3`, orders 3 UNSAT, 4, 5, 7, 8), and Z3 completes all four order-10 Knuth transversal exact-cover proofs (`a`–`d`, including both UNSAT proofs) on Clafer `0.7.0`. |
 | Larger published Latin pairs, §12.3, p.348 | [order eleven](orthogonal-latin/arithmetic-11-witness.cfr), [order twelve](orthogonal-latin/references-type-12-witness.cfr), [order thirteen](orthogonal-latin/references-type-13-witness.cfr) | Reproduce every cell of the supplied pairs with arithmetic and reference encodings. These checks validate witnesses; they do not reproduce unrestricted synthesis. |
 | Experimental schedules, §12.4, pp.350–351 | [one varying parameter](latin-schedules/1-normalized.cfr), [two parameters](latin-schedules/2-normalized.cfr), [three parameters](latin-schedules/3-normalized.cfr), [printed schedule](latin-schedules/3-witness.cfr) | Days contain computer runs; references select parameter levels. Quantified constraints prevent repeated pairs. Compare complete normalized schedules and distinguish pairwise coverage from all triples. |
 | CRC-64-ECMA preimage & fixed points, §§13.1–2, pp.353–360 | [buffer patch #1](crc/crc64/crc64-alter-1-free.cfr), [self fixed point #2](crc/crc64/crc64-alter-2-free.cfr), [recover `undisciplined`](crc/crc64/crc64-undisciplined-unique.cfr), [`CRC64==0` 14-lower](crc/crc64/crc64-zero-14lower-free.cfr), [16-hex suffix](crc/crc64/crc64-zero-16hex-suffix.cfr) | Native `bv64`/`bv8` + indexed sequence CRC-64-ECMA models (`9–41` LOC) solve all KLEE/CBMC cases on Z3 (proving `undisciplined` unique over `26^13` strings and synthesizing a 46-byte self-referential fixed point); full free 16-hex search stays honestly `inconclusive` at 120s (CBMC+Z3 took 8m 30s). |
@@ -414,7 +418,7 @@ witness from the fifteen-byte model.
 Choco completes all seven ring-model checks, including both exact
 input sets and the fourteen-byte impossibility query, and also completes all
 seven copy-range checks (the fourteen-byte impossibility query passes in `73s`
-on `0.6.2`). Z3 validates the printed 15- and 16-byte ring witnesses via merged
+on `0.7.0`). Z3 validates the printed 15- and 16-byte ring witnesses via merged
 PR #177 while negative UNSAT scenarios and full synthesis exceed the timeout;
 Alloy remains resource-limited across both variants.
 
@@ -1587,7 +1591,7 @@ solution set establishes the identity; a solution supplies a counterexample.
 This reverses the SAT interpretation of the enum-based universal constraint.
 
 **Verification (Chapter 5).** Twenty-two encodings verify all four families of
-Chapter 5 (22/22 pass on Z3 on Clafer `0.6.2` with merged PR #178, plus the
+Chapter 5 (22/22 pass on Z3 on Clafer `0.7.0` with merged PR #178, plus the
 non-`bv` string-search subset on Alloy 8/8 and Choco 6/6, and 4/4 native
 Z3Py/`cc` replays; after migrating §§5.1–5.2 to native `bv<N>`, those 14
 bitvector encodings run on Z3 only):
@@ -1814,7 +1818,7 @@ complete enumeration of the base model.
 
 ## Run the checks
 
-Install Java 21+ and obtain a `clafersg` (`0.6.2` or later) fat JAR from
+Install Java 21+ and obtain a `clafersg` (`0.7.0` or later) fat JAR from
 [gsdlab/chocosolver](https://github.com/gsdlab/chocosolver), then run from the
 repository root:
 
