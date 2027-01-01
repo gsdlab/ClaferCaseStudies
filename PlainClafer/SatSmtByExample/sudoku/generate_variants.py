@@ -56,7 +56,7 @@ def render_klee_bitmask() -> str:
 
 def render_sat_onehot() -> str:
     # Mirrors sudoku_SAT.py: 9x9x9 one-hot SAT encoding with popcnt=1 per digit per unit,
-    # lowered linearly across Choco, Z3, and Alloy via disjoint sibling-set cardinality (#297).
+    # lowered linearly across Choco-solver, Z3, and Alloy via disjoint sibling-set cardinality (#297).
     lines = _header("SSBE 8.1.6 (sudoku_SAT.py): 9x9x9 one-hot SAT encoding with popcnt=1 per unit.")
     lines += [
         "    for d in 0..8",

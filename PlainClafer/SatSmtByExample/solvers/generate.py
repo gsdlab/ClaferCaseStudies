@@ -205,8 +205,8 @@ def _mk85_adder4(mode: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _mk85_gcd(mode: str) -> str:
-    # Keep bounds tight enough for Choco/Z3 (and Alloy for feasible/above-21? Wait: 3969 fits 13-bit Alloy if needed,
-    # or let's use Z3/Choco for 3969 and also provide a 2-number GCD(14,8) for Alloy too!)
+    # Keep bounds tight enough for Choco-solver/Z3 (and Alloy for feasible/above-21? Wait: 3969 fits 13-bit Alloy if needed,
+    # or let's use Z3/Choco-solver for 3969 and also provide a 2-number GCD(14,8) for Alloy too!)
     lines = [
         "//# OPTIONS --minint=0 --maxint=4095",
         f"// Ch23 §23.3.2 MK85 Combinatorial Optimization GCD[861, 3969, 840] ({mode})",

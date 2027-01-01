@@ -18,7 +18,7 @@ because:
   abstractions (`gsdlab/chocosolver#225`), `bits.cfr` and `graph.cfr` now
   provide generic size-/type-parameterized building blocks (`Word<N>`,
   `RippleAdder<N>`, `Grid<R, C, T>`, `DominoGrid<R, C>`) portable across
-  Choco, Z3, and Alloy, complementing native Z3 `bv<N>` bitvectors
+  Choco-solver, Z3, and Alloy, complementing native Z3 `bv<N>` bitvectors
   (`gsdlab/chocosolver#224`) in bit-level chapters.
 
 ## Modules
