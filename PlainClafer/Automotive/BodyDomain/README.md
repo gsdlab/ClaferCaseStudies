@@ -8,7 +8,7 @@ See the technical report [Case Studies on E/E Architectures for Power Window and
 
 Dependencies
 ------------
-* [Clafer tools](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions) v0.6.0: [clafersg](https://github.com/gsdlab/chocosolver) (formerly chocosolver), and [Clafer](https://github.com/gsdlab/clafer) for the optional compilation to JavaScript
+* [Clafer tools](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions) v0.6.0: [clafersg](https://github.com/gsdlab/clafer-java) (formerly chocosolver), and [Clafer](https://github.com/gsdlab/clafer) for the optional compilation to JavaScript
 
 The models were originally written for Clafer and chocosolver v0.4.3, and work with v0.5.5 as well.
 

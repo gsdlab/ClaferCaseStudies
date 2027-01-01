@@ -20,7 +20,7 @@ The following results published for the PlainClafer models are reproduced with t
 clafersg --file=<model>.cfr --moo --prettify
 ```
 
-[clafersg](https://github.com/gsdlab/chocosolver) (formerly chocosolver) compiles the `.cfr` model itself. Compiling it first with `clafer -m choco <model>.cfr` and running `clafersg --file=<model>.js --moo --prettify`, as with 0.5.5, gives the same instances. The models need less than 1 GB of Java heap, except `AADL_Complete.cfr` without its scope file; to set the heap, run `java -Xmx3g -jar clafersg.jar` instead of `clafersg`.
+[clafersg](https://github.com/gsdlab/clafer-java) (formerly chocosolver) compiles the `.cfr` model itself. Compiling it first with `clafer -m choco <model>.cfr` and running `clafersg --file=<model>.js --moo --prettify`, as with 0.5.5, gives the same instances. The models need less than 1 GB of Java heap, except `AADL_Complete.cfr` without its scope file; to set the heap, run `java -Xmx3g -jar clafersg.jar` instead of `clafersg`.
 
 | Model | Published result | Reproduced with 0.6.0 |
 |---|---|---|
