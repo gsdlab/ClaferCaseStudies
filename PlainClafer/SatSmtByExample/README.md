@@ -1819,7 +1819,7 @@ complete enumeration of the base model.
 ## Run the checks
 
 Install Java 21+ and obtain a `clafersg` (`0.7.0` or later) fat JAR from
-[gsdlab/chocosolver](https://github.com/gsdlab/chocosolver), then run from the
+[gsdlab/clafer-java](https://github.com/gsdlab/clafer-java), then run from the
 repository root:
 
 ```sh
