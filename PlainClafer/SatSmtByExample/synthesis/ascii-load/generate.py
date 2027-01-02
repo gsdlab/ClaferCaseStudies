@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 def _printable_byte_guard(prefix: str, alphanumeric: bool) -> list[str]:
     if not alphanumeric:
         # 0x21..0x7e: bit 7 is always 0, value >= 33 and <= 126.
-        # Express directly in terms of bits b0..b7 so Alloy/Choco/Z3 stay bit-level!
+        # Express directly in terms of bits b0..b7 so Alloy/Choco-solver/Z3 stay bit-level!
         # val = sum 2^k * bk:
         # b7 = 0; val >= 33 <=> (b6 || (b5 && (b4 || b3 || b2 || b1 || b0)));
         # val <= 126 <=> !(b6 && b5 && b4 && b3 && b2 && b1 && b0).

@@ -44,7 +44,7 @@ CYCLIC_STARTER_CASES = (
     ("8-4-9", 8, 4, 9, 3, [[0, 16, 22, 27], [4, 17, 20, 28], [3, 13, 18, 29], [2, 14, 21, 30], [6, 11, 24, 31], [5, 7, 8, 19], [1, 9, 10, 12], [15, 23, 25, 26]]),
 )
 
-# Table cases where free synthesis (without witness) succeeds within 60s in Clafer Choco.
+# Table cases where free synthesis (without witness) succeeds within 60s in Clafer Choco-solver.
 FREE_SYNTH_CASES = {
     "3-2-5", "3-3-4", "4-2-7", "4-3-4", "4-4-4", "4-4-5",
     "5-2-9", "6-2-11", "5-3-7", "5-5-6", "6-6-3", "8-2-15", "6-4-5", "9-9-3",

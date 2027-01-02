@@ -1,6 +1,6 @@
 // Reusable structural graph, grid, matching, and automaton abstractions for SatSmtByExample.
 // Pure relational/structural definitions (no integer literals) so importing
-// models stay free of bitwidth side effects across Choco, Z3, and Alloy.
+// models stay free of bitwidth side effects across Choco-solver, Z3, and Alloy.
 // Intentionally omits --keep-unused (pass -k when compiling standalone).
 
 abstract UndirectedVertex

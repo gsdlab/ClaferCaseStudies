@@ -1,11 +1,11 @@
 # ClaferCaseStudies
 
-This repository contains all published case stuides using [Clafer](http://clafer.org) and [ClaferMPS](https://github.com/gsdlab/claferMPS) developed inside [GSD Lab](http://gsd.uwaterloo.ca/) at the [University of Waterloo](http://uwaterloo.ca). The repository is structured as follows:
+This repository contains all published case studies using [Clafer](http://clafer.org) and [ClaferMPS](https://github.com/gsdlab/claferMPS) developed inside [GSD Lab](https://gsd.uwaterloo.ca/) at the [University of Waterloo](https://uwaterloo.ca/). The repository is structured as follows:
 * PlainClafer - All case studies developed using Clafer.
   * Automotive
-    * Body Domain - This contains published body domain case studies found in the technical report [Case Studies on E/E Architectures for Power Window and Central Door Locks Systems](http://gsd.uwaterloo.ca/publications/view/667). See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/PlainClafer/Automotive/BodyDomain) for details of supported Clafer versions and how to generate instances.
+    * Body Domain - This contains published body domain case studies found in the technical report [Case Studies on E/E Architectures for Power Window and Central Door Locks Systems](https://www.clafer.org/2016/06/technical-report-case-studies-on-ee.html). See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/PlainClafer/Automotive/BodyDomain) for details of supported Clafer versions and how to generate instances.
   * Previous Work - This contains case studies developed for the original power window, AADLtoClafer, and Data Center Resource Allocation. Most have been deprecated.
-  * SAT/SMT by Example - Comprehensive Clafer modeling study covering all 28 chapters of Dennis Yurichev's *SAT/SMT by Example* (April 21, 2026 edition; 693 encodings across 89 topic directories, verified with independent oracles and 230 unit tests on Choco, Z3, and Alloy). See the associated [README](PlainClafer/SatSmtByExample/README.md) and [FINDINGS](PlainClafer/SatSmtByExample/FINDINGS.md) for the full model catalog, 3-way evaluation, and validation instructions.
+  * SAT/SMT by Example - Comprehensive Clafer modeling study covering all 28 chapters of Dennis Yurichev's *SAT/SMT by Example* (April 21, 2026 edition; 693 encodings across 89 topic directories, verified with independent oracles and 230 unit tests on Choco-solver, Z3, and Alloy). See the associated [README](PlainClafer/SatSmtByExample/README.md) and [FINDINGS](PlainClafer/SatSmtByExample/FINDINGS.md) for the full model catalog, 3-way evaluation, and validation instructions.
 * MPS - All case studies developed using ClaferMPS
   * Automotive
     * Body Domain - This contains published body domain case studies found in our submitted work to iSOLA'16. See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/MPS/Automotive/BodyDomain) for details for getting started with the MPS project.
@@ -30,7 +30,7 @@ clafersg --file=<model>.cfr --moo --prettify
 
 The other models have instances as well, but no published results to compare with. With their scope files (see below), the single-door and two-door power window and the door locks models have instances (`-n 1`) in about 1.5 s, 3 s and 5 s with 0.6.0 (2 s, 2 min and 5 s with 0.5.5); [2], Table 11, reports the first 10 instances in about 6 s, 20 s and 30 to 480 s, depending on the design decision, with Clafer 0.4.3.
 
-For the [SAT/SMT by Example](PlainClafer/SatSmtByExample/README.md) collection (verified with Java Clafer `0.7.0` across Choco, Z3, and Alloy; 639/693 encodings checked with independent oracles and 0 blocked), run individual models with `clafersg` or execute the full validation suite with `python3 PlainClafer/SatSmtByExample/verify.py --jar /path/to/clafersg.jar` and `python3 -m unittest discover -s PlainClafer/SatSmtByExample -p 'test*.py'`.
+For the [SAT/SMT by Example](PlainClafer/SatSmtByExample/README.md) collection (verified with Java Clafer `0.7.0` across Choco-solver, Z3, and Alloy; 639/693 encodings checked with independent oracles and 0 blocked), run individual models with `clafersg` or execute the full validation suite with `python3 PlainClafer/SatSmtByExample/verify.py --jar /path/to/clafersg.jar` and `python3 -m unittest discover -s PlainClafer/SatSmtByExample -p 'test*.py'`.
 
 ## Scope Files
 
@@ -50,6 +50,7 @@ A scope that is too small excludes instances silently, so a scope file must be c
 
 ## Contributors
 
-* [Alexandr Murashkin](http://gsd.uwaterloo.ca/amurashk)
-* [Jordan Ross](http://gsd.uwaterloo.ca/j25ross)
+* [Alexandr Murashkin](https://gsd.uwaterloo.ca/amurashk.html)
+* [Jordan Ross](https://gsd.uwaterloo.ca/j25ross.html)
 * [Michał Antkiewicz](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz)
+* [Kacper Bąk](https://kacper.me/) (SAT/SMT by Example)
