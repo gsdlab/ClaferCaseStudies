@@ -1,6 +1,6 @@
 # ClaferCaseStudies
 
-This repository contains all published case studies using [Clafer](http://clafer.org) and [ClaferMPS](https://github.com/gsdlab/claferMPS) developed inside [GSD Lab](http://gsd.uwaterloo.ca/) at the [University of Waterloo](http://uwaterloo.ca). The repository is structured as follows:
+This repository contains all published case studies using [Clafer](http://clafer.org) and [ClaferMPS](https://github.com/gsdlab/claferMPS) developed inside [GSD Lab](https://gsd.uwaterloo.ca/) at the [University of Waterloo](https://uwaterloo.ca/). The repository is structured as follows:
 * PlainClafer - All case studies developed using Clafer.
   * Automotive
     * Body Domain - This contains published body domain case studies found in the technical report [Case Studies on E/E Architectures for Power Window and Central Door Locks Systems](https://www.clafer.org/2016/06/technical-report-case-studies-on-ee.html). See the associated [README](https://github.com/gsdlab/ClaferCaseStudies/tree/master/PlainClafer/Automotive/BodyDomain) for details of supported Clafer versions and how to generate instances.
@@ -50,7 +50,7 @@ A scope that is too small excludes instances silently, so a scope file must be c
 
 ## Contributors
 
-* [Alexandr Murashkin](https://github.com/alex-murashkin)
-* Jordan Ross
+* [Alexandr Murashkin](https://gsd.uwaterloo.ca/amurashk.html)
+* [Jordan Ross](https://gsd.uwaterloo.ca/j25ross.html)
 * [Michał Antkiewicz](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz)
 * [Kacper Bąk](https://kacper.me/) (SAT/SMT by Example)
